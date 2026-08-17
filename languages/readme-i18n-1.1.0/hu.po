@@ -1,0 +1,35 @@
+# a11yfy readme 1.1.0 new strings — hu (GlotPress import: Stable Readme / hu)
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hu\n"
+
+msgid "Three working modes: <strong>automatic</strong> (every new upload is fixed), <strong>manual</strong> (you pick what to fix), and <strong>on demand</strong> — visitors who click a not-yet-accessible PDF can request an accessible version in an accessible dialog and get an email when it is ready, so you only pay for documents people actually need."
+msgstr "Három működési mód: <strong>automatikus</strong> (minden új feltöltés javításra kerül), <strong>kézi</strong> (te választod ki, mit javíttatsz) és <strong>igény szerinti</strong> — amikor egy látogató egy még nem akadálymentes PDF-re kattint, egy akadálymentes párbeszédablakban kérheti az akadálymentes változatot, és e-mailt kap, amint elkészült. Így csak azokért a dokumentumokért fizetsz, amelyekre tényleg szükség van."
+
+msgid "<strong>When you remediate a PDF</strong> (manually, via bulk action, through the automatic mode you enabled, or when a visitor requests an accessible version in the on-demand mode you enabled): the PDF file itself, its file name, and your API key are sent to <code>https://a11yfy.com/v1/jobs</code>. Processing happens in the EU. A requester's email address is stored only on your site and is never sent to the a11yfy API."
+msgstr "<strong>Amikor egy PDF-et javíttatsz</strong> (kézileg, tömeges művelettel, az általad engedélyezett automatikus módban, vagy amikor egy látogató az általad engedélyezett igény szerinti módban akadálymentes változatot kér): maga a PDF-fájl, annak fájlneve és az API-kulcsod a <code>https://a11yfy.com/v1/jobs</code> címre kerül elküldésre. A feldolgozás az EU-ban történik. Az igénylő e-mail-címe kizárólag a saját oldaladon kerül tárolásra, és soha nem kerül elküldésre az a11yfy API felé."
+
+msgid "How does the \"On demand\" mode work?"
+msgstr "Hogyan működik az „Igény szerinti” mód?"
+
+msgid "When a visitor clicks a link to a PDF that has not passed the accessibility pre-check, an accessible dialog appears. The visitor can open the document as it is, or request an accessible version by entering their email address. The plugin remediates the document once — no matter how many visitors ask for it — and emails everyone who requested it as soon as the accessible version is available. From then on, every visitor gets the accessible file at the same link, with no dialog. The email address is used solely for this one notification, is never sent to the a11yfy API, and is deleted automatically after 30 days. The dialog texts, the notification email and the button style can be customized under a11yfy → Settings."
+msgstr "Amikor egy látogató olyan PDF-re mutató linkre kattint, amely nem felelt meg az akadálymentességi előellenőrzésen, egy akadálymentes párbeszédablak jelenik meg. A látogató megnyithatja a dokumentumot úgy, ahogy van, vagy az e-mail-címe megadásával igényelheti az akadálymentes változatot. A bővítmény dokumentumonként csak egyszer futtatja a javítást — függetlenül attól, hogy hányan kérik —, és e-mailben értesít minden igénylőt, amint az akadálymentes változat elérhető. Ezt követően ugyanazon a linken minden látogató az akadálymentes fájlt kapja, párbeszédablak nélkül. Az e-mail-címet kizárólag erre az egy értesítésre használjuk, soha nem küldjük el az a11yfy API-nak, és 30 nap után automatikusan törlődik. A párbeszédablak szövegei, az értesítő e-mail és a gombstílus az a11yfy → Beállítások menüpont alatt testreszabhatók."
+
+msgid "New \"On demand\" working mode: when a visitor clicks a PDF that is not accessible yet, an accessible dialog offers to open the document as-is or to request an accessible version by email. Remediation runs only on real demand."
+msgstr "Új „Igény szerinti” működési mód: amikor egy látogató egy még nem akadálymentes PDF-re kattint, egy akadálymentes párbeszédablak felajánlja a dokumentum változatlan megnyitását vagy az akadálymentes változat e-mailes igénylését. A javítás csak valós igény esetén fut le."
+
+msgid "Visitors are notified by email as soon as the accessible version is ready; every dialog text (including the privacy note) and the notification email are fully customizable in Settings."
+msgstr "A látogatók e-mailben értesülnek, amint az akadálymentes változat elkészült; a párbeszédablak minden szövege (beleértve az adatkezelési megjegyzést is) és az értesítő e-mail teljes mértékben testreszabható a Beállítások oldalon."
+
+msgid "The dialog inherits the typography of your theme, and on block themes the buttons follow your theme's button style automatically; alternatively you can pick an accent color."
+msgstr "A párbeszédablak a sablonod tipográfiáját örökli, blokksablonok esetén pedig a gombok automatikusan a sablon gombstílusát követik; alternatívaként egyedi kiemelőszínt is megadhatsz."
+
+msgid "If the credit balance does not cover a visitor request, the request is parked, the site owner is warned by email, and remediation starts automatically once enough credits are available."
+msgstr "Ha a kreditegyenleg nem fedezi a látogatói kérést, a kérés várakozni fog, az oldal tulajdonosa e-mailes figyelmeztetést kap, és a javítás automatikusan elindul, amint elegendő kredit áll rendelkezésre."
+
+msgid "Requester email addresses are stored only until the notification is sent (30-day retention), with WordPress privacy export/erase support."
+msgstr "Az igénylők e-mail-címei csak az értesítés elküldéséig kerülnek tárolásra (30 napos megőrzés), WordPress adatvédelmi exportálási/törlési támogatással."
+

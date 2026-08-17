@@ -1,0 +1,35 @@
+# a11yfy readme 1.1.0 new strings — es (GlotPress import: Stable Readme / es)
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+
+msgid "Three working modes: <strong>automatic</strong> (every new upload is fixed), <strong>manual</strong> (you pick what to fix), and <strong>on demand</strong> — visitors who click a not-yet-accessible PDF can request an accessible version in an accessible dialog and get an email when it is ready, so you only pay for documents people actually need."
+msgstr "Tres modos de funcionamiento: <strong>automático</strong> (cada nuevo archivo que subas se corrige automáticamente), <strong>manual</strong> (tú eliges qué corregir) y <strong>bajo demanda</strong>: los visitantes que hagan clic en un PDF que aún no sea accesible pueden solicitar una versión accesible desde un cuadro de diálogo accesible y recibir un correo electrónico cuando esté lista, de modo que solo pagas por los documentos que la gente realmente necesita."
+
+msgid "<strong>When you remediate a PDF</strong> (manually, via bulk action, through the automatic mode you enabled, or when a visitor requests an accessible version in the on-demand mode you enabled): the PDF file itself, its file name, and your API key are sent to <code>https://a11yfy.com/v1/jobs</code>. Processing happens in the EU. A requester's email address is stored only on your site and is never sent to the a11yfy API."
+msgstr "<strong>Cuando corriges un PDF</strong> (manualmente, mediante una acción en lote, a través del modo automático que hayas activado o cuando un visitante solicita una versión accesible en el modo bajo demanda que hayas activado): el propio archivo PDF, su nombre y tu clave API se envían a <code>https://a11yfy.com/v1/jobs</code>. El procesamiento se realiza en la UE. La dirección de correo electrónico de quien lo solicita se almacena únicamente en tu sitio y nunca se envía a la API de a11yfy."
+
+msgid "How does the \"On demand\" mode work?"
+msgstr "¿Cómo funciona el modo \"Bajo demanda\"?"
+
+msgid "When a visitor clicks a link to a PDF that has not passed the accessibility pre-check, an accessible dialog appears. The visitor can open the document as it is, or request an accessible version by entering their email address. The plugin remediates the document once — no matter how many visitors ask for it — and emails everyone who requested it as soon as the accessible version is available. From then on, every visitor gets the accessible file at the same link, with no dialog. The email address is used solely for this one notification, is never sent to the a11yfy API, and is deleted automatically after 30 days. The dialog texts, the notification email and the button style can be customized under a11yfy → Settings."
+msgstr "Cuando un visitante hace clic en un enlace a un PDF que no ha superado la comprobación previa de accesibilidad, aparece un cuadro de diálogo accesible. El visitante puede abrir el documento tal cual o solicitar una versión accesible introduciendo su dirección de correo electrónico. El plugin corrige el documento una sola vez —sin importar cuántos visitantes lo pidan— y envía un correo a todas las personas que lo solicitaron en cuanto la versión accesible esté disponible. A partir de ese momento, todos los visitantes reciben el archivo accesible en el mismo enlace, sin cuadro de diálogo. La dirección de correo electrónico se utiliza exclusivamente para esta notificación, nunca se envía a la API de a11yfy y se elimina automáticamente después de 30 días. Los textos del cuadro de diálogo, el correo de notificación y el estilo de los botones pueden personalizarse en a11yfy → Ajustes."
+
+msgid "New \"On demand\" working mode: when a visitor clicks a PDF that is not accessible yet, an accessible dialog offers to open the document as-is or to request an accessible version by email. Remediation runs only on real demand."
+msgstr "Nuevo modo de funcionamiento \"Bajo demanda\": cuando un visitante hace clic en un PDF que aún no es accesible, un cuadro de diálogo accesible le ofrece abrir el documento tal cual o solicitar una versión accesible por correo electrónico. La corrección solo se ejecuta cuando hay demanda real."
+
+msgid "Visitors are notified by email as soon as the accessible version is ready; every dialog text (including the privacy note) and the notification email are fully customizable in Settings."
+msgstr "Los visitantes reciben una notificación por correo electrónico en cuanto la versión accesible está lista; todos los textos del cuadro de diálogo (incluida la nota de privacidad) y el correo de notificación son totalmente personalizables en Ajustes."
+
+msgid "The dialog inherits the typography of your theme, and on block themes the buttons follow your theme's button style automatically; alternatively you can pick an accent color."
+msgstr "El cuadro de diálogo hereda la tipografía de tu tema y, en los temas de bloques, los botones adoptan automáticamente el estilo de los botones del tema; también puedes elegir un color de acento."
+
+msgid "If the credit balance does not cover a visitor request, the request is parked, the site owner is warned by email, and remediation starts automatically once enough credits are available."
+msgstr "Si el saldo de créditos no cubre una solicitud de un visitante, la solicitud se pone en espera, se avisa por correo electrónico al administrador del sitio y la corrección comienza automáticamente cuando haya suficientes créditos disponibles."
+
+msgid "Requester email addresses are stored only until the notification is sent (30-day retention), with WordPress privacy export/erase support."
+msgstr "Las direcciones de correo electrónico de los solicitantes se almacenan solo hasta que se envía la notificación (retención de 30 días), con soporte para la exportación y el borrado de datos personales de WordPress."
+

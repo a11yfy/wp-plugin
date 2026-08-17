@@ -176,7 +176,7 @@ msgstr "%d PDF-bestanden op deze site zijn niet toegankelijk"
 
 #: includes/admin/class-a11yfy-admin.php:270
 msgid "Open the a11yfy Dashboard to review and fix them."
-msgstr "Open het a11yfy-dashboard om ze te bekijken en op te lossen."
+msgstr "Open het a11yfy-dashboard om ze te bekijken en te verhelpen."
 
 #: includes/admin/class-a11yfy-admin.php:297
 msgid "Compliant"
@@ -951,7 +951,7 @@ msgstr "De opgegeven documenttaal komt niet overeen met de tekst"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid "The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and pronunciation from the declared language, so the content would be read with the wrong voice."
-msgstr "Het PDF-bestand geeft één taal op, maar de paginatekst lijkt in een andere taal geschreven. Schermlezers kiezen hun stem en uitspraak op basis van de opgegeven taal, waardoor de inhoud met de verkeerde stem zou worden voorgelezen."
+msgstr "In het PDF-bestand is één taal opgegeven, maar de tekst op de pagina lijkt in een andere taal te zijn geschreven. Schermlezers baseren hun stem en uitspraak op de opgegeven taal, waardoor de inhoud met de verkeerde stem zou worden voorgelezen."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
 msgid "Remediation sets the document language to the language the text is actually written in."
@@ -967,7 +967,7 @@ msgstr "Het document bevat veel tekst, maar geen enkele kop. Schermlezergebruike
 
 #: includes/admin/class-a11yfy-scan-report.php:84
 msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
-msgstr "Markeer de sectietitels als koppen (H1–H6), zodat de documentstructuur navigeerbaar wordt."
+msgstr "Markeer de titels van de secties als koppen (H1–H6), zodat de structuur van het document doorzoekbaar wordt."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "A long document has no bookmarks"
@@ -983,15 +983,15 @@ msgstr "Voeg een bladwijzerindeling toe die de sectiestructuur van het document 
 
 #: includes/admin/class-a11yfy-scan-report.php:93
 msgid "A table has no header cells"
-msgstr "Een tabel heeft geen kopcellen"
+msgstr "Een tabel heeft geen koptekstcellen"
 
 #: includes/admin/class-a11yfy-scan-report.php:94
 msgid "A data table contains no TH header cells. Screen readers announce the matching header before each cell — without headers the user hears bare numbers with no context."
-msgstr "Een gegevenstabel bevat geen TH-kopcellen. Schermlezers lezen vóór elke cel de bijbehorende kop voor — zonder kopcellen hoort de gebruiker alleen kale getallen zonder context."
+msgstr "Een gegevenstabel bevat geen TH-koptekstcellen. Schermlezers lezen de bijbehorende koptekst voor elke cel voor — zonder kopteksten hoort de gebruiker alleen maar getallen zonder enige context."
 
 #: includes/admin/class-a11yfy-scan-report.php:96
 msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
-msgstr "Markeer de eerste rij en/of kolom als TH-kopcellen met een passende Scope."
+msgstr "Markeer de eerste rij en/of kolom als TH-kopcellen met een geschikt bereik."
 
 #: includes/admin/class-a11yfy-scan-report.php:99
 msgid "An image description looks like a placeholder"
@@ -1063,7 +1063,7 @@ msgstr "Zijn linkteksten op zichzelf al betekenisvol (“klik hier” is dat bij
 
 #: includes/admin/class-a11yfy-scan-report.php:192
 msgid "Do tables have real header cells and a simple, regular structure?"
-msgstr "Hebben tabellen echte kopcellen en een eenvoudige, regelmatige structuur?"
+msgstr "Hebben de tabellen echte kopcellen en een eenvoudige, regelmatige structuur?"
 
 #: includes/admin/class-a11yfy-scan-report.php:193
 msgid "Is the document title informative when shown in a reader’s title bar?"
@@ -1204,7 +1204,7 @@ msgstr "gedeeltelijk hersteld"
 #: includes/admin/class-a11yfy-admin.php:110
 #: includes/admin/views/document.php:141
 msgid "The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available for free download."
-msgstr "Het document is zo goed mogelijk hersteld, maar voldoet niet volledig aan de PDF/UA-1-norm. Het resultaat is gratis te downloaden."
+msgstr "Het document is zo goed mogelijk hersteld, maar voldoet niet volledig aan de PDF/UA-1-norm. Het resultaat kan gratis worden gedownload."
 
 #: includes/admin/class-a11yfy-admin.php:447
 #: includes/admin/views/settings.php:121
@@ -1228,7 +1228,7 @@ msgstr "De machtigingsvermelding ontbreekt in het versleutelde bestand"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid "The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen readers may access the content."
-msgstr "Het bestand is versleuteld, maar de versleutelingsinstellingen bevatten geen machtigingen, waardoor er geen garantie is dat schermlezers toegang hebben tot de inhoud."
+msgstr "Het bestand is versleuteld, maar de versleutelingsinstellingen bevatten geen vermelding van toegangsrechten, waardoor er geen garantie is dat schermlezers toegang hebben tot de inhoud."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
 msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
@@ -1240,7 +1240,7 @@ msgstr "De versleuteling blokkeert de toegang voor schermlezers"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid "The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read the document at all."
-msgstr "De versleutelingsinstellingen van het bestand staan niet toe dat ondersteunende technologie de inhoud uitleest, waardoor een schermlezer het document helemaal niet kan voorlezen."
+msgstr "De versleutelingsinstellingen van het bestand staan het uitlezen van de inhoud door ondersteunende technologie niet toe, waardoor een schermlezer het document helemaal niet kan voorlezen."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
 msgid "Re-save the file with encryption settings that allow assistive-technology access."
@@ -1252,11 +1252,11 @@ msgstr "Niet-gemarkeerde grafische elementen in het document"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid "The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. PDF/UA validators flag these as untagged content."
-msgstr "Het document bevat lijnen, gevulde vormen of kleurverlopen die niet als inhoud zijn getagd en ook niet als decoratief zijn gemarkeerd. PDF/UA-validators melden deze als niet-getagde inhoud."
+msgstr "Het document bevat lijnen, opgevulde vormen of kleurverlopen die noch als inhoud zijn gemarkeerd, noch als decoratief zijn aangeduid. PDF/UA-validators signaleren deze als niet-gemarkeerde inhoud."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid "Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry content."
-msgstr "Het herstel markeert decoratieve grafische elementen (randen, scheidingslijnen, achtergronden) als artefacten en voorziet de elementen die inhoud dragen van tags."
+msgstr "Remediation markeert decoratieve grafische elementen (randen, scheidingslijnen, achtergronden) als artefacten en voorziet de elementen die inhoud bevatten van een tag."
 
 #: includes/admin/views/dashboard.php:41
 #. translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name.

@@ -1,0 +1,35 @@
+# a11yfy readme 1.1.0 new strings — de (GlotPress import: Stable Readme / de)
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+
+msgid "Three working modes: <strong>automatic</strong> (every new upload is fixed), <strong>manual</strong> (you pick what to fix), and <strong>on demand</strong> — visitors who click a not-yet-accessible PDF can request an accessible version in an accessible dialog and get an email when it is ready, so you only pay for documents people actually need."
+msgstr "Drei Arbeitsmodi: <strong>automatisch</strong> (jede neu hochgeladene Datei wird barrierefrei gemacht), <strong>manuell</strong> (Sie wählen aus, was bearbeitet werden soll) und <strong>auf Anfrage</strong> — Besucher, die auf eine noch nicht barrierefreie PDF-Datei klicken, können in einem barrierefreien Dialog eine zugängliche Version anfordern und erhalten eine E-Mail, sobald diese bereitsteht. So zahlen Sie nur für Dokumente, die tatsächlich benötigt werden."
+
+msgid "<strong>When you remediate a PDF</strong> (manually, via bulk action, through the automatic mode you enabled, or when a visitor requests an accessible version in the on-demand mode you enabled): the PDF file itself, its file name, and your API key are sent to <code>https://a11yfy.com/v1/jobs</code>. Processing happens in the EU. A requester's email address is stored only on your site and is never sent to the a11yfy API."
+msgstr "<strong>Wenn Sie eine PDF-Datei barrierefrei machen lassen</strong> (manuell, über die Sammelaktion, durch den von Ihnen aktivierten Automatikmodus oder wenn ein Besucher im von Ihnen aktivierten On-Demand-Modus eine barrierefreie Version anfordert): Die PDF-Datei selbst, ihr Dateiname und Ihr API-Schlüssel werden an <code>https://a11yfy.com/v1/jobs</code> gesendet. Die Verarbeitung findet in der EU statt. Die E-Mail-Adresse eines Anforderers wird ausschließlich auf Ihrer Website gespeichert und zu keinem Zeitpunkt an die a11yfy-API übermittelt."
+
+msgid "How does the \"On demand\" mode work?"
+msgstr "Wie funktioniert der „Auf Anfrage“-Modus?"
+
+msgid "When a visitor clicks a link to a PDF that has not passed the accessibility pre-check, an accessible dialog appears. The visitor can open the document as it is, or request an accessible version by entering their email address. The plugin remediates the document once — no matter how many visitors ask for it — and emails everyone who requested it as soon as the accessible version is available. From then on, every visitor gets the accessible file at the same link, with no dialog. The email address is used solely for this one notification, is never sent to the a11yfy API, and is deleted automatically after 30 days. The dialog texts, the notification email and the button style can be customized under a11yfy → Settings."
+msgstr "Wenn ein Besucher auf einen Link zu einer PDF-Datei klickt, die die Barrierefreiheits-Prüfung noch nicht bestanden hat, erscheint ein barrierefreier Dialog. Der Besucher kann das Dokument entweder im aktuellen Zustand öffnen oder eine barrierefreie Version anfordern, indem er seine E-Mail-Adresse eingibt. Das Plugin bearbeitet das Dokument nur einmal — unabhängig davon, wie viele Besucher es anfordern — und sendet allen, die es angefordert haben, eine E-Mail, sobald die barrierefreie Version verfügbar ist. Ab diesem Zeitpunkt erhalten alle Besucher unter demselben Link die barrierefreie Datei, ohne dass ein Dialog erscheint. Die E-Mail-Adresse wird ausschließlich für diese eine Benachrichtigung verwendet, zu keinem Zeitpunkt an die a11yfy-API gesendet und nach 30 Tagen automatisch gelöscht. Die Dialogtexte, die Benachrichtigungs-E-Mail und der Schaltflächenstil können unter a11yfy → Einstellungen angepasst werden."
+
+msgid "New \"On demand\" working mode: when a visitor clicks a PDF that is not accessible yet, an accessible dialog offers to open the document as-is or to request an accessible version by email. Remediation runs only on real demand."
+msgstr "Neuer „Auf Anfrage“-Modus: Wenn ein Besucher auf eine noch nicht barrierefreie PDF-Datei klickt, bietet ein barrierefreier Dialog die Möglichkeit, das Dokument unverändert zu öffnen oder eine barrierefreie Version per E-Mail anzufordern. Die Anpassung erfolgt nur bei tatsächlicher Nachfrage."
+
+msgid "Visitors are notified by email as soon as the accessible version is ready; every dialog text (including the privacy note) and the notification email are fully customizable in Settings."
+msgstr "Besucher werden per E-Mail benachrichtigt, sobald die barrierefreie Version bereitsteht; sämtliche Dialogtexte (einschließlich des Datenschutzhinweises) und die Benachrichtigungs-E-Mail sind in den Einstellungen vollständig anpassbar."
+
+msgid "The dialog inherits the typography of your theme, and on block themes the buttons follow your theme's button style automatically; alternatively you can pick an accent color."
+msgstr "Der Dialog übernimmt die Typografie Ihres Themes; bei Block-Themes folgen die Schaltflächen automatisch dem Schaltflächenstil des Themes — alternativ können Sie eine Akzentfarbe festlegen."
+
+msgid "If the credit balance does not cover a visitor request, the request is parked, the site owner is warned by email, and remediation starts automatically once enough credits are available."
+msgstr "Deckt das Guthaben eine Besucheranfrage nicht ab, wird die Anfrage zurückgestellt, der Website-Betreiber per E-Mail gewarnt und die Bearbeitung startet automatisch, sobald ausreichend Guthaben verfügbar ist."
+
+msgid "Requester email addresses are stored only until the notification is sent (30-day retention), with WordPress privacy export/erase support."
+msgstr "E-Mail-Adressen von Anforderern werden nur bis zum Versand der Benachrichtigung gespeichert (30-Tage-Aufbewahrung), mit Unterstützung für WordPress-Datenexport und -Löschung (Privacy)."
+

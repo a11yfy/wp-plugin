@@ -1,0 +1,35 @@
+# a11yfy readme 1.1.0 new strings — cs (GlotPress import: Stable Readme / cs)
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: cs\n"
+
+msgid "Three working modes: <strong>automatic</strong> (every new upload is fixed), <strong>manual</strong> (you pick what to fix), and <strong>on demand</strong> — visitors who click a not-yet-accessible PDF can request an accessible version in an accessible dialog and get an email when it is ready, so you only pay for documents people actually need."
+msgstr "Tři pracovní režimy: <strong>automatický</strong> (každý nově nahraný soubor se opraví), <strong>ruční</strong> (sami si zvolíte, co opravit) a <strong>na vyžádání</strong> — návštěvníci, kteří kliknou na dosud nepřístupné PDF, si mohou v přístupném dialogovém okně vyžádat přístupnou verzi a po jejím připravení obdrží e-mail, takže platíte jen za dokumenty, které lidé skutečně potřebují."
+
+msgid "<strong>When you remediate a PDF</strong> (manually, via bulk action, through the automatic mode you enabled, or when a visitor requests an accessible version in the on-demand mode you enabled): the PDF file itself, its file name, and your API key are sent to <code>https://a11yfy.com/v1/jobs</code>. Processing happens in the EU. A requester's email address is stored only on your site and is never sent to the a11yfy API."
+msgstr "<strong>Když provádíte remediaci PDF</strong> (ručně, hromadnou akcí, prostřednictvím zapnutého automatického režimu nebo když si návštěvník vyžádá přístupnou verzi v režimu na vyžádání, který jste zapnuli): samotný soubor PDF, jeho název a váš API klíč jsou odeslány na <code>https://a11yfy.com/v1/jobs</code>. Zpracování probíhá v EU. E-mailová adresa žadatele je uložena pouze na vašem webu a nikdy není odeslána do API a11yfy."
+
+msgid "How does the \"On demand\" mode work?"
+msgstr "Jak funguje režim „Na vyžádání“?"
+
+msgid "When a visitor clicks a link to a PDF that has not passed the accessibility pre-check, an accessible dialog appears. The visitor can open the document as it is, or request an accessible version by entering their email address. The plugin remediates the document once — no matter how many visitors ask for it — and emails everyone who requested it as soon as the accessible version is available. From then on, every visitor gets the accessible file at the same link, with no dialog. The email address is used solely for this one notification, is never sent to the a11yfy API, and is deleted automatically after 30 days. The dialog texts, the notification email and the button style can be customized under a11yfy → Settings."
+msgstr "Když návštěvník klikne na odkaz na PDF, které neprošlo kontrolou přístupnosti, zobrazí se přístupné dialogové okno. Návštěvník může dokument otevřít tak, jak je, nebo si vyžádat přístupnou verzi zadáním své e-mailové adresy. Plugin dokument remediuje pouze jednou — bez ohledu na to, kolik návštěvníků o něj požádá — a jakmile je přístupná verze k dispozici, pošle e-mail všem, kdo o ni požádali. Od té chvíle všichni návštěvníci na stejném odkazu obdrží přístupný soubor, bez dialogového okna. E-mailová adresa je použita výhradně pro toto jedno oznámení, nikdy není odeslána do API a11yfy a po 30 dnech je automaticky smazána. Texty dialogového okna, oznamovací e-mail a styl tlačítek lze upravit v nastavení a11yfy → Nastavení."
+
+msgid "New \"On demand\" working mode: when a visitor clicks a PDF that is not accessible yet, an accessible dialog offers to open the document as-is or to request an accessible version by email. Remediation runs only on real demand."
+msgstr "Nový pracovní režim „Na vyžádání“: když návštěvník klikne na PDF, které dosud není přístupné, přístupné dialogové okno mu nabídne otevřít dokument v původní podobě nebo si e-mailem vyžádat přístupnou verzi. Remediace probíhá jen na základě skutečné poptávky."
+
+msgid "Visitors are notified by email as soon as the accessible version is ready; every dialog text (including the privacy note) and the notification email are fully customizable in Settings."
+msgstr "Návštěvníci jsou e-mailem informováni, jakmile je přístupná verze připravena; veškeré texty dialogového okna (včetně poznámky k ochraně soukromí) i oznamovací e-mail lze plně upravit v Nastavení."
+
+msgid "The dialog inherits the typography of your theme, and on block themes the buttons follow your theme's button style automatically; alternatively you can pick an accent color."
+msgstr "Dialogové okno přebírá typografii vaší šablony a u blokových šablon tlačítka automaticky následují styl tlačítek šablony; případně si můžete zvolit vlastní zvýrazňující barvu."
+
+msgid "If the credit balance does not cover a visitor request, the request is parked, the site owner is warned by email, and remediation starts automatically once enough credits are available."
+msgstr "Pokud zůstatek kreditů nepokryje požadavek návštěvníka, je požadavek pozastaven, správce webu je na to upozorněn e-mailem a remediace se automaticky spustí, jakmile bude k dispozici dostatek kreditů."
+
+msgid "Requester email addresses are stored only until the notification is sent (30-day retention), with WordPress privacy export/erase support."
+msgstr "E-mailové adresy žadatelů jsou uchovávány pouze do odeslání oznámení (uchování po dobu 30 dnů), s podporou exportu a výmazu osobních údajů dle WordPress."
+

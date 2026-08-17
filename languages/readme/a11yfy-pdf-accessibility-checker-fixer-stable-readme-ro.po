@@ -18,7 +18,7 @@ msgid ""
 "Free in-browser PDF accessibility scan (PDF/UA machine checkpoints) and one-click remediation of your Media Library "
 "PDFs via the a11yfy service."
 msgstr ""
-"Scanare gratuită a accesibilității fișierelor PDF direct în browser (criterii de verificare automată PDF/UA) și "
+"Scanare gratuită a accesibilității fișierelor PDF direct în navigator (criterii de verificare automată PDF/UA) și "
 "remedierea cu un singur clic a fișierelor PDF din biblioteca dvs. media prin intermediul serviciului a11yfy."
 
 #. Plugin name.
@@ -338,7 +338,7 @@ msgid ""
 "Dashboard: every PDF in your Media Library with its accessibility status — credit balance, filter chips, one-click Fix "
 "and \"Fix all\"."
 msgstr ""
-"Tablou de bord: fiecare fișier PDF din biblioteca dvs. media, împreună cu starea sa de accesibilitate — soldul de "
+"Panou control: fiecare fișier PDF din biblioteca dvs. media, împreună cu starea sa de accesibilitate — soldul de "
 "credite, filtru, opțiunea „Corectează cu un singur clic” și „Corectează tot”."
 
 #. Found in changelog list item.

@@ -2,9 +2,9 @@
 Contributors: a11yfy
 Tags: accessibility, pdf, ada, eaa, wcag
 Requires at least: 6.2
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,6 +104,9 @@ The bundled analysis engine is built from human-readable source with esbuild. Un
 5. One-question onboarding: automatic or manual remediation, with an optional monthly credit cap (0 = no limit).
 
 == Changelog ==
+
+= 1.1.1 =
+* Tested with WordPress 7.1.
 
 = 1.1.0 =
 * New "On demand" working mode: when a visitor clicks a PDF that is not accessible yet, an accessible dialog offers to open the document as-is or to request an accessible version by email. Remediation runs only on real demand.

@@ -1,0 +1,14 @@
+# Translation of Plugins - a11yfy – PDF Accessibility Checker &amp; Fixer - Stable Readme (latest release) in Dutch
+# PTE-visszajelzés 2. kör (Peter Smits, 2026-07-31 viták) — csak a kifogásolt sztringek, a PTE saját javaslatai szerint.
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: nl\n"
+"Project-Id-Version: Plugins - a11yfy – PDF Accessibility Checker &amp; Fixer - Stable Readme (latest release)\n"
+
+msgid "No. Remediation preserves the visual appearance; it adds the accessibility structure (tags, reading order, alternative texts, metadata) underneath."
+msgstr "Nee. Bij remediëring blijft het visuele uiterlijk behouden; er wordt onder de oppervlakte een structuur voor toegankelijkheid toegevoegd (tags, leesvolgorde, alternatieve teksten, metadata)."
+

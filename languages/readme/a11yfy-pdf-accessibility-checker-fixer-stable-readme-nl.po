@@ -44,7 +44,7 @@ msgstr "Met een wachtwoord beveiligde PDF’s, XFA-formulieren en portfolio-PDF�
 
 #. Found in faq paragraph.
 msgid "No. Remediation preserves the visual appearance; it adds the accessibility structure (tags, reading order, alternative texts, metadata) underneath."
-msgstr "Nee. Herstel behoudt het visuele uiterlijk; het voegt daaronder de toegankelijkheidsstructuur toe (tags, leesvolgorde, alternatieve teksten, metadata)."
+msgstr "Nee. Bij remediëring blijft het visuele uiterlijk behouden; er wordt onder de oppervlakte een structuur voor toegankelijkheid toegevoegd (tags, leesvolgorde, alternatieve teksten, metadata)."
 
 #. Found in faq paragraph.
 msgid "Yes. Scanned, image-only PDFs are OCR-processed and rebuilt with a full tag structure, including an invisible, screen-reader-readable text layer."

@@ -1,0 +1,47 @@
+# Translation of Plugins - a11yfy – PDF Accessibility Checker &amp; Fixer - Stable (latest release) in Dutch
+# PTE-visszajelzés 2. kör (Peter Smits, 2026-07-31 viták) — csak a kifogásolt sztringek, a PTE saját javaslatai szerint.
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: nl\n"
+"Project-Id-Version: Plugins - a11yfy – PDF Accessibility Checker &amp; Fixer - Stable (latest release)\n"
+
+msgid "Open the a11yfy Dashboard to review and fix them."
+msgstr "Open het a11yfy-dashboard om ze te bekijken en te verhelpen."
+
+msgid "The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and pronunciation from the declared language, so the content would be read with the wrong voice."
+msgstr "In het PDF-bestand is één taal opgegeven, maar de tekst op de pagina lijkt in een andere taal te zijn geschreven. Schermlezers baseren hun stem en uitspraak op de opgegeven taal, waardoor de inhoud met de verkeerde stem zou worden voorgelezen."
+
+msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
+msgstr "Markeer de titels van de secties als koppen (H1–H6), zodat de structuur van het document doorzoekbaar wordt."
+
+msgid "A table has no header cells"
+msgstr "Een tabel heeft geen koptekstcellen"
+
+msgid "A data table contains no TH header cells. Screen readers announce the matching header before each cell — without headers the user hears bare numbers with no context."
+msgstr "Een gegevenstabel bevat geen TH-koptekstcellen. Schermlezers lezen de bijbehorende koptekst voor elke cel voor — zonder kopteksten hoort de gebruiker alleen maar getallen zonder enige context."
+
+msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
+msgstr "Markeer de eerste rij en/of kolom als TH-kopcellen met een geschikt bereik."
+
+msgid "Do tables have real header cells and a simple, regular structure?"
+msgstr "Hebben de tabellen echte kopcellen en een eenvoudige, regelmatige structuur?"
+
+msgid "The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available for free download."
+msgstr "Het document is zo goed mogelijk hersteld, maar voldoet niet volledig aan de PDF/UA-1-norm. Het resultaat kan gratis worden gedownload."
+
+msgid "The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen readers may access the content."
+msgstr "Het bestand is versleuteld, maar de versleutelingsinstellingen bevatten geen vermelding van toegangsrechten, waardoor er geen garantie is dat schermlezers toegang hebben tot de inhoud."
+
+msgid "The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read the document at all."
+msgstr "De versleutelingsinstellingen van het bestand staan het uitlezen van de inhoud door ondersteunende technologie niet toe, waardoor een schermlezer het document helemaal niet kan voorlezen."
+
+msgid "The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. PDF/UA validators flag these as untagged content."
+msgstr "Het document bevat lijnen, opgevulde vormen of kleurverlopen die noch als inhoud zijn gemarkeerd, noch als decoratief zijn aangeduid. PDF/UA-validators signaleren deze als niet-gemarkeerde inhoud."
+
+msgid "Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry content."
+msgstr "Remediation markeert decoratieve grafische elementen (randen, scheidingslijnen, achtergronden) als artefacten en voorziet de elementen die inhoud bevatten van een tag."
+

@@ -1,0 +1,35 @@
+# a11yfy readme 1.1.0 new strings — ro (GlotPress import: Stable Readme / ro)
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ro\n"
+
+msgid "Three working modes: <strong>automatic</strong> (every new upload is fixed), <strong>manual</strong> (you pick what to fix), and <strong>on demand</strong> — visitors who click a not-yet-accessible PDF can request an accessible version in an accessible dialog and get an email when it is ready, so you only pay for documents people actually need."
+msgstr "Trei moduri de lucru: <strong>automat</strong> (fiecare document nou încărcat este remediat), <strong>manual</strong> (alegi tu ce să repari) și <strong>la cerere</strong> — vizitatorii care dau clic pe un PDF încă neaccesibil pot solicita o versiune accesibilă într-un dialog accesibil și primesc un email când aceasta este gata, astfel că plătești doar pentru documentele de care oamenii au cu adevărat nevoie."
+
+msgid "<strong>When you remediate a PDF</strong> (manually, via bulk action, through the automatic mode you enabled, or when a visitor requests an accessible version in the on-demand mode you enabled): the PDF file itself, its file name, and your API key are sent to <code>https://a11yfy.com/v1/jobs</code>. Processing happens in the EU. A requester's email address is stored only on your site and is never sent to the a11yfy API."
+msgstr "<strong>Când remediezi un PDF</strong> (manual, prin acțiune în masă, prin modul automat pe care l-ai activat sau atunci când un vizitator solicită o versiune accesibilă în modul la cerere pe care l-ai activat): fișierul PDF, numele său și cheia ta API sunt trimise la <code>https://a11yfy.com/v1/jobs</code>. Procesarea are loc în UE. Adresa de email a solicitantului este stocată doar pe site-ul tău și nu este trimisă niciodată către API-ul a11yfy."
+
+msgid "How does the \"On demand\" mode work?"
+msgstr "Cum funcționează modul „La cerere”?"
+
+msgid "When a visitor clicks a link to a PDF that has not passed the accessibility pre-check, an accessible dialog appears. The visitor can open the document as it is, or request an accessible version by entering their email address. The plugin remediates the document once — no matter how many visitors ask for it — and emails everyone who requested it as soon as the accessible version is available. From then on, every visitor gets the accessible file at the same link, with no dialog. The email address is used solely for this one notification, is never sent to the a11yfy API, and is deleted automatically after 30 days. The dialog texts, the notification email and the button style can be customized under a11yfy → Settings."
+msgstr "Atunci când un vizitator dă clic pe un link către un PDF care nu a trecut de verificarea preliminară de accesibilitate, apare un dialog accesibil. Vizitatorul poate deschide documentul așa cum este sau poate solicita o versiune accesibilă, introducându-și adresa de email. Modulul remediază documentul o singură dată — indiferent de câți vizitatori îl solicită — și trimite un email tuturor celor care au cerut acest lucru, imediat ce versiunea accesibilă este disponibilă. Din acel moment, toți vizitatorii primesc fișierul accesibil la același link, fără niciun dialog. Adresa de email este folosită exclusiv pentru această notificare, nu este trimisă niciodată către API-ul a11yfy și este ștearsă automat după 30 de zile. Textele dialogului, emailul de notificare și stilul butoanelor pot fi personalizate la a11yfy → Setări."
+
+msgid "New \"On demand\" working mode: when a visitor clicks a PDF that is not accessible yet, an accessible dialog offers to open the document as-is or to request an accessible version by email. Remediation runs only on real demand."
+msgstr "Mod de lucru nou „La cerere”: atunci când un vizitator dă clic pe un PDF care nu este încă accesibil, un dialog accesibil oferă posibilitatea de a deschide documentul ca atare sau de a solicita o versiune accesibilă prin email. Remedierea rulează doar la cerere reală."
+
+msgid "Visitors are notified by email as soon as the accessible version is ready; every dialog text (including the privacy note) and the notification email are fully customizable in Settings."
+msgstr "Vizitatorii sunt notificați prin email imediat ce versiunea accesibilă este gata; fiecare text din dialog (inclusiv nota privind confidențialitatea) și emailul de notificare sunt complet personalizabile în Setări."
+
+msgid "The dialog inherits the typography of your theme, and on block themes the buttons follow your theme's button style automatically; alternatively you can pick an accent color."
+msgstr "Dialogul moștenește tipografia temei tale, iar în temele de tip block butoanele urmează automat stilul butoanelor din temă; alternativ, poți alege o culoare de accent."
+
+msgid "If the credit balance does not cover a visitor request, the request is parked, the site owner is warned by email, and remediation starts automatically once enough credits are available."
+msgstr "Dacă soldul de credite nu acoperă o solicitare a unui vizitator, solicitarea este pusă în așteptare, proprietarul site-ului este avertizat prin email, iar remedierea pornește automat imediat ce sunt disponibile suficiente credite."
+
+msgid "Requester email addresses are stored only until the notification is sent (30-day retention), with WordPress privacy export/erase support."
+msgstr "Adresele de email ale solicitanților sunt stocate doar până la trimiterea notificării (reținere 30 de zile), cu suport pentru exportarea și ștergerea datelor conform reglementărilor WordPress privind confidențialitatea."
+
