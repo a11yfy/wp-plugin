@@ -231,6 +231,17 @@ class A11yfy_ApiClient {
 	 */
 	public static function retry_class( $code ) {
 		$retryable = array( 'provider_unavailable', 'service_unavailable', 'rate_limited', 'container_error' );
+		// Errors without an API error body (CDN / load balancer pages, a
+		// gateway timeout) arrive as a11yfy_http_<status>: 408, 425, 429 and
+		// every 5xx are transient by definition — retry, don't fail the job.
+		if ( preg_match( '/^a11yfy_http_(\d{3})$/', (string) $code, $m ) ) {
+			$status = (int) $m[1];
+			return ( $status >= 500 || in_array( $status, array( 408, 425, 429 ), true ) ) ? 'retry' : 'fatal';
+		}
+		// Transport-level failures (timeout, DNS, connection reset).
+		if ( 'http_request_failed' === $code || 'a11yfy_network' === $code ) {
+			return 'retry';
+		}
 		return in_array( $code, $retryable, true ) ? 'retry' : 'fatal';
 	}
 }

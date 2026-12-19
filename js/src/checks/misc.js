@@ -229,7 +229,8 @@ export const miscChecks = [
   },
   {
     id: 'lang-mismatch',
-    group: 'misc',
+    // Advisory (quality): a heuristic must never break the compliant gate.
+    group: 'quality',
     // Plugin extra: the declared catalog /Lang does not match the language the
     // page text is actually written in (stopword/script detection, see
     // lang-detect.js). Conservative: only fires on a confident detection.
@@ -241,6 +242,14 @@ export const miscChecks = [
       const detected = detectLanguage(ctx.text && ctx.text.textSample);
       if (detected === null) return inapplicable();
       if (detected === primary) return failOrPass([]);
+      // Bilingual documents declare the second language on structure
+      // elements — if any element declares the detected language, the
+      // document is language-aware, not mismatched.
+      const struct = ctx.struct;
+      if (struct && Array.isArray(struct.all)
+        && struct.all.some((n) => typeof n.lang === 'string' && n.lang.trim().toLowerCase().split(/[-_]/)[0] === detected)) {
+        return failOrPass([]);
+      }
       return failOrPass([
         item(null, `Document declares /Lang "${declared}" but the text reads as "${detected}"`),
       ]);

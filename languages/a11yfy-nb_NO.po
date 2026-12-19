@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-07T07:17:03+00:00\n"
-"PO-Revision-Date: 2026-07-30 08:45+0000\n"
+"PO-Revision-Date: 2026-12-19 08:28+0000\n"
 "X-Generator: a11yfy translate-po.mjs (DeepL)\n"
 "X-Domain: a11yfy\n"
 "Language: nb_NO\n"
@@ -1450,11 +1450,15 @@ msgid "On demand"
 msgstr "På forespørsel"
 
 #: includes/admin/views/dashboard.php:170
-msgid "Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually need."
-msgstr "Besøkende som åpner en PDF-fil som ikke er tilgjengelig, kan be om en tilgjengelig versjon – du betaler kun for dokumenter som folk faktisk trenger."
+msgid ""
+"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
+"need."
+msgstr ""
+"Besøkende som åpner en PDF-fil som ikke er tilgjengelig, kan be om en tilgjengelig versjon – du betaler kun for "
+"dokumenter som folk faktisk trenger."
 
-#. translators: 1: number of open visitor requests, 2: number of documents.
 #: includes/admin/views/dashboard.php:227
+#. translators: 1: number of open visitor requests, 2: number of documents.
 msgid "Waiting visitor requests: %1$d (%2$d documents)."
 msgstr "Ventende besøksforespørsler: %1$d (%2$d dokumenter)."
 
@@ -1463,16 +1467,25 @@ msgid "On demand (visitor requests)"
 msgstr "På forespørsel (fra besøkende)"
 
 #: includes/admin/views/settings.php:105
-msgid "when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real demand."
-msgstr "Når en besøkende klikker på en PDF-fil som ikke er tilgjengelig, kan vedkommende be om en tilgjengelig versjon – tilpasningen utføres kun når det foreligger et reelt behov."
+msgid ""
+"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
+"demand."
+msgstr ""
+"Når en besøkende klikker på en PDF-fil som ikke er tilgjengelig, kan vedkommende be om en tilgjengelig versjon – "
+"tilpasningen utføres kun når det foreligger et reelt behov."
 
 #: includes/admin/views/settings.php:191
 msgid "Visitor requests (on-demand mode)"
 msgstr "Besøkendeforespørsler (on-demand-modus)"
 
 #: includes/admin/views/settings.php:193
-msgid "These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
-msgstr "Disse tekstene vises i dialogboksen som besøkende ser når de klikker på en PDF-fil som ennå ikke er tilgjengelig, og i e-posten de mottar når den tilgjengelige versjonen er klar. La et felt stå tomt for å bruke den innebygde teksten på nettstedets språk."
+msgid ""
+"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
+"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
+msgstr ""
+"Disse tekstene vises i dialogboksen som besøkende ser når de klikker på en PDF-fil som ennå ikke er tilgjengelig, og i "
+"e-posten de mottar når den tilgjengelige versjonen er klar. La et felt stå tomt for å bruke den innebygde teksten på "
+"nettstedets språk."
 
 #: includes/admin/views/settings.php:198
 msgid "Dialog title"
@@ -1512,15 +1525,17 @@ msgstr "Farge på dialogboksen"
 
 #: includes/admin/views/settings.php:234
 msgid "Used for the dialog buttons. Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
-msgstr "Brukes til dialogknappene. Velg en farge som er mørk nok: tekst på knappen er hvit og krever et kontrastforhold på minst 4,5:1."
+msgstr ""
+"Brukes til dialogknappene. Velg en farge som er mørk nok: tekst på knappen er hvit og krever et kontrastforhold på "
+"minst 4,5:1."
 
 #: includes/admin/views/settings.php:238
 msgid "Ready-email subject"
 msgstr "Ferdig utformet e-postemne"
 
-#. translators: %s: site name.
 #: includes/admin/views/settings.php:245
 #: includes/class-a11yfy-visitor-notify.php:117
+#. translators: %s: site name.
 msgid "[%s] Your accessible document is ready"
 msgstr "[%s] Det tilgjengelige dokumentet ditt er klart"
 
@@ -1529,25 +1544,62 @@ msgid "Ready-email body"
 msgstr "Ferdig tekst i e-postmeldingen"
 
 #: includes/admin/views/settings.php:255
-msgid "Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each visitor used."
-msgstr "Plassholdere: {site_name}, {document_title}, {document_url}, {request_date}. Tomt felt = innebygd tekst på det språket den enkelte besøkende brukte."
+msgid ""
+"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
+"visitor used."
+msgstr ""
+"Plassholdere: {site_name}, {document_title}, {document_url}, {request_date}. Tomt felt = innebygd tekst på det språket "
+"den enkelte besøkende brukte."
 
 #: includes/class-a11yfy-visitor-notify.php:120
-msgid "Hello,\n\nGood news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n\nYou can download it here:\n{document_url}\n\nThank you for caring about accessibility.\n\n{site_name}"
-msgstr "Hei,\n\nGode nyheter: den tilgjengelige versjonen av «{document_title}» som du ba om den {site_name}, er klar.\n\nDu kan laste den ned her:\n{document_url}\n\nTakk for at du bryr deg om tilgjengelighet.\n\n{site_name}"
+msgid ""
+"Hello,\n"
+"\n"
+"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
+"\n"
+"You can download it here:\n"
+"{document_url}\n"
+"\n"
+"Thank you for caring about accessibility.\n"
+"\n"
+"{site_name}"
+msgstr ""
+"Hei,\n"
+"\n"
+"Gode nyheter: den tilgjengelige versjonen av «{document_title}» som du ba om den {site_name}, er klar.\n"
+"\n"
+"Du kan laste den ned her:\n"
+"{document_url}\n"
+"\n"
+"Takk for at du bryr deg om tilgjengelighet.\n"
+"\n"
+"{site_name}"
 
-#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
 #: includes/class-a11yfy-visitor-notify.php:184
-msgid "Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n\nWaiting requests: %1$d (%2$d documents)\nEstimated credits needed: up to %3$d\n\nThe requests are parked and will start automatically once enough credits are available."
-msgstr "Besøkende på nettstedet ditt har bedt om tilgjengelige PDF-versjoner, men kredittsaldoen din hos a11yfy dekker ikke kostnadene for arbeidet.\n\nVentende forespørsler: %1$d (%2$d dokumenter)\nAnslått behov for kreditter: opptil %3$d\n\nForespørslene er satt på vent og vil starte automatisk så snart det er nok kreditt tilgjengelig."
+#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
+msgid ""
+"Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n"
+"\n"
+"Waiting requests: %1$d (%2$d documents)\n"
+"Estimated credits needed: up to %3$d\n"
+"\n"
+"The requests are parked and will start automatically once enough credits are available."
+msgstr ""
+"Besøkende på nettstedet ditt har bedt om tilgjengelige PDF-versjoner, men kredittsaldoen din hos a11yfy dekker ikke "
+"kostnadene for arbeidet.\n"
+"\n"
+"Ventende forespørsler: %1$d (%2$d dokumenter)\n"
+"Anslått behov for kreditter: opptil %3$d\n"
+"\n"
+"Forespørslene er satt på vent og vil starte automatisk så snart det er nok kreditt tilgjengelig."
 
-#. translators: %s: parent organization name.
 #: includes/class-a11yfy-visitor-notify.php:197
+#. translators: %s: parent organization name.
 msgid "Your credits are provided by %s — ask them to raise your limit."
 msgstr "Kredittrammen din leveres av %s — be dem om å øke grensen din."
 
-#. translators: %s: top-up URL.
 #: includes/class-a11yfy-visitor-notify.php:203
+#. translators: %s: top-up URL.
 msgid "Top up at: %s"
 msgstr "Fyll på ved: %s"
 
@@ -1584,8 +1636,12 @@ msgid "This document is not yet accessible"
 msgstr "Dette dokumentet er foreløpig ikke tilgjengelig"
 
 #: includes/class-a11yfy-visitor.php:110
-msgid "The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request an accessible version."
-msgstr "PDF-filen du er i ferd med å åpne, oppfyller foreløpig ikke kravene til tilgjengelighet. Du kan åpne den slik den er, eller be om en tilgjengelig versjon."
+msgid ""
+"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
+"an accessible version."
+msgstr ""
+"PDF-filen du er i ferd med å åpne, oppfyller foreløpig ikke kravene til tilgjengelighet. Du kan åpne den slik den er, "
+"eller be om en tilgjengelig versjon."
 
 #: includes/class-a11yfy-visitor.php:111
 msgid "Open document"
@@ -1645,9 +1701,245 @@ msgid "Inherit the button style from the theme (recommended)"
 msgstr "Bruk knappestilen fra temaet (anbefalt)"
 
 #: includes/admin/views/settings.php:237
-msgid "Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button style fall back to the accent color below."
-msgstr "Blokktemaer formaterer dialogknappene nøyaktig på samme måte som temaknappene. Klassiske temaer uten en maskinlesbar knappestil bruker i stedet aksentfargen nedenfor."
+msgid ""
+"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
+"style fall back to the accent color below."
+msgstr ""
+"Blokktemaer formaterer dialogknappene nøyaktig på samme måte som temaknappene. Klassiske temaer uten en maskinlesbar "
+"knappestil bruker i stedet aksentfargen nedenfor."
 
 #: includes/admin/views/settings.php:245
-msgid "Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
-msgstr "Brukes til dialogknappene når temaarv er deaktivert (og som reserve). Velg en farge som er mørk nok: knappeteksten er hvit og krever et kontrastforhold på minst 4,5:1."
+msgid ""
+"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
+"is white and needs at least 4.5:1 contrast."
+msgstr ""
+"Brukes til dialogknappene når temaarv er deaktivert (og som reserve). Velg en farge som er mørk nok: knappeteksten er "
+"hvit og krever et kontrastforhold på minst 4,5:1."
+
+#: includes/admin/class-a11yfy-admin.php:114
+msgid "Scan finished: 1 PDF checked."
+msgstr "Skanningen er fullført: 1 PDF-fil er sjekket."
+
+#: includes/admin/class-a11yfy-admin.php:115
+msgid "Remediation queued for 1 PDF."
+msgstr "1 PDF står i kø for utbedring."
+
+#: includes/admin/class-a11yfy-admin.php:117
+#. translators: %d: number of PDFs whose scan failed.
+#, php-format
+msgid "%d files could not be scanned."
+msgstr "%d filer kunne ikke skannes."
+
+#: includes/admin/class-a11yfy-admin.php:118
+msgid "1 file could not be scanned."
+msgstr "1 fil kunne ikke skannes."
+
+#: includes/admin/class-a11yfy-admin.php:119
+msgid "Scanning the PDF library…"
+msgstr "Skanner PDF-biblioteket…"
+
+#: includes/admin/class-a11yfy-admin.php:121
+#: includes/admin/class-a11yfy-admin.php:236
+msgid "Working…"
+msgstr "Arbeider…"
+
+#: includes/admin/class-a11yfy-admin.php:123
+msgid "Remediation requested. The status of the file is updated in the list."
+msgstr "Det er bedt om utbedring. Saksstatusen er oppdatert i listen."
+
+#: includes/admin/class-a11yfy-admin.php:124
+msgid "The original file was restored."
+msgstr "Den opprinnelige filen ble gjenopprettet."
+
+#: includes/admin/class-a11yfy-admin.php:125
+msgid "The fix was re-applied."
+msgstr "Løsningen ble gjennomført på nytt."
+
+#: includes/admin/class-a11yfy-admin.php:227
+msgid "1 page"
+msgstr "1 side"
+
+#: includes/admin/class-a11yfy-admin.php:229
+#. translators: %d: number of passed checks (exactly 1 issue type was found).
+#, php-format
+msgid "1 issue type found — %d checks passed."
+msgstr "1 problemtype funnet — %d kontroller bestått."
+
+#: includes/admin/class-a11yfy-admin.php:232
+#. translators: %d: number of issue types found.
+#, php-format
+msgid "Analysis finished: %d issue types found."
+msgstr "Analysen er fullført: %d problemtyper funnet."
+
+#: includes/admin/class-a11yfy-admin.php:233
+msgid "Analysis finished: 1 issue type found."
+msgstr "Analysen er fullført: Det ble funnet 1 problemtype."
+
+#: includes/admin/class-a11yfy-admin.php:234
+msgid "Analysis finished: no machine-detectable issues found."
+msgstr "Analysen er fullført: det ble ikke funnet noen feil som kan oppdages automatisk."
+
+#: includes/admin/class-a11yfy-admin.php:482
+#. translators: %d: number of queued PDFs.
+#, php-format
+msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
+msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
+msgstr[0] "a11yfy: %d PDF-filer står i kø for tilpasning. Følg fremdriften på a11yfy-dashbordet."
+msgstr[1] "a11yfy: %d PDF-filer står i kø for tilpasning. Følg fremdriften på a11yfy-dashbordet."
+
+#: includes/admin/class-a11yfy-admin.php:645
+#. translators: %d: number of non-compliant PDFs.
+#, php-format
+msgid "%d PDF on this site is not accessible"
+msgid_plural "%d PDFs on this site are not accessible"
+msgstr[0] "%d PDF-filer på dette nettstedet er ikke tilgjengelige"
+msgstr[1] "%d PDF-filer på dette nettstedet er ikke tilgjengelige"
+
+#: includes/admin/class-a11yfy-admin.php:758
+#. translators: %d: number of issues fixed.
+#, php-format
+msgid "(%d issue fixed)"
+msgid_plural "(%d issues fixed)"
+msgstr[0] "(%d problem løst)"
+msgstr[1] "(%d feil rettet)"
+
+#: includes/admin/class-a11yfy-ajax.php:189
+#: includes/admin/class-a11yfy-ajax.php:209
+#: includes/admin/class-a11yfy-ajax.php:444
+#: includes/admin/class-a11yfy-ajax.php:472
+#: includes/admin/class-a11yfy-ajax.php:517
+msgid "This file is not a PDF in the Media Library."
+msgstr "Denne filen er ikke en PDF-fil i mediebiblioteket."
+
+#: includes/admin/class-a11yfy-ajax.php:221
+#: includes/admin/class-a11yfy-ajax.php:232
+msgid "The scan result could not be read — please scan again."
+msgstr "Skanneresultatet kunne ikke leses — vennligst skann på nytt."
+
+#: includes/admin/class-a11yfy-scan-report.php:69
+msgid "The tag structure is empty"
+msgstr "Tagstrukturen er tom"
+
+#: includes/admin/class-a11yfy-scan-report.php:70
+msgid ""
+"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
+"in a meaningful order — the document is effectively untagged."
+msgstr ""
+"PDF-filen hevder å være merket, men strukturtreet inneholder ingen elementer i det hele tatt. En skjermleser finner "
+"ingenting å lese i en meningsfull rekkefølge – dokumentet er i praksis umerket."
+
+#: includes/admin/class-a11yfy-scan-report.php:72
+msgid "Remediation builds a complete structure tree for the whole document."
+msgstr "Remediation oppretter et fullstendig strukturtre for hele dokumentet."
+
+#: includes/admin/class-a11yfy-scan-report.php:75
+msgid "Text is marked but not connected to the tag structure"
+msgstr "Teksten er merket, men ikke knyttet til tagstrukturen"
+
+#: includes/admin/class-a11yfy-scan-report.php:76
+msgid ""
+"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
+"tag structure, so this text is skipped as if it were missing."
+msgstr ""
+"Deler av teksten inneholder innholdsmarkører, men ingen elementer i tagstrukturen peker på dem. Skjermlesere følger "
+"tagstrukturen, så denne teksten hoppes over som om den manglet."
+
+#: includes/admin/class-a11yfy-scan-report.php:78
+msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
+msgstr "Rettelsen gjenoppbygger tagstrukturen slik at hvert innholdselement tilhører et element."
+
+#: includes/admin/views/dashboard.php:223
+#. translators: 1: number of open visitor requests, 2: number of documents.
+#, php-format
+msgid "Waiting visitor requests: %1$d (%2$d document)."
+msgid_plural "Waiting visitor requests: %1$d (%2$d documents)."
+msgstr[0] "Ventende besøksforespørsler: %1$d (%2$d dokument)."
+msgstr[1] "Ventende besøksforespørsler: %1$d (%2$d dokumenter)."
+
+#: includes/admin/views/dashboard.php:290
+#. translators: %d: number of non-compliant PDFs.
+#, php-format
+msgid "%d document does not meet the accessibility requirements (EAA/ADA risk)."
+msgid_plural "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
+msgstr[0] "Dokument %d oppfyller ikke kravene til tilgjengelighet (EAA/ADA-risiko)."
+msgstr[1] "%d dokumenter oppfyller ikke kravene til tilgjengelighet (EAA/ADA-risiko)."
+
+#: includes/admin/views/document.php:210
+msgid "Page preview — use the left and right arrow keys to change pages"
+msgstr "Sideforhåndsvisning — bruk venstre- og høyre-piltastene for å bla mellom sidene"
+
+#: includes/class-a11yfy-guardrails.php:148
+msgid "The remediated version was overwritten — it can be restored for free."
+msgstr "Den gjenopprettede versjonen ble overskrevet — den kan gjenopprettes gratis."
+
+#: includes/class-a11yfy-guardrails.php:165
+#. translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap
+#, php-format
+msgid "Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site."
+msgstr ""
+"Å rette opp denne PDF-filen kan bruke opptil %1$d kreditter, men da gjenstår det bare %2$d under det månedlige "
+"kreditttaket som er fastsatt for dette nettstedet."
+
+#: includes/admin/class-a11yfy-admin.php:789
+msgid "Needs manual review"
+msgstr "Må gjennomgås manuelt"
+
+#: includes/admin/class-a11yfy-admin.php:790
+msgid ""
+"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were "
+"used. The pre-check still reports problems — see Details."
+msgstr ""
+"Tjenesten a11yfy fant ingen PDF/UA-feil som validatoren kan oppdage, så filen ble ikke endret og det ble ikke brukt "
+"noen kreditter. Forhåndskontrollen melder fortsatt om problemer – se Detaljer."
+
+#: includes/admin/class-a11yfy-admin.php:808
+msgid "Could not be scanned"
+msgstr "Kunne ikke skannes"
+
+#: includes/admin/class-a11yfy-admin.php:809
+msgid ""
+"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
+"repaired by remediation."
+msgstr ""
+"Nettleseren klarte ikke å lese denne filen. Sørg for at den åpnes i et PDF-leseprogram; skadede filer kan noen ganger "
+"fortsatt repareres ved hjelp av feilretting."
+
+#: includes/admin/class-a11yfy-admin.php:128
+msgctxt "remediation job status"
+msgid "Queued"
+msgstr "I kø"
+
+#: includes/admin/class-a11yfy-admin.php:129
+msgctxt "remediation job status"
+msgid "Submitted"
+msgstr "Innsendt"
+
+#: includes/admin/class-a11yfy-admin.php:130
+msgctxt "remediation job status"
+msgid "Processing"
+msgstr "Behandling"
+
+#: includes/admin/class-a11yfy-admin.php:131
+msgctxt "remediation job status"
+msgid "Finalizing"
+msgstr "Fullføring"
+
+#: includes/admin/class-a11yfy-admin.php:132
+msgctxt "remediation job status"
+msgid "Done"
+msgstr "Ferdig"
+
+#: includes/admin/class-a11yfy-admin.php:133
+msgctxt "remediation job status"
+msgid "Failed"
+msgstr "Mislykket"
+
+#: includes/admin/class-a11yfy-admin.php:134
+msgctxt "remediation job status"
+msgid "Stalled"
+msgstr "Stått fast"
+
+#: includes/admin/class-a11yfy-admin.php:135
+msgctxt "remediation job status"
+msgid "Unknown"
+msgstr "Ukjent"

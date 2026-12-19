@@ -14,6 +14,43 @@ export const structuralChecks = [
     },
   },
   {
+    id: 'struct-tree-empty',
+    group: 'structural',
+    // A StructTreeRoot without a single structure element: formally "tagged",
+    // in practice nothing for assistive technology to read (ISO 14289-1, 7.1).
+    run(ctx) {
+      const struct = requireStruct(ctx);
+      if (!struct.hasStructTreeRoot) return inapplicable(); // struct-tree-root covers it
+      if (struct.all.length === 0) {
+        return fail([item(null, 'The structure tree exists but contains no structure elements')]);
+      }
+      return pass();
+    },
+  },
+  {
+    id: 'orphan-content',
+    group: 'structural',
+    // Content marked with an MCID that no structure element references
+    // (Matterhorn 01-005 family / 06-ParentTree): invisible to screen readers
+    // although it looks "tagged" in the content stream.
+    run(ctx) {
+      const struct = requireStruct(ctx);
+      if (!struct.hasStructTreeRoot) return inapplicable();
+      if (!ctx.text || !ctx.orphans) throw new Error('text extraction unavailable');
+      if (!ctx.orphans.comparable) return inapplicable();
+      return failOrPass(
+        ctx.orphans.pages.map((o) => item(
+          o.page,
+          `~${o.chars} characters are marked as content but no structure element refers to them`,
+        )),
+        // Occurrences = orphaned marked-content sequences (what the report
+        // shows as "N×"), not characters; the per-page items carry the
+        // character estimate.
+        ctx.orphans.chars >= 10 ? Math.max(1, ctx.orphans.mcids) : 0,
+      );
+    },
+  },
+  {
     id: 'markinfo-marked',
     group: 'structural',
     // MarkInfo dictionary with Marked=true (ISO 14289-1, 7.1).

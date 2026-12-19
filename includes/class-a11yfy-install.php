@@ -14,7 +14,8 @@ class A11yfy_Install {
 	// v3: reruns the guard backfill — rewrites our prevent-meta reasons to the
 	// stable English form (they were locale-baked before 0.2.2).
 	// v5: a11yfy_requests table (visitor on-demand mode) + map.remediated_path index.
-	const SCHEMA_VERSION = '5';
+	// v6: jobs.reserved_credits (monthly-cap reservation for in-flight jobs).
+	const SCHEMA_VERSION = '6';
 
 	public static function activate() {
 		self::create_tables();
@@ -67,6 +68,7 @@ class A11yfy_Install {
 			error_message TEXT NULL,
 			source VARCHAR(10) NOT NULL DEFAULT 'manual',
 			poll_attempts INT UNSIGNED NOT NULL DEFAULT 0,
+			reserved_credits INT UNSIGNED NOT NULL DEFAULT 0,
 			submitted_at DATETIME NULL,
 			created_at DATETIME NOT NULL,
 			updated_at DATETIME NOT NULL,

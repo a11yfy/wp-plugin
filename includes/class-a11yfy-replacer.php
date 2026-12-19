@@ -17,6 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class A11yfy_Replacer {
 
+	/** Backup files replaced by a later remediation (cleanup bookkeeping). */
+	const SUPERSEDED_META = '_a11yfy_superseded_backups';
+
 	public static function init() {
 		// Conservative-mode render-time link swap (§5.1) — global, per-attachment opt-out (§14/2).
 		add_filter( 'wp_get_attachment_url', array( __CLASS__, 'filter_attachment_url' ), 20, 2 );
@@ -41,7 +44,11 @@ class A11yfy_Replacer {
 		}
 
 		$backup_dir = trailingslashit( A11yfy_Install::backup_dir() );
-		foreach ( array( $row['backup_path'], $row['remediated_backup_path'] ) as $path ) {
+		$paths      = array_merge(
+			array( $row['backup_path'], $row['remediated_backup_path'] ),
+			(array) get_post_meta( $attachment_id, self::SUPERSEDED_META, true )
+		);
+		foreach ( $paths as $path ) {
 			if ( $path && 0 === strpos( $path, $backup_dir ) && file_exists( $path ) ) {
 				wp_delete_file( $path );
 			}
@@ -110,6 +117,19 @@ class A11yfy_Replacer {
 				'remediated_backup_path' => self::backup_remediated( $attachment_id, $result['remediated_path'] ),
 			)
 		);
+		// Re-remediation replaces the map's backup paths — remember the
+		// superseded files instead of orphaning them (attachment deletion and
+		// uninstall clean them up; the newest backup is what Restore uses).
+		$previous = A11yfy_Map::for_attachment( $attachment_id );
+		if ( $previous ) {
+			$superseded = (array) get_post_meta( $attachment_id, self::SUPERSEDED_META, true );
+			foreach ( array( 'backup_path', 'remediated_backup_path' ) as $key ) {
+				if ( ! empty( $previous[ $key ] ) && $previous[ $key ] !== $fields[ $key ] && file_exists( $previous[ $key ] ) ) {
+					$superseded[] = $previous[ $key ];
+				}
+			}
+			update_post_meta( $attachment_id, self::SUPERSEDED_META, array_values( array_unique( array_filter( $superseded ) ) ) );
+		}
 		A11yfy_Map::upsert( $attachment_id, $fields );
 		A11yfy_Optimizer_Guard::protect( $attachment_id );
 
@@ -123,12 +143,19 @@ class A11yfy_Replacer {
 		delete_post_meta( $attachment_id, '_a11yfy_scan' );
 		delete_post_meta( $attachment_id, '_a11yfy_scan_ts' );
 		delete_post_meta( $attachment_id, '_a11yfy_scan_engine' );
+		// The pre-remediation risk must not keep the file in "Fix all" /
+		// the failing counters until the next browser scan.
+		delete_post_meta( $attachment_id, '_a11yfy_risk' );
 
-		// Conservative mode changes the rendered link — cached pages would keep
-		// serving the old, inaccessible PDF until purged (§13.6). After the map
-		// upsert, so a re-cache already renders the swapped URL.
+		// Both modes change the rendered link (conservative: the sibling URL;
+		// in-place: the cache-busting version parameter) — cached pages would
+		// keep serving the old, inaccessible PDF until purged (§13.6). After
+		// the map upsert, so a re-cache already renders the new URL.
+		A11yfy_Cache::purge_file_url( $attachment_id );
 		if ( 'conservative' === $fields['mode'] ) {
 			A11yfy_Cache::purge_for_attachment( $attachment_id );
+		} elseif ( apply_filters( 'a11yfy_inplace_cache_bust', true ) ) {
+			A11yfy_Cache::purge_for_attachment( $attachment_id, false );
 		}
 
 		return $fields;
@@ -171,6 +198,34 @@ class A11yfy_Replacer {
 	 * In-place swap with backup + thumbnail regen (§14/1 mandatory companions).
 	 */
 	private static function apply_inplace( $attachment_id, $original, $tmp ) {
+		$original_hash = hash_file( 'sha256', $original );
+
+		// Re-remediating our OWN output (byte-identical to the recorded
+		// remediated file): the pre-a11yfy original is already backed up —
+		// keep that backup, so Restore still returns the real original and
+		// not an earlier remediated version. Any other content counts as a
+		// new original (an optimizer rewrite or a media replace cannot be told
+		// apart); the older backup is then kept as superseded, never deleted.
+		$previous = A11yfy_Map::for_attachment( $attachment_id );
+		if ( $previous && 'active' === $previous['status'] && 'inplace' === $previous['mode']
+			&& ! empty( $previous['backup_path'] ) && file_exists( $previous['backup_path'] )
+			&& ! empty( $previous['remediated_hash'] ) && $previous['remediated_hash'] === $original_hash ) {
+			if ( ! @rename( $tmp, $original ) && ! @copy( $tmp, $original ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- atomic same-fs swap.
+				return new WP_Error( 'a11yfy_swap_failed', __( 'Could not write the remediated PDF over the original.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+			}
+			if ( file_exists( $tmp ) ) {
+				wp_delete_file( $tmp );
+			}
+			self::regen_metadata( $attachment_id, $original );
+			return array(
+				'mode'            => 'inplace',
+				'backup_path'     => $previous['backup_path'],
+				'remediated_path' => $original,
+				'remediated_hash' => hash_file( 'sha256', $original ),
+				'original_hash'   => $previous['original_hash'],
+			);
+		}
+
 		$backup_dir = A11yfy_Install::ensure_backup_dir();
 		// Random token in the name: the .htaccess deny only works on Apache —
 		// on nginx the only protection is that the URL cannot be guessed
@@ -180,8 +235,6 @@ class A11yfy_Replacer {
 		if ( ! @copy( $original, $backup ) ) {
 			return new WP_Error( 'a11yfy_backup_failed', __( 'Could not back up the original PDF — aborting the swap.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
 		}
-
-		$original_hash = hash_file( 'sha256', $original );
 
 		// Atomic-ish replace: rename over the original.
 		if ( ! @rename( $tmp, $original ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- atomic same-fs swap; WP_Filesystem has no atomic move.
@@ -207,8 +260,21 @@ class A11yfy_Replacer {
 	 * Conservative mode: separate file, links swapped at render time.
 	 */
 	private static function apply_conservative( $attachment_id, $original, $tmp ) {
-		$dir    = dirname( $original );
-		$target = trailingslashit( $dir ) . preg_replace( '/\.pdf$/i', '', wp_basename( $original ) ) . '-accessible.pdf';
+		$dir = dirname( $original );
+		// Re-remediation reuses OUR previous sibling (recorded in the map);
+		// otherwise pick a name no other file uses — a site owner's own
+		// "report-accessible.pdf" must never be overwritten (or later deleted
+		// by restore / attachment cleanup) (audit 2026-12-19).
+		$map    = A11yfy_Map::for_attachment( $attachment_id );
+		$target = '';
+		if ( $map && 'conservative' === $map['mode'] && ! empty( $map['remediated_path'] )
+			&& dirname( $map['remediated_path'] ) === $dir ) {
+			$target = $map['remediated_path'];
+		}
+		if ( '' === $target ) {
+			$name   = preg_replace( '/\.pdf$/i', '', wp_basename( $original ) ) . '-accessible.pdf';
+			$target = trailingslashit( $dir ) . wp_unique_filename( $dir, $name );
+		}
 
 		if ( ! @rename( $tmp, $target ) && ! @copy( $tmp, $target ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- atomic same-fs move with copy fallback.
 			return new WP_Error( 'a11yfy_swap_failed', __( 'Could not store the remediated PDF next to the original.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
@@ -262,7 +328,10 @@ class A11yfy_Replacer {
 		delete_post_meta( $attachment_id, '_a11yfy_scan' );
 		delete_post_meta( $attachment_id, '_a11yfy_scan_ts' );
 		delete_post_meta( $attachment_id, '_a11yfy_scan_engine' );
+		delete_post_meta( $attachment_id, '_a11yfy_risk' );
 		A11yfy_Optimizer_Guard::protect( $attachment_id );
+		// The bytes behind the URL changed back to the remediated version.
+		A11yfy_Cache::purge_file_url( $attachment_id );
 
 		return true;
 	}
@@ -291,17 +360,56 @@ class A11yfy_Replacer {
 			wp_delete_file( $row['remediated_path'] );
 		}
 
-		A11yfy_Map::upsert( $attachment_id, array( 'status' => 'restored' ) );
+		// The restored state needs no backup any more — a later remediation
+		// takes a fresh one. Free the disk (audit 2026-12-19: backups piled up).
+		$backup_dir = trailingslashit( A11yfy_Install::backup_dir() );
+		$leftovers  = array_merge(
+			array( $row['backup_path'], $row['remediated_backup_path'] ),
+			(array) get_post_meta( $attachment_id, self::SUPERSEDED_META, true )
+		);
+		foreach ( $leftovers as $path ) {
+			if ( $path && 0 === strpos( $path, $backup_dir ) && file_exists( $path ) ) {
+				wp_delete_file( $path );
+			}
+		}
+		delete_post_meta( $attachment_id, self::SUPERSEDED_META );
+
+		A11yfy_Map::upsert(
+			$attachment_id,
+			array(
+				'status'                 => 'restored',
+				'backup_path'            => null,
+				'remediated_backup_path' => null,
+			)
+		);
+		// The original is back — the "before" snapshot IS the current state
+		// again. Without this the risk verdict of the remediated file (or of
+		// its post-remediation rescan) lingered: a restored, broken original
+		// showed "Passed pre-check" and lost its Fix button.
+		$before = get_post_meta( $attachment_id, '_a11yfy_scan_before', true );
 		delete_post_meta( $attachment_id, '_a11yfy_scan' );
 		delete_post_meta( $attachment_id, '_a11yfy_scan_ts' );
 		delete_post_meta( $attachment_id, '_a11yfy_scan_engine' );
-		// The original is back — the "before" snapshot IS the current state again.
+		delete_post_meta( $attachment_id, '_a11yfy_risk' );
 		delete_post_meta( $attachment_id, '_a11yfy_scan_before' );
+		if ( is_array( $before ) && ! empty( $before['risk'] ) ) {
+			update_post_meta( $attachment_id, '_a11yfy_scan', $before );
+			update_post_meta( $attachment_id, '_a11yfy_risk', ! empty( $before['compliant'] ) ? 'compliant' : sanitize_key( $before['risk'] ) );
+			if ( ! empty( $before['engine_version'] ) ) {
+				// Drives the engine-drift rescan like a fresh client scan.
+				update_post_meta( $attachment_id, '_a11yfy_scan_engine', sanitize_text_field( $before['engine_version'] ) );
+				update_post_meta( $attachment_id, '_a11yfy_scan_ts', isset( $before['scanned_at'] ) ? (int) $before['scanned_at'] : time() );
+			}
+		}
 		A11yfy_Optimizer_Guard::unprotect( $attachment_id );
 
-		// Restore flips the rendered link back in conservative mode (§13.6).
+		// Restore flips the rendered link back (§13.6); in-place, the file
+		// bytes under the plain URL changed again.
+		A11yfy_Cache::purge_file_url( $attachment_id );
 		if ( 'conservative' === $row['mode'] ) {
 			A11yfy_Cache::purge_for_attachment( $attachment_id );
+		} elseif ( apply_filters( 'a11yfy_inplace_cache_bust', true ) ) {
+			A11yfy_Cache::purge_for_attachment( $attachment_id, false );
 		}
 
 		return true;
@@ -322,62 +430,162 @@ class A11yfy_Replacer {
 		clean_attachment_cache( $attachment_id );
 	}
 
-	// ── Conservative-mode render-time swap ─────────────────────────────────
+	// ── Render-time URL handling ───────────────────────────────────────────
+	//
+	// Conservative mode: the original URL is swapped for the "-accessible"
+	// sibling. In-place mode: the URL stays, but CDNs and browsers keep the
+	// pre-remediation bytes cached under it for days — a version parameter
+	// (the remediated content hash) makes the fixed file a new cache key.
 
-	private static function swap_url_for( $attachment_id ) {
+	/**
+	 * The URL to render for an attachment, or null to keep the original.
+	 *
+	 * @param int    $attachment_id Attachment.
+	 * @param string $original      Original URL (for the in-place variant).
+	 * @return string|null
+	 */
+	private static function render_url_for( $attachment_id, $original ) {
 		static $cache = array();
-		if ( array_key_exists( $attachment_id, $cache ) ) {
-			return $cache[ $attachment_id ];
+		$key          = $attachment_id . '|' . $original;
+		if ( array_key_exists( $key, $cache ) ) {
+			return $cache[ $key ];
 		}
-		$row = A11yfy_Map::for_attachment( $attachment_id );
-		$url = null;
-		if ( $row && 'active' === $row['status'] && 'conservative' === $row['mode'] && empty( $row['opt_out'] )
-			&& $row['remediated_path'] && file_exists( $row['remediated_path'] ) ) {
-			$uploads = wp_get_upload_dir();
-			if ( 0 === strpos( $row['remediated_path'], $uploads['basedir'] ) ) {
-				$url = str_replace( $uploads['basedir'], $uploads['baseurl'], $row['remediated_path'] );
-			}
-		}
-		$cache[ $attachment_id ] = $url;
+		$row           = A11yfy_Map::for_attachment_cached( $attachment_id );
+		$url           = self::render_url_from_row( $row, $original );
+		$cache[ $key ] = $url;
 		return $url;
 	}
 
-	public static function filter_attachment_url( $url, $attachment_id ) {
-		if ( is_admin() ) {
-			return $url;
+	/**
+	 * @param array|null $row      Map row.
+	 * @param string     $original Original URL.
+	 * @return string|null
+	 */
+	private static function render_url_from_row( $row, $original ) {
+		if ( ! $row || 'active' !== $row['status'] || ! empty( $row['opt_out'] ) || empty( $row['remediated_path'] ) ) {
+			return null;
 		}
-		$swapped = self::swap_url_for( $attachment_id );
-		return $swapped ? $swapped : $url;
+		if ( 'conservative' === $row['mode'] ) {
+			if ( ! file_exists( $row['remediated_path'] ) ) {
+				return null;
+			}
+			$uploads = wp_get_upload_dir();
+			if ( 0 !== strpos( $row['remediated_path'], $uploads['basedir'] ) ) {
+				return null;
+			}
+			return str_replace( $uploads['basedir'], $uploads['baseurl'], $row['remediated_path'] );
+		}
+		/**
+		 * Whether in-place remediated PDF URLs get a cache-busting version
+		 * parameter (?a11yfy=<content hash>) on the front end.
+		 *
+		 * @param bool $enabled Default true.
+		 */
+		if ( 'inplace' === $row['mode'] && ! empty( $row['remediated_hash'] ) && false === strpos( $original, '?' )
+			&& apply_filters( 'a11yfy_inplace_cache_bust', true ) ) {
+			return $original . '?a11yfy=' . substr( $row['remediated_hash'], 0, 10 );
+		}
+		return null;
 	}
 
+	public static function filter_attachment_url( $url, $attachment_id ) {
+		// Cheapest test first: this filter runs for every image on a page.
+		if ( is_admin() || ! preg_match( '/\.pdf$/i', (string) $url ) ) {
+			return $url;
+		}
+		$render = self::render_url_for( (int) $attachment_id, $url );
+		return $render ? $render : $url;
+	}
+
+	/**
+	 * Hard-coded PDF links in post content (file blocks, classic links).
+	 * One regex pass + one batched lookup for the PDFs actually present —
+	 * independent of how many documents the site has remediated.
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
 	public static function filter_content( $content ) {
 		if ( is_admin() || false === stripos( $content, '.pdf' ) ) {
 			return $content;
 		}
-		static $rows = null;
-		if ( null === $rows ) {
-			global $wpdb;
-			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom plugin table.
+		$uploads = wp_get_upload_dir();
+		$base    = preg_replace( '#^https?:#i', '', untrailingslashit( $uploads['baseurl'] ) );
+		if ( ! preg_match_all( '#(?:https?:)?' . preg_quote( $base, '#' ) . '/([^"\'\s<>?\#]+\.pdf)(?![\w?])#i', $content, $m ) ) {
+			return $content;
+		}
+		$relatives = array_values( array_unique( $m[1] ) );
+		$ids       = self::attachment_ids_for_files( $relatives );
+		if ( ! $ids ) {
+			return $content;
+		}
+		$rows = A11yfy_Map::for_attachments( array_values( $ids ) );
+
+		$replacements = array();
+		foreach ( $m[0] as $i => $found ) {
+			$relative = $m[1][ $i ];
+			if ( empty( $ids[ $relative ] ) || isset( $replacements[ $found ] ) ) {
+				continue;
+			}
+			$row    = isset( $rows[ $ids[ $relative ] ] ) ? $rows[ $ids[ $relative ] ] : null;
+			$render = self::render_url_from_row( $row, $found );
+			if ( $render ) {
+				$replacements[ $found ] = esc_url( $render );
+			}
+		}
+		if ( ! $replacements ) {
+			return $content;
+		}
+		// Longest first so a path that prefixes another is never half-replaced.
+		uksort(
+			$replacements,
+			static function ( $a, $b ) {
+				return strlen( $b ) - strlen( $a );
+			}
+		);
+		return strtr( $content, $replacements );
+	}
+
+	/**
+	 * uploads-relative file path → attachment ID, one query for the batch.
+	 *
+	 * @param string[] $relatives Paths as stored in _wp_attached_file (URL-decoded on lookup).
+	 * @return array<string,int>  Keyed by the path as it appeared in the content.
+	 */
+	private static function attachment_ids_for_files( array $relatives ) {
+		global $wpdb;
+		static $memo = array();
+		$out         = array();
+		$missing     = array();
+		foreach ( $relatives as $relative ) {
+			if ( array_key_exists( $relative, $memo ) ) {
+				if ( $memo[ $relative ] ) {
+					$out[ $relative ] = $memo[ $relative ];
+				}
+			} else {
+				$missing[ rawurldecode( $relative ) ] = $relative;
+			}
+		}
+		if ( $missing ) {
+			$decoded = array_keys( $missing );
+			$found   = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- batched lookup, memoized per request.
 				$wpdb->prepare(
-					"SELECT attachment_id FROM %i WHERE status = 'active' AND mode = 'conservative' AND opt_out = 0",
-					A11yfy_Map::table()
+					"SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value IN (" . implode( ',', array_fill( 0, count( $decoded ), '%s' ) ) . ')', // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- placeholder list built from the count.
+					$decoded
 				),
 				ARRAY_A
 			);
-		}
-		foreach ( $rows as $row ) {
-			$id       = (int) $row['attachment_id'];
-			$swapped  = self::swap_url_for( $id );
-			$original = wp_get_original_image_url( $id );
-			if ( ! $original ) {
-				$file     = get_post_meta( $id, '_wp_attached_file', true );
-				$uploads  = wp_get_upload_dir();
-				$original = $file ? trailingslashit( $uploads['baseurl'] ) . $file : null;
+			foreach ( $missing as $relative ) {
+				$memo[ $relative ] = 0;
 			}
-			if ( $swapped && $original && false !== strpos( $content, $original ) ) {
-				$content = str_replace( $original, esc_url( $swapped ), $content );
+			foreach ( (array) $found as $hit ) {
+				if ( isset( $missing[ $hit['meta_value'] ] ) ) {
+					$relative          = $missing[ $hit['meta_value'] ];
+					$memo[ $relative ] = (int) $hit['post_id'];
+					$out[ $relative ]  = (int) $hit['post_id'];
+				}
 			}
 		}
-		return $content;
+		return $out;
 	}
 }

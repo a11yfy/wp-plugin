@@ -44,18 +44,38 @@ export function mapRole(rawRole, roleMap) {
   return { terminal: current, chain, cyclic: false };
 }
 
-/** Read the /A attribute entry (dict | array of dicts/numbers | ref). */
-function readAttributes(context, elemDict) {
-  const attrs = { scope: undefined, hasHeaders: false, listNumbering: undefined };
-  const a = dictGet(context, elemDict, 'A');
-  const dicts = [];
-  if (a instanceof PDFDict) dicts.push(a);
-  else if (a instanceof PDFArray) {
-    for (const item of a.asArray()) {
-      const r = resolve(context, item);
-      if (r instanceof PDFDict) dicts.push(r);
+/** Collect attribute dicts from a dict | array-of-dicts/numbers value. */
+function collectAttrDicts(context, value, out) {
+  if (value instanceof PDFDict) out.push(value);
+  else if (value instanceof PDFArray) {
+    for (const entry of value.asArray()) {
+      const r = resolve(context, entry);
+      if (r instanceof PDFDict) out.push(r);
       // PDFNumber items are revision markers — skip.
     }
+  }
+}
+
+/**
+ * Read the /A attribute entry (dict | array of dicts/numbers | ref) plus the
+ * attribute classes named in /C, resolved through the ClassMap (ISO 32000-1
+ * §14.7.5.2) — direct /A attributes take precedence (they are read first).
+ */
+function readAttributes(context, elemDict, classMap) {
+  const attrs = { scope: undefined, hasHeaders: false, listNumbering: undefined };
+  const dicts = [];
+  collectAttrDicts(context, dictGet(context, elemDict, 'A'), dicts);
+  if (classMap instanceof PDFDict) {
+    const c = dictGet(context, elemDict, 'C');
+    const names = [];
+    if (c instanceof PDFName) names.push(c);
+    else if (c instanceof PDFArray) {
+      for (const entry of c.asArray()) {
+        const r = resolve(context, entry);
+        if (r instanceof PDFName) names.push(r);
+      }
+    }
+    for (const name of names) collectAttrDicts(context, dictGet(context, classMap, nameStr(name)), dicts);
   }
   for (const d of dicts) {
     const scope = dictGet(context, d, 'Scope');
@@ -99,6 +119,8 @@ export function buildStructInfo(doc, pageRefToNum) {
     }
   }
 
+  const classMap = hasStructTreeRoot ? dictGet(context, structTreeRoot, 'ClassMap') : undefined;
+
   const info = {
     hasStructTreeRoot,
     marked,
@@ -109,6 +131,13 @@ export function buildStructInfo(doc, pageRefToNum) {
     // annotation ref tag -> array of element nodes whose /K holds an OBJR to it
     objrByAnnot: new Map(),
     truncated: false,
+    // Every (page, mcid) pair the tree references — uncapped (node.mcids is
+    // capped for the viewer), so the orphan-content check can compare the
+    // content stream's marked content against it. page -> Set<mcid>.
+    referencedMcids: new Map(),
+    // MCIDs whose owning page is unknown, or that live in a form XObject
+    // (MCR /Stm) — their (page, mcid) pairing cannot be compared reliably.
+    mcidAmbiguous: false,
   };
   if (!hasStructTreeRoot) return info;
 
@@ -141,7 +170,7 @@ export function buildStructInfo(doc, pageRefToNum) {
         const idObj = dictGet(context, elemDict, 'ID');
         return textStr(idObj) ?? (idObj !== undefined ? String(idObj) : undefined);
       })(),
-      attrs: readAttributes(context, elemDict),
+      attrs: readAttributes(context, elemDict, classMap),
       page: pgTag !== undefined && pageRefToNum ? pageRefToNum.get(pgTag) ?? null : parent ? parent.page : null,
       hasMcidContent: false,
       // Marked-content anchors of this element: {page, mcid} (capped) — the
@@ -163,9 +192,14 @@ export function buildStructInfo(doc, pageRefToNum) {
     }
 
     const pushMcid = (page, mcid) => {
-      if (Number.isInteger(mcid) && Number.isInteger(page) && node.mcids.length < 16) {
-        node.mcids.push({ page, mcid });
+      if (!Number.isInteger(mcid)) return;
+      if (!Number.isInteger(page)) {
+        info.mcidAmbiguous = true;
+        return;
       }
+      if (!info.referencedMcids.has(page)) info.referencedMcids.set(page, new Set());
+      info.referencedMcids.get(page).add(mcid);
+      if (node.mcids.length < 16) node.mcids.push({ page, mcid });
     };
 
     for (const rawKid of kids) {
@@ -184,6 +218,7 @@ export function buildStructInfo(doc, pageRefToNum) {
           }
         } else if (type === 'MCR') {
           node.hasMcidContent = true;
+          if (dictGetRaw(kid, 'Stm') !== undefined) info.mcidAmbiguous = true;
           const mcrPgTag = refTag(dictGetRaw(kid, 'Pg'));
           const mcrPage = mcrPgTag !== undefined && pageRefToNum ? pageRefToNum.get(mcrPgTag) ?? node.page : node.page;
           pushMcid(mcrPage, numVal(dictGet(context, kid, 'MCID')));

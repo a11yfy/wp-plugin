@@ -31,8 +31,21 @@
 		Object.keys( fields || {} ).forEach( function ( key ) {
 			body.append( key, fields[ key ] );
 		} );
+		// Non-JSON answers (fatal error page, expired session) and network
+		// failures become { success: false } — never an unhandled rejection.
 		return fetch( a11yfyDoc.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body } )
-			.then( function ( response ) { return response.json(); } );
+			.then( function ( response ) {
+				return response.text().then( function ( text ) {
+					try {
+						var data = JSON.parse( text );
+						return data && 'object' === typeof data ? data : { success: false, data: {} };
+					} catch ( e ) {
+						return { success: false, data: {} };
+					}
+				} );
+			}, function () {
+				return { success: false, data: {} };
+			} );
 	}
 
 	// Shared helper (hash.js): SubtleCrypto with a pure-JS fallback for
@@ -86,6 +99,21 @@
 	var workerSeq = 0;
 	var pendingJobs = {};
 
+	var WORKER_TIMEOUT_MS = 180000;
+
+	function resetWorker( reason ) {
+		if ( worker ) {
+			worker.terminate();
+			worker = null;
+		}
+		Object.keys( pendingJobs ).forEach( function ( key ) {
+			var entry = pendingJobs[ key ];
+			delete pendingJobs[ key ];
+			window.clearTimeout( entry.timer );
+			entry.reject( new Error( reason ) );
+		} );
+	}
+
 	function analyzeInWorker( buffer ) {
 		if ( ! worker ) {
 			worker = new Worker( a11yfyDoc.workerUrl );
@@ -96,17 +124,40 @@
 					return;
 				}
 				delete pendingJobs[ msg.id ];
+				window.clearTimeout( entry.timer );
 				if ( msg.error ) {
 					entry.reject( new Error( msg.error ) );
 				} else {
 					entry.resolve( msg.report );
 				}
 			};
+			// A crashed (OOM) or wedged worker must end in the error state,
+			// not an eternal spinner.
+			worker.onerror = function ( event ) {
+				if ( event && event.preventDefault ) {
+					event.preventDefault();
+				}
+				resetWorker( 'worker_error' );
+			};
+			worker.onmessageerror = function () {
+				resetWorker( 'worker_message_error' );
+			};
 		}
 		return new Promise( function ( resolve, reject ) {
 			var id = ++workerSeq;
-			pendingJobs[ id ] = { resolve: resolve, reject: reject };
-			worker.postMessage( { id: id, buffer: buffer }, [ buffer ] );
+			var timer = window.setTimeout( function () {
+				if ( pendingJobs[ id ] ) {
+					resetWorker( 'worker_timeout' );
+				}
+			}, WORKER_TIMEOUT_MS );
+			pendingJobs[ id ] = { resolve: resolve, reject: reject, timer: timer };
+			try {
+				worker.postMessage( { id: id, buffer: buffer }, [ buffer ] );
+			} catch ( e ) {
+				delete pendingJobs[ id ];
+				window.clearTimeout( timer );
+				reject( e );
+			}
 		} );
 	}
 
@@ -197,6 +248,40 @@
 		return node;
 	}
 
+	// Singular/plural pair (fooOne / foo): the one-form is used for exactly 1.
+	function plural( count, one, other ) {
+		return 1 === count ? sprintf( one, count ) : sprintf( other, count );
+	}
+
+	// Smooth scrolling only when the user did not ask for reduced motion.
+	function scrollBehavior() {
+		return window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 'auto' : 'smooth';
+	}
+
+	var liveTimer = null;
+
+	/**
+	 * Announce a status change through the page's ONE polite live region
+	 * (#a11yfy-live, server-rendered at page load — a region created at the
+	 * moment of the message is often not announced).
+	 */
+	function announce( message ) {
+		var region = document.getElementById( 'a11yfy-live' );
+		if ( ! region || ! message ) {
+			return;
+		}
+		// Clear first so an identical repeated message is read again.
+		region.textContent = '';
+		window.clearTimeout( liveTimer );
+		liveTimer = window.setTimeout( function () {
+			region.textContent = message;
+		}, 100 );
+	}
+
+	function isInert( btn ) {
+		return 'true' === btn.getAttribute( 'aria-disabled' );
+	}
+
 	function renderFinding( finding ) {
 		var div = el( 'div', 'a11yfy-issue a11yfy-issue--' + finding.severity );
 		div.id = 'a11yfy-finding-' + finding.id;
@@ -255,7 +340,9 @@
 		summary.appendChild( scoreLine );
 		var total = model.findings.length + model.docLevel.length;
 		summary.appendChild( el( 'p', 'a11yfy-details__summary', total
-			? sprintf( a11yfyDoc.i18n.summary, total, model.passed )
+			? ( 1 === total
+				? sprintf( a11yfyDoc.i18n.summaryOne, model.passed )
+				: sprintf( a11yfyDoc.i18n.summary, total, model.passed ) )
 			: a11yfyDoc.i18n.noIssues ) );
 
 		// Tag-coverage headline: the single most telling number of the report.
@@ -292,7 +379,7 @@
 
 		var pageCount = document.getElementById( 'a11yfy-doc-pagecount' );
 		if ( pageCount && report.pages ) {
-			pageCount.textContent = sprintf( a11yfyDoc.i18n.pages, report.pages );
+			pageCount.textContent = plural( report.pages, a11yfyDoc.i18n.pagesOne, a11yfyDoc.i18n.pages );
 		}
 	}
 
@@ -333,10 +420,15 @@
 				if ( ! card ) {
 					return;
 				}
-				card.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+				card.scrollIntoView( { behavior: scrollBehavior(), block: 'center' } );
 				card.classList.remove( 'is-flash' );
 				void card.offsetWidth; // restart the CSS animation
 				card.classList.add( 'is-flash' );
+				// Drop the highlight afterwards (under reduced motion it is a
+				// static outline, not a fading animation).
+				window.setTimeout( function () {
+					card.classList.remove( 'is-flash' );
+				}, 2400 );
 			} );
 			overlay.appendChild( node );
 		} );
@@ -347,13 +439,13 @@
 		if ( view.pdf ) {
 			info.textContent = sprintf( a11yfyDoc.i18n.pageInfo, view.page, view.pdf.numPages );
 		}
-		document.getElementById( 'a11yfy-doc-prev' ).disabled = view.page <= 1;
-		document.getElementById( 'a11yfy-doc-next' ).disabled = ! view.pdf || view.page >= view.pdf.numPages;
+		// aria-disabled, not disabled: pressing "Next" onto the last page must
+		// not throw keyboard focus to <body> when the button turns inert.
+		document.getElementById( 'a11yfy-doc-prev' ).setAttribute( 'aria-disabled', view.page <= 1 ? 'true' : 'false' );
+		document.getElementById( 'a11yfy-doc-next' ).setAttribute( 'aria-disabled', ! view.pdf || view.page >= view.pdf.numPages ? 'true' : 'false' );
 		var findingsEl = document.getElementById( 'a11yfy-doc-pagefindings' );
 		var n = view.byPage[ view.page ] || 0;
-		findingsEl.textContent = n
-			? ( 1 === n ? a11yfyDoc.i18n.pageFindingsOne : sprintf( a11yfyDoc.i18n.pageFindings, n ) )
-			: '';
+		findingsEl.textContent = n ? plural( n, a11yfyDoc.i18n.pageFindingsOne, a11yfyDoc.i18n.pageFindings ) : '';
 	}
 
 	async function renderPage() {
@@ -400,11 +492,32 @@
 		view.page = Math.min( Math.max( 1, page ), view.pdf.numPages );
 		updateToolbar();
 		renderPage().catch( function () {} );
-		document.getElementById( 'a11yfy-doc-canvas-wrap' ).scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
+		document.getElementById( 'a11yfy-doc-canvas-wrap' ).scrollIntoView( { behavior: scrollBehavior(), block: 'nearest' } );
+		// Only explicit user navigation lands here (buttons, arrow keys, page
+		// chips) — announce the new page once; the toolbar text itself is not
+		// a live region (it would chatter on every re-render).
+		var n = view.byPage[ view.page ] || 0;
+		announce(
+			sprintf( a11yfyDoc.i18n.pageInfo, view.page, view.pdf.numPages )
+			+ ( n ? '. ' + plural( n, a11yfyDoc.i18n.pageFindingsOne, a11yfyDoc.i18n.pageFindings ) : '' )
+		);
 	}
 
 	async function loadPreview( buffer ) {
 		try {
+			// Switching current ↔ original loads a second document: free the
+			// previous one (its pdf.js worker-side copy, fonts and page caches
+			// would otherwise live until the tab closes).
+			if ( view.renderTask ) {
+				view.renderTask.cancel();
+				view.renderTask.promise.catch( function () {} );
+				view.renderTask = null;
+			}
+			if ( view.pdf && 'function' === typeof view.pdf.destroy ) {
+				var previous = view.pdf;
+				view.pdf = null;
+				previous.destroy().catch( function () {} );
+			}
 			view.pdf = await A11yfyViewer.load( new Uint8Array( buffer ) );
 			view.page = 1;
 			await renderPage();
@@ -487,10 +600,10 @@
 			if ( fixBtn ) {
 				fixBtn.hidden = false;
 				fixBtn.removeAttribute( 'data-signed' );
+				fixBtn.removeAttribute( 'aria-describedby' );
 				if ( fixBtn.hasAttribute( 'data-a11yfy-blocked' ) ) {
 					fixBtn.removeAttribute( 'data-a11yfy-blocked' );
-					fixBtn.removeAttribute( 'title' );
-					fixBtn.disabled = false;
+					fixBtn.removeAttribute( 'aria-disabled' );
 				}
 			}
 			toggleEstimate( report, true );
@@ -500,15 +613,18 @@
 		var msg = ( a11yfyDoc.blockedMessages && a11yfyDoc.blockedMessages[ code ] ) || code;
 		if ( fixBtn ) {
 			fixBtn.hidden = false;
+			// The reason is the visible notice below the actions, linked as
+			// the button's description (a title tooltip alone is not
+			// perceivable for keyboard / most screen-reader users).
+			fixBtn.setAttribute( 'aria-describedby', 'a11yfy-doc-blocked' );
 			if ( 'signed' === code ) {
 				// Stays clickable — the click handler asks for confirmation.
-				fixBtn.disabled = false;
-				fixBtn.title = msg;
+				fixBtn.removeAttribute( 'aria-disabled' );
 				fixBtn.setAttribute( 'data-signed', '1' );
 				fixBtn.removeAttribute( 'data-a11yfy-blocked' );
 			} else {
-				fixBtn.disabled = true;
-				fixBtn.title = msg;
+				// Inert but focusable (aria-disabled, not disabled).
+				fixBtn.setAttribute( 'aria-disabled', 'true' );
 				fixBtn.setAttribute( 'data-a11yfy-blocked', code );
 			}
 		}
@@ -536,7 +652,13 @@
 			document.getElementById( 'a11yfy-doc-src-current' ),
 			document.getElementById( 'a11yfy-doc-src-original' ) ].filter( Boolean );
 		progress.textContent = a11yfyDoc.i18n.loading;
-		lockButtons.forEach( function ( b ) { b.disabled = true; } );
+		announce( a11yfyDoc.i18n.loading );
+		// aria-disabled, not disabled: the Re-run button the user just
+		// pressed keeps keyboard focus; run()/setSource() ignore clicks
+		// while `running` is set.
+		lockButtons.forEach( function ( b ) {
+			b.setAttribute( 'aria-disabled', 'true' );
+		} );
 
 		try {
 			var bytes = 'original' === source ? await fetchBackup() : await fetchPdf();
@@ -558,6 +680,13 @@
 			renderPage().catch( function () {} ); // refresh the overlay with the new boxes
 			updateToolbar();
 			progress.textContent = 'original' === source ? a11yfyDoc.i18n.originalNote : '';
+			var found = model.findings.length + model.docLevel.length;
+			announce(
+				( found
+					? plural( found, a11yfyDoc.i18n.analysisDoneOne, a11yfyDoc.i18n.analysisDone )
+					: a11yfyDoc.i18n.analysisDoneNone )
+				+ ( 'original' === source ? ' ' + a11yfyDoc.i18n.originalNote : '' )
+			);
 
 			// Keep the stored verdict fresh (same contract as the dashboard
 			// batch scan); non-fatal if the server rejects it. The backup's
@@ -577,9 +706,12 @@
 			}
 		} catch ( err ) {
 			progress.textContent = a11yfyDoc.i18n.analyzeFailed;
+			announce( a11yfyDoc.i18n.analyzeFailed );
 			window.console && console.warn( 'a11yfy analyze failed', err );
 		} finally {
-			lockButtons.forEach( function ( b ) { b.disabled = false; } );
+			lockButtons.forEach( function ( b ) {
+				b.removeAttribute( 'aria-disabled' );
+			} );
 			running = false;
 		}
 	}
@@ -588,10 +720,14 @@
 
 	document.addEventListener( 'DOMContentLoaded', function () {
 		document.getElementById( 'a11yfy-doc-prev' ).addEventListener( 'click', function () {
-			goToPage( view.page - 1 );
+			if ( ! isInert( this ) ) {
+				goToPage( view.page - 1 );
+			}
 		} );
 		document.getElementById( 'a11yfy-doc-next' ).addEventListener( 'click', function () {
-			goToPage( view.page + 1 );
+			if ( ! isInert( this ) ) {
+				goToPage( view.page + 1 );
+			}
 		} );
 		document.getElementById( 'a11yfy-doc-zoomin' ).addEventListener( 'click', function () {
 			view.zoom = Math.min( 4, view.zoom * 1.25 );
@@ -651,7 +787,25 @@
 
 		var fixBtn = document.getElementById( 'a11yfy-doc-fix' );
 		if ( fixBtn ) {
+			var showFixError = function ( message ) {
+				message = message || a11yfyDoc.i18n.error;
+				var notice = document.getElementById( 'a11yfy-doc-blocked' );
+				if ( notice ) {
+					notice.textContent = '⚠ ' + message;
+					notice.hidden = false;
+				}
+				announce( message );
+			};
+			var resetFix = function () {
+				fixBtn.textContent = a11yfyDoc.i18n.fixLabel;
+				fixBtn.removeAttribute( 'aria-disabled' );
+				fixBtn.removeAttribute( 'aria-busy' );
+			};
 			fixBtn.addEventListener( 'click', function () {
+				// Blocked (password/XFA/portfolio), running or already queued.
+				if ( isInert( fixBtn ) ) {
+					return;
+				}
 				// Digitally signed PDF: explicit confirmation before the
 				// signature is invalidated by remediation.
 				var confirmSigned = '1' === fixBtn.getAttribute( 'data-signed' );
@@ -662,17 +816,23 @@
 				if ( confirmSigned ) {
 					fields.confirm_signed = '1';
 				}
-				fixBtn.disabled = true;
+				// Busy: inert + aria-busy + text change (focus stays on the button).
+				fixBtn.setAttribute( 'aria-disabled', 'true' );
+				fixBtn.setAttribute( 'aria-busy', 'true' );
+				fixBtn.textContent = a11yfyDoc.i18n.working;
 				post( 'a11yfy_remediate', fields ).then( function ( response ) {
 					if ( response && response.success ) {
+						// Queued: stays inert for this page view, the label says why.
+						fixBtn.removeAttribute( 'aria-busy' );
 						fixBtn.textContent = '✓ ' + a11yfyDoc.i18n.queued;
+						announce( a11yfyDoc.i18n.queued );
 					} else {
-						fixBtn.disabled = false;
-						window.alert( ( response && response.data && response.data.message ) || a11yfyDoc.i18n.error );
+						resetFix();
+						showFixError( response && response.data && response.data.message );
 					}
 				} ).catch( function () {
-					fixBtn.disabled = false;
-					window.alert( a11yfyDoc.i18n.error );
+					resetFix();
+					showFixError( a11yfyDoc.i18n.error );
 				} );
 			} );
 		}

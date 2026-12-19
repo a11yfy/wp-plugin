@@ -63,8 +63,10 @@ function a11yfy_uninstall_current_site() {
 	// Visitor rate-limit counters + URL-resolution transients (on-demand mode).
 	$wpdb->query( // phpcs:ignore WordPress.DB
 		$wpdb->prepare(
-			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
 			$wpdb->esc_like( 'a11yfy_vrl_' ) . '%',
+			$wpdb->esc_like( 'a11yfy_vrs_' ) . '%',
+			$wpdb->esc_like( 'a11yfy_lock_' ) . '%',
 			$wpdb->esc_like( '_transient_a11yfy_url2id_' ) . '%',
 			$wpdb->esc_like( '_transient_timeout_a11yfy_url2id_' ) . '%',
 			$wpdb->esc_like( '_transient_a11yfy_vrs_' ) . '%',

@@ -13,7 +13,7 @@ const MAX_RECTS_PER_PAGE = 8;
 // heavy documents that is the expensive half of the pass. Image findings are
 // collected from the first N pages only (text coverage still runs on all
 // MAX_TEXT_PAGES pages); the check's count reflects what was scanned.
-const MAX_OPLIST_PAGES = 50;
+const MAX_OPLIST_PAGES = 200;
 // Ignore micro-runs (page ornaments, stray glyphs) — a real 01-005 fail needs
 // at least this many untagged characters on a page.
 const MIN_UNTAGGED_CHARS_PER_PAGE = 10;
@@ -105,6 +105,9 @@ function scanTextItems(items) {
   let untaggedChars = 0;
   const untaggedBoxes = [];
   const mcidRects = {};
+  // Characters per MCID — the orphan-content check compares these against
+  // the MCIDs the structure tree actually references.
+  const mcidChars = {};
   for (const it of items) {
     if (it.type === 'beginMarkedContentProps' || it.type === 'beginMarkedContent') {
       stack.push({
@@ -142,12 +145,15 @@ function scanTextItems(items) {
     if (mcid !== null && box) {
       mcidRects[mcid] = unionBox(mcidRects[mcid], box);
     }
+    if (mcid !== null && !artifact) {
+      mcidChars[mcid] = (mcidChars[mcid] || 0) + len;
+    }
     if (!artifact && mcid === null) {
       untaggedChars += len;
       if (box) untaggedBoxes.push(box);
     }
   }
-  return { chars, untaggedChars, untaggedBoxes, mcidRects };
+  return { chars, untaggedChars, untaggedBoxes, mcidRects, mcidChars };
 }
 
 /**
@@ -260,12 +266,27 @@ export async function collectTextStats(bytes, password) {
   let doc;
   try {
     doc = await loadPdfjsDocument(bytes, password);
-  } catch {
+  } catch (err) {
+    // A PasswordException means a user (open) password is required — the
+    // only encryption the remediation pipeline refuses. Owner-password-only
+    // files open fine here and are NOT a blocker.
+    if (err && err.name === 'PasswordException') return { passwordRequired: true };
     return null;
   }
   try {
     const OPS = pdfjsOps();
     const pages = doc.numPages;
+    // pdf.js decrypts transparently — on encrypted files these are the
+    // reliable "is it tagged?" signals (pdf-lib cannot read encrypted
+    // object streams).
+    let marked = null;
+    try {
+      const mi = await doc.getMarkInfo();
+      marked = mi ? mi.Marked === true : false;
+    } catch {
+      marked = null;
+    }
+    let hasStructTree = null;
     const pagesScanned = Math.min(pages, MAX_TEXT_PAGES);
     const perPage = [];
     let totalChars = 0;
@@ -278,6 +299,7 @@ export async function collectTextStats(bytes, password) {
     const untaggedGraphics = [];
     let graphicsTotal = 0;
     const mcidRects = {};
+    const mcidChars = {};
     // Plain-text sample for data-driven language detection (lang-mismatch).
     const SAMPLE_MAX = 6000;
     let textSample = '';
@@ -294,9 +316,17 @@ export async function collectTextStats(bytes, password) {
             }
           }
         }
+        if (hasStructTree === null) {
+          try {
+            hasStructTree = (await page.getStructTree()) !== null;
+          } catch {
+            hasStructTree = false;
+          }
+        }
         const scan = scanTextItems(textContent.items);
         pageChars = scan.chars;
         untaggedCharsRaw += scan.untaggedChars;
+        if (Object.keys(scan.mcidChars).length > 0) mcidChars[i] = scan.mcidChars;
         if (Object.keys(scan.mcidRects).length > 0) {
           mcidRects[i] = {};
           for (const mcid of Object.keys(scan.mcidRects)) {
@@ -345,6 +375,14 @@ export async function collectTextStats(bytes, password) {
             // Operator list unavailable — image findings skipped for this page.
           }
         }
+        // Release the page's operator list / decoded images right away —
+        // pdf.js keeps them until destroy() otherwise (worker OOM on long,
+        // image-heavy scans).
+        try {
+          page.cleanup();
+        } catch {
+          /* ignore */
+        }
       } catch {
         pageChars = 0;
       }
@@ -354,6 +392,11 @@ export async function collectTextStats(bytes, password) {
     return {
       pages,
       pagesScanned,
+      // Pages whose operator list (images / vector graphics) was inspected.
+      graphicsPagesScanned: Math.min(pagesScanned, MAX_OPLIST_PAGES),
+      marked,
+      hasStructTree: hasStructTree === true,
+      mcidChars,
       perPage,
       totalChars,
       untaggedCharsRaw,

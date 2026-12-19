@@ -3,7 +3,7 @@
  * Plugin Name:       a11yfy – PDF Accessibility Checker & Fixer
  * Plugin URI:        https://a11yfy.com/wordpress
  * Description:       Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the a11yfy service.
- * Version:           1.1.1
+ * Version:           1.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            a11yfy
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'A11YFY_VERSION', '1.1.1' );
+define( 'A11YFY_VERSION', '1.2.0' );
 define( 'A11YFY_PLUGIN_FILE', __FILE__ );
 define( 'A11YFY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'A11YFY_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -36,6 +36,7 @@ if ( file_exists( A11YFY_PLUGIN_DIR . 'vendor/action-scheduler/action-scheduler.
 
 require_once A11YFY_PLUGIN_DIR . 'includes/class-a11yfy-install.php';
 require_once A11YFY_PLUGIN_DIR . 'includes/class-a11yfy-crypto.php';
+require_once A11YFY_PLUGIN_DIR . 'includes/class-a11yfy-lock.php';
 require_once A11YFY_PLUGIN_DIR . 'includes/class-a11yfy-settings.php';
 require_once A11YFY_PLUGIN_DIR . 'includes/class-a11yfy-api-client.php';
 require_once A11YFY_PLUGIN_DIR . 'includes/class-a11yfy-jobs.php';
@@ -57,6 +58,11 @@ if ( is_admin() ) {
 	require_once A11YFY_PLUGIN_DIR . 'includes/admin/class-a11yfy-ajax.php';
 	require_once A11YFY_PLUGIN_DIR . 'includes/admin/class-a11yfy-scan-report.php';
 	require_once A11YFY_PLUGIN_DIR . 'includes/class-a11yfy-connect.php';
+}
+
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once A11YFY_PLUGIN_DIR . 'includes/class-a11yfy-cli.php';
+	WP_CLI::add_command( 'a11yfy', 'A11yfy_CLI' );
 }
 
 register_activation_hook( __FILE__, array( 'A11yfy_Install', 'activate' ) );

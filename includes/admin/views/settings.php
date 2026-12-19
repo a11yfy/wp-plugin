@@ -15,6 +15,17 @@ $a11yfy_connected = A11yfy_Settings::is_connected();
 // a plafon-mező mellett jelezni kell, hogy két független plafon él.
 $a11yfy_balance   = $a11yfy_connected ? A11yfy_Queue::balance() : null;
 $a11yfy_delegated = is_array( $a11yfy_balance ) && ! empty( $a11yfy_balance['delegated'] );
+
+// API-key validation result of the last save (redirect flag): the field gets
+// aria-invalid + an inline error it is described by, next to the input — the
+// admin notice at the top of the page alone is far from the field.
+$a11yfy_notice_code = isset( $_GET['a11yfy_notice'] ) ? sanitize_key( wp_unslash( $_GET['a11yfy_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only redirect flag.
+$a11yfy_key_errors  = array(
+	'bad_key_format'   => __( 'That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+	'key_rejected'     => __( 'a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+	'key_store_failed' => __( 'The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host about the PHP sodium extension. Other settings were saved.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+);
+$a11yfy_key_error   = isset( $a11yfy_key_errors[ $a11yfy_notice_code ] ) ? $a11yfy_key_errors[ $a11yfy_notice_code ] : '';
 ?>
 <div class="wrap a11yfy-wrap">
 	<h1><?php esc_html_e( 'a11yfy Settings', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></h1>
@@ -62,8 +73,13 @@ $a11yfy_delegated = is_array( $a11yfy_balance ) && ! empty( $a11yfy_balance['del
 						<p class="description"><?php esc_html_e( 'To replace the key, paste a new one below.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
 					<?php endif; ?>
 					<input type="password" class="regular-text" id="a11yfy_api_key" name="a11yfy_api_key" value=""
-						autocomplete="off" placeholder="ak_live_…" />
-					<p class="description">
+						autocomplete="off" placeholder="ak_live_…"
+						aria-describedby="<?php echo esc_attr( $a11yfy_key_error ? 'a11yfy_api_key_error a11yfy_api_key_desc' : 'a11yfy_api_key_desc' ); ?>"
+						<?php echo $a11yfy_key_error ? 'aria-invalid="true"' : ''; ?> />
+					<?php if ( $a11yfy_key_error ) : ?>
+						<p class="a11yfy-field-error" id="a11yfy_api_key_error"><?php echo esc_html( $a11yfy_key_error ); ?></p>
+					<?php endif; ?>
+					<p class="description" id="a11yfy_api_key_desc">
 						<?php
 						printf(
 							/* translators: %s: link to the a11yfy account page. */
@@ -94,6 +110,7 @@ $a11yfy_delegated = is_array( $a11yfy_balance ) && ! empty( $a11yfy_balance['del
 				<th scope="row"><?php esc_html_e( 'Mode', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></th>
 				<td>
 					<fieldset>
+						<legend class="screen-reader-text"><?php esc_html_e( 'Mode', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></legend>
 						<label>
 							<input type="radio" name="a11yfy_mode" value="auto" <?php checked( $a11yfy_settings['mode'], 'auto' ); ?> />
 							<strong><?php esc_html_e( 'Automatic (recommended)', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></strong>
@@ -116,8 +133,8 @@ $a11yfy_delegated = is_array( $a11yfy_balance ) && ! empty( $a11yfy_balance['del
 				<th scope="row"><label for="a11yfy_monthly_cap"><?php esc_html_e( 'Monthly credit cap', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></label></th>
 				<td>
 					<input type="number" min="0" step="1" id="a11yfy_monthly_cap" name="a11yfy_monthly_cap"
-						value="<?php echo esc_attr( $a11yfy_settings['monthly_cap'] ); ?>" class="small-text" />
-					<p class="description"><?php esc_html_e( 'Remediation pauses when this many credits were spent in a calendar month. 0 = no cap.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
+						value="<?php echo esc_attr( $a11yfy_settings['monthly_cap'] ); ?>" class="small-text" aria-describedby="a11yfy_monthly_cap_desc" />
+					<p class="description" id="a11yfy_monthly_cap_desc"><?php esc_html_e( 'Remediation pauses when this many credits were spent in a calendar month. 0 = no cap.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
 					<?php if ( $a11yfy_delegated ) : ?>
 						<p class="description">
 							<?php
@@ -141,14 +158,15 @@ $a11yfy_delegated = is_array( $a11yfy_balance ) && ! empty( $a11yfy_balance['del
 				<th scope="row"><label for="a11yfy_low_credit"><?php esc_html_e( 'Low-credit warning below', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></label></th>
 				<td>
 					<input type="number" min="0" step="1" id="a11yfy_low_credit" name="a11yfy_low_credit"
-						value="<?php echo esc_attr( $a11yfy_settings['low_credit_threshold'] ); ?>" class="small-text" />
-					<p class="description"><?php esc_html_e( 'Admin notice + email when the balance drops below this. 0 = off.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
+						value="<?php echo esc_attr( $a11yfy_settings['low_credit_threshold'] ); ?>" class="small-text" aria-describedby="a11yfy_low_credit_desc" />
+					<p class="description" id="a11yfy_low_credit_desc"><?php esc_html_e( 'Admin notice + email when the balance drops below this. 0 = off.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
 				</td>
 			</tr>
 			<tr>
 				<th scope="row"><?php esc_html_e( 'Saving strategy', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></th>
 				<td>
 					<fieldset>
+						<legend class="screen-reader-text"><?php esc_html_e( 'Saving strategy', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></legend>
 						<label>
 							<input type="radio" name="a11yfy_save_strategy" value="inplace" <?php checked( $a11yfy_settings['save_strategy'], 'inplace' ); ?> />
 							<strong><?php esc_html_e( 'Replace in place (recommended)', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></strong>
@@ -167,14 +185,15 @@ $a11yfy_delegated = is_array( $a11yfy_balance ) && ! empty( $a11yfy_balance['del
 				<td>
 					<input type="email" id="a11yfy_notify_email" name="a11yfy_notify_email"
 						value="<?php echo esc_attr( $a11yfy_settings['notify_email'] ); ?>" class="regular-text"
-						placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>" />
-					<p class="description"><?php esc_html_e( 'Low-credit and failure notifications. Empty = site admin email.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
+						placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>" aria-describedby="a11yfy_notify_email_desc" />
+					<p class="description" id="a11yfy_notify_email_desc"><?php esc_html_e( 'Low-credit and failure notifications. Empty = site admin email.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
 				</td>
 			</tr>
 			<tr>
 				<th scope="row"><?php esc_html_e( 'On plugin deletion', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></th>
 				<td>
 					<fieldset>
+						<legend class="screen-reader-text"><?php esc_html_e( 'On plugin deletion', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></legend>
 						<label>
 							<input type="radio" name="a11yfy_delete_data" value="keep" <?php checked( $a11yfy_settings['delete_data'], 'keep' ); ?> />
 							<?php esc_html_e( 'Keep the remediated PDFs (recommended — they are your content).', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
@@ -245,17 +264,16 @@ $a11yfy_delegated = is_array( $a11yfy_balance ) && ! empty( $a11yfy_balance['del
 					<p class="description"><?php esc_html_e( 'Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
 				</td>
 			</tr>
+			<?php
+			/* translators: %s: site name. */
+			$a11yfy_subject_default = sprintf( __( '[%s] Your accessible document is ready', 'a11yfy-pdf-accessibility-checker-fixer' ), get_bloginfo( 'name' ) );
+			?>
 			<tr>
 				<th scope="row"><label for="a11yfy_visitor_email_subject"><?php esc_html_e( 'Ready-email subject', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></label></th>
 				<td>
 					<input type="text" class="large-text" id="a11yfy_visitor_email_subject" name="a11yfy_visitor_email_subject"
 						value="<?php echo esc_attr( $a11yfy_settings['visitor_email_subject'] ); ?>"
-						placeholder="
-						<?php
-						/* translators: %s: site name. */
-						echo esc_attr( sprintf( __( '[%s] Your accessible document is ready', 'a11yfy-pdf-accessibility-checker-fixer' ), get_bloginfo( 'name' ) ) );
-						?>
-						" />
+						placeholder="<?php echo esc_attr( $a11yfy_subject_default ); ?>" />
 				</td>
 			</tr>
 			<tr>

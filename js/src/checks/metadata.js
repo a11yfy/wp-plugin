@@ -29,8 +29,19 @@ export const metadataChecks = [
     run(ctx) {
       const xmp = getXmpText(ctx);
       if (xmp === null) return inapplicable(); // covered by 06-001
-      const hasPdfuaId = /pdfuaid:part\s*(=|>)/.test(xmp)
-        || (/http:\/\/www\.aiim\.org\/pdfua\/ns\/id\//.test(xmp) && /part/.test(xmp));
+      // Element (<pdfuaid:part>1</...>) or attribute (pdfuaid:part="1") form,
+      // with any namespace prefix bound to the PDF/UA id namespace — the
+      // value must be a part number, not just the word "part" anywhere.
+      const prefixes = new Set(['pdfuaid']);
+      for (const m of xmp.matchAll(/xmlns:([A-Za-z_][\w.-]*)\s*=\s*["']http:\/\/www\.aiim\.org\/pdfua\/ns\/id\/["']/g)) {
+        prefixes.add(m[1]);
+      }
+      const hasPdfuaId = [...prefixes].some((p) => {
+        const esc = p.replace(/[.-]/g, '\\$&');
+        return new RegExp(`${esc}:part\\s*=\\s*["']\\s*\\d+\\s*["']`).test(xmp)
+          // The element may carry attributes (an inline xmlns declaration).
+          || new RegExp(`<${esc}:part\\b[^>]*>\\s*\\d+\\s*</${esc}:part>`).test(xmp);
+      });
       if (hasPdfuaId) return pass();
       return fail([item(null, 'XMP metadata has no pdfuaid:part (PDF/UA identifier)')]);
     },
@@ -42,9 +53,11 @@ export const metadataChecks = [
     run(ctx) {
       const xmp = getXmpText(ctx);
       if (xmp === null) return inapplicable(); // covered by 06-001
-      if (/<dc:title\s*\/>/.test(xmp) || !/<dc:title[\s>]/.test(xmp)) {
-        return fail([item(null, 'XMP metadata has no dc:title entry')]);
-      }
+      // dc:title is an rdf:Alt language alternative — it must carry at least
+      // one non-empty rdf:li (an empty <rdf:Alt/> is no title).
+      const m = xmp.match(/<dc:title[\s>][\s\S]*?<\/dc:title>/);
+      const hasText = m && /<rdf:li\b[^>]*>\s*[^<\s][^<]*<\/rdf:li>/.test(m[0]);
+      if (!hasText) return fail([item(null, 'XMP metadata has no (non-empty) dc:title entry')]);
       return pass();
     },
   },

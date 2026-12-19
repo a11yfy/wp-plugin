@@ -85,16 +85,16 @@ class A11yfy_Guardrails {
 		// Content hash: hash-gate + the signed-PDF confirmation is scoped to it.
 		$hash = hash_file( 'sha256', $file );
 
-		// Encrypted / password-protected PDF (audit 7-P0.3): the pipeline cannot
-		// remediate it and would waste an API call. Detection: the trailer's
-		// `/Encrypt N M R` entry in the file tail — plaintext by spec even in
-		// encrypted PDFs, so a tail scan is reliable and costs one 32 KB read.
-		if ( self::is_encrypted_pdf( $file, $size ) ) {
-			return new WP_Error( 'a11yfy_encrypted', self::blocker_messages()['encrypted'] );
-		}
+		// Encryption: only a USER (open) password blocks remediation — owner-
+		// password "restrictions" (very common on official documents) are
+		// processed by the pipeline. The byte heuristic cannot tell the two
+		// apart, so it no longer blocks on its own: the client scan (engine
+		// 0.9.0 passwordRequired → BLOCKED_META 'encrypted') is authoritative,
+		// and an unscanned password-protected file is refused by the API's
+		// input gate before any credit is reserved (audit 2026-12-19).
 
-		// Blocker recorded by the client-side scan (signed / XFA / portfolio —
-		// engine 0.5.0): the pipeline either cannot represent the content or
+		// Blocker recorded by the client-side scan (password / signed / XFA /
+		// portfolio): the pipeline either cannot open/represent the content or
 		// would destroy something the owner cares about (signature validity).
 		// A signed PDF passes when the user explicitly confirmed the signature
 		// loss for THIS exact content (hash-scoped confirm meta).
@@ -123,10 +123,10 @@ class A11yfy_Guardrails {
 			return new WP_Error( 'a11yfy_memory', __( 'Not enough PHP memory to upload this PDF safely. Raise memory_limit or process a smaller file.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
 		}
 
-		// Monthly credit cap.
-		$cap = (int) A11yfy_Settings::get( 'monthly_cap' );
-		if ( $cap > 0 && self::month_spend() >= $cap ) {
-			return new WP_Error( 'a11yfy_monthly_cap', __( 'The monthly credit cap set for this site has been reached.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+		// Duplicate in-flight job — before the cap: a running job already holds
+		// its reservation, and the visitor flow rides along on this code.
+		if ( A11yfy_Jobs::has_active( $attachment_id ) ) {
+			return new WP_Error( 'a11yfy_in_flight', __( 'A remediation job is already running for this PDF.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
 		}
 
 		// Only process non-compliant files (skip = saves the API call itself, §13.5);
@@ -141,37 +141,51 @@ class A11yfy_Guardrails {
 			return new WP_Error( 'a11yfy_already_done', __( 'This exact file was already remediated.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
 		}
 
-		// Duplicate in-flight job.
-		if ( A11yfy_Jobs::has_active( $attachment_id ) ) {
-			return new WP_Error( 'a11yfy_in_flight', __( 'A remediation job is already running for this PDF.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+		// A remediated file rewritten afterwards (optimizer, FTP) is restored
+		// from our pristine copy for 0 credits — automatic paths must never
+		// pay for a second remediation of it. A manual Fix still may.
+		if ( 'manual' !== $source && self::reapply_available( $attachment_id ) ) {
+			return new WP_Error( 'a11yfy_reapply', __( 'The remediated version was overwritten — it can be restored for free.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+		}
+
+		// Monthly credit cap: settled spend + credits reserved by in-flight
+		// jobs + this file's worst-case estimate must stay within the cap.
+		$cap = (int) A11yfy_Settings::get( 'monthly_cap' );
+		if ( $cap > 0 ) {
+			$committed = self::month_spend() + A11yfy_Jobs::reserved_total();
+			if ( $committed >= $cap ) {
+				return new WP_Error( 'a11yfy_monthly_cap', __( 'The monthly credit cap set for this site has been reached.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+			}
+			$estimate = self::estimate( array( $attachment_id ) );
+			if ( $committed + (int) $estimate['max'] > $cap ) {
+				return new WP_Error(
+					'a11yfy_monthly_cap',
+					sprintf(
+						/* translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap */
+						__( 'Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+						(int) $estimate['max'],
+						max( 0, $cap - $committed )
+					)
+				);
+			}
 		}
 
 		return true;
 	}
 
 	/**
-	 * Trailer-tail heuristic for encrypted PDFs.
+	 * Was this attachment remediated, then overwritten by something else, with
+	 * our pristine remediated copy still on disk?
 	 *
-	 * Every encrypted PDF references its encryption dictionary as an indirect
-	 * `/Encrypt N M R` entry in the (plaintext) trailer, which lives in the last
-	 * kilobytes of the file — including xref-stream and incremental-update
-	 * layouts. The specific `N M R` pattern avoids matching stray `/Encrypt`
-	 * name tokens in page content.
-	 *
-	 * @param string $file Absolute path.
-	 * @param int    $size File size in bytes.
+	 * @param int $attachment_id Attachment.
 	 * @return bool
 	 */
-	public static function is_encrypted_pdf( $file, $size ) {
-		$window = 32768;
-		$offset = ( $size > $window ) ? $size - $window : 0;
-		// Offset-windowed local read; WP_Filesystem cannot seek, so it is the
-		// wrong tool for a tail window on a potentially huge file.
-		$tail = @file_get_contents( $file, false, null, $offset, $window ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		if ( false === $tail ) {
-			return false; // Unreadable → let the later stages surface the real error.
-		}
-		return 1 === preg_match( '/\/Encrypt\s+\d+\s+\d+\s+R\b/', $tail );
+	public static function reapply_available( $attachment_id ) {
+		$map = A11yfy_Map::for_attachment( $attachment_id );
+		return $map
+			&& A11yfy_Optimizer_Guard::is_tampered( $map )
+			&& ! empty( $map['remediated_backup_path'] )
+			&& file_exists( $map['remediated_backup_path'] );
 	}
 
 	/**

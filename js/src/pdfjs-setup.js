@@ -29,6 +29,8 @@ export function loadPdfjsDocument(bytes, password) {
     data: bytes,
     password,
     useSystemFonts: false,
+    // Analysis never renders — skip FontFace creation (CPU + memory).
+    disableFontFace: true,
     isEvalSupported: false,
     disableAutoFetch: true,
     verbosity: 0,

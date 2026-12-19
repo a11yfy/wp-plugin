@@ -2,9 +2,9 @@
 Contributors: a11yfy
 Tags: accessibility, pdf, ada, eaa, wcag
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -104,6 +104,20 @@ The bundled analysis engine is built from human-readable source with esbuild. Un
 5. One-question onboarding: automatic or manual remediation, with an optional monthly credit cap (0 = no limit).
 
 == Changelog ==
+
+= 1.2.0 =
+* Monthly credit cap: credits of jobs that are still running now count against the cap, so parallel jobs can no longer overshoot it.
+* Owner-password (permission-only) encrypted PDFs are no longer refused; only PDFs that need a password to open are blocked.
+* Stronger free pre-check (engine 0.9.0): detects an empty tag structure and text that is marked but not connected to the tag structure, never reports a partial measurement as passed, and scores password-protected files as not accessible.
+* Conservative saving mode never overwrites an existing file next to the original.
+* Remediated in-place files get a cache-busting link, and page caches (LiteSpeed, W3 Total Cache, WP Rocket) are purged for the file after a fix or restore.
+* Restoring the original brings back its earlier check result, and backups are cleaned up on restore or when the file is deleted.
+* Visitor dialog uses the native, accessible dialog element; better error messages, focus handling and retry on temporary network errors.
+* Visitor requests: correct handling of sites in a sub-directory, of visitors behind Cloudflare or a trusted proxy, and of IPv6 rate limits; request emails are matched case-insensitively for privacy export/erase.
+* The dashboard shows queued fixes immediately, explains when the service found nothing to fix, and shows files the browser check could not read.
+* New WP-CLI commands: wp a11yfy status, fix, restore, jobs and maintenance.
+* Accessibility improvements throughout the admin screens (buttons instead of links, live announcements, focus management, target sizes, reduced motion).
+* Tested with WordPress 7.2.
 
 = 1.1.1 =
 * Tested with WordPress 7.1.

@@ -50,7 +50,7 @@ $a11yfy_file          = get_attached_file( $a11yfy_doc_id );
 	// Aláírt PDF: a javítás indítható, de a kattintás megerősítést kér
 	// (a javítás érvényteleníti az aláírást) — lásd document.js.
 	$a11yfy_signed   = 'signed' === $a11yfy_blocked;
-	$a11yfy_fixable  = ! $a11yfy_compliant && ( '' === $a11yfy_blocked || $a11yfy_signed ) && ! A11yfy_Jobs::has_active( $a11yfy_doc_id );
+	$a11yfy_fixable  = ! $a11yfy_compliant && ( '' === $a11yfy_blocked || $a11yfy_signed ) && ! A11yfy_Jobs::has_active( $a11yfy_doc_id ) && ! A11yfy_Queue::submit_pending( $a11yfy_doc_id ) && ! A11yfy_Jobs::current_noop( $a11yfy_doc_id );
 	$a11yfy_can_fix  = $a11yfy_can_pay && $a11yfy_connected && $a11yfy_fixable;
 	$a11yfy_locked   = $a11yfy_can_pay && ! $a11yfy_connected && $a11yfy_fixable;
 	$a11yfy_edit_url = get_edit_post_link( $a11yfy_doc_id, 'raw' );
@@ -85,13 +85,13 @@ $a11yfy_file          = get_attached_file( $a11yfy_doc_id );
 					<?php esc_html_e( 'Fix with a11yfy', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
 				</button>
 			<?php elseif ( $a11yfy_can_pay && $a11yfy_blocked && ! $a11yfy_signed ) : ?>
-				<?php // Az ok CSAK a title-ben (description) él — aria-label-be téve a képernyőolvasók kétszer mondanák be. ?>
-				<button type="button" class="button a11yfy-remediate--locked" disabled title="<?php echo esc_attr( $a11yfy_blocked_msg ); ?>" aria-label="<?php esc_attr_e( 'Fix with a11yfy', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>">
-					🔒 <?php esc_html_e( 'Fix with a11yfy', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
+				<?php // Inert but focusable (aria-disabled, not disabled); the reason is the visible #a11yfy-doc-blocked notice, linked as its description. ?>
+				<button type="button" class="button a11yfy-remediate--locked" aria-disabled="true" aria-describedby="a11yfy-doc-blocked">
+					<span aria-hidden="true">🔒</span> <?php esc_html_e( 'Fix with a11yfy', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
 				</button>
 			<?php elseif ( $a11yfy_locked ) : ?>
-				<button type="button" class="button a11yfy-remediate--locked" disabled title="<?php esc_attr_e( 'Connect your a11yfy account to enable PDF remediation.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>">
-					<?php esc_html_e( 'Fix with a11yfy', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
+				<button type="button" class="button a11yfy-remediate--locked" aria-disabled="true" aria-describedby="a11yfy-doc-locked-note">
+					<span aria-hidden="true">🔒</span> <?php esc_html_e( 'Fix with a11yfy', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
 				</button>
 			<?php endif; ?>
 			<?php if ( $a11yfy_can_fix || $a11yfy_locked ) : ?>
@@ -121,19 +121,27 @@ $a11yfy_file          = get_attached_file( $a11yfy_doc_id );
 			<?php endif; ?>
 			<?php if ( $a11yfy_has_cert && ! empty( $a11yfy_cert['verify_url'] ) ) : ?>
 				<a class="a11yfy-doc__verify" href="<?php echo esc_url( $a11yfy_cert['verify_url'] ); ?>" target="_blank" rel="noopener">
-					<?php esc_html_e( 'Verify certificate online', 'a11yfy-pdf-accessibility-checker-fixer' ); ?> ↗
+					<?php esc_html_e( 'Verify certificate online', 'a11yfy-pdf-accessibility-checker-fixer' ); ?> <span aria-hidden="true">↗</span>
 				</a>
 			<?php endif; ?>
 		</p>
 		<p id="a11yfy-doc-blocked" class="a11yfy-doc__blocked" <?php echo $a11yfy_blocked ? '' : 'hidden'; ?>>
 			<?php echo $a11yfy_blocked ? esc_html( '⚠ ' . $a11yfy_blocked_msg ) : ''; ?>
 		</p>
+		<?php if ( $a11yfy_locked ) : ?>
+			<p id="a11yfy-doc-locked-note" class="description">
+				<?php esc_html_e( 'Connect your a11yfy account to enable PDF remediation.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
+			</p>
+		<?php endif; ?>
+		<?php // The page's ONE polite live region — present at load, filled by document.js (analysis ready/failed, fix queued, errors, explicit page navigation). Visible equivalents exist on the page. ?>
+		<div id="a11yfy-live" class="screen-reader-text" role="status" aria-live="polite" aria-atomic="true"></div>
 	</div>
 
 	<div class="a11yfy-doc">
 		<aside class="a11yfy-doc__panel" aria-label="<?php esc_attr_e( 'Accessibility findings', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>">
 			<div class="a11yfy-card">
-				<p id="a11yfy-doc-progress" class="a11yfy-progress" role="status" aria-live="polite"></p>
+				<?php // Visible status text only — announcements go through #a11yfy-live (no second live region). ?>
+				<p id="a11yfy-doc-progress" class="a11yfy-progress"></p>
 				<?php // Best-effort remediáció (szerver compliant=false): egy mondatos, nem túlmagyarázott jelzés — a webes job-detail szövegével azonos. ?>
 				<?php if ( $a11yfy_active && isset( $a11yfy_map_row['compliant'] ) && null !== $a11yfy_map_row['compliant'] && 0 === (int) $a11yfy_map_row['compliant'] ) : ?>
 					<div class="a11yfy-doc__besteffort" role="note">
@@ -154,7 +162,12 @@ $a11yfy_file          = get_attached_file( $a11yfy_doc_id );
 								<p class="a11yfy-issue__head">
 									<span class="a11yfy-issue__sev"><?php echo esc_html( $a11yfy_issue['severity_label'] ); ?></span>
 									<strong><?php echo esc_html( $a11yfy_issue['title'] ); ?></strong>
-									<span class="a11yfy-issue__count"><?php echo esc_html( $a11yfy_issue['count'] ); ?>×</span>
+									<span class="a11yfy-issue__count">
+										<?php
+										/* translators: %d: how many times the issue occurs. */
+										echo esc_html( sprintf( __( '%d×', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $a11yfy_issue['count'] ) );
+										?>
+									</span>
 									<span class="<?php echo esc_attr( 'a11yfy-issue__outcome ' . ( $a11yfy_fixed ? 'is-ok' : 'is-bad' ) ); ?>">
 										<?php echo $a11yfy_fixed ? '✓ ' . esc_html__( 'Fixed', 'a11yfy-pdf-accessibility-checker-fixer' ) : esc_html__( 'Still present', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
 									</span>
@@ -186,14 +199,15 @@ $a11yfy_file          = get_attached_file( $a11yfy_doc_id );
 		<div class="a11yfy-doc__viewer a11yfy-card">
 			<div class="a11yfy-doc__toolbar">
 				<button type="button" class="button" id="a11yfy-doc-prev" aria-label="<?php esc_attr_e( 'Previous page', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>">‹</button>
-				<span id="a11yfy-doc-pageinfo" aria-live="polite"></span>
+				<?php // Not aria-live: it changes on every render; document.js announces explicit page navigation once. ?>
+				<span id="a11yfy-doc-pageinfo"></span>
 				<button type="button" class="button" id="a11yfy-doc-next" aria-label="<?php esc_attr_e( 'Next page', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>">›</button>
 				<span class="a11yfy-doc__toolbar-spacer"></span>
 				<span id="a11yfy-doc-pagefindings" class="a11yfy-doc__pagefindings"></span>
 				<button type="button" class="button" id="a11yfy-doc-zoomout" aria-label="<?php esc_attr_e( 'Zoom out', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>">−</button>
 				<button type="button" class="button" id="a11yfy-doc-zoomin" aria-label="<?php esc_attr_e( 'Zoom in', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>">+</button>
 			</div>
-			<div class="a11yfy-doc__canvas-wrap" id="a11yfy-doc-canvas-wrap" tabindex="0">
+			<div class="a11yfy-doc__canvas-wrap" id="a11yfy-doc-canvas-wrap" tabindex="0" role="group" aria-label="<?php esc_attr_e( 'Page preview — use the left and right arrow keys to change pages', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>">
 				<div class="a11yfy-doc__canvas-holder">
 					<canvas id="a11yfy-doc-canvas" aria-hidden="true"></canvas>
 					<?php // Overlay boxes are visual aids only — the findings list is the accessible report. ?>

@@ -21,7 +21,50 @@ class A11yfy_RemediateService {
 	 * @param string $source        auto|manual|bulk.
 	 */
 	public static function submit( $attachment_id, $source ) {
+		// Serialize check → reserve: two concurrent queue runners must not both
+		// pass the monthly-cap test on the same headroom.
+		$locked = A11yfy_Lock::acquire( 'submit', 15 );
+		if ( ! $locked ) {
+			// Could not serialize — retry shortly instead of risking the cap.
+			if ( A11yfy_Queue::available() ) {
+				as_schedule_single_action( time() + 30, 'a11yfy_submit_job', array( (int) $attachment_id, $source ), A11yfy_Queue::GROUP );
+			} else {
+				wp_schedule_single_event( time() + 30, 'a11yfy_submit_job', array( (int) $attachment_id, $source ) );
+			}
+			return;
+		}
+		try {
+			$row_id = self::reserve( $attachment_id, $source );
+		} finally {
+			A11yfy_Lock::release( 'submit' );
+		}
+		if ( $row_id ) {
+			self::do_submit( $row_id );
+		}
+	}
+
+	/**
+	 * Guardrail check + job row creation (with its credit reservation) —
+	 * runs under the submit lock.
+	 *
+	 * @param int    $attachment_id Attachment.
+	 * @param string $source        auto|manual|bulk|visitor.
+	 * @return int Job row ID, 0 when skipped.
+	 */
+	private static function reserve( $attachment_id, $source ) {
 		$check = A11yfy_Guardrails::check( $attachment_id, $source );
+		if ( is_wp_error( $check ) && 'a11yfy_reapply' === $check->get_error_code() ) {
+			// Free path: put our pristine remediated copy back (0 credits).
+			$reapplied = A11yfy_Replacer::reapply( $attachment_id );
+			if ( true === $reapplied ) {
+				delete_post_meta( $attachment_id, '_a11yfy_last_skip' );
+				if ( 'visitor' === $source ) {
+					A11yfy_Visitor_Notify::notify_attachment( $attachment_id );
+				}
+				return 0;
+			}
+			$check = $reapplied;
+		}
 		if ( is_wp_error( $check ) ) {
 			// Guardrail skips are expected outcomes, not failures — record only
 			// for user-initiated actions so the Media UI can show why.
@@ -42,24 +85,24 @@ class A11yfy_RemediateService {
 			if ( 'visitor' === $source ) {
 				A11yfy_Visitor_Notify::handle_guard_skip( $attachment_id, $check );
 			}
-			return;
+			return 0;
 		}
 		delete_post_meta( $attachment_id, '_a11yfy_last_skip' );
 
-		$file = get_attached_file( $attachment_id );
-		$hash = hash_file( 'sha256', $file );
+		$file     = get_attached_file( $attachment_id );
+		$hash     = hash_file( 'sha256', $file );
+		$estimate = A11yfy_Guardrails::estimate( array( $attachment_id ) );
 
 		// Reuse the still-open row for the same content (idempotent re-submit);
 		// otherwise create a fresh one. Key = content hash + attachment (§4.1).
-		$row_id = A11yfy_Jobs::create(
+		return A11yfy_Jobs::create(
 			$attachment_id,
 			$hash,
 			wp_basename( $file ),
 			'wp-' . $hash . '-' . $attachment_id,
-			$source
+			$source,
+			(int) $estimate['max']
 		);
-
-		self::do_submit( $row_id );
 	}
 
 	/**
@@ -292,7 +335,19 @@ class A11yfy_RemediateService {
 			return;
 		}
 
-		if ( $credits > 0 ) {
+		// Settle the monthly spend exactly once. A finalize that crashed after
+		// this point is re-claimed by the reconcile sweep — the persisted
+		// credits_used marks the spend as already recorded. The reservation is
+		// released in the same write (the settled spend replaces it).
+		$already_settled = null !== $row['credits_used'] && '' !== $row['credits_used'];
+		A11yfy_Jobs::update(
+			$row_id,
+			array(
+				'credits_used'     => $credits,
+				'reserved_credits' => 0,
+			)
+		);
+		if ( $credits > 0 && ! $already_settled ) {
 			A11yfy_Guardrails::add_spend( $credits );
 		}
 

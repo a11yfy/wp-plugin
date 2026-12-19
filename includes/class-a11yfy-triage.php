@@ -64,6 +64,15 @@ class A11yfy_Triage {
 			return null;
 		}
 
+		// smalot parses the whole object graph into PHP objects — peak memory
+		// runs at roughly 10-20x the file size. A fatal "Allowed memory size
+		// exhausted" cannot be caught, and would kill the upload request or
+		// the queue runner — so only parse what comfortably fits; larger files
+		// wait for the (authoritative) browser scan.
+		if ( ! self::fits_in_memory( (int) filesize( $file ) ) ) {
+			return null;
+		}
+
 		try {
 			$parser = new \Smalot\PdfParser\Parser();
 			$pdf    = $parser->parseFile( $file );
@@ -95,9 +104,19 @@ class A11yfy_Triage {
 				}
 			}
 
-			// Scanned heuristic: most pages carry no extractable text.
+			// Scanned heuristic: most pages carry no extractable text. Text
+			// extraction is the expensive part — sample at most 12 pages,
+			// evenly spread, instead of walking a 500-page document.
 			$empty_pages = 0;
-			$page_list   = $pdf->getPages();
+			$all_pages   = $pdf->getPages();
+			$page_list   = $all_pages;
+			if ( count( $all_pages ) > 12 ) {
+				$page_list = array();
+				$step      = count( $all_pages ) / 12;
+				for ( $i = 0; $i < 12; $i++ ) {
+					$page_list[] = $all_pages[ (int) floor( $i * $step ) ];
+				}
+			}
 			foreach ( $page_list as $page ) {
 				$text = '';
 				try {
@@ -126,7 +145,7 @@ class A11yfy_Triage {
 				'has_lang'       => $has_lang,
 				'marked'         => $marked,
 				'scanned_likely' => $scanned_likely,
-				'pages'          => $pages > 0 ? $pages : $page_count,
+				'pages'          => $pages > 0 ? $pages : count( $all_pages ),
 				'risk'           => $risk,
 				'score'          => null,   // Shallow triage never produces a score.
 				'compliant'      => false,  // Only the deep client scan may mark green (§13.4).
@@ -134,6 +153,32 @@ class A11yfy_Triage {
 		} catch ( \Throwable $e ) {
 			return null;
 		}
+	}
+
+	/**
+	 * Is there enough PHP memory headroom to parse a file of this size?
+	 *
+	 * @param int $bytes File size.
+	 * @return bool
+	 */
+	public static function fits_in_memory( $bytes ) {
+		if ( function_exists( 'wp_raise_memory_limit' ) ) {
+			wp_raise_memory_limit( 'admin' );
+		}
+		$limit = function_exists( 'wp_convert_hr_to_bytes' )
+			? wp_convert_hr_to_bytes( (string) ini_get( 'memory_limit' ) )
+			: (int) ini_get( 'memory_limit' );
+		if ( $limit <= 0 ) {
+			return true; // -1 = unlimited.
+		}
+		$headroom = $limit - memory_get_usage( true );
+		/**
+		 * Estimated peak-memory multiplier of the PHP triage parse.
+		 *
+		 * @param int $factor Default 20.
+		 */
+		$factor = max( 1, (int) apply_filters( 'a11yfy_triage_memory_factor', 20 ) );
+		return $bytes * $factor < $headroom;
 	}
 
 	/**

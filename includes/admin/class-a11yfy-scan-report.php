@@ -53,43 +53,55 @@ class A11yfy_Scan_Report {
 	 */
 	protected static function extra_entries() {
 		return array(
-			'struct-tree-root' => array(
+			'struct-tree-root'    => array(
 				'title'          => __( 'The PDF has no tag structure at all', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'description'    => __( 'The document contains no structure tree (tags). Screen readers get no headings, paragraphs, lists or tables — the content is read as an unstructured stream, or not at all.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'severity_label' => 'critical',
 				'suggested_fix'  => __( 'Remediation rebuilds the full tag structure automatically.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 			),
-			'markinfo-marked'  => array(
+			'markinfo-marked'     => array(
 				'title'          => __( 'The PDF does not declare itself as tagged', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'description'    => __( 'The MarkInfo entry is missing or not set to Marked. Assistive technology cannot trust the tag structure even if parts of it exist.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'severity_label' => 'major',
 				'suggested_fix'  => __( 'Remediation sets the tagged-PDF flag together with a valid structure tree.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 			),
-			'26-001'           => array(
+			'struct-tree-empty'   => array(
+				'title'          => __( 'The tag structure is empty', 'a11yfy-pdf-accessibility-checker-fixer' ),
+				'description'    => __( 'The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read in a meaningful order — the document is effectively untagged.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+				'severity_label' => 'critical',
+				'suggested_fix'  => __( 'Remediation builds a complete structure tree for the whole document.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+			),
+			'orphan-content'      => array(
+				'title'          => __( 'Text is marked but not connected to the tag structure', 'a11yfy-pdf-accessibility-checker-fixer' ),
+				'description'    => __( 'Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the tag structure, so this text is skipped as if it were missing.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+				'severity_label' => 'critical',
+				'suggested_fix'  => __( 'Remediation rebuilds the tag structure so every piece of content belongs to an element.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+			),
+			'26-001'              => array(
 				'title'          => __( 'The encrypted file is missing its permissions entry', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'description'    => __( 'The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen readers may access the content.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'severity_label' => 'critical',
 				'suggested_fix'  => __( 'Re-save the file with encryption settings that explicitly allow assistive-technology access.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 			),
-			'26-002'           => array(
+			'26-002'              => array(
 				'title'          => __( 'The encryption blocks screen reader access', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'description'    => __( 'The file\'s encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read the document at all.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'severity_label' => 'critical',
 				'suggested_fix'  => __( 'Re-save the file with encryption settings that allow assistive-technology access.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 			),
-			'figure-untagged'  => array(
+			'figure-untagged'     => array(
 				'title'          => __( 'An image is invisible to screen readers', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'description'    => __( 'The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it exists — even a text description cannot be attached.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'severity_label' => 'critical',
 				'suggested_fix'  => __( 'Remediation tags real images as Figures with a description and marks decorative ones as artifacts.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 			),
-			'graphics-untagged' => array(
+			'graphics-untagged'   => array(
 				'title'          => __( 'Unmarked graphic elements in the document', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'description'    => __( 'The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. PDF/UA validators flag these as untagged content.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'severity_label' => 'major',
 				'suggested_fix'  => __( 'Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry content.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 			),
-			'lang-mismatch'    => array(
+			'lang-mismatch'       => array(
 				'title'          => __( 'The declared document language does not match the text', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'description'    => __( 'The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and pronunciation from the declared language, so the content would be read with the wrong voice.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				'severity_label' => 'minor',
@@ -177,19 +189,19 @@ class A11yfy_Scan_Report {
 				'misc'        => 'other',
 			),
 			'ids'    => array(
-				'09-004' => 'tables',
-				'09-005' => 'lists',
-				'09-006' => 'lists',
-				'13-004' => 'figures',
-				'17-002' => 'figures',
-				'15-003' => 'tables',
-				'11-006' => 'language',
-				'11-001' => 'language',
-				'11-003' => 'language',
-				'lang-mismatch' => 'language',
-				'graphics-untagged' => 'tagging',
+				'09-004'              => 'tables',
+				'09-005'              => 'lists',
+				'09-006'              => 'lists',
+				'13-004'              => 'figures',
+				'17-002'              => 'figures',
+				'15-003'              => 'tables',
+				'11-006'              => 'language',
+				'11-001'              => 'language',
+				'11-003'              => 'language',
+				'lang-mismatch'       => 'language',
+				'graphics-untagged'   => 'tagging',
 				'quality-no-headings' => 'headings',
-				'quality-no-outline' => 'lists',
+				'quality-no-outline'  => 'lists',
 				'quality-table-no-th' => 'tables',
 				'quality-suspect-alt' => 'figures',
 			),

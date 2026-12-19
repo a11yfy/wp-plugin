@@ -20,6 +20,8 @@
 	var statuses = {}; // href (no fragment) -> { status, accessible_url? }
 	var pendingLookups = [];
 	var lookupTimer = null;
+	var backoffUntil = 0;
+	var failures = 0;
 	var modal = null;
 	var lastTrigger = null;
 	var lastHref = '';
@@ -34,19 +36,22 @@
 	}
 
 	function isPdfLink( a ) {
-		if ( ! a.href || 0 !== a.href.indexOf( window.location.protocol + '//' + window.location.host ) ) {
-			// Same-origin only (protocol-relative and cross-host links pass through).
-			if ( 0 !== a.href.indexOf( 'https://' + window.location.host ) && 0 !== a.href.indexOf( 'http://' + window.location.host ) ) {
-				return false;
-			}
+		if ( ! a.href ) {
+			return false;
 		}
-		var path;
+		var url;
 		try {
-			path = new URL( a.href, window.location.href ).pathname;
+			url = new URL( a.href, window.location.href );
 		} catch ( e ) {
 			return false;
 		}
-		return /\.pdf$/i.test( path );
+		// Same host only (http/https both accepted — mixed-scheme content
+		// links are common). A prefix test would also accept
+		// "example.com.evil.net" for "example.com".
+		if ( ( 'http:' !== url.protocol && 'https:' !== url.protocol ) || url.host !== window.location.host ) {
+			return false;
+		}
+		return /\.pdf$/i.test( url.pathname );
 	}
 
 	function dismissKey( href ) {
@@ -106,12 +111,37 @@
 		if ( ! batch.length ) {
 			return;
 		}
+		if ( Date.now() < backoffUntil ) {
+			// Rate-limited / failing endpoint: put the batch back, retry later.
+			pendingLookups = batch.concat( pendingLookups );
+			lookupTimer = window.setTimeout( runLookup, backoffUntil - Date.now() );
+			return;
+		}
 		window.fetch( cfg.statusUrl, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify( { urls: batch } )
 		} ).then( function ( res ) {
-			return res.ok ? res.json() : null;
+			if ( res.ok ) {
+				failures = 0;
+				return res.json();
+			}
+			if ( 429 === res.status || res.status >= 500 ) {
+				// Back off (exponential, capped) and retry this batch later;
+				// a 4xx other than 429 is permanent — drop it (fail-open).
+				failures++;
+				if ( failures <= 4 ) {
+					backoffUntil = Date.now() + Math.min( 60000, 5000 * Math.pow( 2, failures - 1 ) );
+					pendingLookups = batch.concat( pendingLookups );
+				} else {
+					pendingLookups = [];
+				}
+			} else {
+				for ( var i = 0; i < batch.length; i++ ) {
+					statuses[ batch[ i ] ] = null; // Known-unknown: never re-asked.
+				}
+			}
+			return null;
 		} ).then( function ( data ) {
 			if ( data && data.statuses ) {
 				for ( var url in data.statuses ) {
@@ -124,7 +154,15 @@
 			if ( pendingLookups.length ) {
 				scheduleLookup();
 			}
-		} ).catch( function () { /* fail-open */ } );
+		} ).catch( function () {
+			// Network error: same backoff as a 5xx (fail-open meanwhile).
+			failures++;
+			if ( failures <= 4 ) {
+				backoffUntil = Date.now() + Math.min( 60000, 5000 * Math.pow( 2, failures - 1 ) );
+				pendingLookups = batch.concat( pendingLookups );
+				scheduleLookup();
+			}
+		} );
 	}
 
 	function annotateLinks() {
@@ -139,6 +177,9 @@
 				continue;
 			}
 			a.setAttribute( 'data-a11yfy-status', info.status );
+			if ( 'not_accessible' === info.status || 'processing' === info.status ) {
+				ensureStyles(); // A modal may open — fetch its stylesheet now.
+			}
 			// Conservative mode: menus/widgets links are not swapped by PHP —
 			// point them straight at the accessible copy.
 			if ( info.accessible_url && a.href !== info.accessible_url ) {
@@ -187,10 +228,10 @@
 	}
 
 	function buildModal() {
-		var overlay = el( 'div', 'a11yfy-modal__overlay' );
-		var dialog = el( 'div', 'a11yfy-modal' );
-		dialog.setAttribute( 'role', 'dialog' );
-		dialog.setAttribute( 'aria-modal', 'true' );
+		// Native modal <dialog> (showModal): the browser makes the rest of the
+		// page inert, keeps Tab inside, closes on Escape and gives the dialog
+		// role — no hand-rolled focus trap to drift (audit 2026-12-19).
+		var dialog = el( 'dialog', 'a11yfy-modal' );
 		dialog.setAttribute( 'aria-labelledby', 'a11yfy-modal-title' );
 		dialog.setAttribute( 'aria-describedby', 'a11yfy-modal-body' );
 		// Explicit accent (admin-picked color): enforce it over the theme.
@@ -200,6 +241,7 @@
 			dialog.className += ' a11yfy-modal--accent';
 			dialog.style.setProperty( '--a11yfy-accent', cfg.accent );
 		}
+		var inner = el( 'div', 'a11yfy-modal__inner' );
 
 		var close = el( 'button', 'a11yfy-modal__close', '×' );
 		close.setAttribute( 'type', 'button' );
@@ -224,74 +266,75 @@
 		actions.appendChild( requestBtn );
 
 		var live = el( 'div', 'a11yfy-modal__step' );
-		live.setAttribute( 'aria-live', 'polite' );
 
-		dialog.appendChild( close );
-		dialog.appendChild( title );
-		dialog.appendChild( body );
-		dialog.appendChild( actions );
-		dialog.appendChild( live );
-		overlay.appendChild( dialog );
+		inner.appendChild( close );
+		inner.appendChild( title );
+		inner.appendChild( body );
+		inner.appendChild( actions );
+		inner.appendChild( live );
+		dialog.appendChild( inner );
 
-		overlay.addEventListener( 'mousedown', function ( ev ) {
-			if ( ev.target === overlay ) {
+		// A click on the ::backdrop targets the <dialog> itself (the content
+		// sits in the inner wrapper).
+		dialog.addEventListener( 'mousedown', function ( ev ) {
+			if ( ev.target === dialog ) {
 				closeModal();
 			}
 		} );
-		overlay.addEventListener( 'keydown', function ( ev ) {
-			if ( 'Escape' === ev.key ) {
-				ev.stopPropagation();
-				closeModal();
-				return;
-			}
-			if ( 'Tab' === ev.key ) {
-				trapFocus( ev, dialog );
+		// Escape: close through our own path (focus return + state).
+		dialog.addEventListener( 'cancel', function ( ev ) {
+			ev.preventDefault();
+			closeModal();
+		} );
+		dialog.addEventListener( 'keydown', function ( ev ) {
+			if ( 'Escape' === ev.key && ! dialog.showModal ) {
+				closeModal(); // Fallback path (no native modal support).
 			}
 		} );
 
-		return { overlay: overlay, dialog: dialog, title: title, body: body, actions: actions, live: live, requestBtn: requestBtn };
+		return { dialog: dialog, title: title, body: body, actions: actions, live: live, requestBtn: requestBtn };
 	}
 
-	function trapFocus( ev, dialog ) {
-		var focusable = dialog.querySelectorAll( 'button, input, a[href], [tabindex="-1"]' );
-		var list = [];
-		for ( var i = 0; i < focusable.length; i++ ) {
-			if ( null !== focusable[ i ].offsetParent ) {
-				list.push( focusable[ i ] );
-			}
-		}
-		if ( ! list.length ) {
+	function ensureStyles() {
+		if ( ! cfg.cssUrl || document.getElementById( 'a11yfy-visitor-css' ) ) {
 			return;
 		}
-		var first = list[ 0 ];
-		var last = list[ list.length - 1 ];
-		if ( ev.shiftKey && document.activeElement === first ) {
-			ev.preventDefault();
-			last.focus();
-		} else if ( ! ev.shiftKey && document.activeElement === last ) {
-			ev.preventDefault();
-			first.focus();
-		}
+		var link = document.createElement( 'link' );
+		link.id = 'a11yfy-visitor-css';
+		link.rel = 'stylesheet';
+		link.href = cfg.cssUrl;
+		document.head.appendChild( link );
 	}
 
 	function openModal( status ) {
+		ensureStyles();
 		if ( ! modal ) {
 			modal = buildModal();
-			document.body.appendChild( modal.overlay );
+			document.body.appendChild( modal.dialog );
 		}
 		modal.body.textContent = 'processing' === status ? txt( 'processing_info' ) : txt( 'modal_body' );
-		modal.live.textContent = '';
 		while ( modal.live.firstChild ) {
 			modal.live.removeChild( modal.live.firstChild );
 		}
 		modal.requestBtn.disabled = false;
-		modal.overlay.style.display = 'flex';
+		if ( ! modal.dialog.open ) {
+			if ( 'function' === typeof modal.dialog.showModal ) {
+				modal.dialog.showModal();
+			} else {
+				modal.dialog.setAttribute( 'open', '' );
+				modal.dialog.className += ' a11yfy-modal--fallback';
+			}
+		}
 		modal.title.focus();
 	}
 
 	function closeModal() {
-		if ( modal ) {
-			modal.overlay.style.display = 'none';
+		if ( modal && modal.dialog.open ) {
+			if ( 'function' === typeof modal.dialog.close ) {
+				modal.dialog.close();
+			} else {
+				modal.dialog.removeAttribute( 'open' );
+			}
 		}
 		if ( lastTrigger && lastTrigger.focus ) {
 			lastTrigger.focus();
@@ -352,15 +395,22 @@
 		}
 
 		var feedback = el( 'p', 'a11yfy-modal__feedback' );
+		feedback.id = 'a11yfy-visitor-feedback';
 		feedback.setAttribute( 'role', 'status' );
+		input.setAttribute( 'aria-describedby', 'a11yfy-visitor-feedback' );
+		// Our own validation message (localized) instead of the browser's
+		// native bubble, which a screen reader may not announce.
+		form.noValidate = true;
 
 		form.addEventListener( 'submit', function ( ev ) {
 			ev.preventDefault();
 			feedback.textContent = '';
 			feedback.className = 'a11yfy-modal__feedback';
+			input.removeAttribute( 'aria-invalid' );
 			if ( ! input.value || ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( input.value ) ) {
 				feedback.textContent = txt( 'err_email' );
 				feedback.className += ' a11yfy-modal__feedback--error';
+				input.setAttribute( 'aria-invalid', 'true' );
 				input.focus();
 				return;
 			}
@@ -378,7 +428,14 @@
 					while ( step.firstChild ) {
 						step.removeChild( step.firstChild );
 					}
-					step.appendChild( el( 'p', 'a11yfy-modal__success', txt( 'success_msg' ) ) );
+					// The focused submit button is gone with the form — move
+					// focus to the confirmation so keyboard and screen-reader
+					// users land on (and hear) the outcome, not on <body>.
+					var success = el( 'p', 'a11yfy-modal__success', txt( 'success_msg' ) );
+					success.setAttribute( 'tabindex', '-1' );
+					success.setAttribute( 'role', 'status' );
+					step.appendChild( success );
+					success.focus();
 					return;
 				}
 				submit.disabled = false;

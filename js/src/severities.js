@@ -3,7 +3,7 @@
 // tell the same story; default is 'major'.
 const CRITICAL = new Set([
   'struct-tree-root', '01-005', '01-007', '02-001', '02-004', '25-001',
-  '11-001', 'figure-untagged',
+  '11-001', 'figure-untagged', 'struct-tree-empty', 'orphan-content',
 ]);
 const MINOR = new Set([
   '09-006', '17-002', '28-006', '28-007', '20-001', '20-002', '20-003',

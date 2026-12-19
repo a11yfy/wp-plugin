@@ -60,7 +60,40 @@ class A11yfy_Queue {
 
 	// ── Enqueue helpers ────────────────────────────────────────────────────
 
+	/** Sources a submit action can carry (args = [ attachment_id, source ]). */
+	const SUBMIT_SOURCES = array( 'manual', 'bulk', 'visitor', 'auto' );
+
+	/**
+	 * Is a submit for this attachment already waiting in the queue? The job
+	 * row only exists once the async submit runs, so without this the list
+	 * keeps offering "Fix" (and accepts a second click) until the queue
+	 * runner picks the action up.
+	 *
+	 * @param int         $attachment_id Attachment.
+	 * @param string|null $source        Only this source; null = any.
+	 * @return bool
+	 */
+	public static function submit_pending( $attachment_id, $source = null ) {
+		$sources = null === $source ? self::SUBMIT_SOURCES : array( $source );
+		foreach ( $sources as $src ) {
+			$args = array( (int) $attachment_id, $src );
+			if ( self::available() && function_exists( 'as_has_scheduled_action' ) ) {
+				if ( as_has_scheduled_action( 'a11yfy_submit_job', $args, self::GROUP ) ) {
+					return true;
+				}
+			} elseif ( false !== wp_next_scheduled( 'a11yfy_submit_job', $args ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public static function enqueue_remediation( $attachment_id, $source ) {
+		// Same attachment + source already queued: a double click or a
+		// repeated "Fix all" must not stack identical submits.
+		if ( self::submit_pending( $attachment_id, $source ) ) {
+			return;
+		}
 		if ( self::available() ) {
 			as_enqueue_async_action( 'a11yfy_submit_job', array( (int) $attachment_id, $source ), self::GROUP );
 		} else {
@@ -101,6 +134,14 @@ class A11yfy_Queue {
 	public static function reconcile() {
 		foreach ( A11yfy_Jobs::stale_rows( 10 ) as $row ) {
 			self::schedule_poll( (int) $row['id'], wp_rand( 5, 120 ) );
+		}
+		// A 'queued' row whose submit action was lost (or whose PHP process
+		// died mid-submit) would otherwise sit forever: it blocks new jobs for
+		// the file (has_active), holds its cap reservation and strands any
+		// visitor requests. Re-run the byte-identical, idempotent submit.
+		foreach ( A11yfy_Jobs::stale_queued_rows( 15 ) as $row ) {
+			A11yfy_Jobs::update( (int) $row['id'], array() ); // Touch: one retry per sweep.
+			self::schedule_submit_retry( (int) $row['id'], wp_rand( 5, 60 ) );
 		}
 	}
 

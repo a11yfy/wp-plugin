@@ -17,7 +17,7 @@ class A11yfy_Admin {
 	// MUST match js/src/version.js — scan_batch() compares stored verdicts
 	// against this constant, so a drift re-scans the whole library on every
 	// admin page load (tests/phpunit/test-engine-version.php gates this).
-	const ENGINE_VERSION = '0.8.0';
+	const ENGINE_VERSION = '0.9.0';
 
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
@@ -77,7 +77,9 @@ class A11yfy_Admin {
 			array(
 				'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
 				'nonce'         => wp_create_nonce( 'a11yfy_ajax' ),
-				'workerUrl'     => A11YFY_PLUGIN_URL . 'assets/js/dist/a11yfy-engine.worker.js',
+				// Versioned: a browser-cached worker from an older release would keep
+				// scanning with the old engine (and drift-rescan forever).
+				'workerUrl'     => add_query_arg( 'ver', self::ENGINE_VERSION . '-' . A11YFY_VERSION, A11YFY_PLUGIN_URL . 'assets/js/dist/a11yfy-engine.worker.js' ),
 				// Base URL — the client appends '&id=<attachment>'.
 				'docUrl'        => admin_url( 'admin.php?page=a11yfy-document' ),
 				'engineVersion' => self::ENGINE_VERSION,
@@ -86,6 +88,7 @@ class A11yfy_Admin {
 				// visits + right after browser uploads). Default on.
 				'autoScan'      => (bool) apply_filters( 'a11yfy_auto_scan', true ),
 				'i18n'          => array(
+					'error'              => __( 'Something went wrong — please try again.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: 1: current position, 2: total number of PDFs. */
 					'scanning'           => __( 'Scanning… %1$d / %2$d', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: %d: number of PDFs checked. */
@@ -109,6 +112,30 @@ class A11yfy_Admin {
 					'bestEffort'         => __( 'best effort', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					'bestEffortNote'     => __( 'The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available for free download.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					'spDisabled'         => __( 'ShortPixel PDF optimization is now off.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					// Singular forms of the count strings above (fooOne / foo pattern).
+					'scanDoneOne'        => __( 'Scan finished: 1 PDF checked.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'queuedOne'          => __( 'Remediation queued for 1 PDF.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					/* translators: %d: number of PDFs whose scan failed. */
+					'scanFailedCount'    => __( '%d files could not be scanned.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'scanFailedCountOne' => __( '1 file could not be scanned.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'scanStarted'        => __( 'Scanning the PDF library…', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					// Busy label of an action button while its request runs.
+					'working'            => __( 'Working…', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					// Row-action results, announced to screen readers.
+					'remediateDone'      => __( 'Remediation requested. The status of the file is updated in the list.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'restoreDone'        => __( 'The original file was restored.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'reapplyDone'        => __( 'The fix was re-applied.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					// Remediation job status codes → user-facing labels.
+					'jobStatus'          => array(
+						'queued'     => _x( 'Queued', 'remediation job status', 'a11yfy-pdf-accessibility-checker-fixer' ),
+						'submitted'  => _x( 'Submitted', 'remediation job status', 'a11yfy-pdf-accessibility-checker-fixer' ),
+						'processing' => _x( 'Processing', 'remediation job status', 'a11yfy-pdf-accessibility-checker-fixer' ),
+						'finalizing' => _x( 'Finalizing', 'remediation job status', 'a11yfy-pdf-accessibility-checker-fixer' ),
+						'done'       => _x( 'Done', 'remediation job status', 'a11yfy-pdf-accessibility-checker-fixer' ),
+						'failed'     => _x( 'Failed', 'remediation job status', 'a11yfy-pdf-accessibility-checker-fixer' ),
+						'stalled'    => _x( 'Stalled', 'remediation job status', 'a11yfy-pdf-accessibility-checker-fixer' ),
+						'unknown'    => _x( 'Unknown', 'remediation job status', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					),
 				),
 			)
 		);
@@ -141,7 +168,7 @@ class A11yfy_Admin {
 			array(
 				'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
 				'nonce'           => wp_create_nonce( 'a11yfy_ajax' ),
-				'workerUrl'       => A11YFY_PLUGIN_URL . 'assets/js/dist/a11yfy-engine.worker.js',
+				'workerUrl'       => add_query_arg( 'ver', self::ENGINE_VERSION . '-' . A11YFY_VERSION, A11YFY_PLUGIN_URL . 'assets/js/dist/a11yfy-engine.worker.js' ),
 				'hasBackup'       => (bool) ( $map && 'active' === $map['status'] && ! empty( $map['backup_path'] ) && file_exists( $map['backup_path'] ) ),
 				'attachment'      => array(
 					'id'       => $id,
@@ -155,49 +182,61 @@ class A11yfy_Admin {
 				// Live-scan blocker reasons (password/signature/XFA/portfolio).
 				'blockedMessages' => A11yfy_Guardrails::blocker_messages(),
 				'i18n'            => array(
-					'loading'         => __( 'Analyzing the document…', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'analyzeFailed'   => __( 'The document could not be analyzed.', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'signedConfirm'   => __( 'This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want to continue?', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'loading'          => __( 'Analyzing the document…', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'analyzeFailed'    => __( 'The document could not be analyzed.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'signedConfirm'    => __( 'This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want to continue?', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: 1: number of failed checks, 2: number of passed checks. */
-					'summary'         => __( '%1$d issue types found — %2$d checks passed.', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'noIssues'        => __( 'No machine-detectable accessibility issues were found.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'summary'          => __( '%1$d issue types found — %2$d checks passed.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'noIssues'         => __( 'No machine-detectable accessibility issues were found.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: %d: score 0-100. */
-					'score'           => __( 'Score: %d / 100', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'riskLabels'      => array(
+					'score'            => __( 'Score: %d / 100', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'riskLabels'       => array(
 						'low'      => __( 'Low risk', 'a11yfy-pdf-accessibility-checker-fixer' ),
 						'medium'   => __( 'Medium risk', 'a11yfy-pdf-accessibility-checker-fixer' ),
 						'high'     => __( 'High risk', 'a11yfy-pdf-accessibility-checker-fixer' ),
 						'critical' => __( 'Not accessible', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					),
-					'docLevel'        => __( 'Affects the whole document', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'docLevel'         => __( 'Affects the whole document', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: 1: current page, 2: total pages. */
-					'pageInfo'        => __( 'Page %1$d of %2$d', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'pageInfo'         => __( 'Page %1$d of %2$d', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: %d: total number of pages. */
-					'pages'           => __( '%d pages', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'techDetails'     => __( 'Technical details', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'pages'            => __( '%d pages', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'techDetails'      => __( 'Technical details', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: %d: number of findings. */
-					'pageFindings'    => __( '%d findings on this page', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'pageFindingsOne' => __( '1 finding on this page', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'pageFindings'     => __( '%d findings on this page', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'pageFindingsOne'  => __( '1 finding on this page', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: %d: page number. */
-					'goToPage'        => __( 'Go to page %d', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'goToPage'         => __( 'Go to page %d', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: %d: page number. */
-					'pageChip'        => __( 'Page %d', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'prevPage'        => __( 'Previous page', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'nextPage'        => __( 'Next page', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'zoomIn'          => __( 'Zoom in', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'zoomOut'         => __( 'Zoom out', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'pageChip'         => __( 'Page %d', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'prevPage'         => __( 'Previous page', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'nextPage'         => __( 'Next page', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'zoomIn'           => __( 'Zoom in', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'zoomOut'          => __( 'Zoom out', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: %d: how many times the issue occurs. */
-					'issueCount'      => __( '%d×', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'queued'          => __( 'Remediation queued — track it on the Dashboard.', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'error'           => __( 'Something went wrong — please try again.', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'previewFailed'   => __( 'The preview could not be rendered (the analysis still works).', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'issueCount'       => __( '%d×', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'queued'           => __( 'Remediation queued — track it on the Dashboard.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'error'            => __( 'Something went wrong — please try again.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'previewFailed'    => __( 'The preview could not be rendered (the analysis still works).', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: %d: percentage of untagged text. */
-					'coverage'        => __( '~%d%% of the text is untagged — screen readers skip it or read it out of order.', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					'originalNote'    => __( 'Showing the original file (before remediation) — this analysis is not saved.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'coverage'         => __( '~%d%% of the text is untagged — screen readers skip it or read it out of order.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'originalNote'     => __( 'Showing the original file (before remediation) — this analysis is not saved.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: %d: estimated number of credits. */
-					'estimateOne'     => __( 'Estimated cost: ~%d credits', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'estimateOne'      => __( 'Estimated cost: ~%d credits', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: 1: minimum credits, 2: maximum credits. */
-					'estimateRange'   => __( 'Estimated cost: %1$d–%2$d credits', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'estimateRange'    => __( 'Estimated cost: %1$d–%2$d credits', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					// Singular forms of the count strings above (fooOne / foo pattern).
+					'pagesOne'         => __( '1 page', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					/* translators: %d: number of passed checks (exactly 1 issue type was found). */
+					'summaryOne'       => __( '1 issue type found — %d checks passed.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					// Announced to screen readers when the live analysis is ready.
+					/* translators: %d: number of issue types found. */
+					'analysisDone'     => __( 'Analysis finished: %d issue types found.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'analysisDoneOne'  => __( 'Analysis finished: 1 issue type found.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'analysisDoneNone' => __( 'Analysis finished: no machine-detectable issues found.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					// Busy label of the Fix button while its request runs.
+					'working'          => __( 'Working…', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'fixLabel'         => __( 'Fix with a11yfy', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				),
 			)
 		);
@@ -324,7 +363,7 @@ class A11yfy_Admin {
 
 		A11yfy_Settings::update(
 			array(
-				'mode'                  => self::sanitize_mode( isset( $_POST['a11yfy_mode'] ) ? wp_unslash( $_POST['a11yfy_mode'] ) : '' ),
+				'mode'                  => self::sanitize_mode( isset( $_POST['a11yfy_mode'] ) ? sanitize_key( wp_unslash( $_POST['a11yfy_mode'] ) ) : '' ),
 				'monthly_cap'           => isset( $_POST['a11yfy_monthly_cap'] ) ? max( 0, (int) $_POST['a11yfy_monthly_cap'] ) : 0,
 				'low_credit_threshold'  => isset( $_POST['a11yfy_low_credit'] ) ? max( 0, (int) $_POST['a11yfy_low_credit'] ) : 100,
 				'save_strategy'         => ( isset( $_POST['a11yfy_save_strategy'] ) && 'conservative' === $_POST['a11yfy_save_strategy'] ) ? 'conservative' : 'inplace',
@@ -382,7 +421,7 @@ class A11yfy_Admin {
 
 		A11yfy_Settings::update(
 			array(
-				'mode'        => self::sanitize_mode( isset( $_POST['a11yfy_mode'] ) ? wp_unslash( $_POST['a11yfy_mode'] ) : '' ),
+				'mode'        => self::sanitize_mode( isset( $_POST['a11yfy_mode'] ) ? sanitize_key( wp_unslash( $_POST['a11yfy_mode'] ) ) : '' ),
 				'monthly_cap' => isset( $_POST['a11yfy_monthly_cap'] ) ? max( 0, (int) $_POST['a11yfy_monthly_cap'] ) : 0,
 				'onboarded'   => true,
 			)
@@ -442,7 +481,12 @@ class A11yfy_Admin {
 				esc_html(
 					sprintf(
 						/* translators: %d: number of queued PDFs. */
-						__( 'a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+						_n(
+							'a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard.',
+							'a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard.',
+							(int) $_GET['a11yfy_queued'], // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+							'a11yfy-pdf-accessibility-checker-fixer'
+						),
 						(int) $_GET['a11yfy_queued'] // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 					)
 				)
@@ -600,7 +644,7 @@ class A11yfy_Admin {
 		if ( $stats['non_compliant'] > 0 ) {
 			$result['status'] = 'recommended';
 			/* translators: %d: number of non-compliant PDFs. */
-			$result['label']       = sprintf( __( '%d PDFs on this site are not accessible', 'a11yfy-pdf-accessibility-checker-fixer' ), $stats['non_compliant'] );
+			$result['label']       = sprintf( _n( '%d PDF on this site is not accessible', '%d PDFs on this site are not accessible', (int) $stats['non_compliant'], 'a11yfy-pdf-accessibility-checker-fixer' ), $stats['non_compliant'] );
 			$result['description'] = '<p>' . esc_html__( 'Open the a11yfy Dashboard to review and fix them.', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</p>';
 		}
 
@@ -691,7 +735,7 @@ class A11yfy_Admin {
 		if ( 'compliant' === get_post_meta( $attachment_id, '_a11yfy_risk', true ) ) {
 			return '';
 		}
-		if ( A11yfy_Jobs::has_active( $attachment_id ) ) {
+		if ( A11yfy_Jobs::has_active( $attachment_id ) || A11yfy_Queue::submit_pending( $attachment_id ) || A11yfy_Jobs::current_noop( $attachment_id ) ) {
 			return '';
 		}
 		if ( ! in_array( A11yfy_Guardrails::blocked_code( $attachment_id ), array( '', 'signed' ), true ) ) {
@@ -711,14 +755,18 @@ class A11yfy_Admin {
 				: __( 'Remediated', 'a11yfy-pdf-accessibility-checker-fixer' );
 			$extra = '';
 			if ( null !== $map['before_issues'] ) {
-				/* translators: %d: number of issues fixed. */
-				$extra = ' ' . sprintf( __( '(%d issues fixed)', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $map['before_issues'] );
+				$extra = ' ' . sprintf(
+					/* translators: %d: number of issues fixed. */
+					_n( '(%d issue fixed)', '(%d issues fixed)', (int) $map['before_issues'], 'a11yfy-pdf-accessibility-checker-fixer' ),
+					(int) $map['before_issues']
+				);
 			}
 			return '<span class="a11yfy-badge a11yfy-badge--ok">✓ ' . esc_html( $label . $extra ) . '</span>';
 		}
 
 		$job = A11yfy_Jobs::latest_for_attachment( $attachment_id );
-		if ( $job && in_array( $job['status'], array( 'queued', 'submitted', 'processing', 'finalizing' ), true ) ) {
+		if ( ( $job && in_array( $job['status'], array( 'queued', 'submitted', 'processing', 'finalizing' ), true ) )
+			|| A11yfy_Queue::submit_pending( $attachment_id ) ) {
 			return '<span class="a11yfy-badge a11yfy-badge--busy">⏳ ' . esc_html__( 'Remediation in progress…', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span>';
 		}
 		if ( $job && in_array( $job['status'], array( 'failed', 'stalled' ), true ) ) {
@@ -737,6 +785,11 @@ class A11yfy_Admin {
 		}
 
 		$risk = get_post_meta( $attachment_id, '_a11yfy_risk', true );
+		if ( in_array( $risk, array( 'medium', 'high', 'critical' ), true ) && A11yfy_Jobs::current_noop( $attachment_id ) ) {
+			return '<span class="a11yfy-badge a11yfy-badge--med">' . esc_html__( 'Needs manual review', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span> <span class="a11yfy-badge__note">'
+				. esc_html__( 'The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were used. The pre-check still reports problems — see Details.', 'a11yfy-pdf-accessibility-checker-fixer' )
+				. '</span>';
+		}
 		switch ( $risk ) {
 			case 'compliant':
 				return '<span class="a11yfy-badge a11yfy-badge--ok">✓ ' . esc_html__( 'Passed pre-check', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span>';
@@ -749,6 +802,13 @@ class A11yfy_Admin {
 			case 'critical':
 				return '<span class="a11yfy-badge a11yfy-badge--high">' . esc_html__( 'Not accessible', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span>';
 			default:
+				// The browser scan failed on this file (damaged or not a real
+				// PDF) — say so instead of a silent "Not scanned yet" forever.
+				if ( is_array( get_post_meta( $attachment_id, A11yfy_Ajax::SCAN_ERROR_META, true ) ) ) {
+					return '<span class="a11yfy-badge a11yfy-badge--err">' . esc_html__( 'Could not be scanned', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span> <span class="a11yfy-badge__note">'
+						. esc_html__( 'The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be repaired by remediation.', 'a11yfy-pdf-accessibility-checker-fixer' )
+						. '</span>';
+				}
 				return '<span class="a11yfy-badge">' . esc_html__( 'Not scanned yet', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span>';
 		}
 	}
@@ -781,14 +841,18 @@ class A11yfy_Admin {
 		if ( current_user_can( 'manage_options' ) && A11yfy_Settings::is_connected() ) {
 			$map = A11yfy_Map::for_attachment( $post->ID );
 			if ( $map && 'active' === $map['status'] && 'inplace' === $map['mode'] && $map['backup_path'] ) {
+				// A real <button> (it acts in place, it does not navigate),
+				// styled as a link by core's .button-link — same pattern as
+				// core's own "Quick Edit" row action.
 				$actions['a11yfy_restore'] = sprintf(
-					'<a href="#" class="a11yfy-restore" data-id="%d" data-nonce="%s">%s</a>',
+					'<button type="button" class="button-link a11yfy-restore" data-id="%d" data-nonce="%s">%s</button>',
 					(int) $post->ID,
 					esc_attr( wp_create_nonce( 'a11yfy_ajax' ) ),
 					esc_html__( 'Restore original (a11yfy)', 'a11yfy-pdf-accessibility-checker-fixer' )
 				);
 			} elseif (
 				! A11yfy_Jobs::has_active( $post->ID )
+				&& ! A11yfy_Queue::submit_pending( $post->ID )
 				// FIRST branch is "already accessible": no fix action for it.
 				&& ! A11yfy_Guardrails::is_marked_compliant( $post->ID )
 				// Signed PDFs get the action too — the click asks for
@@ -796,7 +860,7 @@ class A11yfy_Admin {
 				&& in_array( A11yfy_Guardrails::blocked_code( $post->ID ), array( '', 'signed' ), true )
 			) {
 				$actions['a11yfy_remediate'] = sprintf(
-					'<a href="#" class="a11yfy-remediate" data-id="%d" data-nonce="%s"%s>%s</a>',
+					'<button type="button" class="button-link a11yfy-remediate" data-id="%d" data-nonce="%s"%s>%s</button>',
 					(int) $post->ID,
 					esc_attr( wp_create_nonce( 'a11yfy_ajax' ) ),
 					'signed' === A11yfy_Guardrails::blocked_code( $post->ID ) ? ' data-signed="1"' : '',
@@ -829,12 +893,22 @@ class A11yfy_Admin {
 
 		$total = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_mime_type = 'application/pdf'" ); // phpcs:ignore WordPress.DB
 
-		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB
-			"SELECT pm.meta_value AS risk, COUNT(*) AS n
-			 FROM {$wpdb->posts} p
-			 INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_a11yfy_risk'
-			 WHERE p.post_type = 'attachment' AND p.post_mime_type = 'application/pdf'
-			 GROUP BY pm.meta_value",
+		// Same precedence as pdf_list() / badge_html(): an active remediation
+		// beats the stored risk verdict, so a remediated file is counted once
+		// (under "remediated") and the chip counters add up to the list total.
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				"SELECT CASE WHEN m.attachment_id IS NOT NULL THEN 'remediated' ELSE pm.meta_value END AS risk, COUNT(*) AS n
+				 FROM %i p
+				 LEFT JOIN %i pm ON pm.post_id = p.ID AND pm.meta_key = '_a11yfy_risk'
+				 LEFT JOIN %i m ON m.attachment_id = p.ID AND m.status = 'active'
+				 WHERE p.post_type = 'attachment' AND p.post_mime_type = 'application/pdf'
+				   AND ( m.attachment_id IS NOT NULL OR pm.meta_value IS NOT NULL )
+				 GROUP BY 1",
+				$wpdb->posts,
+				$wpdb->postmeta,
+				A11yfy_Map::table()
+			),
 			ARRAY_A
 		);
 
@@ -845,7 +919,7 @@ class A11yfy_Admin {
 			'medium'     => 0,
 			'high'       => 0,
 			'critical'   => 0,
-			'remediated' => A11yfy_Map::counts()['remediated'],
+			'remediated' => 0,
 			'unscanned'  => $total,
 		);
 		foreach ( $rows as $row ) {
@@ -972,7 +1046,9 @@ class A11yfy_Admin {
 			$blocked  = A11yfy_Guardrails::blocked_code( $id );
 			// FIRST branch is always "already accessible": a compliant or
 			// remediated file gets NO fix affordance and NO blocker notice.
-			$fixable = ! $active && 'compliant' !== $risk && ! A11yfy_Jobs::has_active( $id );
+			// A server-side noop for these exact bytes: a second Fix would come
+			// back unchanged again, so no Fix affordance (the badge explains).
+			$fixable = ! $active && 'compliant' !== $risk && ! A11yfy_Jobs::has_active( $id ) && ! A11yfy_Queue::submit_pending( $id ) && ! A11yfy_Jobs::current_noop( $id );
 			$items[] = array(
 				'id'               => $id,
 				'filename'         => $file ? wp_basename( $file ) : get_the_title( $id ),
@@ -1023,10 +1099,22 @@ class A11yfy_Admin {
 			 FROM {$wpdb->posts} p
 			 INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_a11yfy_risk'
 			 LEFT JOIN {$wpdb->postmeta} bl ON bl.post_id = p.ID AND bl.meta_key = '_a11yfy_blocked'
+			 LEFT JOIN {$wpdb->prefix}a11yfy_map m ON m.attachment_id = p.ID AND m.status = 'active'
 			 WHERE p.post_type = 'attachment' AND p.post_mime_type = 'application/pdf'
+			   AND p.post_status <> 'trash'
 			   AND pm.meta_value IN ('medium','high','critical')
-			   AND bl.meta_id IS NULL"
+			   AND bl.meta_id IS NULL
+			   AND m.id IS NULL"
 		);
-		return array_map( 'intval', $ids );
+		// Already answered "nothing to fix" by the service for these exact
+		// bytes — re-sending would return the same noop.
+		return array_values(
+			array_filter(
+				array_map( 'intval', $ids ),
+				function ( $id ) {
+					return null === A11yfy_Jobs::current_noop( $id );
+				}
+			)
+		);
 	}
 }

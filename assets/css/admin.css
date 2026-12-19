@@ -34,6 +34,10 @@
 	max-width: 640px;
 	cursor: pointer;
 }
+/* The "Automatic" option is a <div> (its cap input must stay outside the radio label). */
+div.a11yfy-wizard__option { cursor: default; }
+.a11yfy-wizard__option label { cursor: pointer; }
+.a11yfy-wizard__body > label { display: block; }
 .a11yfy-wizard__option:has(input:checked) { border-color: #2271b1; background: #f0f6fc; }
 .a11yfy-wizard__option input[type="radio"] { margin-top: 4px; }
 .a11yfy-wizard__body { display: block; }
@@ -51,6 +55,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
+	min-height: 24px; /* WCAG 2.5.8 target size */
 	border: 1px solid #c3c4c7;
 	border-radius: 16px;
 	background: #f6f7f7;
@@ -75,8 +80,31 @@
 #a11yfy-pdfs-empty[hidden] { display: none; }
 .a11yfy-row-actions { white-space: nowrap; }
 .a11yfy-row-actions .button { margin-right: 6px; }
-/* Fix-gomb fiók nélkül: látszik, de áthúzva-inaktív (mit oldana fel a connect). */
-.a11yfy-remediate--locked { text-decoration: line-through; cursor: not-allowed; }
+/*
+ * Inert controls use aria-disabled (focusable, reason linked via
+ * aria-describedby) instead of `disabled` — WP core only greys out :disabled,
+ * so the inert look is explicit here. #50575e on #f6f7f7 = 6.7:1; the lock
+ * icon / changed label is the non-color cue. No opacity dimming (it drags
+ * text below 4.5:1); the focus ring of .button is left untouched.
+ */
+.wp-core-ui .button[aria-disabled="true"],
+.wp-core-ui .button[aria-disabled="true"]:hover,
+.wp-core-ui .button[aria-disabled="true"]:focus {
+	background: #f6f7f7;
+	border-color: #c3c4c7;
+	color: #50575e;
+	cursor: not-allowed;
+}
+.row-actions .button-link[aria-disabled="true"] { color: #50575e; cursor: progress; }
+[aria-busy="true"] { cursor: progress; }
+
+/* The Dashboard's polite live region doubles as a visible status line. */
+.a11yfy-live { margin: 8px 0; font-weight: 600; color: #1d2327; }
+.a11yfy-live:empty { margin: 0; }
+.a11yfy-live.is-error { color: #8a1f2d; }
+
+/* Inline form-field error (settings), referenced by aria-describedby. */
+.a11yfy-field-error { color: #8a1f2d; font-weight: 600; margin: 4px 0; }
 
 /* A wizard havi-plafon magyarázata külön sorba (ne folyjon egybe az inputtal). */
 .a11yfy-wizard__cap .description { display: block; margin-top: 4px; }
@@ -153,7 +181,9 @@
 
 /* Before/after (remediated) details */
 .a11yfy-details__hint { font-style: italic; font-weight: 400; color: #646970; }
-.a11yfy-issue.is-fixed { opacity: 0.75; }
+/* Fixed issue: muted text with explicit contrast (#50575e on #fff = 7.4:1) +
+   line-through + the "✓ Fixed" pill as non-color cues — no opacity. */
+.a11yfy-issue.is-fixed .a11yfy-issue__head strong { color: #50575e; }
 .a11yfy-issue.is-fixed .a11yfy-issue__head strong { text-decoration: line-through; text-decoration-thickness: 1px; }
 .a11yfy-issue__outcome {
 	display: inline-block;
@@ -202,13 +232,17 @@
 
 .a11yfy-page-chip {
 	display: inline-block;
+	box-sizing: border-box;
+	min-width: 24px;  /* WCAG 2.5.8 target size */
+	min-height: 24px;
 	border: 1px solid #c3c4c7;
-	border-radius: 10px;
+	border-radius: 12px;
 	background: #f6f7f7;
 	color: #2271b1;
-	font-size: 11px;
-	padding: 0 8px;
-	margin: 2px 4px 0 0;
+	font-size: 12px;
+	line-height: 22px;
+	padding: 0 10px;
+	margin: 4px 4px 0 0;
 	cursor: pointer;
 }
 .a11yfy-page-chip:hover,
@@ -288,6 +322,14 @@
 }
 .a11yfy-issue.is-flash { animation: a11yfy-flash 1.2s ease-out 2; }
 
+/* Reduced motion: no animation; a static highlight (removed by JS) instead. */
+@media (prefers-reduced-motion: reduce) {
+	.a11yfy-issue.is-flash {
+		animation: none;
+		box-shadow: 0 0 0 3px #2271b1;
+	}
+}
+
 /* ── Source toggle (remediated ↔ original) + coverage headline ──────────── */
 .a11yfy-doc__source { margin-left: 8px; display: inline-flex; }
 .a11yfy-doc__source-btn.is-active {
@@ -304,7 +346,16 @@
 
 /* ── Unsendable documents (password / signature / XFA / portfolio) ─────── */
 .a11yfy-badge__reason { color: #8a1f2d; font-size: 12px; }
+.a11yfy-badge__note { display: block; margin-top: 4px; color: #3c434a; font-size: 12px; max-width: 46em; }
 .a11yfy-doc__blocked { color: #8a1f2d; font-weight: 600; margin: 8px 0 0; }
 /* Best-effort remediacio jelzese a dokumentum-aloldalon */
 .a11yfy-doc__besteffort { border-left: 4px solid #dba617; background: #fcf9e8; padding: 8px 12px; margin: 0 0 12px; }
 .a11yfy-doc__besteffort p { margin: 4px 0 0; }
+
+/* Inline explanation under a jobs-table result (replaces title tooltips). */
+.a11yfy-cell-note {
+	display: inline-block;
+	margin-top: 2px;
+	color: #50575e;
+	font-size: 12px;
+}

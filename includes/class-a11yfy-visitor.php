@@ -48,18 +48,29 @@ class A11yfy_Visitor {
 		if ( ! self::enabled() ) {
 			return;
 		}
-		wp_enqueue_style(
-			'a11yfy-visitor',
-			A11YFY_PLUGIN_URL . 'assets/css/visitor.css',
-			array(),
-			A11YFY_VERSION
-		);
+		/**
+		 * Whether the visitor flow runs on the current front-end request.
+		 * Sites that know where their PDF links live can switch it off for
+		 * the rest (e.g. `is_singular()` only).
+		 *
+		 * @param bool $enqueue Default true.
+		 */
+		if ( ! apply_filters( 'a11yfy_visitor_enqueue', true ) ) {
+			return;
+		}
+		// Deferred, footer — never render-blocking. The stylesheet is NOT
+		// enqueued: the script injects it the first time a modal opens, so
+		// pages whose PDF links are all accessible (or that have none) pay
+		// for one small deferred script only.
 		wp_enqueue_script(
 			'a11yfy-visitor',
 			A11YFY_PLUGIN_URL . 'assets/js/visitor.js',
 			array(),
 			A11YFY_VERSION,
-			true
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
 		);
 
 		// Theme-inherit mode (default): no accent is emitted — the buttons carry
@@ -74,6 +85,7 @@ class A11yfy_Visitor {
 			'a11yfy-visitor',
 			'a11yfyVisitor',
 			array(
+				'cssUrl'     => esc_url_raw( add_query_arg( 'ver', A11YFY_VERSION, A11YFY_PLUGIN_URL . 'assets/css/visitor.css' ) ),
 				'statusUrl'  => esc_url_raw( rest_url( 'a11yfy/v1/pdf-status' ) ),
 				'requestUrl' => esc_url_raw( rest_url( 'a11yfy/v1/request-remediation' ) ),
 				'accent'     => $accent,
@@ -292,6 +304,12 @@ class A11yfy_Visitor {
 			if ( 'a11yfy_in_flight' === $check->get_error_code() ) {
 				return 'queued'; // Subscriber rides along on the running job.
 			}
+			if ( 'a11yfy_reapply' === $check->get_error_code() ) {
+				// Free re-apply of our saved copy — the queued submit does it
+				// and notifies the subscribers right away.
+				A11yfy_Queue::enqueue_remediation( $attachment_id, 'visitor' );
+				return 'queued';
+			}
 			A11yfy_Visitor_Notify::handle_guard_skip( $attachment_id, $check );
 			switch ( $check->get_error_code() ) {
 				case 'a11yfy_monthly_cap':
@@ -343,19 +361,38 @@ class A11yfy_Visitor {
 		if ( ! preg_match( '/\.pdf$/i', $path ) ) {
 			return 0;
 		}
-		$normalized = untrailingslashit( home_url( $path ) );
+		// Canonical form: the HOME origin + the link's own path. home_url( $path )
+		// would prepend a sub-directory home ("example.com/blog") a second time
+		// and no PDF could ever resolve there (audit 2026-12-19).
+		$origin     = ( isset( $home['scheme'] ) ? $home['scheme'] : 'https' ) . '://' . $home['host']
+			. ( isset( $home['port'] ) ? ':' . (int) $home['port'] : '' );
+		$normalized = untrailingslashit( $origin . preg_replace( '#/{2,}#', '/', $path ) );
+
+		// Attachments (and our "-accessible" siblings) always live under the
+		// uploads directory — anything else is answered without a DB lookup or
+		// a cache write (the public endpoint must not be a write amplifier).
+		$uploads     = wp_get_upload_dir();
+		$upload_path = untrailingslashit( (string) wp_parse_url( $uploads['baseurl'], PHP_URL_PATH ) );
+		$link_path   = preg_replace( '#/{2,}#', '/', $path );
+		if ( '' !== $upload_path && 0 !== strpos( $link_path, $upload_path . '/' ) ) {
+			return 0;
+		}
 
 		$cache_key = 'a11yfy_url2id_' . hash( 'sha256', $normalized );
 		$cached    = get_transient( $cache_key );
 		if ( false !== $cached ) {
 			return (int) $cached;
 		}
+		if ( 0 === wp_cache_get( $cache_key, 'a11yfy' ) ) {
+			return 0;
+		}
 
 		$id = (int) attachment_url_to_postid( $normalized );
 
-		$uploads = wp_get_upload_dir();
-		if ( ! $id && 0 === strpos( $normalized, $uploads['baseurl'] . '/' ) ) {
-			$relative = ltrim( substr( $normalized, strlen( $uploads['baseurl'] ) ), '/' );
+		if ( ! $id ) {
+			// Path relative to the uploads dir, URL-decoded ("my%20file.pdf" is
+			// stored as "my file.pdf" in _wp_attached_file).
+			$relative = rawurldecode( ltrim( substr( $link_path, strlen( $upload_path ) ), '/' ) );
 
 			// guid drift fallback: the meta is authoritative for the current path.
 			global $wpdb;
@@ -380,7 +417,15 @@ class A11yfy_Visitor {
 			}
 		}
 
-		set_transient( $cache_key, $id, $id ? 12 * HOUR_IN_SECONDS : 15 * MINUTE_IN_SECONDS );
+		// Only hits are persisted: misses are attacker-choosable (any made-up
+		// URL), so caching them in wp_options would let one client grow the
+		// table without bound. Misses use the (request-local or persistent)
+		// object cache only.
+		if ( $id ) {
+			set_transient( $cache_key, $id, 12 * HOUR_IN_SECONDS );
+		} else {
+			wp_cache_set( $cache_key, 0, 'a11yfy', 15 * MINUTE_IN_SECONDS );
+		}
 		return $id;
 	}
 
@@ -472,21 +517,164 @@ class A11yfy_Visitor {
 	 * @return bool Whether this call is within the limit.
 	 */
 	private static function status_rate_limit_ok() {
-		$key   = 'a11yfy_vrs_' . substr( self::ip_hash(), 0, 32 );
-		$count = (int) get_transient( $key );
-		if ( $count >= self::STATUS_RATE_LIMIT ) {
-			return false;
+		$key = 'vrs_' . substr( self::ip_hash(), 0, 32 ) . '_' . gmdate( 'YmdHi' );
+		// Persistent object cache (Redis/Memcached): atomic, no DB write at all.
+		if ( wp_using_ext_object_cache() ) {
+			wp_cache_add( $key, 0, 'a11yfy', 2 * MINUTE_IN_SECONDS );
+			$count = (int) wp_cache_incr( $key, 1, 'a11yfy' );
+			return $count <= self::STATUS_RATE_LIMIT;
 		}
-		set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
-		return true;
+		// No object cache: one atomic option row per IP and minute (the old
+		// transient pair cost two rows + a timeout row per IP). Old minute
+		// buckets are swept opportunistically and by the daily purge.
+		global $wpdb;
+		$name = 'a11yfy_' . $key;
+		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- atomic counter.
+			$wpdb->prepare(
+				"INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, '1', 'no')
+				 ON DUPLICATE KEY UPDATE option_value = CAST(option_value AS UNSIGNED) + 1",
+				$name
+			)
+		);
+		$count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bypass the options cache on purpose.
+		if ( 1 === $count && 0 === wp_rand( 0, 49 ) ) {
+			self::sweep_status_buckets();
+		}
+		return $count <= self::STATUS_RATE_LIMIT;
 	}
 
 	/**
-	 * Salted IP hash — raw addresses are never stored (GDPR).
+	 * Drop per-minute status counters older than the current minute.
+	 */
+	public static function sweep_status_buckets() {
+		global $wpdb;
+		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded maintenance delete on our own options.
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s AND option_name NOT LIKE %s",
+				$wpdb->esc_like( 'a11yfy_vrs_' ) . '%',
+				'%' . $wpdb->esc_like( '_' . gmdate( 'YmdHi' ) )
+			)
+		);
+	}
+
+	/**
+	 * Salted client-address hash — raw addresses are never stored (GDPR).
+	 * IPv6 clients are bucketed by their /64 prefix: one subscriber line gets
+	 * a whole /64, so per-address limits would be trivially rotated around.
 	 */
 	public static function ip_hash() {
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$ip     = self::client_ip();
+		$packed = '' !== $ip ? @inet_pton( $ip ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- invalid input is handled below.
+		if ( false !== $packed && 16 === strlen( $packed ) ) {
+			$ip = bin2hex( substr( $packed, 0, 8 ) ) . '::/64';
+		}
 		return hash( 'sha256', $ip . wp_salt( 'auth' ) );
+	}
+
+	/**
+	 * Cloudflare edge ranges (https://www.cloudflare.com/ips/) — only from
+	 * these is CF-Connecting-IP trusted. Filterable for range updates.
+	 *
+	 * @return string[]
+	 */
+	public static function cloudflare_ranges() {
+		return (array) apply_filters(
+			'a11yfy_cloudflare_ranges',
+			array(
+				'173.245.48.0/20',
+				'103.21.244.0/22',
+				'103.22.200.0/22',
+				'103.31.4.0/22',
+				'141.101.64.0/18',
+				'108.162.192.0/18',
+				'190.93.240.0/20',
+				'188.114.96.0/20',
+				'197.234.240.0/22',
+				'198.41.128.0/17',
+				'162.158.0.0/15',
+				'104.16.0.0/13',
+				'104.24.0.0/14',
+				'172.64.0.0/13',
+				'131.0.72.0/22',
+				'2400:cb00::/32',
+				'2606:4700::/32',
+				'2803:f800::/32',
+				'2405:b500::/32',
+				'2405:8100::/32',
+				'2a06:98c0::/29',
+				'2c0f:f248::/32',
+			)
+		);
+	}
+
+	/**
+	 * The visitor's address. Behind a reverse proxy REMOTE_ADDR is the proxy
+	 * — every visitor would share one rate-limit bucket (5 requests/hour for
+	 * the whole site). Forwarded headers are only honored from trusted peers:
+	 * Cloudflare's published ranges (CF-Connecting-IP), or the proxies listed
+	 * in the A11YFY_TRUSTED_PROXIES constant (X-Forwarded-For, right-most
+	 * untrusted hop). Final say: the `a11yfy_client_ip` filter.
+	 *
+	 * @return string
+	 */
+	public static function client_ip() {
+		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated with FILTER_VALIDATE_IP below.
+		$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? trim( (string) wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$ip     = $remote;
+
+		if ( '' !== $remote && ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) && self::ip_in_ranges( $remote, self::cloudflare_ranges() ) ) {
+			$ip = trim( (string) wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) );
+		} elseif ( defined( 'A11YFY_TRUSTED_PROXIES' ) && ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
+			$trusted = array_filter( array_map( 'trim', explode( ',', (string) A11YFY_TRUSTED_PROXIES ) ) );
+			if ( self::ip_in_ranges( $remote, $trusted ) ) {
+				$hops = array_reverse( array_map( 'trim', explode( ',', (string) wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) ) );
+				foreach ( $hops as $hop ) {
+					if ( filter_var( $hop, FILTER_VALIDATE_IP ) && ! self::ip_in_ranges( $hop, $trusted ) ) {
+						$ip = $hop;
+						break;
+					}
+				}
+			}
+		}
+		// phpcs:enable
+
+		$ip = (string) apply_filters( 'a11yfy_client_ip', $ip, $remote );
+		return filter_var( $ip, FILTER_VALIDATE_IP ) ? $ip : ( filter_var( $remote, FILTER_VALIDATE_IP ) ? $remote : '' );
+	}
+
+	/**
+	 * CIDR / exact-address membership test (IPv4 + IPv6).
+	 *
+	 * @param string   $ip     Address.
+	 * @param string[] $ranges CIDR ranges or bare addresses.
+	 * @return bool
+	 */
+	public static function ip_in_ranges( $ip, array $ranges ) {
+		$packed = @inet_pton( $ip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- invalid input returns false.
+		if ( false === $packed ) {
+			return false;
+		}
+		foreach ( $ranges as $range ) {
+			$parts = explode( '/', (string) $range, 2 );
+			$net   = @inet_pton( $parts[0] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			if ( false === $net || strlen( $net ) !== strlen( $packed ) ) {
+				continue;
+			}
+			$bits = isset( $parts[1] ) ? (int) $parts[1] : strlen( $net ) * 8;
+			$full = intdiv( $bits, 8 );
+			if ( substr( $packed, 0, $full ) !== substr( $net, 0, $full ) ) {
+				continue;
+			}
+			$rest = $bits % 8;
+			if ( 0 === $rest ) {
+				return true;
+			}
+			$mask = chr( ( 0xff << ( 8 - $rest ) ) & 0xff );
+			if ( ( $packed[ $full ] & $mask ) === ( $net[ $full ] & $mask ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	// ── WP privacy tools ───────────────────────────────────────────────────

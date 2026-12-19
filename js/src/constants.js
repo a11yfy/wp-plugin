@@ -39,7 +39,7 @@ export const SCANNED_MIN_CHARS_PER_PAGE = 10;
 // Ratio of textless pages at (or above) which the document is likely scanned.
 export const SCANNED_PAGE_RATIO = 0.6;
 // Hard cap on pages inspected with getTextContent (perf guard on huge docs).
-export const MAX_TEXT_PAGES = 200;
+export const MAX_TEXT_PAGES = 1000;
 
 // Minimum total characters for "the document has real text content" (01-005).
 export const MIN_DOC_TEXT_CHARS = 50;

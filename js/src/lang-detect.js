@@ -6,7 +6,7 @@
 
 const STOPWORDS = {
   en: 'the and of to in is that for it with as was on are this be by not have from at which',
-  hu: 'és hogy nem az egy meg már csak mint vagy ha van még azt ezt volt lesz kell minden ennek arra',
+  hu: 'a az és is hogy nem egy meg már csak mint vagy ha van még azt ezt volt lesz kell minden ennek arra pedig amely illetve valamint szerint között',
   de: 'und der die das nicht ist mit für auf den dem ein eine sich als auch werden bei oder wird sind nach zum',
   fr: 'le la les des une est dans que qui pour sur avec pas par plus sont être cette aux ont mais vous du',
   es: 'el los las una es en que por para con del se su al como más pero sus este esta son entre también',
@@ -36,6 +36,14 @@ const STOPWORDS = {
 const SETS = Object.fromEntries(
   Object.entries(STOPWORDS).map(([lang, words]) => [lang, new Set(words.split(' '))]),
 );
+
+// How many languages share a stopword ("a" is Hungarian, Czech and Slovak).
+// A shared word is weak evidence: its vote is split between the languages,
+// so the margin test is decided by the distinctive words.
+const SHARE = new Map();
+for (const set of Object.values(SETS)) {
+  for (const word of set) SHARE.set(word, (SHARE.get(word) || 0) + 1);
+}
 
 /** Languages the detector can vote on (primary subtags). */
 export const DETECTABLE_LANGS = new Set([
@@ -97,18 +105,22 @@ export function detectLanguage(sample) {
   let second = null;
   for (const [lang, set] of Object.entries(SETS)) {
     let hits = 0;
+    let weighted = 0;
     for (const token of tokens) {
-      if (set.has(token)) hits += 1;
+      if (set.has(token)) {
+        hits += 1;
+        weighted += 1 / SHARE.get(token);
+      }
     }
-    const entry = { lang, hits };
-    if (!best || hits > best.hits) {
+    const entry = { lang, hits, weighted };
+    if (!best || weighted > best.weighted) {
       second = best;
       best = entry;
-    } else if (!second || hits > second.hits) {
+    } else if (!second || weighted > second.weighted) {
       second = entry;
     }
   }
   if (!best || best.hits < MIN_HITS) return null;
-  if (second && second.hits > 0 && best.hits < second.hits * 1.6) return null;
+  if (second && second.weighted > 0 && best.weighted < second.weighted * 1.6) return null;
   return best.lang;
 }

@@ -22,6 +22,9 @@ class A11yfy_Requests {
 
 	const TERMINAL_RETENTION_DAYS = 30;
 	const PENDING_RETENTION_DAYS  = 90;
+	// A subscription that never resolved (no job, no result) is personal data
+	// without purpose after this long — GDPR storage limitation.
+	const QUEUED_RETENTION_DAYS = 60;
 
 	public static function table() {
 		global $wpdb;
@@ -47,7 +50,10 @@ class A11yfy_Requests {
 			self::table(),
 			array(
 				'attachment_id' => (int) $attachment_id,
-				'email'         => $email,
+				// Lower-cased: the unique key, the eraser and the exporter all
+				// match on it (an address typed "Name@Example.com" once and
+				// "name@example.com" in the erasure request is the same person).
+				'email'         => strtolower( $email ),
 				'status'        => 'queued',
 				'ip_hash'       => $ip_hash,
 				'locale'        => $locale,
@@ -201,6 +207,42 @@ class A11yfy_Requests {
 			A11yfy_Visitor_Notify::notify_attachment( (int) $attachment_id );
 		}
 
+		// Orphaned subscriptions: queued for a day with neither a running job
+		// nor a result (lost submit action, job deleted, plugin re-activated)
+		// — re-trigger the remediation once a day; the guardrail decides.
+		$orphaned = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom plugin table.
+			$wpdb->prepare(
+				"SELECT DISTINCT r.attachment_id FROM %i r
+				 LEFT JOIN %i m ON m.attachment_id = r.attachment_id AND m.status = 'active'
+				 LEFT JOIN %i j ON j.attachment_id = r.attachment_id AND j.status IN ('queued','submitted','processing','finalizing')
+				 WHERE r.status = 'queued' AND r.updated_at < %s AND m.id IS NULL AND j.id IS NULL LIMIT 5",
+				self::table(),
+				A11yfy_Map::table(),
+				A11yfy_Jobs::table(),
+				gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS )
+			)
+		);
+		foreach ( $orphaned as $attachment_id ) {
+			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom plugin table.
+				$wpdb->prepare(
+					"UPDATE %i SET updated_at = %s WHERE attachment_id = %d AND status = 'queued'",
+					self::table(),
+					current_time( 'mysql', true ),
+					(int) $attachment_id
+				)
+			);
+			A11yfy_Queue::enqueue_remediation( (int) $attachment_id, 'visitor' );
+		}
+		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom plugin table.
+			$wpdb->prepare(
+				"DELETE FROM %i WHERE status = 'queued' AND created_at < %s",
+				self::table(),
+				gmdate( 'Y-m-d H:i:s', time() - self::QUEUED_RETENTION_DAYS * DAY_IN_SECONDS )
+			)
+		);
+
+		A11yfy_Visitor::sweep_status_buckets();
+
 		// Rate-limit counters embed their hour bucket in the option name — drop
 		// every bucket except the current and previous one.
 		$keep_now  = A11yfy_Visitor::rate_limit_bucket( 0 );
@@ -225,7 +267,7 @@ class A11yfy_Requests {
 	public static function rows_for_email( $email ) {
 		global $wpdb;
 		return $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom plugin table.
-			$wpdb->prepare( 'SELECT * FROM %i WHERE email = %s ORDER BY id ASC', self::table(), $email ),
+			$wpdb->prepare( 'SELECT * FROM %i WHERE LOWER(email) = %s ORDER BY id ASC', self::table(), strtolower( $email ) ),
 			ARRAY_A
 		);
 	}
@@ -237,6 +279,9 @@ class A11yfy_Requests {
 	 */
 	public static function erase_email( $email ) {
 		global $wpdb;
-		return (int) $wpdb->delete( self::table(), array( 'email' => $email ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// LOWER(): rows written before 1.2.0 kept the address as typed.
+		return (int) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom plugin table.
+			$wpdb->prepare( 'DELETE FROM %i WHERE LOWER(email) = %s', self::table(), strtolower( $email ) )
+		);
 	}
 }

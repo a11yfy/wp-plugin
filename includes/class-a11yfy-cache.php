@@ -10,7 +10,10 @@
  * can be found the whole cache is purged — a stale inaccessible link is worse
  * than one cache rebuild.
  *
- * In-place mode keeps the same URL, so no purge is needed there.
+ * In-place mode keeps the file URL but renders it with a cache-busting
+ * version parameter, so its pages are purged too; the bare file URL is
+ * purged on the cache plugins that support URL purges, and announced via the
+ * `a11yfy_file_replaced` action for CDN integrations.
  *
  * @package a11yfy
  */
@@ -27,9 +30,14 @@ class A11yfy_Cache {
 	/**
 	 * Purge cached pages that reference the attachment.
 	 *
-	 * @param int $attachment_id Attachment whose rendered URL changed.
+	 * @param int  $attachment_id Attachment whose rendered URL changed.
+	 * @param bool $fallback_all  Purge everything when no referencing post is
+	 *                            found (conservative mode: a stale link is an
+	 *                            inaccessible document). In-place passes false:
+	 *                            its old link still serves the fixed bytes once
+	 *                            the file URL itself is purged.
 	 */
-	public static function purge_for_attachment( $attachment_id ) {
+	public static function purge_for_attachment( $attachment_id, $fallback_all = true ) {
 		/**
 		 * Filters whether a11yfy may purge page caches after a link swap.
 		 *
@@ -43,8 +51,13 @@ class A11yfy_Cache {
 		$post_ids = self::referencing_posts( (int) $attachment_id );
 
 		if ( empty( $post_ids ) || count( $post_ids ) >= self::MAX_REFERENCING_POSTS ) {
-			self::purge_all();
-			return;
+			if ( $fallback_all ) {
+				self::purge_all();
+				return;
+			}
+			if ( empty( $post_ids ) ) {
+				return;
+			}
 		}
 
 		foreach ( $post_ids as $post_id ) {
@@ -114,6 +127,42 @@ class A11yfy_Cache {
 		do_action( 'wpfc_clear_post_cache_by_id', $post_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- third-party cache plugin's own hook, not ours to prefix.
 		// WordPress core: post + associated caches (harmless without a page cache).
 		clean_post_cache( $post_id );
+	}
+
+	/**
+	 * The PDF file's own URL changed content (in-place save / restore):
+	 * purge it where a URL-level purge API exists, and let site code purge
+	 * its CDN (Cloudflare, Bunny, …) through the action.
+	 *
+	 * @param int $attachment_id Attachment.
+	 */
+	public static function purge_file_url( $attachment_id ) {
+		$file = get_post_meta( $attachment_id, '_wp_attached_file', true );
+		if ( ! $file ) {
+			return;
+		}
+		$uploads = wp_get_upload_dir();
+		$url     = trailingslashit( $uploads['baseurl'] ) . $file;
+
+		// LiteSpeed Cache.
+		do_action( 'litespeed_purge_url', $url ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- third-party cache plugin's own hook, not ours to prefix.
+		// W3 Total Cache.
+		if ( function_exists( 'w3tc_flush_url' ) ) {
+			w3tc_flush_url( $url );
+		}
+		// WP Rocket.
+		if ( function_exists( 'rocket_clean_files' ) ) {
+			rocket_clean_files( array( $url ) );
+		}
+
+		/**
+		 * Fires when the bytes behind a PDF's URL changed (in-place
+		 * remediation or a restore). Hook a CDN purge here.
+		 *
+		 * @param int    $attachment_id Attachment.
+		 * @param string $url           Public file URL (without version parameter).
+		 */
+		do_action( 'a11yfy_file_replaced', (int) $attachment_id, $url );
 	}
 
 	/**

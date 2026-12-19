@@ -2,35 +2,40 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: a11yfy – PDF Accessibility Checker & Fixer 1.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-plugin\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-03T20:33:58+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.7.1\n"
+"POT-Creation-Date: 2026-12-19T08:28:26+00:00\n"
+"Project-Id-Version: a11yfy – PDF Accessibility Checker & Fixer 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-plugin\n"
 "X-Domain: a11yfy-pdf-accessibility-checker-fixer\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
+#: a11yfy.php:3
 msgid "a11yfy – PDF Accessibility Checker & Fixer"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: a11yfy.php:4
 msgid "https://a11yfy.com/wordpress"
 msgstr ""
 
 #. Description of the plugin
+#: a11yfy.php:5
 msgid "Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the a11yfy service."
 msgstr ""
 
 #. Author of the plugin
+#: a11yfy.php:9
 msgid "a11yfy"
 msgstr ""
 
 #. Author URI of the plugin
+#: a11yfy.php:10
 msgid "https://a11yfy.com"
 msgstr ""
 
@@ -40,13 +45,13 @@ msgid "a11yfy — PDF Accessibility"
 msgstr ""
 
 #: includes/admin/class-a11yfy-admin.php:54
-#: includes/admin/class-a11yfy-admin.php:215
-#: includes/admin/class-a11yfy-admin.php:238
+#: includes/admin/class-a11yfy-admin.php:254
+#: includes/admin/class-a11yfy-admin.php:277
 msgid "Dashboard"
 msgstr ""
 
 #: includes/admin/class-a11yfy-admin.php:55
-#: includes/admin/class-a11yfy-admin.php:239
+#: includes/admin/class-a11yfy-admin.php:278
 msgid "Settings"
 msgstr ""
 
@@ -54,421 +59,577 @@ msgstr ""
 msgid "Document details"
 msgstr ""
 
+#: includes/admin/class-a11yfy-admin.php:91
+#: includes/admin/class-a11yfy-admin.php:219
+msgid "Something went wrong — please try again."
+msgstr ""
+
 #. translators: 1: current position, 2: total number of PDFs.
-#: includes/admin/class-a11yfy-admin.php:90
+#: includes/admin/class-a11yfy-admin.php:93
+#, php-format
 msgid "Scanning… %1$d / %2$d"
 msgstr ""
 
 #. translators: %d: number of PDFs checked.
-#: includes/admin/class-a11yfy-admin.php:92
+#: includes/admin/class-a11yfy-admin.php:95
+#, php-format
 msgid "Scan finished: %d PDFs checked."
 msgstr ""
 
 #. translators: %s: file name.
-#: includes/admin/class-a11yfy-admin.php:94
+#: includes/admin/class-a11yfy-admin.php:97
+#, php-format
 msgid "Scan failed for %s"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:95
+#: includes/admin/class-a11yfy-admin.php:98
 msgid "No PDFs need scanning — everything is up to date."
 msgstr ""
 
 #. translators: %d: number of PDFs queued.
-#: includes/admin/class-a11yfy-admin.php:97
+#: includes/admin/class-a11yfy-admin.php:100
+#, php-format
 msgid "Remediation queued for %d PDFs."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:98
+#: includes/admin/class-a11yfy-admin.php:101
 msgid "Fix"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:99
-#: includes/admin/views/document.php:93
+#: includes/admin/class-a11yfy-admin.php:102
+#: includes/admin/views/dashboard.php:251
+#: includes/admin/views/document.php:133
 msgid "Connect your a11yfy account to enable PDF remediation."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:100
-#: includes/admin/class-a11yfy-admin.php:160
+#: includes/admin/class-a11yfy-admin.php:103
+#: includes/admin/class-a11yfy-admin.php:187
 msgid "This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want to continue?"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:102
+#: includes/admin/class-a11yfy-admin.php:105
 msgid "technical repair"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:103
+#: includes/admin/class-a11yfy-admin.php:106
 msgid "full repair"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:104
+#: includes/admin/class-a11yfy-admin.php:107
 msgid "Restore"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:105
+#: includes/admin/class-a11yfy-admin.php:108
 msgid "Details"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:106
+#: includes/admin/class-a11yfy-admin.php:109
 msgid "Re-apply fix (free)"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:107
+#: includes/admin/class-a11yfy-admin.php:110
 msgid "Modified by another program"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:109
+#: includes/admin/class-a11yfy-admin.php:112
 msgid "best effort"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:110
-#: includes/admin/views/document.php:141
+#: includes/admin/class-a11yfy-admin.php:113
+#: includes/admin/views/document.php:149
 msgid "The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available for free download."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:111
+#: includes/admin/class-a11yfy-admin.php:114
 msgid "ShortPixel PDF optimization is now off."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:158
+#: includes/admin/class-a11yfy-admin.php:116
+msgid "Scan finished: 1 PDF checked."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:117
+msgid "Remediation queued for 1 PDF."
+msgstr ""
+
+#. translators: %d: number of PDFs whose scan failed.
+#: includes/admin/class-a11yfy-admin.php:119
+#, php-format
+msgid "%d files could not be scanned."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:120
+msgid "1 file could not be scanned."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:121
+msgid "Scanning the PDF library…"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:123
+#: includes/admin/class-a11yfy-admin.php:238
+msgid "Working…"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:125
+msgid "Remediation requested. The status of the file is updated in the list."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:126
+msgid "The original file was restored."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:127
+msgid "The fix was re-applied."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:130
+msgctxt "remediation job status"
+msgid "Queued"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:131
+msgctxt "remediation job status"
+msgid "Submitted"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:132
+msgctxt "remediation job status"
+msgid "Processing"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:133
+msgctxt "remediation job status"
+msgid "Finalizing"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:134
+msgctxt "remediation job status"
+msgid "Done"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:135
+msgctxt "remediation job status"
+msgid "Failed"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:136
+msgctxt "remediation job status"
+msgid "Stalled"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:137
+msgctxt "remediation job status"
+msgid "Unknown"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:185
 msgid "Analyzing the document…"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:159
+#: includes/admin/class-a11yfy-admin.php:186
 msgid "The document could not be analyzed."
 msgstr ""
 
 #. translators: 1: number of failed checks, 2: number of passed checks.
-#: includes/admin/class-a11yfy-admin.php:162
+#: includes/admin/class-a11yfy-admin.php:189
+#, php-format
 msgid "%1$d issue types found — %2$d checks passed."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:163
+#: includes/admin/class-a11yfy-admin.php:190
 msgid "No machine-detectable accessibility issues were found."
 msgstr ""
 
 #. translators: %d: score 0-100.
-#: includes/admin/class-a11yfy-admin.php:165
+#: includes/admin/class-a11yfy-admin.php:192
+#, php-format
 msgid "Score: %d / 100"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:167
-#: includes/admin/class-a11yfy-admin.php:744
+#: includes/admin/class-a11yfy-admin.php:194
+#: includes/admin/class-a11yfy-admin.php:797
 msgid "Low risk"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:168
-#: includes/admin/class-a11yfy-admin.php:746
+#: includes/admin/class-a11yfy-admin.php:195
+#: includes/admin/class-a11yfy-admin.php:799
 msgid "Medium risk"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:169
-#: includes/admin/class-a11yfy-admin.php:748
+#: includes/admin/class-a11yfy-admin.php:196
+#: includes/admin/class-a11yfy-admin.php:801
 msgid "High risk"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:170
-#: includes/admin/class-a11yfy-admin.php:750
-#: includes/admin/views/dashboard.php:213
+#: includes/admin/class-a11yfy-admin.php:197
+#: includes/admin/class-a11yfy-admin.php:803
+#: includes/admin/views/dashboard.php:208
 msgid "Not accessible"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:172
+#: includes/admin/class-a11yfy-admin.php:199
 msgid "Affects the whole document"
 msgstr ""
 
 #. translators: 1: current page, 2: total pages.
-#: includes/admin/class-a11yfy-admin.php:174
+#: includes/admin/class-a11yfy-admin.php:201
+#, php-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
 #. translators: %d: total number of pages.
-#: includes/admin/class-a11yfy-admin.php:176
+#: includes/admin/class-a11yfy-admin.php:203
+#, php-format
 msgid "%d pages"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:177
+#: includes/admin/class-a11yfy-admin.php:204
 msgid "Technical details"
 msgstr ""
 
 #. translators: %d: number of findings.
-#: includes/admin/class-a11yfy-admin.php:179
+#: includes/admin/class-a11yfy-admin.php:206
+#, php-format
 msgid "%d findings on this page"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:180
+#: includes/admin/class-a11yfy-admin.php:207
 msgid "1 finding on this page"
 msgstr ""
 
 #. translators: %d: page number.
-#: includes/admin/class-a11yfy-admin.php:182
+#: includes/admin/class-a11yfy-admin.php:209
+#, php-format
 msgid "Go to page %d"
 msgstr ""
 
 #. translators: %d: page number.
-#: includes/admin/class-a11yfy-admin.php:184
+#: includes/admin/class-a11yfy-admin.php:211
+#, php-format
 msgid "Page %d"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:185
-#: includes/admin/views/document.php:188
+#: includes/admin/class-a11yfy-admin.php:212
+#: includes/admin/views/document.php:201
 msgid "Previous page"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:186
-#: includes/admin/views/document.php:190
+#: includes/admin/class-a11yfy-admin.php:213
+#: includes/admin/views/document.php:204
 msgid "Next page"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:187
-#: includes/admin/views/document.php:194
+#: includes/admin/class-a11yfy-admin.php:214
+#: includes/admin/views/document.php:208
 msgid "Zoom in"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:188
-#: includes/admin/views/document.php:193
+#: includes/admin/class-a11yfy-admin.php:215
+#: includes/admin/views/document.php:207
 msgid "Zoom out"
 msgstr ""
 
 #. translators: %d: how many times the issue occurs.
-#: includes/admin/class-a11yfy-admin.php:190
+#: includes/admin/class-a11yfy-admin.php:217
+#: includes/admin/views/document.php:168
+#, php-format
 msgid "%d×"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:191
+#: includes/admin/class-a11yfy-admin.php:218
 msgid "Remediation queued — track it on the Dashboard."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:192
-msgid "Something went wrong — please try again."
-msgstr ""
-
-#: includes/admin/class-a11yfy-admin.php:193
+#: includes/admin/class-a11yfy-admin.php:220
 msgid "The preview could not be rendered (the analysis still works)."
 msgstr ""
 
 #. translators: %d: percentage of untagged text.
-#: includes/admin/class-a11yfy-admin.php:195
+#: includes/admin/class-a11yfy-admin.php:222
+#, php-format
 msgid "~%d%% of the text is untagged — screen readers skip it or read it out of order."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:196
+#: includes/admin/class-a11yfy-admin.php:223
 msgid "Showing the original file (before remediation) — this analysis is not saved."
 msgstr ""
 
 #. translators: %d: estimated number of credits.
-#: includes/admin/class-a11yfy-admin.php:198
-#: includes/admin/class-a11yfy-admin.php:673
+#: includes/admin/class-a11yfy-admin.php:225
+#: includes/admin/class-a11yfy-admin.php:717
+#, php-format
 msgid "Estimated cost: ~%d credits"
 msgstr ""
 
 #. translators: 1: minimum credits, 2: maximum credits.
-#: includes/admin/class-a11yfy-admin.php:200
-#: includes/admin/class-a11yfy-admin.php:676
+#: includes/admin/class-a11yfy-admin.php:227
+#: includes/admin/class-a11yfy-admin.php:720
+#, php-format
 msgid "Estimated cost: %1$d–%2$d credits"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:219
-#: includes/admin/class-a11yfy-admin.php:470
+#: includes/admin/class-a11yfy-admin.php:229
+msgid "1 page"
+msgstr ""
+
+#. translators: %d: number of passed checks (exactly 1 issue type was found).
+#: includes/admin/class-a11yfy-admin.php:231
+#, php-format
+msgid "1 issue type found — %d checks passed."
+msgstr ""
+
+#. translators: %d: number of issue types found.
+#: includes/admin/class-a11yfy-admin.php:234
+#, php-format
+msgid "Analysis finished: %d issue types found."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:235
+msgid "Analysis finished: 1 issue type found."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:236
+msgid "Analysis finished: no machine-detectable issues found."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:239
+#: includes/admin/views/document.php:85
+#: includes/admin/views/document.php:90
+#: includes/admin/views/document.php:94
+msgid "Fix with a11yfy"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:258
+#: includes/admin/class-a11yfy-admin.php:514
 msgid "Connect account"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:241
+#: includes/admin/class-a11yfy-admin.php:280
 msgid "a11yfy pages"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:271
-#: includes/admin/class-a11yfy-admin.php:379
-#: includes/admin/class-a11yfy-admin.php:400
+#: includes/admin/class-a11yfy-admin.php:310
+#: includes/admin/class-a11yfy-admin.php:418
+#: includes/admin/class-a11yfy-admin.php:439
 msgid "You are not allowed to change a11yfy settings."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:420
+#: includes/admin/class-a11yfy-admin.php:459
 msgid "Settings saved."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:421
+#: includes/admin/class-a11yfy-admin.php:460
 msgid "Connected to a11yfy — the API key works."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:422
+#: includes/admin/class-a11yfy-admin.php:461
 msgid "Connected to a11yfy — instant (webhook) status updates are enabled."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:423
+#: includes/admin/class-a11yfy-admin.php:462
 msgid "Disconnected. The stored API key was removed."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:424
+#: includes/admin/class-a11yfy-admin.php:463
+#: includes/admin/views/settings.php:24
 msgid "That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:425
+#: includes/admin/class-a11yfy-admin.php:464
+#: includes/admin/views/settings.php:25
 msgid "a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:426
+#: includes/admin/class-a11yfy-admin.php:465
+#: includes/admin/views/settings.php:26
 msgid "The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host about the PHP sodium extension. Other settings were saved."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:427
+#: includes/admin/class-a11yfy-admin.php:466
 msgid "Connection cancelled on a11yfy.com."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:428
+#: includes/admin/class-a11yfy-admin.php:467
 msgid "Connecting to a11yfy failed — please try again."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:429
+#: includes/admin/class-a11yfy-admin.php:468
 msgid "The connect response could not be verified (expired or tampered request). Please try again."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:430
+#: includes/admin/class-a11yfy-admin.php:469
 msgid "All set — a11yfy is ready to work."
 msgstr ""
 
 #. translators: %d: number of queued PDFs.
-#: includes/admin/class-a11yfy-admin.php:445
-msgid "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr ""
+#: includes/admin/class-a11yfy-admin.php:484
+#, php-format
+msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
+msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/admin/class-a11yfy-admin.php:468
+#: includes/admin/class-a11yfy-admin.php:512
 msgid "PDF remediation is currently unavailable. Connect your a11yfy account to enable it — the free scan keeps working either way."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:472
+#: includes/admin/class-a11yfy-admin.php:516
 msgid "Hide this notice"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:485
-#: includes/admin/views/settings.php:126
-#: includes/class-a11yfy-queue.php:171
+#: includes/admin/class-a11yfy-admin.php:529
+#: includes/admin/views/settings.php:143
+#: includes/class-a11yfy-queue.php:212
 #: includes/class-a11yfy-visitor-notify.php:200
 msgid "your partner organization"
 msgstr ""
 
-#. translators: 1: remaining delegated credits, 2: parent organization name.
-#: includes/admin/class-a11yfy-admin.php:491
+#: includes/admin/class-a11yfy-admin.php:535
+#, php-format
 msgid "Your delegated credit allowance is low (%1$d credits left). It is provided by %2$s — ask them to raise your limit."
 msgstr ""
 
-#. translators: %s: parent organization name.
-#: includes/admin/class-a11yfy-admin.php:493
+#: includes/admin/class-a11yfy-admin.php:537
+#, php-format
 msgid "Your last remediation was blocked: the delegated credit limit set by %s is exhausted."
 msgstr ""
 
-#. translators: %d: remaining credits.
-#: includes/admin/class-a11yfy-admin.php:502
+#: includes/admin/class-a11yfy-admin.php:546
+#, php-format
 msgid "Your credit balance is low (%d credits left). Remediation will stop at zero."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:503
+#: includes/admin/class-a11yfy-admin.php:547
 msgid "Your last remediation was blocked: not enough credits."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:506
+#: includes/admin/class-a11yfy-admin.php:550
 msgid "Top up on a11yfy.com"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:535
-#: includes/admin/class-a11yfy-admin.php:541
+#: includes/admin/class-a11yfy-admin.php:579
+#: includes/admin/class-a11yfy-admin.php:585
 msgid "You are not allowed to download this certificate."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:546
+#: includes/admin/class-a11yfy-admin.php:590
 msgid "This document has no a11yfy certificate yet."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:567
+#: includes/admin/class-a11yfy-admin.php:611
 msgid "a11yfy PDF accessibility"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:575
+#: includes/admin/class-a11yfy-admin.php:619
 msgid "a11yfy is set up and working"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:578
-#: includes/admin/class-a11yfy-admin.php:613
+#: includes/admin/class-a11yfy-admin.php:622
+#: includes/admin/class-a11yfy-admin.php:657
 #: includes/class-a11yfy-optimizer-guard.php:223
 msgid "Accessibility"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:581
+#: includes/admin/class-a11yfy-admin.php:625
 msgid "Background queue is available and the a11yfy connection works."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:587
+#: includes/admin/class-a11yfy-admin.php:631
 msgid "a11yfy background processing is unavailable"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:588
+#: includes/admin/class-a11yfy-admin.php:632
 msgid "Action Scheduler could not be loaded — remediation status updates will be slow (visit-triggered WP-cron fallback)."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:594
+#: includes/admin/class-a11yfy-admin.php:638
 msgid "a11yfy is not connected"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:595
+#: includes/admin/class-a11yfy-admin.php:639
 msgid "The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → Settings)."
 msgstr ""
 
 #. translators: %d: number of non-compliant PDFs.
-#: includes/admin/class-a11yfy-admin.php:603
-msgid "%d PDFs on this site are not accessible"
-msgstr ""
+#: includes/admin/class-a11yfy-admin.php:647
+#, php-format
+msgid "%d PDF on this site is not accessible"
+msgid_plural "%d PDFs on this site are not accessible"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/admin/class-a11yfy-admin.php:604
+#: includes/admin/class-a11yfy-admin.php:648
 msgid "Open the a11yfy Dashboard to review and fix them."
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:710
+#: includes/admin/class-a11yfy-admin.php:754
 msgid "Compliant"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:711
+#: includes/admin/class-a11yfy-admin.php:755
 msgid "Remediated"
 msgstr ""
 
 #. translators: %d: number of issues fixed.
-#: includes/admin/class-a11yfy-admin.php:715
-msgid "(%d issues fixed)"
-msgstr ""
+#: includes/admin/class-a11yfy-admin.php:760
+#, php-format
+msgid "(%d issue fixed)"
+msgid_plural "(%d issues fixed)"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/admin/class-a11yfy-admin.php:722
+#: includes/admin/class-a11yfy-admin.php:770
 msgid "Remediation in progress…"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:726
+#: includes/admin/class-a11yfy-admin.php:774
 msgid "Remediation failed"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:736
+#: includes/admin/class-a11yfy-admin.php:784
 msgid "Not sent"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:742
-#: includes/admin/views/dashboard.php:211
+#: includes/admin/class-a11yfy-admin.php:789
+msgid "Needs manual review"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:790
+msgid "The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were used. The pre-check still reports problems — see Details."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:795
+#: includes/admin/views/dashboard.php:206
 msgid "Passed pre-check"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:752
-#: includes/admin/views/dashboard.php:215
+#: includes/admin/class-a11yfy-admin.php:808
+msgid "Could not be scanned"
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:809
+msgid "The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be repaired by remediation."
+msgstr ""
+
+#: includes/admin/class-a11yfy-admin.php:812
+#: includes/admin/views/dashboard.php:210
 msgid "Not scanned yet"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:758
+#: includes/admin/class-a11yfy-admin.php:818
 msgid "Make accessible with a11yfy"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:788
+#: includes/admin/class-a11yfy-admin.php:851
 msgid "Restore original (a11yfy)"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:803
+#: includes/admin/class-a11yfy-admin.php:867
 msgid "Make accessible (a11yfy)"
 msgstr ""
 
-#: includes/admin/class-a11yfy-admin.php:813
+#: includes/admin/class-a11yfy-admin.php:877
 msgid "Certificate (a11yfy)"
 msgstr ""
 
@@ -479,17 +640,30 @@ msgstr ""
 #: includes/admin/class-a11yfy-ajax.php:54
 #: includes/admin/class-a11yfy-ajax.php:192
 #: includes/admin/class-a11yfy-ajax.php:214
-#: includes/admin/class-a11yfy-ajax.php:344
-#: includes/admin/class-a11yfy-ajax.php:374
+#: includes/admin/class-a11yfy-ajax.php:370
+#: includes/admin/class-a11yfy-ajax.php:400
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/admin/class-a11yfy-ajax.php:433
+#: includes/admin/class-a11yfy-ajax.php:189
+#: includes/admin/class-a11yfy-ajax.php:209
+#: includes/admin/class-a11yfy-ajax.php:457
+#: includes/admin/class-a11yfy-ajax.php:485
+#: includes/admin/class-a11yfy-ajax.php:530
+msgid "This file is not a PDF in the Media Library."
+msgstr ""
+
+#: includes/admin/class-a11yfy-ajax.php:221
+#: includes/admin/class-a11yfy-ajax.php:232
+msgid "The scan result could not be read — please scan again."
+msgstr ""
+
+#: includes/admin/class-a11yfy-ajax.php:472
 msgid "Could not change the ShortPixel settings — disable PDF optimization in Settings → ShortPixel."
 msgstr ""
 
-#: includes/admin/class-a11yfy-ajax.php:449
-#: includes/admin/class-a11yfy-ajax.php:474
+#: includes/admin/class-a11yfy-ajax.php:488
+#: includes/admin/class-a11yfy-ajax.php:513
 msgid "Connect your a11yfy account first (Settings)."
 msgstr ""
 
@@ -518,186 +692,210 @@ msgid "Remediation sets the tagged-PDF flag together with a valid structure tree
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:69
-msgid "The encrypted file is missing its permissions entry"
+msgid "The tag structure is empty"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:70
-msgid "The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen readers may access the content."
+msgid "The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read in a meaningful order — the document is effectively untagged."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
+msgid "Remediation builds a complete structure tree for the whole document."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:75
-msgid "The encryption blocks screen reader access"
+msgid "Text is marked but not connected to the tag structure"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:76
-msgid "The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read the document at all."
+msgid "Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the tag structure, so this text is skipped as if it were missing."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Re-save the file with encryption settings that allow assistive-technology access."
+msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:81
-msgid "An image is invisible to screen readers"
+msgid "The encrypted file is missing its permissions entry"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:82
-msgid "The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it exists — even a text description cannot be attached."
+msgid "The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen readers may access the content."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:84
-msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
+msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:87
-msgid "Unmarked graphic elements in the document"
+msgid "The encryption blocks screen reader access"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:88
-msgid "The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. PDF/UA validators flag these as untagged content."
+msgid "The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read the document at all."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:90
-msgid "Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry content."
+msgid "Re-save the file with encryption settings that allow assistive-technology access."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:93
-msgid "The declared document language does not match the text"
+msgid "An image is invisible to screen readers"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:94
-msgid "The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and pronunciation from the declared language, so the content would be read with the wrong voice."
+msgid "The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it exists — even a text description cannot be attached."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:96
-msgid "Remediation sets the document language to the language the text is actually written in."
+msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:99
-msgid "The document has no headings at all"
+msgid "Unmarked graphic elements in the document"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:100
-msgid "The document contains substantial text but not a single heading element. Screen reader users navigate primarily by headings — without them the document must be read linearly from start to finish."
+msgid "The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. PDF/UA validators flag these as untagged content."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:102
-msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
+msgid "Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry content."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:105
-msgid "A long document has no bookmarks"
+msgid "The declared document language does not match the text"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:106
-msgid "The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive technology users — jump straight to a section."
+msgid "The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and pronunciation from the declared language, so the content would be read with the wrong voice."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:108
-msgid "Add a bookmark outline that mirrors the document’s section structure."
+msgid "Remediation sets the document language to the language the text is actually written in."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:111
-msgid "A table has no header cells"
+msgid "The document has no headings at all"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:112
-msgid "A data table contains no TH header cells. Screen readers announce the matching header before each cell — without headers the user hears bare numbers with no context."
+msgid "The document contains substantial text but not a single heading element. Screen reader users navigate primarily by headings — without them the document must be read linearly from start to finish."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:114
-msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
+msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:117
-msgid "An image description looks like a placeholder"
+msgid "A long document has no bookmarks"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:118
-msgid "An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen reader user learns nothing about what the image actually shows."
+msgid "The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive technology users — jump straight to a section."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:120
-msgid "Replace the placeholder with a description that conveys the meaning of the image."
+msgid "Add a bookmark outline that mirrors the document’s section structure."
+msgstr ""
+
+#: includes/admin/class-a11yfy-scan-report.php:123
+msgid "A table has no header cells"
+msgstr ""
+
+#: includes/admin/class-a11yfy-scan-report.php:124
+msgid "A data table contains no TH header cells. Screen readers announce the matching header before each cell — without headers the user hears bare numbers with no context."
+msgstr ""
+
+#: includes/admin/class-a11yfy-scan-report.php:126
+msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
+msgstr ""
+
+#: includes/admin/class-a11yfy-scan-report.php:129
+msgid "An image description looks like a placeholder"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:130
-msgid "Critical"
-msgstr ""
-
-#: includes/admin/class-a11yfy-scan-report.php:131
-msgid "Serious"
+msgid "An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen reader user learns nothing about what the image actually shows."
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:132
-msgid "Minor"
+msgid "Replace the placeholder with a description that conveys the meaning of the image."
+msgstr ""
+
+#: includes/admin/class-a11yfy-scan-report.php:142
+msgid "Critical"
+msgstr ""
+
+#: includes/admin/class-a11yfy-scan-report.php:143
+msgid "Serious"
 msgstr ""
 
 #: includes/admin/class-a11yfy-scan-report.php:144
+msgid "Minor"
+msgstr ""
+
+#: includes/admin/class-a11yfy-scan-report.php:156
 msgid "Tagging & structure"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:145
+#: includes/admin/class-a11yfy-scan-report.php:157
 msgid "Headings"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:146
+#: includes/admin/class-a11yfy-scan-report.php:158
 msgid "Images & formulas"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:147
+#: includes/admin/class-a11yfy-scan-report.php:159
 msgid "Tables"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:148
+#: includes/admin/class-a11yfy-scan-report.php:160
 msgid "Lists & table of contents"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:149
+#: includes/admin/class-a11yfy-scan-report.php:161
 msgid "Forms, links & annotations"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:150
+#: includes/admin/class-a11yfy-scan-report.php:162
 msgid "Language"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:151
+#: includes/admin/class-a11yfy-scan-report.php:163
 msgid "Metadata & display"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:152
+#: includes/admin/class-a11yfy-scan-report.php:164
 msgid "Encryption & permissions"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:153
+#: includes/admin/class-a11yfy-scan-report.php:165
 msgid "Other technical"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:207
+#: includes/admin/class-a11yfy-scan-report.php:219
 msgid "Is the reading order logical when the content is read from start to finish?"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:208
+#: includes/admin/class-a11yfy-scan-report.php:220
 msgid "Do image descriptions (alt texts) convey the meaning — not just a file name?"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:209
+#: includes/admin/class-a11yfy-scan-report.php:221
 msgid "Is the text contrast sufficient (at least 4.5:1 against the background)?"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:210
+#: includes/admin/class-a11yfy-scan-report.php:222
 msgid "Are link texts meaningful on their own (“click here” is not)?"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:211
+#: includes/admin/class-a11yfy-scan-report.php:223
 msgid "Do tables have real header cells and a simple, regular structure?"
 msgstr ""
 
-#: includes/admin/class-a11yfy-scan-report.php:212
+#: includes/admin/class-a11yfy-scan-report.php:224
 msgid "Is the document title informative when shown in a reader’s title bar?"
 msgstr ""
 
@@ -707,21 +905,25 @@ msgstr ""
 
 #. translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name.
 #: includes/admin/views/dashboard.php:41
+#, php-format
 msgid "Delegated credits: %1$d of %2$d left (provided by %3$s)"
 msgstr ""
 
 #. translators: 1: remaining delegated credits, 2: parent organization name.
 #: includes/admin/views/dashboard.php:44
+#, php-format
 msgid "Delegated credits: %1$d (provided by %2$s)"
 msgstr ""
 
 #. translators: %d: remaining delegated credits.
 #: includes/admin/views/dashboard.php:47
+#, php-format
 msgid "Delegated credits: %d"
 msgstr ""
 
 #. translators: %d: credit balance.
 #: includes/admin/views/dashboard.php:53
+#, php-format
 msgid "Credits: %d"
 msgstr ""
 
@@ -731,6 +933,7 @@ msgstr ""
 
 #. translators: 1: credits spent this month, 2: monthly cap.
 #: includes/admin/views/dashboard.php:63
+#, php-format
 msgid "This month: %1$d / %2$d credits"
 msgstr ""
 
@@ -768,148 +971,152 @@ msgstr ""
 
 #. translators: %d: number of non-compliant PDFs found by the free scan.
 #: includes/admin/views/dashboard.php:122
+#, php-format
 msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA/ADA risk)."
 msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA/ADA risk)."
 msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin/views/dashboard.php:140
-#: includes/admin/views/settings.php:91
+#: includes/admin/views/settings.php:107
 msgid "How should we work?"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:145
-#: includes/admin/views/settings.php:99
+#: includes/admin/views/dashboard.php:147
+#: includes/admin/views/settings.php:116
 msgid "Automatic (recommended)"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:147
+#: includes/admin/views/dashboard.php:149
 msgid "Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically."
 msgstr ""
 
-#. translators: %s: number input for the monthly credit cap.
 #: includes/admin/views/dashboard.php:153
-msgid "Monthly cap: %s credits"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:157
-#: includes/admin/views/settings.php:116
+#: includes/admin/views/settings.php:133
 msgid "Monthly credit cap"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:160
+#: includes/admin/views/dashboard.php:155
 msgid "0 = no monthly limit."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:168
+#: includes/admin/views/dashboard.php:163
 msgid "On demand"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:170
+#: includes/admin/views/dashboard.php:165
 msgid "Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually need."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:178
-#: includes/admin/views/settings.php:109
+#: includes/admin/views/dashboard.php:173
+#: includes/admin/views/settings.php:126
 msgid "Manual"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:180
+#: includes/admin/views/dashboard.php:175
 msgid "You start remediation yourself — in the Media Library or on this Dashboard. Nothing runs without your action."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:188
+#: includes/admin/views/dashboard.php:183
 msgid "Tip: run the free scan below first to see where this site stands — your choice above works either way."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:194
+#: includes/admin/views/dashboard.php:189
 msgid "Start working"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:202
+#: includes/admin/views/dashboard.php:197
 msgid "PDF status"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:204
+#: includes/admin/views/dashboard.php:199
 msgid "Free technical pre-check against the machine-verifiable PDF/UA-1 checkpoints — runs in your browser, no file leaves your site."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:212
+#: includes/admin/views/dashboard.php:207
 msgid "Partially accessible"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:214
+#: includes/admin/views/dashboard.php:209
 msgid "Remediated by a11yfy"
 msgstr ""
 
 #. translators: 1: number of open visitor requests, 2: number of documents.
-#: includes/admin/views/dashboard.php:227
-msgid "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr ""
+#: includes/admin/views/dashboard.php:223
+#, php-format
+msgid "Waiting visitor requests: %1$d (%2$d document)."
+msgid_plural "Waiting visitor requests: %1$d (%2$d documents)."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/admin/views/dashboard.php:234
+#: includes/admin/views/dashboard.php:236
 msgid "Filter the PDF list by status"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:247
-#: includes/admin/views/dashboard.php:315
+#: includes/admin/views/dashboard.php:261
+#: includes/admin/views/dashboard.php:340
 msgid "File"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:248
-#: includes/admin/views/dashboard.php:316
-#: includes/class-a11yfy-visitor.php:531
+#: includes/admin/views/dashboard.php:262
+#: includes/admin/views/dashboard.php:341
+#: includes/class-a11yfy-visitor.php:719
 msgid "Status"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:249
+#: includes/admin/views/dashboard.php:263
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:254
+#: includes/admin/views/dashboard.php:268
 msgid "No PDFs match the selected filters."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:257
+#: includes/admin/views/dashboard.php:271
 msgid "Load more"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:263
+#: includes/admin/views/dashboard.php:277
 msgid "Scan PDF library"
 msgstr ""
 
 #. translators: %d: number of non-compliant PDFs.
-#: includes/admin/views/dashboard.php:273
-msgid "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr ""
+#: includes/admin/views/dashboard.php:290
+#, php-format
+msgid "%d document does not meet the accessibility requirements (EAA/ADA risk)."
+msgid_plural "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/admin/views/dashboard.php:278
+#: includes/admin/views/dashboard.php:303
 msgid "Fix all"
 msgstr ""
 
 #. translators: 1: estimated credits, 2: current balance.
-#: includes/admin/views/dashboard.php:287
+#: includes/admin/views/dashboard.php:312
+#, php-format
 msgid "estimated: up to ~%1$d credits — your balance: %2$d"
 msgstr ""
 
 #. translators: 1: minimum credits, 2: maximum credits, 3: current balance.
-#: includes/admin/views/dashboard.php:296
+#: includes/admin/views/dashboard.php:321
+#, php-format
 msgid "estimated: %1$d–%2$d credits — your balance: %3$d"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:310
+#: includes/admin/views/dashboard.php:335
 msgid "Remediation jobs"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:311
+#: includes/admin/views/dashboard.php:336
 msgid "No remediation has been run yet."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:317
+#: includes/admin/views/dashboard.php:342
 msgid "Result"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:318
+#: includes/admin/views/dashboard.php:343
 msgid "Credits"
 msgstr ""
 
@@ -928,14 +1135,8 @@ msgstr ""
 
 #. translators: %s: human-readable time difference.
 #: includes/admin/views/document.php:77
+#, php-format
 msgid "last scanned %s ago"
-msgstr ""
-
-#: includes/admin/views/document.php:85
-#: includes/admin/views/document.php:89
-#: includes/admin/views/document.php:90
-#: includes/admin/views/document.php:94
-msgid "Fix with a11yfy"
 msgstr ""
 
 #: includes/admin/views/document.php:102
@@ -970,257 +1171,269 @@ msgstr ""
 msgid "Verify certificate online"
 msgstr ""
 
-#: includes/admin/views/document.php:134
+#: includes/admin/views/document.php:141
 msgid "Accessibility findings"
 msgstr ""
 
-#: includes/admin/views/document.php:140
+#: includes/admin/views/document.php:148
 msgid "Best-effort repair applied"
 msgstr ""
 
-#: includes/admin/views/document.php:150
+#: includes/admin/views/document.php:158
 msgid "Issues found before remediation"
 msgstr ""
 
-#: includes/admin/views/document.php:159
+#: includes/admin/views/document.php:172
 msgid "Fixed"
 msgstr ""
 
-#: includes/admin/views/document.php:159
+#: includes/admin/views/document.php:172
 msgid "Still present"
 msgstr ""
 
-#: includes/admin/views/document.php:169
+#: includes/admin/views/document.php:182
 msgid "Manual review checklist"
 msgstr ""
 
-#: includes/admin/views/document.php:171
+#: includes/admin/views/document.php:184
 msgid "These aspects cannot be decided by a machine — a quick human review completes the picture."
 msgstr ""
 
-#: includes/admin/views/document.php:204
+#: includes/admin/views/document.php:210
+msgid "Page preview — use the left and right arrow keys to change pages"
+msgstr ""
+
+#: includes/admin/views/document.php:218
 msgid "The preview is a visual aid — the findings list on the left is the authoritative, screen-reader-friendly report."
 msgstr ""
 
-#: includes/admin/views/settings.php:20
+#: includes/admin/views/settings.php:31
 msgid "a11yfy Settings"
 msgstr ""
 
-#: includes/admin/views/settings.php:28
+#: includes/admin/views/settings.php:39
 msgid "Connection"
 msgstr ""
 
-#: includes/admin/views/settings.php:34
+#: includes/admin/views/settings.php:45
 msgid "Connect to a11yfy"
 msgstr ""
 
-#: includes/admin/views/settings.php:38
+#: includes/admin/views/settings.php:49
 msgid "One click: log in or register on a11yfy.com, approve the access, done. Alternatively, paste an API key below."
 msgstr ""
 
-#: includes/admin/views/settings.php:44
+#: includes/admin/views/settings.php:55
 msgid "API key"
 msgstr ""
 
-#: includes/admin/views/settings.php:49
+#: includes/admin/views/settings.php:60
 msgid "connected"
 msgstr ""
 
 #. translators: %s: organization name the key belongs to.
-#: includes/admin/views/settings.php:54
+#: includes/admin/views/settings.php:65
+#, php-format
 msgid "Connected to: %s"
 msgstr ""
 
-#: includes/admin/views/settings.php:60
+#: includes/admin/views/settings.php:71
 msgid "Disconnect (remove the stored key)"
 msgstr ""
 
-#: includes/admin/views/settings.php:62
+#: includes/admin/views/settings.php:73
 msgid "To replace the key, paste a new one below."
 msgstr ""
 
 #. translators: %s: link to the a11yfy account page.
-#: includes/admin/views/settings.php:70
+#: includes/admin/views/settings.php:86
+#, php-format
 msgid "Create a key on %s under Account → API keys. The key is stored encrypted and is never sent to the browser."
 msgstr ""
 
-#: includes/admin/views/settings.php:79
+#: includes/admin/views/settings.php:95
 msgid "Status updates"
 msgstr ""
 
-#: includes/admin/views/settings.php:82
+#: includes/admin/views/settings.php:98
 msgid "Instant (webhook) — a11yfy notifies this site the moment a job finishes; polling remains as a safety net."
 msgstr ""
 
-#: includes/admin/views/settings.php:84
+#: includes/admin/views/settings.php:100
 msgid "Polling — the site checks job status in the background. Reconnecting via the button flow enables instant webhook updates when your site is publicly reachable."
 msgstr ""
 
-#: includes/admin/views/settings.php:94
+#: includes/admin/views/settings.php:110
+#: includes/admin/views/settings.php:113
 msgid "Mode"
 msgstr ""
 
-#: includes/admin/views/settings.php:100
+#: includes/admin/views/settings.php:117
 msgid "new PDF uploads are made accessible automatically."
 msgstr ""
 
-#: includes/admin/views/settings.php:104
+#: includes/admin/views/settings.php:121
 msgid "On demand (visitor requests)"
 msgstr ""
 
-#: includes/admin/views/settings.php:105
+#: includes/admin/views/settings.php:122
 msgid "when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real demand."
 msgstr ""
 
-#: includes/admin/views/settings.php:110
+#: includes/admin/views/settings.php:127
 msgid "you pick what to fix in the Media Library or on the Dashboard."
 msgstr ""
 
-#: includes/admin/views/settings.php:120
+#: includes/admin/views/settings.php:137
 msgid "Remediation pauses when this many credits were spent in a calendar month. 0 = no cap."
 msgstr ""
 
 #. translators: 1: parent organization name, 2: delegated credit limit.
-#: includes/admin/views/settings.php:130
+#: includes/admin/views/settings.php:147
+#, php-format
 msgid "Note: your credits are provided by %1$s with a separate limit of %2$d credits per period. Whichever cap is reached first stops remediation."
 msgstr ""
 
 #. translators: %s: parent organization name.
-#: includes/admin/views/settings.php:133
+#: includes/admin/views/settings.php:150
+#, php-format
 msgid "Note: your credits are provided by %s with its own separate limit. Whichever cap is reached first stops remediation."
 msgstr ""
 
-#: includes/admin/views/settings.php:141
+#: includes/admin/views/settings.php:158
 msgid "Low-credit warning below"
 msgstr ""
 
-#: includes/admin/views/settings.php:145
+#: includes/admin/views/settings.php:162
 msgid "Admin notice + email when the balance drops below this. 0 = off."
 msgstr ""
 
-#: includes/admin/views/settings.php:149
+#: includes/admin/views/settings.php:166
+#: includes/admin/views/settings.php:169
 msgid "Saving strategy"
 msgstr ""
 
-#: includes/admin/views/settings.php:154
+#: includes/admin/views/settings.php:172
 msgid "Replace in place (recommended)"
 msgstr ""
 
-#: includes/admin/views/settings.php:155
+#: includes/admin/views/settings.php:173
 msgid "same URL, original kept as a backup with one-click restore."
 msgstr ""
 
-#: includes/admin/views/settings.php:159
+#: includes/admin/views/settings.php:177
 msgid "Conservative"
 msgstr ""
 
-#: includes/admin/views/settings.php:160
+#: includes/admin/views/settings.php:178
 msgid "the original file is never touched; links are swapped when pages render."
 msgstr ""
 
-#: includes/admin/views/settings.php:166
+#: includes/admin/views/settings.php:184
 msgid "Notification email"
 msgstr ""
 
-#: includes/admin/views/settings.php:171
+#: includes/admin/views/settings.php:189
 msgid "Low-credit and failure notifications. Empty = site admin email."
 msgstr ""
 
-#: includes/admin/views/settings.php:175
+#: includes/admin/views/settings.php:193
+#: includes/admin/views/settings.php:196
 msgid "On plugin deletion"
 msgstr ""
 
-#: includes/admin/views/settings.php:180
+#: includes/admin/views/settings.php:199
 msgid "Keep the remediated PDFs (recommended — they are your content)."
 msgstr ""
 
-#: includes/admin/views/settings.php:184
+#: includes/admin/views/settings.php:203
 msgid "Restore the original files from backup."
 msgstr ""
 
-#: includes/admin/views/settings.php:191
+#: includes/admin/views/settings.php:210
 msgid "Visitor requests (on-demand mode)"
 msgstr ""
 
-#: includes/admin/views/settings.php:193
+#: includes/admin/views/settings.php:212
 msgid "These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
 msgstr ""
 
-#: includes/admin/views/settings.php:198
+#: includes/admin/views/settings.php:217
 msgid "Dialog title"
 msgstr ""
 
-#: includes/admin/views/settings.php:199
+#: includes/admin/views/settings.php:218
 msgid "Dialog message"
 msgstr ""
 
-#: includes/admin/views/settings.php:200
+#: includes/admin/views/settings.php:219
 msgid "\"Open document\" button"
 msgstr ""
 
-#: includes/admin/views/settings.php:201
+#: includes/admin/views/settings.php:220
 msgid "\"Request accessible version\" button"
 msgstr ""
 
-#: includes/admin/views/settings.php:202
+#: includes/admin/views/settings.php:221
 msgid "Request explanation"
 msgstr ""
 
-#: includes/admin/views/settings.php:203
+#: includes/admin/views/settings.php:222
 msgid "Email field label"
 msgstr ""
 
-#: includes/admin/views/settings.php:204
+#: includes/admin/views/settings.php:223
 msgid "\"Request document\" button"
 msgstr ""
 
-#: includes/admin/views/settings.php:205
+#: includes/admin/views/settings.php:224
 msgid "Confirmation message"
 msgstr ""
 
-#: includes/admin/views/settings.php:206
+#: includes/admin/views/settings.php:225
 msgid "Privacy note"
 msgstr ""
 
-#: includes/admin/views/settings.php:231
+#: includes/admin/views/settings.php:250
 msgid "Dialog button style"
 msgstr ""
 
-#: includes/admin/views/settings.php:235
+#: includes/admin/views/settings.php:254
 msgid "Inherit the button style from the theme (recommended)"
 msgstr ""
 
-#: includes/admin/views/settings.php:237
+#: includes/admin/views/settings.php:256
 msgid "Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button style fall back to the accent color below."
 msgstr ""
 
-#: includes/admin/views/settings.php:241
+#: includes/admin/views/settings.php:260
 msgid "Dialog accent color"
 msgstr ""
 
-#: includes/admin/views/settings.php:245
+#: includes/admin/views/settings.php:264
 msgid "Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
 msgstr ""
 
-#: includes/admin/views/settings.php:249
-msgid "Ready-email subject"
-msgstr ""
-
 #. translators: %s: site name.
-#: includes/admin/views/settings.php:256
+#: includes/admin/views/settings.php:269
 #: includes/class-a11yfy-visitor-notify.php:123
+#, php-format
 msgid "[%s] Your accessible document is ready"
 msgstr ""
 
-#: includes/admin/views/settings.php:262
+#: includes/admin/views/settings.php:272
+msgid "Ready-email subject"
+msgstr ""
+
+#: includes/admin/views/settings.php:280
 msgid "Ready-email body"
 msgstr ""
 
-#: includes/admin/views/settings.php:266
+#: includes/admin/views/settings.php:284
 msgid "Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each visitor used."
 msgstr ""
 
-#: includes/admin/views/settings.php:272
+#: includes/admin/views/settings.php:290
 msgid "Save settings"
 msgstr ""
 
@@ -1239,6 +1452,7 @@ msgstr ""
 
 #. translators: %d: HTTP status code.
 #: includes/class-a11yfy-api-client.php:223
+#, php-format
 msgid "a11yfy API error (HTTP %d)."
 msgstr ""
 
@@ -1276,7 +1490,7 @@ msgid "Not enough PHP memory to upload this PDF safely. Raise memory_limit or pr
 msgstr ""
 
 #: includes/class-a11yfy-guardrails.php:129
-msgid "The monthly credit cap set for this site has been reached."
+msgid "A remediation job is already running for this PDF."
 msgstr ""
 
 #: includes/class-a11yfy-guardrails.php:136
@@ -1287,8 +1501,18 @@ msgstr ""
 msgid "This exact file was already remediated."
 msgstr ""
 
-#: includes/class-a11yfy-guardrails.php:146
-msgid "A remediation job is already running for this PDF."
+#: includes/class-a11yfy-guardrails.php:148
+msgid "The remediated version was overwritten — it can be restored for free."
+msgstr ""
+
+#: includes/class-a11yfy-guardrails.php:157
+msgid "The monthly credit cap set for this site has been reached."
+msgstr ""
+
+#. translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap
+#: includes/class-a11yfy-guardrails.php:165
+#, php-format
+msgid "Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site."
 msgstr ""
 
 #: includes/class-a11yfy-optimizer-guard.php:212
@@ -1305,6 +1529,7 @@ msgstr ""
 
 #. translators: %s: comma-separated plugin names.
 #: includes/class-a11yfy-optimizer-guard.php:241
+#, php-format
 msgid "PDF optimization is enabled in %s — it strips PDF accessibility tags"
 msgstr ""
 
@@ -1317,7 +1542,8 @@ msgid "Review on the a11yfy Dashboard"
 msgstr ""
 
 #. translators: 1: remaining delegated credits, 2: parent organization name.
-#: includes/class-a11yfy-queue.php:174
+#: includes/class-a11yfy-queue.php:215
+#, php-format
 msgid ""
 "Your a11yfy delegated credit allowance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
 "\n"
@@ -1325,71 +1551,73 @@ msgid ""
 msgstr ""
 
 #. translators: 1: credit balance, 2: top-up URL.
-#: includes/class-a11yfy-queue.php:181
+#: includes/class-a11yfy-queue.php:222
+#, php-format
 msgid ""
 "Your a11yfy credit balance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
 "\n"
 "Top up at: %2$s"
 msgstr ""
 
-#: includes/class-a11yfy-queue.php:188
+#: includes/class-a11yfy-queue.php:229
 msgid "[a11yfy] Low credit balance"
 msgstr ""
 
-#: includes/class-a11yfy-remediate-service.php:203
+#: includes/class-a11yfy-remediate-service.php:246
 msgid "The job did not finish within 2 hours. Please contact a11yfy support."
 msgstr ""
 
-#: includes/class-a11yfy-remediate-service.php:322
+#: includes/class-a11yfy-remediate-service.php:377
 msgid "The job finished but no output file was provided."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:77
+#: includes/class-a11yfy-replacer.php:84
 msgid "The original file is not stored locally (offload plugin?) — not supported yet."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:149
+#: includes/class-a11yfy-replacer.php:176
 msgid "The remediated PDF URL is not a valid public https URL."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:156
+#: includes/class-a11yfy-replacer.php:183
 msgid "Could not download the remediated PDF from a11yfy."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:165
+#: includes/class-a11yfy-replacer.php:192
 msgid "The downloaded file is not a valid PDF."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:181
-msgid "Could not back up the original PDF — aborting the swap."
-msgstr ""
-
-#: includes/class-a11yfy-replacer.php:190
+#: includes/class-a11yfy-replacer.php:214
+#: includes/class-a11yfy-replacer.php:243
 msgid "Could not write the remediated PDF over the original."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:214
+#: includes/class-a11yfy-replacer.php:236
+msgid "Could not back up the original PDF — aborting the swap."
+msgstr ""
+
+#: includes/class-a11yfy-replacer.php:280
 msgid "Could not store the remediated PDF next to the original."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:249
-#: includes/class-a11yfy-replacer.php:278
+#: includes/class-a11yfy-replacer.php:315
+#: includes/class-a11yfy-replacer.php:347
 msgid "No remediated version is recorded for this PDF."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:252
+#: includes/class-a11yfy-replacer.php:318
 msgid "No saved copy of the remediated PDF exists — run remediation again."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:255
+#: includes/class-a11yfy-replacer.php:321
 msgid "Could not write the remediated PDF back over the file."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:283
+#: includes/class-a11yfy-replacer.php:352
 msgid "The backup of the original PDF is missing."
 msgstr ""
 
-#: includes/class-a11yfy-replacer.php:287
+#: includes/class-a11yfy-replacer.php:356
 msgid "Could not restore the original PDF."
 msgstr ""
 
@@ -1409,6 +1637,7 @@ msgstr ""
 
 #. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
 #: includes/class-a11yfy-visitor-notify.php:190
+#, php-format
 msgid ""
 "Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n"
 "\n"
@@ -1420,11 +1649,13 @@ msgstr ""
 
 #. translators: %s: parent organization name.
 #: includes/class-a11yfy-visitor-notify.php:203
+#, php-format
 msgid "Your credits are provided by %s — ask them to raise your limit."
 msgstr ""
 
 #. translators: %s: top-up URL.
 #: includes/class-a11yfy-visitor-notify.php:209
+#, php-format
 msgid "Top up at: %s"
 msgstr ""
 
@@ -1432,79 +1663,79 @@ msgstr ""
 msgid "[a11yfy] Visitor requests are waiting for credits"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:99
+#: includes/class-a11yfy-visitor.php:111
 msgid "An accessible version of this document is already being prepared."
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:100
+#: includes/class-a11yfy-visitor.php:112
 msgid "Please enter a valid email address."
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:101
+#: includes/class-a11yfy-visitor.php:113
 msgid "Too many requests — please try again later."
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:102
+#: includes/class-a11yfy-visitor.php:114
 msgid "The request could not be submitted. Please try again later."
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:103
+#: includes/class-a11yfy-visitor.php:115
 msgid "Close"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:115
+#: includes/class-a11yfy-visitor.php:127
 msgid "This document is not yet accessible"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:116
+#: includes/class-a11yfy-visitor.php:128
 msgid "The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request an accessible version."
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:117
+#: includes/class-a11yfy-visitor.php:129
 msgid "Open document"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:118
+#: includes/class-a11yfy-visitor.php:130
 msgid "Request accessible version"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:119
+#: includes/class-a11yfy-visitor.php:131
 msgid "We will email you as soon as the accessible version is ready."
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:120
+#: includes/class-a11yfy-visitor.php:132
 msgid "Email address"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:121
+#: includes/class-a11yfy-visitor.php:133
 msgid "Request document"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:122
+#: includes/class-a11yfy-visitor.php:134
 msgid "Thank you! We will notify you by email once the accessible version is ready."
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:123
+#: includes/class-a11yfy-visitor.php:135
 msgid "We only use your email address to send this one notification."
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:496
-#: includes/class-a11yfy-visitor.php:504
+#: includes/class-a11yfy-visitor.php:684
+#: includes/class-a11yfy-visitor.php:692
 msgid "a11yfy accessible-document requests"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:515
+#: includes/class-a11yfy-visitor.php:703
 msgid "Accessible-document requests"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:519
+#: includes/class-a11yfy-visitor.php:707
 msgid "Document"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:523
+#: includes/class-a11yfy-visitor.php:711
 msgid "Email"
 msgstr ""
 
-#: includes/class-a11yfy-visitor.php:527
+#: includes/class-a11yfy-visitor.php:715
 msgid "Requested at"
 msgstr ""

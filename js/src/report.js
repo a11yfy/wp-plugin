@@ -10,7 +10,7 @@ const SAT_CAP = 4;
 const COVERAGE_PENALTY_MAX = 40;
 // A document whose structure tree is missing or whose body text is untagged is
 // unusable with a screen reader regardless of how many other checks pass.
-const CRITICAL_FLOOR_IDS = new Set(['struct-tree-root', '01-005']);
+const CRITICAL_FLOOR_IDS = new Set(['struct-tree-root', '01-005', 'struct-tree-empty']);
 const CRITICAL_FLOOR = 40;
 // A scanned, untagged document is a stack of pictures: a screen reader gets
 // neither structure NOR text. The coverage penalty cannot express this
@@ -65,20 +65,34 @@ export function riskLevel(score) {
   return 'critical';
 }
 
-export function buildReport({ pages, tagged, encrypted, signed, xfa, portfolio, scannedLikely, checks, coverage }) {
-  const score = computeScore(checks, coverage, { scannedLikely: scannedLikely === true });
+export function buildReport({
+  pages, tagged, encrypted, passwordRequired, signed, xfa, portfolio, scannedLikely, checks, coverage, limits,
+}) {
+  // A file that needs a user password to open could not be read at all —
+  // the handful of checks that still run see only the encryption wrapper.
+  // Scoring that as "low risk" would invert the truth: nobody (and no
+  // assistive technology) can read it without the password.
+  const score = passwordRequired ? 0 : computeScore(checks, coverage, { scannedLikely: scannedLikely === true });
   // 'quality' is advisory: it neither deducts from the score nor counts as a
   // failed group (the UI lists failedGroups as errors).
   const failedGroups = [
     ...new Set(checks.filter((c) => c.status === 'fail' && c.group !== 'quality').map((c) => c.group)),
   ];
-  // Partial measurement: at least one check could not run to completion.
-  const partial = checks.some((c) => c.status === 'error');
+  // Partial measurement: at least one check could not run to completion, or
+  // the engine knowingly looked at only part of the document (page caps,
+  // truncated tree, unreadable page tree, encrypted objects). A partial
+  // report must never turn a file green — the PHP side gates on it.
+  const limitList = Array.isArray(limits) ? [...new Set(limits)] : [];
+  const partial = checks.some((c) => c.status === 'error') || limitList.length > 0;
   return {
     engineVersion: ENGINE_VERSION,
     pages,
     tagged,
-    encrypted,
+    // encrypted: the file carries an /Encrypt dictionary (any kind).
+    // passwordRequired: it cannot be opened without a user password — the
+    // only encryption that blocks remediation (owner-only restrictions do not).
+    encrypted: !!encrypted,
+    passwordRequired: !!passwordRequired,
     signed: !!signed,
     xfa: !!xfa,
     portfolio: !!portfolio,
@@ -89,5 +103,6 @@ export function buildReport({ pages, tagged, encrypted, signed, xfa, portfolio, 
     checks,
     failedGroups,
     partial,
+    limits: limitList,
   };
 }

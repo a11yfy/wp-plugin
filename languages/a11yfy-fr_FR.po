@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-07T07:17:03+00:00\n"
-"PO-Revision-Date: 2026-07-30 08:45+0000\n"
+"PO-Revision-Date: 2026-12-19 08:28+0000\n"
 "X-Generator: a11yfy translate-po.mjs (DeepL)\n"
 "X-Domain: a11yfy\n"
 "Language: fr_FR\n"
@@ -1488,11 +1488,15 @@ msgid "On demand"
 msgstr "À la demande"
 
 #: includes/admin/views/dashboard.php:170
-msgid "Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually need."
-msgstr "Les visiteurs qui ouvrent un fichier PDF non accessible peuvent demander une version accessible — vous ne payez que pour les documents dont les utilisateurs ont réellement besoin."
+msgid ""
+"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
+"need."
+msgstr ""
+"Les visiteurs qui ouvrent un fichier PDF non accessible peuvent demander une version accessible — vous ne payez que "
+"pour les documents dont les utilisateurs ont réellement besoin."
 
-#. translators: 1: number of open visitor requests, 2: number of documents.
 #: includes/admin/views/dashboard.php:227
+#. translators: 1: number of open visitor requests, 2: number of documents.
 msgid "Waiting visitor requests: %1$d (%2$d documents)."
 msgstr "Demandes de visiteurs en attente : %1$d (%2$d documents)."
 
@@ -1501,16 +1505,25 @@ msgid "On demand (visitor requests)"
 msgstr "À la demande (demandes des visiteurs)"
 
 #: includes/admin/views/settings.php:105
-msgid "when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real demand."
-msgstr "Lorsqu’un visiteur clique sur un fichier PDF non accessible, il peut demander une version accessible ; la mise en conformité n’est effectuée qu’en cas de demande effective."
+msgid ""
+"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
+"demand."
+msgstr ""
+"Lorsqu’un visiteur clique sur un fichier PDF non accessible, il peut demander une version accessible ; la mise en "
+"conformité n’est effectuée qu’en cas de demande effective."
 
 #: includes/admin/views/settings.php:191
 msgid "Visitor requests (on-demand mode)"
 msgstr "Demandes des visiteurs (mode à la demande)"
 
 #: includes/admin/views/settings.php:193
-msgid "These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
-msgstr "Ces textes s'affichent dans la boîte de dialogue qui s'ouvre lorsque les visiteurs cliquent sur un fichier PDF qui n'est pas encore accessible, ainsi que dans l'e-mail qu'ils reçoivent lorsque la version accessible est disponible. Laissez un champ vide pour utiliser le texte par défaut dans la langue du site."
+msgid ""
+"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
+"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
+msgstr ""
+"Ces textes s'affichent dans la boîte de dialogue qui s'ouvre lorsque les visiteurs cliquent sur un fichier PDF qui "
+"n'est pas encore accessible, ainsi que dans l'e-mail qu'ils reçoivent lorsque la version accessible est disponible. "
+"Laissez un champ vide pour utiliser le texte par défaut dans la langue du site."
 
 #: includes/admin/views/settings.php:198
 msgid "Dialog title"
@@ -1550,15 +1563,17 @@ msgstr "Couleur d’accent de la boîte de dialogue"
 
 #: includes/admin/views/settings.php:234
 msgid "Used for the dialog buttons. Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
-msgstr "À utiliser pour les boutons de la boîte de dialogue. Choisissez une couleur suffisamment foncée : le texte du bouton est blanc et doit présenter un contraste d'au moins 4,5:1."
+msgstr ""
+"À utiliser pour les boutons de la boîte de dialogue. Choisissez une couleur suffisamment foncée : le texte du bouton "
+"est blanc et doit présenter un contraste d'au moins 4,5:1."
 
 #: includes/admin/views/settings.php:238
 msgid "Ready-email subject"
 msgstr "Objet de l’e-mail de disponibilité"
 
-#. translators: %s: site name.
 #: includes/admin/views/settings.php:245
 #: includes/class-a11yfy-visitor-notify.php:117
+#. translators: %s: site name.
 msgid "[%s] Your accessible document is ready"
 msgstr "[%s] Votre document accessible est prêt"
 
@@ -1567,25 +1582,63 @@ msgid "Ready-email body"
 msgstr "Corps de l’e-mail de disponibilité"
 
 #: includes/admin/views/settings.php:255
-msgid "Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each visitor used."
-msgstr "Espaces réservés : {site_name}, {document_title}, {document_url}, {request_date}. Vide = texte intégré dans la langue utilisée par chaque visiteur."
+msgid ""
+"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
+"visitor used."
+msgstr ""
+"Espaces réservés : {site_name}, {document_title}, {document_url}, {request_date}. Vide = texte intégré dans la langue "
+"utilisée par chaque visiteur."
 
 #: includes/class-a11yfy-visitor-notify.php:120
-msgid "Hello,\n\nGood news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n\nYou can download it here:\n{document_url}\n\nThank you for caring about accessibility.\n\n{site_name}"
-msgstr "Bonjour,\n\nBonne nouvelle : la version accessible de « {document_title} » que vous avez demandée le {site_name} est prête.\n\nVous pouvez la télécharger ici :\n{document_url}\n\nMerci de vous soucier de l'accessibilité.\n\n{site_name}"
+msgid ""
+"Hello,\n"
+"\n"
+"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
+"\n"
+"You can download it here:\n"
+"{document_url}\n"
+"\n"
+"Thank you for caring about accessibility.\n"
+"\n"
+"{site_name}"
+msgstr ""
+"Bonjour,\n"
+"\n"
+"Bonne nouvelle : la version accessible de « {document_title} » que vous avez demandée le {site_name} est prête.\n"
+"\n"
+"Vous pouvez la télécharger ici :\n"
+"{document_url}\n"
+"\n"
+"Merci de vous soucier de l'accessibilité.\n"
+"\n"
+"{site_name}"
 
-#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
 #: includes/class-a11yfy-visitor-notify.php:184
-msgid "Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n\nWaiting requests: %1$d (%2$d documents)\nEstimated credits needed: up to %3$d\n\nThe requests are parked and will start automatically once enough credits are available."
-msgstr "Les visiteurs de votre site ont demandé des versions PDF accessibles, mais votre solde de crédits a11yfy ne suffit pas à couvrir le travail nécessaire.\n\nDemandes en attente : %1$d (%2$d document)\nEstimation des crédits nécessaires : jusqu’à %3$d\n\nLes demandes sont mises en attente et seront traitées automatiquement dès que suffisamment de crédits seront disponibles."
+#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
+msgid ""
+"Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n"
+"\n"
+"Waiting requests: %1$d (%2$d documents)\n"
+"Estimated credits needed: up to %3$d\n"
+"\n"
+"The requests are parked and will start automatically once enough credits are available."
+msgstr ""
+"Les visiteurs de votre site ont demandé des versions PDF accessibles, mais votre solde de crédits a11yfy ne suffit pas "
+"à couvrir le travail nécessaire.\n"
+"\n"
+"Demandes en attente : %1$d (%2$d document)\n"
+"Estimation des crédits nécessaires : jusqu’à %3$d\n"
+"\n"
+"Les demandes sont mises en attente et seront traitées automatiquement dès que suffisamment de crédits seront "
+"disponibles."
 
-#. translators: %s: parent organization name.
 #: includes/class-a11yfy-visitor-notify.php:197
+#. translators: %s: parent organization name.
 msgid "Your credits are provided by %s — ask them to raise your limit."
 msgstr "Vos crédits sont fournis par %s — demandez-leur d’augmenter votre limite."
 
-#. translators: %s: top-up URL.
 #: includes/class-a11yfy-visitor-notify.php:203
+#. translators: %s: top-up URL.
 msgid "Top up at: %s"
 msgstr "Recharger à : %s"
 
@@ -1622,8 +1675,12 @@ msgid "This document is not yet accessible"
 msgstr "Ce document n'est pas encore accessible"
 
 #: includes/class-a11yfy-visitor.php:110
-msgid "The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request an accessible version."
-msgstr "Le fichier PDF que vous vous apprêtez à ouvrir ne répond pas actuellement aux exigences en matière d'accessibilité. Vous pouvez l'ouvrir tel quel ou demander une version accessible."
+msgid ""
+"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
+"an accessible version."
+msgstr ""
+"Le fichier PDF que vous vous apprêtez à ouvrir ne répond pas actuellement aux exigences en matière d'accessibilité. "
+"Vous pouvez l'ouvrir tel quel ou demander une version accessible."
 
 #: includes/class-a11yfy-visitor.php:111
 msgid "Open document"
@@ -1683,9 +1740,248 @@ msgid "Inherit the button style from the theme (recommended)"
 msgstr "Hériter du style des boutons du thème (recommandé)"
 
 #: includes/admin/views/settings.php:237
-msgid "Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button style fall back to the accent color below."
-msgstr "Les thèmes « Block » appliquent aux boutons des boîtes de dialogue exactement le même style que celui des boutons du thème. Les thèmes classiques qui ne disposent pas d'un style de bouton lisible par machine utilisent alors la couleur d'accent indiquée ci-dessous."
+msgid ""
+"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
+"style fall back to the accent color below."
+msgstr ""
+"Les thèmes « Block » appliquent aux boutons des boîtes de dialogue exactement le même style que celui des boutons du "
+"thème. Les thèmes classiques qui ne disposent pas d'un style de bouton lisible par machine utilisent alors la couleur "
+"d'accent indiquée ci-dessous."
 
 #: includes/admin/views/settings.php:245
-msgid "Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
-msgstr "Utilisée pour les boutons de boîte de dialogue lorsque l'héritage du thème est désactivé (et comme solution de secours). Choisissez une couleur suffisamment foncée : le texte du bouton est blanc et nécessite un contraste d'au moins 4,5:1."
+msgid ""
+"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
+"is white and needs at least 4.5:1 contrast."
+msgstr ""
+"Utilisée pour les boutons de boîte de dialogue lorsque l'héritage du thème est désactivé (et comme solution de "
+"secours). Choisissez une couleur suffisamment foncée : le texte du bouton est blanc et nécessite un contraste d'au "
+"moins 4,5:1."
+
+#: includes/admin/class-a11yfy-admin.php:114
+msgid "Scan finished: 1 PDF checked."
+msgstr "Numérisation terminée : 1 fichier PDF vérifié."
+
+#: includes/admin/class-a11yfy-admin.php:115
+msgid "Remediation queued for 1 PDF."
+msgstr "1 fichier PDF en attente de correction."
+
+#: includes/admin/class-a11yfy-admin.php:117
+#. translators: %d: number of PDFs whose scan failed.
+#, php-format
+msgid "%d files could not be scanned."
+msgstr "%d fichiers n'ont pas pu être analysés."
+
+#: includes/admin/class-a11yfy-admin.php:118
+msgid "1 file could not be scanned."
+msgstr "1 fichier n'a pas pu être analysé."
+
+#: includes/admin/class-a11yfy-admin.php:119
+msgid "Scanning the PDF library…"
+msgstr "Recherche dans la bibliothèque de fichiers PDF…"
+
+#: includes/admin/class-a11yfy-admin.php:121
+#: includes/admin/class-a11yfy-admin.php:236
+msgid "Working…"
+msgstr "En cours…"
+
+#: includes/admin/class-a11yfy-admin.php:123
+msgid "Remediation requested. The status of the file is updated in the list."
+msgstr "Correction demandée. Le statut du dossier est mis à jour dans la liste."
+
+#: includes/admin/class-a11yfy-admin.php:124
+msgid "The original file was restored."
+msgstr "Le fichier d'origine a été restauré."
+
+#: includes/admin/class-a11yfy-admin.php:125
+msgid "The fix was re-applied."
+msgstr "Le correctif a été réappliqué."
+
+#: includes/admin/class-a11yfy-admin.php:227
+msgid "1 page"
+msgstr "1 page"
+
+#: includes/admin/class-a11yfy-admin.php:229
+#. translators: %d: number of passed checks (exactly 1 issue type was found).
+#, php-format
+msgid "1 issue type found — %d checks passed."
+msgstr "1 type de problème détecté — %d vérifications réussies."
+
+#: includes/admin/class-a11yfy-admin.php:232
+#. translators: %d: number of issue types found.
+#, php-format
+msgid "Analysis finished: %d issue types found."
+msgstr "Analyse terminée : %d types de problèmes détectés."
+
+#: includes/admin/class-a11yfy-admin.php:233
+msgid "Analysis finished: 1 issue type found."
+msgstr "Analyse terminée : 1 type de problème détecté."
+
+#: includes/admin/class-a11yfy-admin.php:234
+msgid "Analysis finished: no machine-detectable issues found."
+msgstr "Analyse terminée : aucun problème détectable par le système n'a été identifié."
+
+#: includes/admin/class-a11yfy-admin.php:482
+#. translators: %d: number of queued PDFs.
+#, php-format
+msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
+msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
+msgstr[0] "a11yfy : %d fichiers PDF en attente de correction. Suivez l'avancement sur le tableau de bord a11yfy."
+msgstr[1] "a11yfy : %d fichiers PDF en attente de correction. Suivez l'avancement sur le tableau de bord a11yfy."
+
+#: includes/admin/class-a11yfy-admin.php:645
+#. translators: %d: number of non-compliant PDFs.
+#, php-format
+msgid "%d PDF on this site is not accessible"
+msgid_plural "%d PDFs on this site are not accessible"
+msgstr[0] "%d des fichiers PDF de ce site ne sont pas accessibles"
+msgstr[1] "%d fichiers PDF de ce site ne sont pas accessibles"
+
+#: includes/admin/class-a11yfy-admin.php:758
+#. translators: %d: number of issues fixed.
+#, php-format
+msgid "(%d issue fixed)"
+msgid_plural "(%d issues fixed)"
+msgstr[0] "(problème %d résolu)"
+msgstr[1] "(%d problèmes résolus)"
+
+#: includes/admin/class-a11yfy-ajax.php:189
+#: includes/admin/class-a11yfy-ajax.php:209
+#: includes/admin/class-a11yfy-ajax.php:444
+#: includes/admin/class-a11yfy-ajax.php:472
+#: includes/admin/class-a11yfy-ajax.php:517
+msgid "This file is not a PDF in the Media Library."
+msgstr "Ce fichier n'est pas un PDF dans la médiathèque."
+
+#: includes/admin/class-a11yfy-ajax.php:221
+#: includes/admin/class-a11yfy-ajax.php:232
+msgid "The scan result could not be read — please scan again."
+msgstr "Le résultat de la numérisation n'a pas pu être lu. Veuillez recommencer la numérisation."
+
+#: includes/admin/class-a11yfy-scan-report.php:69
+msgid "The tag structure is empty"
+msgstr "La structure des balises est vide"
+
+#: includes/admin/class-a11yfy-scan-report.php:70
+msgid ""
+"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
+"in a meaningful order — the document is effectively untagged."
+msgstr ""
+"Le fichier PDF est censé être balisé, mais son arbre de structure ne contient aucun élément. Un lecteur d'écran ne "
+"trouve rien à lire dans un ordre cohérent : le document est donc, en réalité, non balisé."
+
+#: includes/admin/class-a11yfy-scan-report.php:72
+msgid "Remediation builds a complete structure tree for the whole document."
+msgstr "La correction génère une arborescence complète pour l'ensemble du document."
+
+#: includes/admin/class-a11yfy-scan-report.php:75
+msgid "Text is marked but not connected to the tag structure"
+msgstr "Le texte est marqué, mais n'est pas lié à la structure des balises"
+
+#: includes/admin/class-a11yfy-scan-report.php:76
+msgid ""
+"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
+"tag structure, so this text is skipped as if it were missing."
+msgstr ""
+"Certaines parties du texte comportent des marqueurs de contenu, mais aucun élément de la structure des balises ne les "
+"référence. Les lecteurs d'écran suivent la structure des balises ; ce texte est donc ignoré, comme s'il était manquant."
+
+#: includes/admin/class-a11yfy-scan-report.php:78
+msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
+msgstr "La correction reconstitue la structure des balises afin que chaque élément de contenu soit associé à un élément."
+
+#: includes/admin/views/dashboard.php:223
+#. translators: 1: number of open visitor requests, 2: number of documents.
+#, php-format
+msgid "Waiting visitor requests: %1$d (%2$d document)."
+msgid_plural "Waiting visitor requests: %1$d (%2$d documents)."
+msgstr[0] "Demandes de visiteurs en attente : %1$d (%2$d document)."
+msgstr[1] "Demandes de visiteurs en attente : %1$d (%2$d documents)."
+
+#: includes/admin/views/dashboard.php:290
+#. translators: %d: number of non-compliant PDFs.
+#, php-format
+msgid "%d document does not meet the accessibility requirements (EAA/ADA risk)."
+msgid_plural "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
+msgstr[0] "Le document %d ne répond pas aux exigences d'accessibilité (risque EAA/ADA)."
+msgstr[1] "%d documents ne respectent pas les exigences en matière d'accessibilité (risque EAA/ADA)."
+
+#: includes/admin/views/document.php:210
+msgid "Page preview — use the left and right arrow keys to change pages"
+msgstr "Aperçu de la page — utilisez les touches fléchées gauche et droite pour changer de page"
+
+#: includes/class-a11yfy-guardrails.php:148
+msgid "The remediated version was overwritten — it can be restored for free."
+msgstr "La version corrigée a été écrasée — elle peut être restaurée gratuitement."
+
+#: includes/class-a11yfy-guardrails.php:165
+#. translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap
+#, php-format
+msgid "Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site."
+msgstr ""
+"La correction de ce fichier PDF peut nécessiter jusqu'à %1$d crédits, mais il ne reste plus que %2$d crédits sous le "
+"plafond mensuel fixé pour ce site."
+
+#: includes/admin/class-a11yfy-admin.php:789
+msgid "Needs manual review"
+msgstr "Nécessite une vérification manuelle"
+
+#: includes/admin/class-a11yfy-admin.php:790
+msgid ""
+"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were "
+"used. The pre-check still reports problems — see Details."
+msgstr ""
+"Le service a11yfy n'a détecté aucune erreur PDF/UA pouvant être identifiée par son validateur ; le fichier est donc "
+"resté inchangé et aucun crédit n'a été utilisé. La vérification préalable signale toutefois encore des problèmes — voir "
+"« Détails »."
+
+#: includes/admin/class-a11yfy-admin.php:808
+msgid "Could not be scanned"
+msgstr "Impossible de numériser"
+
+#: includes/admin/class-a11yfy-admin.php:809
+msgid ""
+"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
+"repaired by remediation."
+msgstr ""
+"Le contrôle du navigateur n'a pas pu lire ce fichier. Vérifiez qu'il s'ouvre dans un lecteur PDF ; les fichiers "
+"endommagés peuvent parfois encore être réparés grâce à une procédure de restauration."
+
+#: includes/admin/class-a11yfy-admin.php:128
+msgctxt "remediation job status"
+msgid "Queued"
+msgstr "En attente"
+
+#: includes/admin/class-a11yfy-admin.php:129
+msgctxt "remediation job status"
+msgid "Submitted"
+msgstr "Soumis"
+
+#: includes/admin/class-a11yfy-admin.php:130
+msgctxt "remediation job status"
+msgid "Processing"
+msgstr "Traitement"
+
+#: includes/admin/class-a11yfy-admin.php:131
+msgctxt "remediation job status"
+msgid "Finalizing"
+msgstr "Finalisation"
+
+#: includes/admin/class-a11yfy-admin.php:132
+msgctxt "remediation job status"
+msgid "Done"
+msgstr "C'est fait"
+
+#: includes/admin/class-a11yfy-admin.php:133
+msgctxt "remediation job status"
+msgid "Failed"
+msgstr "Échec"
+
+#: includes/admin/class-a11yfy-admin.php:134
+msgctxt "remediation job status"
+msgid "Stalled"
+msgstr "Au point mort"
+
+#: includes/admin/class-a11yfy-admin.php:135
+msgctxt "remediation job status"
+msgid "Unknown"
+msgstr "Inconnu"

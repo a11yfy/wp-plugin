@@ -139,28 +139,23 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 				<fieldset>
 					<legend class="screen-reader-text"><?php esc_html_e( 'How should we work?', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></legend>
 
-					<label class="a11yfy-wizard__option">
-						<input type="radio" name="a11yfy_mode" value="auto" checked="checked" />
+					<?php // The cap input sits OUTSIDE the radio's <label>: a label must not contain a second form control. ?>
+					<div class="a11yfy-wizard__option">
+						<input type="radio" name="a11yfy_mode" value="auto" id="a11yfy-wizard-mode-auto" checked="checked" />
 						<span class="a11yfy-wizard__body">
-							<strong><?php esc_html_e( 'Automatic (recommended)', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></strong>
-							<span class="a11yfy-wizard__desc">
-								<?php esc_html_e( 'Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
-							</span>
+							<label for="a11yfy-wizard-mode-auto">
+								<strong><?php esc_html_e( 'Automatic (recommended)', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></strong>
+								<span class="a11yfy-wizard__desc">
+									<?php esc_html_e( 'Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
+								</span>
+							</label>
 							<span class="a11yfy-wizard__cap">
-								<?php
-								printf(
-									/* translators: %s: number input for the monthly credit cap. */
-									esc_html__( 'Monthly cap: %s credits', 'a11yfy-pdf-accessibility-checker-fixer' ),
-									'<input type="number" min="0" step="1" name="a11yfy_monthly_cap" value="'
-										. esc_attr( $a11yfy_cap )
-										. '" class="small-text" aria-label="'
-										. esc_attr__( 'Monthly credit cap', 'a11yfy-pdf-accessibility-checker-fixer' ) . '" />'
-								);
-								?>
-								<span class="description"><?php esc_html_e( '0 = no monthly limit.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></span>
+								<label for="a11yfy-wizard-cap"><?php esc_html_e( 'Monthly credit cap', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></label>
+								<input type="number" min="0" step="1" id="a11yfy-wizard-cap" name="a11yfy_monthly_cap" value="<?php echo esc_attr( $a11yfy_cap ); ?>" class="small-text" aria-describedby="a11yfy-wizard-cap-desc" />
+								<span class="description" id="a11yfy-wizard-cap-desc"><?php esc_html_e( '0 = no monthly limit.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></span>
 							</span>
 						</span>
-					</label>
+					</div>
 
 					<label class="a11yfy-wizard__option">
 						<input type="radio" name="a11yfy_mode" value="on_demand" />
@@ -223,8 +218,15 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 			<p>
 				<?php
 				printf(
-					/* translators: 1: number of open visitor requests, 2: number of documents. */
-					esc_html__( 'Waiting visitor requests: %1$d (%2$d documents).', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					esc_html(
+						/* translators: 1: number of open visitor requests, 2: number of documents. */
+						_n(
+							'Waiting visitor requests: %1$d (%2$d document).',
+							'Waiting visitor requests: %1$d (%2$d documents).',
+							(int) $a11yfy_visitor_counts['documents'],
+							'a11yfy-pdf-accessibility-checker-fixer'
+						)
+					),
 					(int) $a11yfy_visitor_counts['requests'],
 					(int) $a11yfy_visitor_counts['documents']
 				);
@@ -235,11 +237,23 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 			<?php // No chip selected by default: the unfiltered view is the full library, a click narrows it (§7 UX). ?>
 			<?php foreach ( $a11yfy_chips as $a11yfy_key => $a11yfy_chip ) : ?>
 				<button type="button" class="a11yfy-chip" data-status="<?php echo esc_attr( $a11yfy_key ); ?>" aria-pressed="false">
-					<?php echo esc_html( $a11yfy_chip[0] . ' ' . $a11yfy_chip[1] ); ?>
+					<span aria-hidden="true"><?php echo esc_html( $a11yfy_chip[0] ); ?></span>
+					<?php echo esc_html( $a11yfy_chip[1] ); ?>
 					<span class="a11yfy-chip__count"><?php echo esc_html( $a11yfy_chip[2] ); ?></span>
 				</button>
 			<?php endforeach; ?>
 		</div>
+
+		<?php if ( ! $a11yfy_connected && $a11yfy_can_pay ) : ?>
+			<?php // Visible reason for the inert Fix buttons in the table (referenced via aria-describedby by admin.js). ?>
+			<p id="a11yfy-fix-locked-note" class="description">
+				<span aria-hidden="true">🔒</span>
+				<?php esc_html_e( 'Connect your a11yfy account to enable PDF remediation.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
+			</p>
+		<?php endif; ?>
+
+		<?php // The page's ONE polite live region — present at load, filled by admin.js (row-action results, scan start/end, errors). ?>
+		<p id="a11yfy-live" class="a11yfy-live" role="status" aria-live="polite" aria-atomic="true"></p>
 
 		<table class="widefat striped" id="a11yfy-pdfs-table">
 			<thead>
@@ -262,15 +276,26 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 			<button type="button" class="button button-primary" id="a11yfy-scan-btn">
 				<?php esc_html_e( 'Scan PDF library', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
 			</button>
-			<span id="a11yfy-scan-progress" class="a11yfy-progress" role="status" aria-live="polite"></span>
+			<?php // Visible per-file progress — deliberately NOT a live region (it changes for every file); start/end go to #a11yfy-live. ?>
+			<span id="a11yfy-scan-progress" class="a11yfy-progress"></span>
 		</p>
 
 		<?php if ( $a11yfy_stats['non_compliant'] > 0 && $a11yfy_connected && $a11yfy_can_pay ) : ?>
 			<hr />
 			<p>
 				<?php
-				/* translators: %d: number of non-compliant PDFs. */
-				echo esc_html( sprintf( __( '%d documents do not meet the accessibility requirements (EAA/ADA risk).', 'a11yfy-pdf-accessibility-checker-fixer' ), $a11yfy_stats['non_compliant'] ) );
+				echo esc_html(
+					sprintf(
+						/* translators: %d: number of non-compliant PDFs. */
+						_n(
+							'%d document does not meet the accessibility requirements (EAA/ADA risk).',
+							'%d documents do not meet the accessibility requirements (EAA/ADA risk).',
+							$a11yfy_stats['non_compliant'],
+							'a11yfy-pdf-accessibility-checker-fixer'
+						),
+						$a11yfy_stats['non_compliant']
+					)
+				);
 				?>
 			</p>
 			<p>

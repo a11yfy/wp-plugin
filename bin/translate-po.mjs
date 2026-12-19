@@ -172,43 +172,47 @@ for (const locale of targets) {
 		"X-Generator": `a11yfy translate-po.mjs (${PROVIDER === "l10n" ? "l10n.dev" : "DeepL"})`,
 	};
 
-	const trans = (po.translations[""] ??= {});
+	// Every gettext context (msgctxt) — not just the default "" one: _x()
+	// strings (e.g. the job-status labels) would otherwise never be translated.
 	const todo = [];
-	for (const [msgid, potEntry] of Object.entries(potEntries)) {
-		if (!msgid) continue;
-		const existing = trans[msgid];
-		const missing = !existing || !existing.msgstr || !existing.msgstr[0];
-		if (!trans[msgid]) trans[msgid] = JSON.parse(JSON.stringify(potEntry));
-		if (SKIP.has(msgid)) {
-			trans[msgid].msgstr = potEntry.msgid_plural
-				? Array(cfg.nplurals).fill(msgid)
-				: [msgid];
-			continue;
+	for (const [ctx, entries] of Object.entries(pot.translations)) {
+		const trans = (po.translations[ctx] ??= {});
+		for (const [msgid, potEntry] of Object.entries(entries)) {
+			if (!msgid) continue;
+			const existing = trans[msgid];
+			const missing = !existing || !existing.msgstr || !existing.msgstr[0];
+			if (!trans[msgid]) trans[msgid] = JSON.parse(JSON.stringify(potEntry));
+			if (SKIP.has(msgid)) {
+				trans[msgid].msgstr = potEntry.msgid_plural
+					? Array(cfg.nplurals).fill(msgid)
+					: [msgid];
+				continue;
+			}
+			if (missing) todo.push({ ctx, msgid, potEntry });
 		}
-		if (missing) todo.push(msgid);
 	}
 
 	if (todo.length) {
 		// Egy batchben: minden hiányzó msgid + a plural alakok.
-		const singulars = await batch(todo, cfg, locale);
-		const pluralIds = todo.filter((id) => potEntries[id].msgid_plural);
-		const plurals = pluralIds.length
-			? await batch(pluralIds.map((id) => potEntries[id].msgid_plural), cfg, locale)
+		const singulars = await batch(todo.map((t) => t.msgid), cfg, locale);
+		const pluralItems = todo.filter((t) => t.potEntry.msgid_plural);
+		const plurals = pluralItems.length
+			? await batch(pluralItems.map((t) => t.potEntry.msgid_plural), cfg, locale)
 			: [];
-		const pluralMap = Object.fromEntries(pluralIds.map((id, i) => [id, plurals[i]]));
+		const pluralMap = new Map(pluralItems.map((t, i) => [t, plurals[i]]));
 
-		todo.forEach((msgid, i) => {
-			const entry = trans[msgid];
+		todo.forEach((t, i) => {
+			const entry = po.translations[t.ctx][t.msgid];
 			let single = singulars[i];
-			if (!placeholdersMatch(msgid, single)) {
-				console.error(`  ⚠ placeholder-eltérés (${locale}): "${msgid}" → "${single}" — angol marad`);
-				single = msgid;
+			if (!placeholdersMatch(t.msgid, single)) {
+				console.error(`  ⚠ placeholder-eltérés (${locale}): "${t.msgid}" → "${single}" — angol marad`);
+				single = t.msgid;
 			}
-			if (potEntries[msgid].msgid_plural) {
-				let plural = pluralMap[msgid];
-				if (!placeholdersMatch(potEntries[msgid].msgid_plural, plural)) {
+			if (t.potEntry.msgid_plural) {
+				let plural = pluralMap.get(t);
+				if (!placeholdersMatch(t.potEntry.msgid_plural, plural)) {
 					console.error(`  ⚠ placeholder-eltérés (${locale}, plural): "${plural}" — angol marad`);
-					plural = potEntries[msgid].msgid_plural;
+					plural = t.potEntry.msgid_plural;
 				}
 				const slot = cfg.singularSlot ?? 0;
 				entry.msgstr = Array.from({ length: cfg.nplurals }, (_, k) => (k === slot ? single : plural));

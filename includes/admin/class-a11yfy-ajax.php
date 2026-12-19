@@ -186,7 +186,7 @@ class A11yfy_Ajax {
 
 		$attachment_id = isset( $_POST['id'] ) ? (int) $_POST['id'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs check_ajax_referer().
 		if ( ! $attachment_id || 'application/pdf' !== get_post_mime_type( $attachment_id ) ) {
-			wp_send_json_error( array( 'message' => 'bad attachment' ), 400 );
+			wp_send_json_error( array( 'message' => __( 'This file is not a PDF in the Media Library.', 'a11yfy-pdf-accessibility-checker-fixer' ) ), 400 );
 		}
 		if ( ! current_user_can( 'edit_post', $attachment_id ) ) {
 			wp_send_json_error( array( 'message' => __( 'You are not allowed to do that.', 'a11yfy-pdf-accessibility-checker-fixer' ) ), 403 );
@@ -206,7 +206,7 @@ class A11yfy_Ajax {
 
 		$attachment_id = isset( $_POST['id'] ) ? (int) $_POST['id'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs check_ajax_referer().
 		if ( ! $attachment_id || 'application/pdf' !== get_post_mime_type( $attachment_id ) ) {
-			wp_send_json_error( array( 'message' => 'bad attachment' ), 400 );
+			wp_send_json_error( array( 'message' => __( 'This file is not a PDF in the Media Library.', 'a11yfy-pdf-accessibility-checker-fixer' ) ), 400 );
 		}
 		// Per-object capability (§14 blind-spot list): a blanket edit_posts
 		// would let a Contributor forge a verdict on any attachment.
@@ -218,7 +218,7 @@ class A11yfy_Ajax {
 		$report = json_decode( $raw, true );
 		if ( ! is_array( $report ) ) {
 			self::record_scan_failure( $attachment_id, 'bad_report' );
-			wp_send_json_error( array( 'message' => 'bad report' ), 400 );
+			wp_send_json_error( array( 'message' => __( 'The scan result could not be read — please scan again.', 'a11yfy-pdf-accessibility-checker-fixer' ) ), 400 );
 		}
 
 		// ── Strict payload validation ──
@@ -229,7 +229,7 @@ class A11yfy_Ajax {
 			|| ! in_array( $risk, array( 'low', 'medium', 'high', 'critical' ), true )
 			|| ! preg_match( '/^[0-9a-f]{64}$/', $hash ) ) {
 			self::record_scan_failure( $attachment_id, 'invalid_verdict' );
-			wp_send_json_error( array( 'message' => 'invalid verdict' ), 400 );
+			wp_send_json_error( array( 'message' => __( 'The scan result could not be read — please scan again.', 'a11yfy-pdf-accessibility-checker-fixer' ) ), 400 );
 		}
 
 		// The scanned bytes must be the file that is on disk right now.
@@ -275,14 +275,37 @@ class A11yfy_Ajax {
 				break;
 			}
 		}
-		$compliant = ( 100 === $score ) && ! empty( $report['tagged'] ) && ! $has_error;
+		// Partial measurement (engine 0.9.0): page caps, a truncated or
+		// unreadable tree, encrypted objects — what was not looked at cannot
+		// be vouched for, so a partial report never turns the file green.
+		$partial = ! empty( $report['partial'] );
+		$limits  = array();
+		if ( isset( $report['limits'] ) && is_array( $report['limits'] ) ) {
+			foreach ( array_slice( $report['limits'], 0, 10 ) as $limit ) {
+				$limits[] = sanitize_key( substr( (string) $limit, 0, 32 ) );
+			}
+		}
+		$compliant = ( 100 === $score ) && ! empty( $report['tagged'] ) && ! $has_error && ! $partial;
+
+		// Only a USER (open) password blocks remediation (engine 0.9.0
+		// passwordRequired); owner-password restrictions do not. Older engines
+		// only reported `encrypted` — keep that meaning for their reports.
+		$password_required = array_key_exists( 'passwordRequired', $report )
+			? ! empty( $report['passwordRequired'] )
+			: ! empty( $report['encrypted'] );
 
 		// Remediation blockers (engine 0.5.0): first match in precedence order
 		// lands in a dedicated queryable meta — non_compliant_ids() and the
 		// guardrail read it, the row UI renders the localized reason from it.
-		$blocked = '';
-		foreach ( array( 'encrypted', 'signed', 'xfa', 'portfolio' ) as $blocker ) {
-			if ( ! empty( $report[ $blocker ] ) ) {
+		$blocked  = '';
+		$blockers = array(
+			'encrypted' => $password_required,
+			'signed'    => ! empty( $report['signed'] ),
+			'xfa'       => ! empty( $report['xfa'] ),
+			'portfolio' => ! empty( $report['portfolio'] ),
+		);
+		foreach ( $blockers as $blocker => $hit ) {
+			if ( $hit ) {
 				$blocked = $blocker;
 				break;
 			}
@@ -297,22 +320,25 @@ class A11yfy_Ajax {
 			$attachment_id,
 			'_a11yfy_scan',
 			array(
-				'origin'         => 'client',
-				'engine_version' => sanitize_text_field( substr( isset( $report['engineVersion'] ) ? (string) $report['engineVersion'] : '', 0, 16 ) ),
-				'file_hash'      => $hash,
-				'fingerprint'    => filemtime( $file ) . '-' . filesize( $file ),
-				'score'          => $score,
-				'risk'           => $risk,
-				'pages'          => isset( $report['pages'] ) ? min( 99999, max( 0, (int) $report['pages'] ) ) : 0,
-				'tagged'         => ! empty( $report['tagged'] ),
-				'scanned_likely' => ! empty( $report['scannedLikely'] ),
-				'encrypted'      => ! empty( $report['encrypted'] ),
-				'signed'         => ! empty( $report['signed'] ),
-				'xfa'            => ! empty( $report['xfa'] ),
-				'portfolio'      => ! empty( $report['portfolio'] ),
-				'compliant'      => $compliant,
-				'checks'         => $checks,
-				'scanned_at'     => time(),
+				'origin'            => 'client',
+				'engine_version'    => sanitize_text_field( substr( isset( $report['engineVersion'] ) ? (string) $report['engineVersion'] : '', 0, 16 ) ),
+				'file_hash'         => $hash,
+				'fingerprint'       => filemtime( $file ) . '-' . filesize( $file ),
+				'score'             => $score,
+				'risk'              => $risk,
+				'pages'             => isset( $report['pages'] ) ? min( 99999, max( 0, (int) $report['pages'] ) ) : 0,
+				'tagged'            => ! empty( $report['tagged'] ),
+				'scanned_likely'    => ! empty( $report['scannedLikely'] ),
+				'encrypted'         => ! empty( $report['encrypted'] ),
+				'password_required' => $password_required,
+				'partial'           => $partial,
+				'limits'            => $limits,
+				'signed'            => ! empty( $report['signed'] ),
+				'xfa'               => ! empty( $report['xfa'] ),
+				'portfolio'         => ! empty( $report['portfolio'] ),
+				'compliant'         => $compliant,
+				'checks'            => $checks,
+				'scanned_at'        => time(),
 			)
 		);
 		update_post_meta( $attachment_id, '_a11yfy_risk', $compliant ? 'compliant' : $risk );
@@ -404,7 +430,20 @@ class A11yfy_Ajax {
 		$statuses = array_values( array_intersect( $allowed, array_filter( explode( ',', $raw ) ) ) );
 		$paged    = isset( $_GET['paged'] ) ? max( 1, (int) $_GET['paged'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- guard() runs check_ajax_referer().
 
-		wp_send_json_success( A11yfy_Admin::pdf_list( $statuses, $paged, 20 ) );
+		$list = A11yfy_Admin::pdf_list( $statuses, $paged, 20 );
+		// Bucket counters travel with every refresh: after a background scan
+		// or a fix the filter chips would otherwise show page-load numbers.
+		if ( 1 === $paged ) {
+			$stats          = A11yfy_Admin::stats();
+			$list['counts'] = array(
+				'passed'     => $stats['compliant'] + $stats['low'],
+				'partial'    => $stats['medium'],
+				'failing'    => $stats['high'] + $stats['critical'],
+				'remediated' => $stats['remediated'],
+				'unscanned'  => $stats['unscanned'],
+			);
+		}
+		wp_send_json_success( $list );
 	}
 
 	/**
@@ -415,7 +454,7 @@ class A11yfy_Ajax {
 		self::guard( 'manage_options' );
 
 		$attachment_id = isset( $_POST['id'] ) ? (int) $_POST['id'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs check_ajax_referer().
-		$result        = $attachment_id ? A11yfy_Replacer::reapply( $attachment_id ) : new WP_Error( 'bad', 'bad attachment' );
+		$result        = $attachment_id ? A11yfy_Replacer::reapply( $attachment_id ) : new WP_Error( 'bad', __( 'This file is not a PDF in the Media Library.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
 		}
@@ -443,7 +482,7 @@ class A11yfy_Ajax {
 
 		$attachment_id = isset( $_POST['id'] ) ? (int) $_POST['id'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs check_ajax_referer().
 		if ( ! $attachment_id || 'application/pdf' !== get_post_mime_type( $attachment_id ) ) {
-			wp_send_json_error( array( 'message' => 'bad attachment' ), 400 );
+			wp_send_json_error( array( 'message' => __( 'This file is not a PDF in the Media Library.', 'a11yfy-pdf-accessibility-checker-fixer' ) ), 400 );
 		}
 		if ( ! A11yfy_Settings::is_connected() ) {
 			wp_send_json_error( array( 'message' => __( 'Connect your a11yfy account first (Settings).', 'a11yfy-pdf-accessibility-checker-fixer' ) ), 400 );
@@ -488,7 +527,7 @@ class A11yfy_Ajax {
 		self::guard( 'manage_options' );
 
 		$attachment_id = isset( $_POST['id'] ) ? (int) $_POST['id'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs check_ajax_referer().
-		$result        = $attachment_id ? A11yfy_Replacer::restore( $attachment_id ) : new WP_Error( 'bad', 'bad attachment' );
+		$result        = $attachment_id ? A11yfy_Replacer::restore( $attachment_id ) : new WP_Error( 'bad', __( 'This file is not a PDF in the Media Library.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ), 400 );
 		}

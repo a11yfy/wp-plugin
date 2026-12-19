@@ -57,11 +57,33 @@ export const attributeChecks = [
     run(ctx) {
       const ths = taggedNodes(ctx, 'TH');
       if (!ths) return inapplicable();
+      // A table organized with Headers/IDs (ISO 14289-1 7.5) carries the
+      // Headers attribute on its data cells, not on the TH — such a TH needs
+      // no Scope. Cache the verdict per enclosing Table.
+      const headersOrganized = new Map();
+      const tableOf = (node) => {
+        let p = node.parent;
+        while (p && p.role !== 'Table') p = p.parent;
+        return p || null;
+      };
+      const usesHeaders = (table) => {
+        if (!table) return false;
+        if (headersOrganized.has(table)) return headersOrganized.get(table);
+        let found = false;
+        const stack = [...table.children];
+        while (stack.length > 0 && !found) {
+          const n = stack.pop();
+          if ((n.role === 'TD' || n.role === 'TH') && n.attrs.hasHeaders) found = true;
+          else if (n.role !== 'Table') stack.push(...n.children);
+        }
+        headersOrganized.set(table, found);
+        return found;
+      };
       const items = [];
       for (const node of ths) {
-        if (!node.attrs.hasHeaders && node.attrs.scope === undefined) {
-          items.push(item(node.page, 'TH cell has neither Scope nor Headers attribute', nodeRects(ctx, node)));
-        }
+        if (node.attrs.hasHeaders || node.attrs.scope !== undefined) continue;
+        if (node.id !== undefined && usesHeaders(tableOf(node))) continue;
+        items.push(item(node.page, 'TH cell has neither Scope nor Headers attribute', nodeRects(ctx, node)));
       }
       return failOrPass(items);
     },
