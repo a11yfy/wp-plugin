@@ -8,35 +8,46 @@ Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free in-browser PDF accessibility scan (PDF/UA machine checkpoints) and one-click remediation of your Media Library PDFs via the a11yfy service.
+Free PDF accessibility scanner and checker for your Media Library. Fix failing PDFs for ADA Title II, Section 508, WCAG and EAA work.
 
 == Description ==
 
-**Is your site ready for the European Accessibility Act (EAA) and the ADA?** Most PDF documents on the web are not accessible: screen readers cannot read them in a meaningful order, images have no descriptions, forms have no labels. The requirements are similar on both sides of the Atlantic — the EAA in the EU, the ADA and Section 508 in the United States — and PDFs are the most commonly overlooked part.
+Find out which PDFs on your WordPress site a screen reader can't read properly, and fix the ones that matter.
+
+The plugin lists every PDF in your Media Library and checks each one for free. For every file you get a risk rating and a list of problems in plain language: no tags, no document title, no language, images without alt text, headings out of order. You can then fix the files yourself, or send them to the a11yfy service and get an accessible version back at the same URL.
 
 See the plugin in action (58 seconds):
 
 https://youtu.be/O3wbNx5PUdA
 
-The a11yfy plugin gives you two things:
+= The free PDF accessibility scanner =
 
-1. **Free accessibility scan — 100% local.** The analysis engine runs in *your browser* (pdf.js + pdf-lib): it verifies your PDFs against 42 machine-verifiable checkpoints of the Matterhorn Protocol (PDF/UA-1) — tag structure, document metadata, heading hierarchy, alternative texts, language settings, annotation nesting and more. Your files never leave your site. The result is a risk rating and a concrete list of problems for every PDF in your Media Library.
+The scanner runs in your browser and checks 42 machine-verifiable checkpoints of the Matterhorn Protocol, the test list for PDF/UA-1. Your files never leave your site during the scan. It needs no account and sends no telemetry.
 
-2. **One-click remediation (optional, paid).** Connect your a11yfy account and the plugin sends the selected PDFs to the a11yfy service, which produces a tagged, PDF/UA-oriented accessible version — processed in the EU. The fixed file replaces the original at the same URL (the original is kept as a backup with one-click restore), or, in conservative mode, is served alongside it.
+= Make a PDF accessible with one click (optional, paid) =
 
-Three working modes: **automatic** (every new upload is fixed), **manual** (you pick what to fix), and **on demand** — visitors who click a not-yet-accessible PDF can request an accessible version in an accessible dialog and get an email when it is ready, so you only pay for documents people actually need.
+Connect an a11yfy account and choose the PDFs you want fixed. The service adds the tags, reading order, PDF alt text and metadata, and the page looks the same as before. Scanned PDFs work too: they go through OCR (text recognition) and are rebuilt with an invisible text layer.
 
-The free scan is a genuine standalone tool — no account, no API calls, no telemetry. The paid service is only involved when you explicitly send a document for remediation.
+* The fixed file takes over the original URL, so existing links keep working. The original is kept as a backup and you can restore it with one click.
+* You see an estimate in credits before you confirm, and you can set a monthly credit limit.
+* Each fixed file is checked with veraPDF. Files that pass come with a certificate and a public link where anyone can verify it.
+* If an image optimizer or a new upload overwrites a fixed file, the plugin notices and lets you put the accessible version back at no extra cost.
 
-**Why a11yfy?**
+You choose how it works. In manual mode you pick the files. In automatic mode every new upload is fixed. In on-demand mode a visitor who opens a PDF that isn't accessible yet can ask for an accessible version and gets an email when it's ready, so you only pay for documents people need.
 
-* Files are processed in the EU, on EU infrastructure — GDPR-friendly by design.
-* Works on scanned (image-only) PDFs too: OCR plus a full structural rebuild.
-* The original file is always kept — one-click restore, tamper detection, free re-apply.
-* Every remediated PDF comes with a verifiable certificate — downloadable from the document page or the Media Library, with a public verification link you can share.
-* Fully translation-ready — translations are delivered via translate.wordpress.org as they become available.
+= ADA Title II: cities, counties, schools and public universities =
 
-**Important:** the free scan is a technical pre-check against the machine-verifiable PDF/UA-1 checkpoints. It cannot (and does not claim to) certify full PDF/UA-1, EAA or ADA compliance — that also requires human checks and font-level validation, which the a11yfy service performs during remediation.
+The Department of Justice rule under ADA Title II asks state and local government websites to meet WCAG 2.1 Level AA, and it covers PDFs. The date is April 26, 2027 for a population of 50,000 or more, and April 26, 2028 for smaller governments and all special districts.
+
+Start with the forms people use today, then the documents you post from now on, such as agendas and minutes. Many older files are exempt if nobody needs them to use a service. We explain the details for [local government WordPress sites](https://a11yfy.com/en/pdf-accessibility-local-government).
+
+= Section 508, HHS Section 504 and the European Accessibility Act =
+
+Federal agencies and their suppliers follow Section 508. Hospitals, clinics and nonprofits that receive HHS funding have their own WCAG 2.1 AA dates: May 11, 2027 with 15 or more employees, May 10, 2028 below that. In the EU, the European Accessibility Act (EAA) has applied since June 28, 2025. For your PDFs the work is much the same under all of them.
+
+= What a scan can't tell you =
+
+The free scan is a technical pre-check. It can't certify PDF/UA-1, ADA or EAA compliance, and neither can any other automatic tool, because some questions need a person: does the alt text describe the picture, do the table headers make sense. The a11yfy service also checks fonts and validates the finished file, but those questions stay with you.
 
 == External Services ==
 
@@ -54,6 +65,14 @@ The plugin never sends analytics, usage statistics, or any data about your site 
 = How does the "On demand" mode work? =
 
 When a visitor clicks a link to a PDF that has not passed the accessibility pre-check, an accessible dialog appears. The visitor can open the document as it is, or request an accessible version by entering their email address. The plugin remediates the document once — no matter how many visitors ask for it — and emails everyone who requested it as soon as the accessible version is available. From then on, every visitor gets the accessible file at the same link, with no dialog. The email address is used solely for this one notification, is never sent to the a11yfy API, and is deleted automatically after 30 days. The dialog texts, the notification email and the button style can be customized under a11yfy → Settings.
+
+= Will this plugin make my website ADA compliant? =
+
+No plugin can promise that. a11yfy works on PDFs only, and it checks what a machine can check. A file that passes the veraPDF check is good evidence that you did the work, but your pages, videos and other content need their own review.
+
+= Do I have to fix every PDF in my Media Library? =
+
+Under ADA Title II, usually not. Files posted before your compliance date are often exempt, unless people still use them to apply for or take part in a service. Anything you post after that date is generally covered. The Department of Justice explains the exceptions at https://www.ada.gov/resources/web-rule-first-steps/. Other laws have their own rules, so ask your legal counsel if you're unsure.
 
 = Is the scan really free? =
 
