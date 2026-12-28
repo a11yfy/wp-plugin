@@ -53,6 +53,7 @@ function a11yfy_uninstall_current_site() {
 	delete_option( 'a11yfy_schema_version' );
 	delete_option( 'a11yfy_monthly_spend' );
 	delete_option( 'a11yfy_low_credit_notified' );
+	delete_option( 'a11yfy_credit_rates' );
 	// Per-period spend counters (a11yfy_monthly_spend_YYYY-MM).
 	$wpdb->query( // phpcs:ignore WordPress.DB
 		$wpdb->prepare(

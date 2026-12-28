@@ -22,7 +22,7 @@ class A11yfy_Settings {
 			'mode'                  => 'manual',      // manual | auto | on_demand (§6, §13.5, visitor spec 2026-08-03)
 			'monthly_cap'           => 0,             // credits/month guardrail; 0 = no cap
 			'onboarded'             => false,         // §13.5 one-question wizard answered
-			'low_credit_threshold'  => 100,           // admin notice below this balance; 0 = off
+			'low_credit_threshold'  => 10,            // admin notice below this balance; 0 = off
 			'save_strategy'         => 'inplace',     // inplace | conservative (§14/1)
 			'notify_email'          => '',            // empty → admin_email
 			'delete_data'           => 'keep',        // keep | restore — uninstall behavior (§14/17)

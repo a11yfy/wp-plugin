@@ -4,7 +4,7 @@ Tags: accessibility, pdf, ada, eaa, wcag
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ The plugin lists every PDF in your Media Library and checks each one for free. F
 
 See the plugin in action (58 seconds):
 
-https://youtu.be/O3wbNx5PUdA
+https://youtu.be/wNWWeTRLY3c
 
 = The free PDF accessibility scanner =
 
@@ -29,17 +29,17 @@ The scanner runs in your browser and checks 42 machine-verifiable checkpoints of
 Connect an a11yfy account and choose the PDFs you want fixed. The service adds the tags, reading order, PDF alt text and metadata, and the page looks the same as before. Scanned PDFs work too: they go through OCR (text recognition) and are rebuilt with an invisible text layer.
 
 * The fixed file takes over the original URL, so existing links keep working. The original is kept as a backup and you can restore it with one click.
-* You see an estimate in credits before you confirm, and you can set a monthly credit limit.
+* You see how many pages a file will use before you confirm, and you can set a monthly page limit.
 * Each fixed file is checked with veraPDF. Files that pass come with a certificate and a public link where anyone can verify it.
 * If an image optimizer or a new upload overwrites a fixed file, the plugin notices and lets you put the accessible version back at no extra cost.
 
-You choose how it works. In manual mode you pick the files. In automatic mode every new upload is fixed. In on-demand mode a visitor who opens a PDF that isn't accessible yet can ask for an accessible version and gets an email when it's ready, so you only pay for documents people need.
+You choose how it works. In manual mode you pick the files. In automatic mode every new upload is fixed. In on-demand mode a visitor who opens a PDF that isn't accessible yet can ask for an accessible version and gets an email when it's ready, so you only pay for documents people need. On-demand mode is not enough on its own for ADA Title II; see the next section.
 
 = ADA Title II: cities, counties, schools and public universities =
 
 The Department of Justice rule under ADA Title II asks state and local government websites to meet WCAG 2.1 Level AA, and it covers PDFs. The date is April 26, 2027 for a population of 50,000 or more, and April 26, 2028 for smaller governments and all special districts.
 
-Start with the forms people use today, then the documents you post from now on, such as agendas and minutes. Many older files are exempt if nobody needs them to use a service. We explain the details for [local government WordPress sites](https://a11yfy.com/en/pdf-accessibility-local-government).
+Start with the forms people use today, then the documents you post from now on, such as agendas and minutes. Many older files are exempt if nobody needs them to use a service. The PDFs the rule covers have to be accessible as posted, so offering a copy on request does not replace fixing them. Use automatic mode for new uploads, and keep on-demand mode for the exempt older files. We explain the details for [local government WordPress sites](https://a11yfy.com/en/pdf-accessibility-local-government).
 
 = Section 508, HHS Section 504 and the European Accessibility Act =
 
@@ -66,6 +66,10 @@ The plugin never sends analytics, usage statistics, or any data about your site 
 
 When a visitor clicks a link to a PDF that has not passed the accessibility pre-check, an accessible dialog appears. The visitor can open the document as it is, or request an accessible version by entering their email address. The plugin remediates the document once — no matter how many visitors ask for it — and emails everyone who requested it as soon as the accessible version is available. From then on, every visitor gets the accessible file at the same link, with no dialog. The email address is used solely for this one notification, is never sent to the a11yfy API, and is deleted automatically after 30 days. The dialog texts, the notification email and the button style can be customized under a11yfy → Settings.
 
+= Is "On demand" mode enough for ADA Title II? =
+
+Not on its own. State and local governments, public schools and public universities must make covered PDFs accessible as posted, not only on request. On-demand mode fits older documents that are exempt from the rule, because people can still ask for an accessible copy of those. For everything else, use automatic mode for new uploads and fix the existing forms and documents people use today. This is general information, not legal advice.
+
 = Will this plugin make my website ADA compliant? =
 
 No plugin can promise that. a11yfy works on PDFs only, and it checks what a machine can check. A file that passes the veraPDF check is good evidence that you did the work, but your pages, videos and other content need their own review.
@@ -80,7 +84,7 @@ Yes. It runs in your browser using open-source libraries. It does not use the a1
 
 = How much does remediation cost? =
 
-Remediation uses credits from your a11yfy account — typically 1–3 credits per page, depending on the PDF. The dashboard shows an estimate before you confirm, and the scan itself never costs anything. Current pricing: https://a11yfy.com/pricing
+Checking your PDFs is free. Fixing them is priced per page, from $0.25 / €0.25 depending on the plan. New accounts get 30 free pages, no card needed. Current pricing: https://a11yfy.com/pricing
 
 = My PDFs are scans — can they be fixed? =
 
@@ -116,13 +120,20 @@ The bundled analysis engine is built from human-readable source with esbuild. Un
 
 == Screenshots ==
 
-1. Dashboard: every PDF in your Media Library with its accessibility status — credit balance, filter chips, one-click Fix and "Fix all".
+1. Dashboard: every PDF in your Media Library with its accessibility status — your page balance, filter chips, one-click Fix and "Fix all".
 2. Plain-language issue details with a live page preview — findings are highlighted right on the page, and each failed checkpoint explains what the remediation will do about it.
 3. After remediation: the issues found before are shown crossed out with a "Fixed" chip — verified by re-running the free scan.
 4. Accessibility column in the Media Library list view, with row actions.
-5. One-question onboarding: automatic or manual remediation, with an optional monthly credit cap (0 = no limit).
+5. One-question onboarding: automatic or manual remediation, with an optional monthly page limit (0 = no limit).
 
 == Changelog ==
+
+= 1.3.0 =
+* Estimates, balances and limits are now shown in pages instead of credits: one page of a PDF is one page of your balance.
+* Estimates follow the per-page rates sent by the a11yfy service, so they stay correct when prices change.
+* The result of the a11yfy service now decides the status: a PDF in which it finds no PDF/UA errors is shown as "No errors found".
+* New sites get the low-balance notice at 10 pages instead of 100.
+* Updated free pre-check (engine 0.10.0): Reader-extended forms are no longer mistaken for digitally signed PDFs. Your PDFs are re-checked automatically.
 
 = 1.2.0 =
 * Monthly credit cap: credits of jobs that are still running now count against the cap, so parallel jobs can no longer overshoot it.

@@ -133,7 +133,7 @@ class A11yfy_Guardrails {
 		// the server-side `noop` treatment (0 credits) is the backstop.
 		// Manual single-file action overrides the scan verdict (the user insisted).
 		if ( 'manual' !== $source && self::is_marked_compliant( $attachment_id ) ) {
-			return new WP_Error( 'a11yfy_compliant', __( 'This PDF already passed the accessibility pre-check — skipping to avoid unnecessary credit use.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+			return new WP_Error( 'a11yfy_compliant', __( 'This PDF already passed the accessibility pre-check — skipped so that no pages are used up needlessly.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
 		}
 
 		// Hash-gate (§14/16): this exact content was already remediated.
@@ -154,15 +154,15 @@ class A11yfy_Guardrails {
 		if ( $cap > 0 ) {
 			$committed = self::month_spend() + A11yfy_Jobs::reserved_total();
 			if ( $committed >= $cap ) {
-				return new WP_Error( 'a11yfy_monthly_cap', __( 'The monthly credit cap set for this site has been reached.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+				return new WP_Error( 'a11yfy_monthly_cap', __( 'The monthly page limit set for this site has been reached.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
 			}
 			$estimate = self::estimate( array( $attachment_id ) );
 			if ( $committed + (int) $estimate['max'] > $cap ) {
 				return new WP_Error(
 					'a11yfy_monthly_cap',
 					sprintf(
-						/* translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap */
-						__( 'Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+						/* translators: 1: estimated pages for this PDF, 2: pages still available under the monthly cap */
+						_n( 'Remediating this PDF may use up to %1$d page, but only %2$d remain under the monthly page limit set for this site.', 'Remediating this PDF may use up to %1$d pages, but only %2$d remain under the monthly page limit set for this site.', (int) $estimate['max'], 'a11yfy-pdf-accessibility-checker-fixer' ),
 						(int) $estimate['max'],
 						max( 0, $cap - $committed )
 					)
@@ -205,7 +205,11 @@ class A11yfy_Guardrails {
 		if ( false === $tail ) {
 			return false;
 		}
-		return 1 === preg_match( '/\/ByteRange\s*\[/', $tail );
+		// Adobe usage rights (/UR3, "Reader extended" forms) use a signature
+		// dictionary too, but nobody signed the document.
+		$ranges       = preg_match_all( '/\/ByteRange\s*\[/', $tail );
+		$usage_rights = preg_match_all( '/\/TransformMethod\s*\/UR3?(?![A-Za-z0-9])/', $tail );
+		return (int) $ranges > (int) $usage_rights;
 	}
 
 	/**
@@ -284,6 +288,49 @@ class A11yfy_Guardrails {
 		wp_cache_delete( $name, 'options' );
 	}
 
+	const RATES_OPTION = 'a11yfy_credit_rates';
+
+	/**
+	 * Remember the credits-per-page rates the service sends with the balance,
+	 * so estimates follow a price change without a plugin update.
+	 *
+	 * @param array $balance Fresh /v1/balance payload.
+	 */
+	public static function store_credit_rates( array $balance ) {
+		$rates = isset( $balance['credits_per_page'] ) ? $balance['credits_per_page'] : null;
+		if ( ! is_array( $rates ) || ! isset( $rates['technical'], $rates['full'] ) ) {
+			return; // Older service version — keep what we have.
+		}
+		$min = (int) $rates['technical'];
+		$max = (int) $rates['full'];
+		if ( $min < 1 || $max < $min ) {
+			return;
+		}
+		update_option(
+			self::RATES_OPTION,
+			array(
+				'min' => $min,
+				'max' => $max,
+			),
+			false
+		);
+	}
+
+	/**
+	 * Credits per page: 'min' for a technical fix, 'max' for a full rebuild.
+	 *
+	 * @return array { min: int, max: int }
+	 */
+	public static function credit_rates() {
+		$rates = get_option( self::RATES_OPTION );
+		return is_array( $rates ) && isset( $rates['min'], $rates['max'] )
+			? $rates
+			: array(
+				'min' => 1,
+				'max' => 1,
+			);
+	}
+
 	/**
 	 * Credit estimate for a set of attachments (§14/8): the per-file
 	 * A11yfy_Admin::credit_estimate() ranges summed up, so the Fix all label
@@ -299,18 +346,19 @@ class A11yfy_Guardrails {
 		if ( ! class_exists( 'A11yfy_Admin' ) ) {
 			require_once A11YFY_PLUGIN_DIR . 'includes/admin/class-a11yfy-admin.php';
 		}
-		$min = 0;
-		$max = 0;
+		$min   = 0;
+		$max   = 0;
+		$rates = self::credit_rates();
 		foreach ( $attachment_ids as $id ) {
 			$range = A11yfy_Admin::credit_estimate( $id );
 			if ( ! $range ) {
-				// No usable client scan yet — assume the 3 cr/page treatment
+				// No usable client scan yet — assume the full rebuild
 				// on the stored page count (5 pages when even that is unknown).
 				$scan  = get_post_meta( $id, '_a11yfy_scan', true );
 				$pages = ( is_array( $scan ) && ! empty( $scan['pages'] ) ) ? (int) $scan['pages'] : 5;
 				$range = array(
-					'min' => $pages * 3,
-					'max' => $pages * 3,
+					'min' => $pages * $rates['max'],
+					'max' => $pages * $rates['max'],
 				);
 			}
 			$min += $range['min'];

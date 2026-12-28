@@ -241,7 +241,7 @@ class A11yfy_Optimizer_Guard {
 			__( 'PDF optimization is enabled in %s — it strips PDF accessibility tags', 'a11yfy-pdf-accessibility-checker-fixer' ),
 			implode( ', ', $names )
 		);
-		$result['description'] = '<p>' . esc_html__( 'Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — including PDFs already remediated with a11yfy credits. Disable PDF optimization in the plugin settings; a11yfy also protects remediated files individually where the optimizer supports it.', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</p>';
+		$result['description'] = '<p>' . esc_html__( 'Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — including PDFs already remediated by a11yfy. Disable PDF optimization in the plugin settings; a11yfy also protects remediated files individually where the optimizer supports it.', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</p>';
 		$result['actions']     = sprintf(
 			'<p><a href="%s">%s</a></p>',
 			esc_url( admin_url( 'admin.php?page=a11yfy' ) ),

@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-07T07:17:03+00:00\n"
-"PO-Revision-Date: 2026-12-19 08:28+0000\n"
+"PO-Revision-Date: 2026-12-28 22:54+0000\n"
 "X-Generator: a11yfy translate-po.mjs (DeepL)\n"
 "X-Domain: a11yfy\n"
 "Language: sk_SK\n"
@@ -26,11 +26,12 @@ msgstr "https://a11yfy.com/wordpress"
 
 #. Description of the plugin
 msgid ""
-"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the "
-"a11yfy service."
+"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) "
+"and one-click PDF/UA-1 remediation via the a11yfy service."
 msgstr ""
-"Bezplatná kontrola prístupnosti PDF priamo v prehliadači (automatické kontroly podľa protokolu Matterhorn) a oprava "
-"súladu s PDF/UA-1 jedným kliknutím prostredníctvom služby a11yfy."
+"Bezplatná kontrola prístupnosti PDF priamo v prehliadači (automatické "
+"kontroly podľa protokolu Matterhorn) a oprava súladu s PDF/UA-1 jedným "
+"kliknutím prostredníctvom služby a11yfy."
 
 #. Author of the plugin
 msgid "a11yfy"
@@ -99,14 +100,20 @@ msgid "Disconnected. The stored API key was removed."
 msgstr "Pripojenie bolo prerušené. Uložený kľúč API bol odstránený."
 
 #: includes/admin/class-a11yfy-admin.php:182
-msgid "That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved."
-msgstr "To nevyzerá ako kľúč API typu a11yfy (očakávalo sa ak_live_… alebo ak_test_…). Ostatné nastavenia boli uložené."
+msgid ""
+"That does not look like an a11yfy API key (expected ak_live_… or "
+"ak_test_…). Other settings were saved."
+msgstr ""
+"To nevyzerá ako kľúč API typu a11yfy (očakávalo sa ak_live_… alebo "
+"ak_test_…). Ostatné nastavenia boli uložené."
 
 #: includes/admin/class-a11yfy-admin.php:183
-msgid "a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved."
+msgid ""
+"a11yfy rejected the API key. Check it on a11yfy.com under Account → API "
+"keys. Other settings were saved."
 msgstr ""
-"a11yfy odmietlo API kľúč. Skontrolujte ho na stránke a11yfy.com v časti Účet → API kľúče. Ostatné nastavenia boli "
-"uložené."
+"a11yfy odmietlo API kľúč. Skontrolujte ho na stránke a11yfy.com v časti "
+"Účet → API kľúče. Ostatné nastavenia boli uložené."
 
 #: includes/admin/class-a11yfy-admin.php:184
 msgid "Connection cancelled on a11yfy.com."
@@ -117,26 +124,20 @@ msgid "Connecting to a11yfy failed — please try again."
 msgstr "Pripojenie k a11yfy sa nepodarilo — skúste to prosím znova."
 
 #: includes/admin/class-a11yfy-admin.php:186
-msgid "The connect response could not be verified (expired or tampered request). Please try again."
-msgstr "Odpoveď na pripojenie sa nepodarilo overiť (vypršala platnosť požiadavky alebo bola poškodená). Skúste to prosím znova."
+msgid ""
+"The connect response could not be verified (expired or tampered request). "
+"Please try again."
+msgstr ""
+"Odpoveď na pripojenie sa nepodarilo overiť (vypršala platnosť požiadavky "
+"alebo bola poškodená). Skúste to prosím znova."
 
 #: includes/admin/class-a11yfy-admin.php:187
 msgid "All set — a11yfy is ready to work."
 msgstr "Všetko je pripravené — a11yfy je pripravené na prevádzku."
 
-#: includes/admin/class-a11yfy-admin.php:202
-#. translators: %d: number of queued PDFs.
-msgid "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr "a11yfy: %d súborov PDF v čakacom zozname na opravu. Sledujte priebeh na riadiacom paneli a11yfy."
-
-#: includes/admin/class-a11yfy-admin.php:219
-#. translators: %d: remaining credits.
-msgid "Your credit balance is low (%d credits left). Remediation will stop at zero."
-msgstr "Váš kreditný zostatok je nízky (zostáva %d kreditov). Oprava sa zastaví, keď dosiahne nulu."
-
 #: includes/admin/class-a11yfy-admin.php:220
-msgid "Your last remediation was blocked: not enough credits."
-msgstr "Vaša posledná náprava bola zablokovaná: nemáte dostatok kreditov."
+msgid "Your last remediation was blocked: not enough pages left."
+msgstr "Vaša posledná oprava bola zablokovaná: nezostalo dostatok stránok."
 
 #: includes/admin/class-a11yfy-admin.php:223
 msgid "Top up on a11yfy.com"
@@ -164,23 +165,24 @@ msgid "a11yfy background processing is unavailable"
 msgstr "Spracovanie na pozadí a11yfy nie je k dispozícii"
 
 #: includes/admin/class-a11yfy-admin.php:254
-msgid "Action Scheduler could not be loaded — remediation status updates will be slow (visit-triggered WP-cron fallback)."
+msgid ""
+"Action Scheduler could not be loaded — remediation status updates will be "
+"slow (visit-triggered WP-cron fallback)."
 msgstr ""
-"Nepodarilo sa načítať Action Scheduler — aktualizácie stavu nápravy budú prebiehať pomaly (záložný režim WP-cron "
-"spúšťaný návštevou stránky)."
+"Nepodarilo sa načítať Action Scheduler — aktualizácie stavu nápravy budú "
+"prebiehať pomaly (záložný režim WP-cron spúšťaný návštevou stránky)."
 
 #: includes/admin/class-a11yfy-admin.php:260
 msgid "a11yfy is not connected"
 msgstr "a11yfy nie je pripojené"
 
 #: includes/admin/class-a11yfy-admin.php:261
-msgid "The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → Settings)."
-msgstr "Bezplatná kontrola funguje, ale na opravu PDF je potrebný kľúč API a11yfy (a11yfy → Nastavenia)."
-
-#: includes/admin/class-a11yfy-admin.php:269
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d PDFs on this site are not accessible"
-msgstr "%d súborov PDF na tejto stránke nie je prístupných"
+msgid ""
+"The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → "
+"Settings)."
+msgstr ""
+"Bezplatná kontrola funguje, ale na opravu PDF je potrebný kľúč API a11yfy "
+"(a11yfy → Nastavenia)."
 
 #: includes/admin/class-a11yfy-admin.php:270
 msgid "Open the a11yfy Dashboard to review and fix them."
@@ -193,11 +195,6 @@ msgstr "V súlade s predpismi"
 #: includes/admin/class-a11yfy-admin.php:298
 msgid "Remediated"
 msgstr "Sanované"
-
-#: includes/admin/class-a11yfy-admin.php:302
-#. translators: %d: number of issues fixed.
-msgid "(%d issues fixed)"
-msgstr "(%d opravených chýb)"
 
 #: includes/admin/class-a11yfy-admin.php:309
 msgid "Remediation in progress…"
@@ -265,17 +262,12 @@ msgstr "Prepojené s a11yfy"
 
 #: includes/admin/views/dashboard.php:32
 #. translators: %d: credit balance.
-msgid "Credits: %d"
-msgstr "Počet kreditov: %d"
+msgid "Available pages: %d"
+msgstr "Dostupné stránky: %d"
 
 #: includes/admin/views/dashboard.php:34
 msgid "Top up"
 msgstr "Doplniť kredit"
-
-#: includes/admin/views/dashboard.php:41
-#. translators: 1: credits spent this month, 2: monthly cap.
-msgid "This month: %1$d / %2$d credits"
-msgstr "Tento mesiac: %1$d / %2$d kreditov"
 
 #: includes/admin/views/dashboard.php:46
 msgid "Not connected — the free scan works without an account."
@@ -289,14 +281,6 @@ msgstr "Pripojiť a11yfy"
 msgid "Connected. How should we work?"
 msgstr "Sme prepojení. Ako by sme mali pracovať?"
 
-#: includes/admin/views/dashboard.php:65
-#. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA risk)."
-msgstr[0] "Bezplatná kontrola zistila na tejto stránke %d súborov PDF, ktoré nespĺňajú požiadavky na prístupnosť (riziko EAA)."
-msgstr[1] "Bezplatná kontrola zistila na tejto stránke %d súborov PDF, ktoré nespĺňajú požiadavky na prístupnosť (riziko EAA)."
-msgstr[2] "Bezplatná kontrola zistila na tejto stránke %d súborov PDF, ktoré nespĺňajú požiadavky na prístupnosť (riziko EAA)."
-
 #: includes/admin/views/dashboard.php:83
 #: includes/admin/views/settings.php:78
 msgid "How should we work?"
@@ -308,18 +292,17 @@ msgid "Automatic (recommended)"
 msgstr "Automatický (odporúčané)"
 
 #: includes/admin/views/dashboard.php:90
-msgid "Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically."
-msgstr "Nemusíte robiť vôbec nič: hneď ako sa nahraje súbor PDF, stane sa automaticky dostupným."
-
-#: includes/admin/views/dashboard.php:96
-#. translators: %s: number input for the monthly credit cap.
-msgid "Monthly cap: %s credits"
-msgstr "Mesačný limit: %s kreditov"
+msgid ""
+"Nothing for you to do: whenever a PDF is uploaded, it is made accessible "
+"automatically."
+msgstr ""
+"Nemusíte robiť vôbec nič: hneď ako sa nahraje súbor PDF, stane sa "
+"automaticky dostupným."
 
 #: includes/admin/views/dashboard.php:100
 #: includes/admin/views/settings.php:98
-msgid "Monthly credit cap"
-msgstr "Mesačný úverový limit"
+msgid "Monthly page limit"
+msgstr "Mesačný limit stránok"
 
 #: includes/admin/views/dashboard.php:110
 #: includes/admin/views/settings.php:91
@@ -327,14 +310,20 @@ msgid "Manual"
 msgstr "Návod"
 
 #: includes/admin/views/dashboard.php:112
-msgid "You start remediation yourself — in the Media Library or on this Dashboard. Nothing runs without your action."
-msgstr "Opravu spustíte sami – v mediálnej knižnici alebo na tomto riadiacom paneli. Bez vašej akcie sa nič nespustí."
+msgid ""
+"You start remediation yourself — in the Media Library or on this Dashboard. "
+"Nothing runs without your action."
+msgstr ""
+"Opravu spustíte sami – v mediálnej knižnici alebo na tomto riadiacom "
+"paneli. Bez vašej akcie sa nič nespustí."
 
 #: includes/admin/views/dashboard.php:120
-msgid "Tip: run the free scan below first to see where this site stands — your choice above works either way."
+msgid ""
+"Tip: run the free scan below first to see where this site stands — your "
+"choice above works either way."
 msgstr ""
-"Tip: najskôr spustite bezplatnú kontrolu nižšie, aby ste zistili, ako na tom táto stránka je – vaša voľba uvedená "
-"vyššie je v každom prípade správna."
+"Tip: najskôr spustite bezplatnú kontrolu nižšie, aby ste zistili, ako na "
+"tom táto stránka je – vaša voľba uvedená vyššie je v každom prípade správna."
 
 #: includes/admin/views/dashboard.php:126
 msgid "Start working"
@@ -346,11 +335,12 @@ msgstr "Stav PDF"
 
 #: includes/admin/views/dashboard.php:136
 msgid ""
-"Free technical pre-check against the machine-verifiable PDF/UA-1 checkpoints — runs in your browser, no file leaves "
-"your site."
+"Free technical pre-check against the machine-verifiable PDF/UA-1 "
+"checkpoints — runs in your browser, no file leaves your site."
 msgstr ""
-"Bezplatná technická predbežná kontrola na základe kontrolných bodov PDF/UA-1, ktoré je možné overiť automaticky – "
-"prebieha priamo vo vašom prehliadači, žiadny súbor neopustí vašu stránku."
+"Bezplatná technická predbežná kontrola na základe kontrolných bodov "
+"PDF/UA-1, ktoré je možné overiť automaticky – prebieha priamo vo vašom "
+"prehliadači, žiadny súbor neopustí vašu stránku."
 
 #: includes/admin/views/dashboard.php:142
 msgid "Partially accessible"
@@ -364,19 +354,9 @@ msgstr "Opravil a11yfy"
 msgid "Scan PDF library"
 msgstr "Knižnica naskenovaných PDF súborov"
 
-#: includes/admin/views/dashboard.php:161
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA risk)."
-msgstr "%d dokumentov nespĺňa požiadavky na prístupnosť (riziko EAA)."
-
 #: includes/admin/views/dashboard.php:166
 msgid "Fix all"
 msgstr "Opraviť všetko"
-
-#: includes/admin/views/dashboard.php:173
-#. translators: 1: estimated credits, 2: current balance.
-msgid "estimated: up to ~%1$d credits — your balance: %2$d"
-msgstr "odhad: až ~%1$d kreditov — váš zostatok: %2$d"
 
 #: includes/admin/views/dashboard.php:185
 msgid "Remediation jobs"
@@ -399,8 +379,8 @@ msgid "Result"
 msgstr "Výsledok"
 
 #: includes/admin/views/dashboard.php:193
-msgid "Credits"
-msgstr "Kredity"
+msgid "Pages used"
+msgstr "Použité stránky"
 
 #: includes/admin/views/settings.php:16
 msgid "a11yfy Settings"
@@ -415,10 +395,12 @@ msgid "Connect to a11yfy"
 msgstr "Pripojte sa k a11yfy"
 
 #: includes/admin/views/settings.php:32
-msgid "One click: log in or register on a11yfy.com, approve the access, done. Alternatively, paste an API key below."
+msgid ""
+"One click: log in or register on a11yfy.com, approve the access, done. "
+"Alternatively, paste an API key below."
 msgstr ""
-"Jedným kliknutím: prihláste sa alebo zaregistrujte na stránke a11yfy.com, potvrďte prístup a hotovo. Prípadne vložte "
-"nižšie kľúč API."
+"Jedným kliknutím: prihláste sa alebo zaregistrujte na stránke a11yfy.com, "
+"potvrďte prístup a hotovo. Prípadne vložte nižšie kľúč API."
 
 #: includes/admin/views/settings.php:38
 msgid "API key"
@@ -438,26 +420,34 @@ msgstr "Ak chcete kľúč nahradiť, vložte nový kľúč nižšie."
 
 #: includes/admin/views/settings.php:57
 #. translators: %s: link to the a11yfy account page.
-msgid "Create a key on %s under Account → API keys. The key is stored encrypted and is never sent to the browser."
+msgid ""
+"Create a key on %s under Account → API keys. The key is stored encrypted "
+"and is never sent to the browser."
 msgstr ""
-"Vytvorte kľúč na %s v časti Účet → Kľúče API. Kľúč je uložený v zašifrovanej podobe a nikdy sa neodosiela do "
-"prehliadača."
+"Vytvorte kľúč na %s v časti Účet → Kľúče API. Kľúč je uložený v "
+"zašifrovanej podobe a nikdy sa neodosiela do prehliadača."
 
 #: includes/admin/views/settings.php:66
 msgid "Status updates"
 msgstr "Aktualizácie stavu"
 
 #: includes/admin/views/settings.php:69
-msgid "Instant (webhook) — a11yfy notifies this site the moment a job finishes; polling remains as a safety net."
-msgstr "Okamžite (webhook) — a11yfy upozorní túto stránku hneď po dokončení úlohy; pravidelné dotazovanie slúži ako poistka."
+msgid ""
+"Instant (webhook) — a11yfy notifies this site the moment a job finishes; "
+"polling remains as a safety net."
+msgstr ""
+"Okamžite (webhook) — a11yfy upozorní túto stránku hneď po dokončení úlohy; "
+"pravidelné dotazovanie slúži ako poistka."
 
 #: includes/admin/views/settings.php:71
 msgid ""
-"Polling — the site checks job status in the background. Reconnecting via the button flow enables instant webhook "
-"updates when your site is publicly reachable."
+"Polling — the site checks job status in the background. Reconnecting via "
+"the button flow enables instant webhook updates when your site is publicly "
+"reachable."
 msgstr ""
-"Polling — stránka na pozadí kontroluje stav úlohy. Opätovné pripojenie prostredníctvom tlačidiel umožňuje okamžité "
-"aktualizácie webhookov, keď je vaša stránka verejne dostupná."
+"Polling — stránka na pozadí kontroluje stav úlohy. Opätovné pripojenie "
+"prostredníctvom tlačidiel umožňuje okamžité aktualizácie webhookov, keď je "
+"vaša stránka verejne dostupná."
 
 #: includes/admin/views/settings.php:81
 msgid "Mode"
@@ -469,19 +459,27 @@ msgstr "Nové súbory PDF nahrané na server sa sprístupňujú automaticky."
 
 #: includes/admin/views/settings.php:92
 msgid "you pick what to fix in the Media Library or on the Dashboard."
-msgstr "môžete si vybrať, čo chcete upraviť v mediálnej knižnici alebo na riadiacom paneli."
+msgstr ""
+"môžete si vybrať, čo chcete upraviť v mediálnej knižnici alebo na riadiacom "
+"paneli."
 
 #: includes/admin/views/settings.php:102
-msgid "Remediation pauses when this many credits were spent in a calendar month. 0 = no cap."
-msgstr "Obnova sa pozastaví, keď sa v kalendárnom mesiaci minie tento počet kreditov. 0 = bez obmedzenia."
+msgid ""
+"Remediation pauses when this many PDF pages have been fixed in a calendar "
+"month. 0 = no limit."
+msgstr ""
+"Opravovanie sa pozastaví, keď sa v kalendárnom mesiaci opraví tento počet "
+"stránok PDF. 0 = bez obmedzenia."
 
 #: includes/admin/views/settings.php:106
-msgid "Low-credit warning below"
-msgstr "Nižšie je uvedené upozornenie týkajúce sa nízkej bonity"
+msgid "Warn when fewer pages are left than"
+msgstr "Upozorniť, keď zostáva menej stránok, ako je"
 
 #: includes/admin/views/settings.php:110
 msgid "Admin notice + email when the balance drops below this. 0 = off."
-msgstr "Upozornenie pre správcu + e-mail, keď zostatok klesne pod túto hodnotu. 0 = vypnuté."
+msgstr ""
+"Upozornenie pre správcu + e-mail, keď zostatok klesne pod túto hodnotu. 0 = "
+"vypnuté."
 
 #: includes/admin/views/settings.php:114
 msgid "Saving strategy"
@@ -493,7 +491,9 @@ msgstr "Nahradiť na mieste (odporúčané)"
 
 #: includes/admin/views/settings.php:120
 msgid "same URL, original kept as a backup with one-click restore."
-msgstr "rovnaká URL adresa, originál sa uchováva ako záloha s možnosťou obnovenia jedným kliknutím."
+msgstr ""
+"rovnaká URL adresa, originál sa uchováva ako záloha s možnosťou obnovenia "
+"jedným kliknutím."
 
 #: includes/admin/views/settings.php:124
 msgid "Conservative"
@@ -508,8 +508,12 @@ msgid "Notification email"
 msgstr "Oznamovací e-mail"
 
 #: includes/admin/views/settings.php:136
-msgid "Low-credit and failure notifications. Empty = site admin email."
-msgstr "Oznámenia o nízkom kredite a neúspechu. Prázdne = e-mail správcu stránky."
+msgid ""
+"Notifications about failures and running low on pages. Empty = site admin "
+"email."
+msgstr ""
+"Upozornenia o chybách a o tom, že sa míňajú stránky. Prázdne = e-mail "
+"správcu webu."
 
 #: includes/admin/views/settings.php:140
 msgid "On plugin deletion"
@@ -551,21 +555,29 @@ msgstr "Priložený súbor nie je k dispozícii v lokálnom súborovom systéme.
 
 #: includes/class-a11yfy-guardrails.php:33
 msgid "This PDF is larger than 50 MB — above the current processing limit."
-msgstr "Tento súbor PDF má veľkosť viac ako 50 MB — čo presahuje aktuálny limit na spracovanie."
+msgstr ""
+"Tento súbor PDF má veľkosť viac ako 50 MB — čo presahuje aktuálny limit na "
+"spracovanie."
 
 #: includes/class-a11yfy-guardrails.php:40
-msgid "Not enough PHP memory to upload this PDF safely. Raise memory_limit or process a smaller file."
-msgstr "Pamäť PHP nestačí na bezpečné nahratie tohto súboru PDF. Zvýšte hodnotu `memory_limit` alebo nahrajte menší súbor."
+msgid ""
+"Not enough PHP memory to upload this PDF safely. Raise memory_limit or "
+"process a smaller file."
+msgstr ""
+"Pamäť PHP nestačí na bezpečné nahratie tohto súboru PDF. Zvýšte hodnotu "
+"`memory_limit` alebo nahrajte menší súbor."
 
 #: includes/class-a11yfy-guardrails.php:46
-msgid "The monthly credit cap set for this site has been reached."
-msgstr "Bol dosiahnutý mesačný limit kreditu stanovený pre túto stránku."
+msgid "The monthly page limit set for this site has been reached."
+msgstr "Bol dosiahnutý mesačný limit stránok nastavený pre túto stránku."
 
 #: includes/class-a11yfy-guardrails.php:53
-msgid "This PDF already passed the accessibility pre-check — skipping to avoid unnecessary credit use."
+msgid ""
+"This PDF already passed the accessibility pre-check — skipped so that no "
+"pages are used up needlessly."
 msgstr ""
-"Tento súbor PDF už prešiel predbežnou kontrolou prístupnosti — preskočíme ho, aby sme sa vyhli zbytočnému čerpaniu "
-"kreditu."
+"Tento PDF dokument už prešiel predbežnou kontrolou prístupnosti – táto "
+"kontrola bola preskočená, aby sa zbytočne nespotrebovali žiadne stránky."
 
 #: includes/class-a11yfy-guardrails.php:59
 msgid "This exact file was already remediated."
@@ -576,19 +588,8 @@ msgid "A remediation job is already running for this PDF."
 msgstr "Pre tento súbor PDF už prebieha oprava."
 
 #: includes/class-a11yfy-queue.php:123
-msgid "[a11yfy] Low credit balance"
-msgstr "[a11yfy] Nízky zostatok na účte"
-
-#: includes/class-a11yfy-queue.php:126
-#. translators: 1: credit balance, 2: top-up URL.
-msgid ""
-"Your a11yfy credit balance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Top up at: %2$s"
-msgstr ""
-"Váš kreditný zostatok v a11yfy klesol na %1$d kreditov. Oprava PDF sa zastaví, keď dosiahne nulu.\n"
-"\n"
-"Doplňte kredit na: %2$s"
+msgid "[a11yfy] You are running low on pages"
+msgstr "[a11yfy] Dochádzajú vám stránky"
 
 #: includes/class-a11yfy-remediate-service.php:151
 msgid "The job did not finish within 2 hours. Please contact a11yfy support."
@@ -599,8 +600,12 @@ msgid "The job finished but no output file was provided."
 msgstr "Úloha bola dokončená, ale nebol vytvorený žiadny výstupný súbor."
 
 #: includes/class-a11yfy-replacer.php:41
-msgid "The original file is not stored locally (offload plugin?) — not supported yet."
-msgstr "Pôvodný súbor nie je uložený lokálne (plugin na presun dát?) — táto funkcia zatiaľ nie je podporovaná."
+msgid ""
+"The original file is not stored locally (offload plugin?) — not supported "
+"yet."
+msgstr ""
+"Pôvodný súbor nie je uložený lokálne (plugin na presun dát?) — táto funkcia "
+"zatiaľ nie je podporovaná."
 
 #: includes/class-a11yfy-replacer.php:99
 msgid "Could not download the remediated PDF from a11yfy."
@@ -662,10 +667,6 @@ msgstr "Žiadne súbory PDF nezodpovedajú zvoleným filtrom."
 msgid "Load more"
 msgstr "Načítať viac"
 
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Hide details"
-msgstr "Skryť podrobnosti"
-
 #: includes/admin/class-a11yfy-admin.php:81
 msgid "Open in Media Library"
 msgstr "Otvoriť v mediálnej knižnici"
@@ -683,18 +684,11 @@ msgstr "Upravené iným programom"
 msgid "%d×"
 msgstr "%d×"
 
-#: includes/admin/class-a11yfy-admin.php:87
-#. translators: %s: comma-separated page numbers.
-msgid "Affected pages: %s"
-msgstr "Dotknuté stránky: %s"
-
 #: includes/admin/class-a11yfy-admin.php:88
 msgid "No machine-detectable accessibility issues were found."
-msgstr "Neboli zistené žiadne problémy s prístupnosťou, ktoré by bolo možné zistiť automaticky."
-
-#: includes/admin/class-a11yfy-admin.php:89
-msgid "Could not load the details."
-msgstr "Podrobnosti sa nepodarilo načítať."
+msgstr ""
+"Neboli zistené žiadne problémy s prístupnosťou, ktoré by bolo možné zistiť "
+"automaticky."
 
 #: includes/admin/class-a11yfy-admin.php:91
 #. translators: 1: number of failed checks, 2: number of passed checks.
@@ -705,13 +699,13 @@ msgstr "Našlo sa %1$d typov problémov — %2$d kontrol prešlo."
 msgid "ShortPixel PDF optimization is now off."
 msgstr "Optimalizácia PDF pomocou ShortPixel je teraz vypnutá."
 
-#: includes/admin/class-a11yfy-ajax.php:234
-msgid "No scan result is stored for this PDF yet — run the scan first."
-msgstr "Pre tento súbor PDF zatiaľ nie je uložený žiadny výsledok skenovania — najprv spustite skenovanie."
-
 #: includes/admin/class-a11yfy-ajax.php:262
-msgid "Could not change the ShortPixel settings — disable PDF optimization in Settings → ShortPixel."
-msgstr "Nepodarilo sa zmeniť nastavenia ShortPixel — deaktivujte optimalizáciu PDF v časti Nastavenia → ShortPixel."
+msgid ""
+"Could not change the ShortPixel settings — disable PDF optimization in "
+"Settings → ShortPixel."
+msgstr ""
+"Nepodarilo sa zmeniť nastavenia ShortPixel — deaktivujte optimalizáciu PDF "
+"v časti Nastavenia → ShortPixel."
 
 #: includes/admin/class-a11yfy-scan-report.php:57
 msgid "The PDF has no tag structure at all"
@@ -719,11 +713,13 @@ msgstr "PDF súbor nemá žiadnu štruktúru značiek"
 
 #: includes/admin/class-a11yfy-scan-report.php:58
 msgid ""
-"The document contains no structure tree (tags). Screen readers get no headings, paragraphs, lists or tables — the "
-"content is read as an unstructured stream, or not at all."
+"The document contains no structure tree (tags). Screen readers get no "
+"headings, paragraphs, lists or tables — the content is read as an "
+"unstructured stream, or not at all."
 msgstr ""
-"Dokument neobsahuje žiadny štruktúrny strom (značky). Čítačky obrazovky nezískavajú žiadne nadpisy, odseky, zoznamy ani "
-"tabuľky – obsah sa prečíta ako nestruktúrovaný tok alebo sa neprečíta vôbec."
+"Dokument neobsahuje žiadny štruktúrny strom (značky). Čítačky obrazovky "
+"nezískavajú žiadne nadpisy, odseky, zoznamy ani tabuľky – obsah sa prečíta "
+"ako nestruktúrovaný tok alebo sa neprečíta vôbec."
 
 #: includes/admin/class-a11yfy-scan-report.php:60
 msgid "Remediation rebuilds the full tag structure automatically."
@@ -735,15 +731,18 @@ msgstr "PDF sa neoznačuje ako dokument s tagmi"
 
 #: includes/admin/class-a11yfy-scan-report.php:64
 msgid ""
-"The MarkInfo entry is missing or not set to Marked. Assistive technology cannot trust the tag structure even if parts "
-"of it exist."
+"The MarkInfo entry is missing or not set to Marked. Assistive technology "
+"cannot trust the tag structure even if parts of it exist."
 msgstr ""
-"Záznam MarkInfo chýba alebo nie je nastavený na hodnotu „Marked“. Pomocná technológia nemôže dôverovať štruktúre "
-"značiek, aj keby jej časti existovali."
+"Záznam MarkInfo chýba alebo nie je nastavený na hodnotu „Marked“. Pomocná "
+"technológia nemôže dôverovať štruktúre značiek, aj keby jej časti "
+"existovali."
 
 #: includes/admin/class-a11yfy-scan-report.php:66
 msgid "Remediation sets the tagged-PDF flag together with a valid structure tree."
-msgstr "Funkcia „Remediation“ nastaví príznak označeného PDF spolu s platným štruktúrnym stromom."
+msgstr ""
+"Funkcia „Remediation“ nastaví príznak označeného PDF spolu s platným "
+"štruktúrnym stromom."
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid "Critical"
@@ -763,32 +762,33 @@ msgstr "Zistený konflikt pri optimalizácii PDF"
 
 #: includes/admin/views/dashboard.php:63
 msgid ""
-"The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, "
-"language, PDF/UA metadata) — it can also destroy PDFs already remediated with your a11yfy credits."
+"The plugins below compress PDF files. Compression rewrites the PDF and "
+"strips its accessibility structure (tags, language, PDF/UA metadata) — it "
+"can also destroy PDFs you already paid to remediate."
 msgstr ""
-"Nižšie uvedené doplnky komprimujú súbory PDF. Komprimácia prepíše súbor PDF a odstráni jeho štruktúru prístupnosti "
-"(značky, jazyk, metadáta PDF/UA) — môže tiež poškodiť súbory PDF, ktoré už boli upravené s využitím vašich kreditov "
-"a11yfy."
+"Nižšie uvedené pluginy komprimujú súbory PDF. Kompresia prepíše súbor PDF a "
+"odstráni jeho štruktúru prístupnosti (značky, jazyk, metadáta PDF/UA) – "
+"môže tiež zničiť súbory PDF, za ktorých úpravu ste už zaplatili."
 
 #: includes/admin/views/dashboard.php:72
-msgid "files remediated by a11yfy are excluded automatically, but every other PDF is still at risk."
+msgid ""
+"files remediated by a11yfy are excluded automatically, but every other PDF "
+"is still at risk."
 msgstr ""
-"Súbory, ktoré prešli opravou prostredníctvom a11yfy, sú automaticky vylúčené, avšak všetky ostatné súbory PDF sú "
-"naďalej ohrozené."
+"Súbory, ktoré prešli opravou prostredníctvom a11yfy, sú automaticky "
+"vylúčené, avšak všetky ostatné súbory PDF sú naďalej ohrozené."
 
 #: includes/admin/views/dashboard.php:74
-msgid "this plugin offers no reliable per-file exclusion — a11yfy cannot protect individual PDFs from it."
+msgid ""
+"this plugin offers no reliable per-file exclusion — a11yfy cannot protect "
+"individual PDFs from it."
 msgstr ""
-"Tento doplnok neumožňuje spoľahlivé vylúčenie jednotlivých súborov – a11yfy nedokáže chrániť jednotlivé súbory PDF pred "
-"týmto doplnkom."
+"Tento doplnok neumožňuje spoľahlivé vylúčenie jednotlivých súborov – a11yfy "
+"nedokáže chrániť jednotlivé súbory PDF pred týmto doplnkom."
 
 #: includes/admin/views/dashboard.php:80
 msgid "Turn off ShortPixel PDF optimization"
 msgstr "Vypnúť optimalizáciu PDF pomocou ShortPixel"
-
-#: includes/class-a11yfy-optimizer-guard.php:55
-msgid "Accessible PDF (a11yfy) — optimization would strip the accessibility tags."
-msgstr "Prístupné PDF (a11yfy) — optimalizácia by odstránila značky prístupnosti."
 
 #: includes/class-a11yfy-optimizer-guard.php:209
 msgid "PDF optimization conflicts (a11yfy)"
@@ -800,11 +800,11 @@ msgstr "Žiaden nástroj na optimalizáciu obrázkov neprepisuje súbory PDF"
 
 #: includes/class-a11yfy-optimizer-guard.php:223
 msgid ""
-"No active plugin was found that compresses PDF files. PDF compression rewrites the file and strips its accessibility "
-"tags."
+"No active plugin was found that compresses PDF files. PDF compression "
+"rewrites the file and strips its accessibility tags."
 msgstr ""
-"Nenašiel sa žiadny aktívny doplnok, ktorý by komprimoval súbory PDF. Komprimácia PDF prepíše súbor a odstráni z neho "
-"značky prístupnosti."
+"Nenašiel sa žiadny aktívny doplnok, ktorý by komprimoval súbory PDF. "
+"Komprimácia PDF prepíše súbor a odstráni z neho značky prístupnosti."
 
 #: includes/class-a11yfy-optimizer-guard.php:238
 #. translators: %s: comma-separated plugin names.
@@ -813,13 +813,16 @@ msgstr "V %s je zapnutá optimalizácia PDF — odstraňuje značky prístupnost
 
 #: includes/class-a11yfy-optimizer-guard.php:241
 msgid ""
-"Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — "
-"including PDFs already remediated with a11yfy credits. Disable PDF optimization in the plugin settings; a11yfy also "
+"Compressing a PDF rewrites the file and removes its accessibility structure "
+"(tags, language, PDF/UA metadata) — including PDFs already remediated by "
+"a11yfy. Disable PDF optimization in the plugin settings; a11yfy also "
 "protects remediated files individually where the optimizer supports it."
 msgstr ""
-"Kompresia súboru PDF vedie k prepísaniu súboru a odstráneniu jeho štruktúry prístupnosti (značky, jazyk, metadáta "
-"PDF/UA) — a to aj v prípade súborov PDF, ktoré už boli upravené pomocou a11yfy. V nastaveniach doplnku deaktivujte "
-"optimalizáciu PDF; a11yfy tiež individuálne chráni upravené súbory tam, kde to optimalizátor podporuje."
+"Komprimácia PDF súboru prepíše súbor a odstráni jeho štruktúru prístupnosti "
+"(značky, jazyk, metadáta PDF/UA) — vrátane PDF súborov, ktoré už boli "
+"upravené nástrojom a11yfy. V nastaveniach pluginu deaktivujte optimalizáciu "
+"PDF; a11yfy tiež individuálne chráni upravené súbory tam, kde to "
+"optimalizátor podporuje."
 
 #: includes/class-a11yfy-optimizer-guard.php:245
 msgid "Review on the a11yfy Dashboard"
@@ -827,7 +830,9 @@ msgstr "Recenzia na riadiaci panel a11yfy"
 
 #: includes/class-a11yfy-replacer.php:196
 msgid "No saved copy of the remediated PDF exists — run remediation again."
-msgstr "Neexistuje žiadna uložená kópia opraveného súboru PDF — opravu vykonajte znovu."
+msgstr ""
+"Neexistuje žiadna uložená kópia opraveného súboru PDF — opravu vykonajte "
+"znovu."
 
 #: includes/class-a11yfy-replacer.php:199
 msgid "Could not write the remediated PDF back over the file."
@@ -844,14 +849,6 @@ msgstr "Opravené"
 #: includes/admin/class-a11yfy-admin.php:95
 msgid "Still present"
 msgstr "Stále prítomný"
-
-#: includes/admin/class-a11yfy-admin.php:96
-msgid "Run the scan again to confirm the current state of the remediated file."
-msgstr "Spustite kontrolu znovu, aby ste overili aktuálny stav opraveného súboru."
-
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Edit"
-msgstr "Upraviť"
 
 #: includes/admin/class-a11yfy-admin.php:83
 msgid "Connect your a11yfy account to enable PDF remediation."
@@ -872,19 +869,21 @@ msgstr "Prepojiť účet"
 
 #: includes/admin/class-a11yfy-admin.php:249
 msgid ""
-"The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host "
-"about the PHP sodium extension. Other settings were saved."
+"The API key could not be stored securely on this server (encryption "
+"unavailable). The key was NOT saved — ask your host about the PHP sodium "
+"extension. Other settings were saved."
 msgstr ""
-"Kľúč API nebolo možné bezpečne uložiť na tomto serveri (šifrovanie nie je k dispozícii). Kľúč NEBOL uložený — "
-"požiadajte svojho poskytovateľa hostingu o rozšírenie PHP sodium. Ostatné nastavenia boli uložené."
+"Kľúč API nebolo možné bezpečne uložiť na tomto serveri (šifrovanie nie je k "
+"dispozícii). Kľúč NEBOL uložený — požiadajte svojho poskytovateľa hostingu "
+"o rozšírenie PHP sodium. Ostatné nastavenia boli uložené."
 
 #: includes/admin/class-a11yfy-admin.php:283
 msgid ""
-"PDF remediation is currently unavailable. Connect your a11yfy account to enable it — the free scan keeps working either "
-"way."
+"PDF remediation is currently unavailable. Connect your a11yfy account to "
+"enable it — the free scan keeps working either way."
 msgstr ""
-"Náprava PDF je momentálne nedostupná. Prepojte svoj účet a11yfy, aby ste ju povolili — bezplatná kontrola funguje aj "
-"naďalej."
+"Náprava PDF je momentálne nedostupná. Prepojte svoj účet a11yfy, aby ste ju "
+"povolili — bezplatná kontrola funguje aj naďalej."
 
 #: includes/admin/class-a11yfy-admin.php:287
 msgid "Hide this notice"
@@ -895,8 +894,12 @@ msgid "0 = no monthly limit."
 msgstr "0 = bez mesačného limitu."
 
 #: includes/class-a11yfy-guardrails.php:41
-msgid "This PDF is password-protected or encrypted. Remove the protection, then run remediation again."
-msgstr "Tento súbor PDF je chránený heslom alebo zašifrovaný. Odstráňte ochranu a potom znova spustite nápravu."
+msgid ""
+"This PDF is password-protected or encrypted. Remove the protection, then "
+"run remediation again."
+msgstr ""
+"Tento súbor PDF je chránený heslom alebo zašifrovaný. Odstráňte ochranu a "
+"potom znova spustite nápravu."
 
 #: includes/class-a11yfy-replacer.php:112
 msgid "The remediated PDF URL is not a valid public https URL."
@@ -986,8 +989,12 @@ msgstr "Náhľad sa nepodarilo zobraziť (analýza však funguje)."
 
 #: includes/admin/class-a11yfy-admin.php:179
 #. translators: %d: percentage of untagged text.
-msgid "~%d%% of the text is untagged — screen readers skip it or read it out of order."
-msgstr "~%d%% textu nie je označený značkami — čítačky obrazovky túto časť preskočia alebo ju prečítajú v nesprávnom poradí."
+msgid ""
+"~%d%% of the text is untagged — screen readers skip it or read it out of "
+"order."
+msgstr ""
+"~%d%% textu nie je označený značkami — čítačky obrazovky túto časť "
+"preskočia alebo ju prečítajú v nesprávnom poradí."
 
 #: includes/admin/class-a11yfy-admin.php:180
 msgid "Showing the original file (before remediation) — this analysis is not saved."
@@ -999,15 +1006,21 @@ msgstr "Obrázok nie je viditeľný pre čítačky obrazovky"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it "
-"exists — even a text description cannot be attached."
+"The image is neither tagged as a Figure nor marked as decorative "
+"(artifact). A screen reader user never learns it exists — even a text "
+"description cannot be attached."
 msgstr ""
-"Obrázok nie je označený ani ako obrázok, ani ako dekoratívny prvok (artefakt). Používateľ čítačky obrazovky sa nikdy "
-"nedozvie o jeho existencii – nie je možné k nemu pridať ani textový popis."
+"Obrázok nie je označený ani ako obrázok, ani ako dekoratívny prvok "
+"(artefakt). Používateľ čítačky obrazovky sa nikdy nedozvie o jeho "
+"existencii – nie je možné k nemu pridať ani textový popis."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
-msgstr "Funkcia Remediation označuje skutočné obrázky ako „obrázky“ s popisom a dekoratívne obrázky označuje ako „artefakty“."
+msgid ""
+"Remediation tags real images as Figures with a description and marks "
+"decorative ones as artifacts."
+msgstr ""
+"Funkcia Remediation označuje skutočné obrázky ako „obrázky“ s popisom a "
+"dekoratívne obrázky označuje ako „artefakty“."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The declared document language does not match the text"
@@ -1015,15 +1028,21 @@ msgstr "Jazyk dokumentu uvedený v hlavičke nezodpovedá textu"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and "
-"pronunciation from the declared language, so the content would be read with the wrong voice."
+"The PDF declares one language, but the page text appears to be written in "
+"another. Screen readers pick their voice and pronunciation from the "
+"declared language, so the content would be read with the wrong voice."
 msgstr ""
-"V súbore PDF je deklarovaný jeden jazyk, text na stránke sa však zdá byť napísaný v inom jazyku. Čítačky obrazovky "
-"volia hlas a výslovnosť na základe deklarovaného jazyka, takže obsah by sa prečítal nesprávnym hlasom."
+"V súbore PDF je deklarovaný jeden jazyk, text na stránke sa však zdá byť "
+"napísaný v inom jazyku. Čítačky obrazovky volia hlas a výslovnosť na "
+"základe deklarovaného jazyka, takže obsah by sa prečítal nesprávnym hlasom."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation sets the document language to the language the text is actually written in."
-msgstr "Funkcia „Remediation“ nastaví jazyk dokumentu na jazyk, v ktorom je text skutočne napísaný."
+msgid ""
+"Remediation sets the document language to the language the text is actually "
+"written in."
+msgstr ""
+"Funkcia „Remediation“ nastaví jazyk dokumentu na jazyk, v ktorom je text "
+"skutočne napísaný."
 
 #: includes/admin/class-a11yfy-scan-report.php:81
 msgid "The document has no headings at all"
@@ -1031,15 +1050,21 @@ msgstr "Dokument neobsahuje žiadne nadpisy"
 
 #: includes/admin/class-a11yfy-scan-report.php:82
 msgid ""
-"The document contains substantial text but not a single heading element. Screen reader users navigate primarily by "
-"headings — without them the document must be read linearly from start to finish."
+"The document contains substantial text but not a single heading element. "
+"Screen reader users navigate primarily by headings — without them the "
+"document must be read linearly from start to finish."
 msgstr ""
-"Dokument obsahuje rozsiahly text, ale ani jeden nadpisový prvok. Používatelia čítačiek obrazovky sa orientujú "
-"predovšetkým podľa nadpisov – bez nich sa dokument musí čítať lineárne od začiatku do konca."
+"Dokument obsahuje rozsiahly text, ale ani jeden nadpisový prvok. "
+"Používatelia čítačiek obrazovky sa orientujú predovšetkým podľa nadpisov – "
+"bez nich sa dokument musí čítať lineárne od začiatku do konca."
 
 #: includes/admin/class-a11yfy-scan-report.php:84
-msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
-msgstr "Označte názvy častí ako nadpisy (H1–H6), aby sa v štruktúre dokumentu dalo ľahko orientovať."
+msgid ""
+"Tag the section titles as headings (H1–H6) so the document structure "
+"becomes navigable."
+msgstr ""
+"Označte názvy častí ako nadpisy (H1–H6), aby sa v štruktúre dokumentu dalo "
+"ľahko orientovať."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "A long document has no bookmarks"
@@ -1047,11 +1072,13 @@ msgstr "Dlhý dokument nemá žiadne záložky"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive "
-"technology users — jump straight to a section."
+"The document is ten pages or longer but has no bookmark outline. Bookmarks "
+"let every reader — not just assistive technology users — jump straight to a "
+"section."
 msgstr ""
-"Dokument má desať strán alebo viac, ale neobsahuje prehľad záložiek. Záložky umožňujú každému čitateľovi – nielen "
-"používateľom asistenčných technológií – prejsť priamo na konkrétnu časť."
+"Dokument má desať strán alebo viac, ale neobsahuje prehľad záložiek. "
+"Záložky umožňujú každému čitateľovi – nielen používateľom asistenčných "
+"technológií – prejsť priamo na konkrétnu časť."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid "Add a bookmark outline that mirrors the document’s section structure."
@@ -1063,15 +1090,21 @@ msgstr "Tabuľka nemá bunky v hlavičke"
 
 #: includes/admin/class-a11yfy-scan-report.php:94
 msgid ""
-"A data table contains no TH header cells. Screen readers announce the matching header before each cell — without "
-"headers the user hears bare numbers with no context."
+"A data table contains no TH header cells. Screen readers announce the "
+"matching header before each cell — without headers the user hears bare "
+"numbers with no context."
 msgstr ""
-"Tabuľka údajov neobsahuje žiadne bunky s hlavičkou TH. Čítačky obrazovky pred každou bunkou oznamujú príslušnú hlavičku "
-"– bez hlavičiek používateľ počuje len holé čísla bez kontextu."
+"Tabuľka údajov neobsahuje žiadne bunky s hlavičkou TH. Čítačky obrazovky "
+"pred každou bunkou oznamujú príslušnú hlavičku – bez hlavičiek používateľ "
+"počuje len holé čísla bez kontextu."
 
 #: includes/admin/class-a11yfy-scan-report.php:96
-msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
-msgstr "Označte prvý riadok a/alebo stĺpec ako hlavičkové bunky TH s príslušným rozsahom."
+msgid ""
+"Tag the first row and/or column as TH header cells with an appropriate "
+"Scope."
+msgstr ""
+"Označte prvý riadok a/alebo stĺpec ako hlavičkové bunky TH s príslušným "
+"rozsahom."
 
 #: includes/admin/class-a11yfy-scan-report.php:99
 msgid "An image description looks like a placeholder"
@@ -1079,14 +1112,18 @@ msgstr "Popis obrázku vyzerá ako zástupný symbol"
 
 #: includes/admin/class-a11yfy-scan-report.php:100
 msgid ""
-"An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen "
-"reader user learns nothing about what the image actually shows."
+"An image has an alternative text, but it looks like a file name or a "
+"generic placeholder (e.g. “image3.png”). A screen reader user learns "
+"nothing about what the image actually shows."
 msgstr ""
-"Obrázok má alternatívny text, ten však vyzerá ako názov súboru alebo všeobecný zástupný text (napr. „image3.png“). "
-"Používateľ čítačky obrazovky sa tak nedozvie nič o tom, čo obrázok skutočne zobrazuje."
+"Obrázok má alternatívny text, ten však vyzerá ako názov súboru alebo "
+"všeobecný zástupný text (napr. „image3.png“). Používateľ čítačky obrazovky "
+"sa tak nedozvie nič o tom, čo obrázok skutočne zobrazuje."
 
 #: includes/admin/class-a11yfy-scan-report.php:102
-msgid "Replace the placeholder with a description that conveys the meaning of the image."
+msgid ""
+"Replace the placeholder with a description that conveys the meaning of the "
+"image."
 msgstr "Nahraďte tento zástupný text popisom, ktorý vystihuje význam obrázku."
 
 #: includes/admin/class-a11yfy-scan-report.php:126
@@ -1135,7 +1172,9 @@ msgstr "Je poradie textu logické, ak sa obsah číta od začiatku do konca?"
 
 #: includes/admin/class-a11yfy-scan-report.php:189
 msgid "Do image descriptions (alt texts) convey the meaning — not just a file name?"
-msgstr "Vyjadrujú popisy obrázkov (alternatívne texty) ich význam – a nie len názov súboru?"
+msgstr ""
+"Vyjadrujú popisy obrázkov (alternatívne texty) ich význam – a nie len názov "
+"súboru?"
 
 #: includes/admin/class-a11yfy-scan-report.php:190
 msgid "Is the text contrast sufficient (at least 4.5:1 against the background)?"
@@ -1147,7 +1186,9 @@ msgstr "Majú texty odkazov zmysel samy osebe („kliknite sem“ nemá)?"
 
 #: includes/admin/class-a11yfy-scan-report.php:192
 msgid "Do tables have real header cells and a simple, regular structure?"
-msgstr "Majú tabuľky skutočné riadkové a stĺpcové hlavičky a jednoduchú, pravidelnú štruktúru?"
+msgstr ""
+"Majú tabuľky skutočné riadkové a stĺpcové hlavičky a jednoduchú, pravidelnú "
+"štruktúru?"
 
 #: includes/admin/class-a11yfy-scan-report.php:193
 msgid "Is the document title informative when shown in a reader’s title bar?"
@@ -1205,14 +1246,20 @@ msgid "Manual review checklist"
 msgstr "Kontrolný zoznam pre ručné preskúmanie"
 
 #: includes/admin/views/document.php:128
-msgid "These aspects cannot be decided by a machine — a quick human review completes the picture."
-msgstr "O týchto aspektoch nemôže rozhodnúť stroj – rýchla kontrola zo strany človeka dotvára celkový obraz."
+msgid ""
+"These aspects cannot be decided by a machine — a quick human review "
+"completes the picture."
+msgstr ""
+"O týchto aspektoch nemôže rozhodnúť stroj – rýchla kontrola zo strany "
+"človeka dotvára celkový obraz."
 
 #: includes/admin/views/document.php:161
-msgid "The preview is a visual aid — the findings list on the left is the authoritative, screen-reader-friendly report."
+msgid ""
+"The preview is a visual aid — the findings list on the left is the "
+"authoritative, screen-reader-friendly report."
 msgstr ""
-"Náhľad slúži ako vizuálna pomôcka – zoznam zistení vľavo predstavuje autoritatívnu správu, ktorá je prispôsobená pre "
-"čítačky obrazovky."
+"Náhľad slúži ako vizuálna pomôcka – zoznam zistení vľavo predstavuje "
+"autoritatívnu správu, ktorá je prispôsobená pre čítačky obrazovky."
 
 #: includes/admin/class-a11yfy-admin.php:167
 msgid "1 finding on this page"
@@ -1222,23 +1269,22 @@ msgstr "Na tejto stránke sa nachádza 1 výsledok"
 msgid "Not sent"
 msgstr "Neodoslané"
 
-#: includes/class-a11yfy-guardrails.php:30
-msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, which would invalidate the signature — send an unsigned "
-"copy instead."
-msgstr ""
-"Tento súbor PDF je digitálne podpísaný. Oprava by viedla k prepísaniu súboru, čím by sa podpis stal neplatným – "
-"namiesto toho pošlite nepodpísanú kópiu."
-
 #: includes/class-a11yfy-guardrails.php:31
-msgid "This PDF contains an XFA form, which cannot be preserved during remediation. Convert it to a regular PDF form first."
+msgid ""
+"This PDF contains an XFA form, which cannot be preserved during "
+"remediation. Convert it to a regular PDF form first."
 msgstr ""
-"Tento súbor PDF obsahuje formulár vo formáte XFA, ktorý nie je možné zachovať počas opravy. Najskôr ho prekonvertujte "
-"na bežný formulár vo formáte PDF."
+"Tento súbor PDF obsahuje formulár vo formáte XFA, ktorý nie je možné "
+"zachovať počas opravy. Najskôr ho prekonvertujte na bežný formulár vo "
+"formáte PDF."
 
 #: includes/class-a11yfy-guardrails.php:32
-msgid "This PDF is a portfolio (a container of embedded files). Remediate the individual documents instead."
-msgstr "Tento súbor PDF je portfóliom (súborom obsahujúcim vložené súbory). Radšej opravte jednotlivé dokumenty."
+msgid ""
+"This PDF is a portfolio (a container of embedded files). Remediate the "
+"individual documents instead."
+msgstr ""
+"Tento súbor PDF je portfóliom (súborom obsahujúcim vložené súbory). Radšej "
+"opravte jednotlivé dokumenty."
 
 #: includes/admin/class-a11yfy-admin.php:226
 msgid "a11yfy pages"
@@ -1271,31 +1317,31 @@ msgstr "Stiahnutie certifikátu sa nepodarilo — skúste to prosím znova."
 #: includes/admin/class-a11yfy-admin.php:97
 #: includes/admin/class-a11yfy-admin.php:152
 msgid ""
-"This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want "
-"to continue?"
+"This document is digitally signed. Remediation modifies the file, so the "
+"signature will no longer be valid. Do you want to continue?"
 msgstr ""
-"Tento dokument je digitálne podpísaný. Oprava spôsobí zmenu súboru, v dôsledku čoho podpis už nebude platný. Chcete "
-"pokračovať?"
+"Tento dokument je digitálne podpísaný. Oprava spôsobí zmenu súboru, v "
+"dôsledku čoho podpis už nebude platný. Chcete pokračovať?"
 
 #: includes/class-a11yfy-guardrails.php:35
 msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, so the signature will no longer be valid — the fix only "
-"starts after you confirm."
+"This PDF is digitally signed. Remediation rewrites the file, so the "
+"signature will no longer be valid — the fix only starts after you confirm."
 msgstr ""
-"Tento súbor PDF je digitálne podpísaný. Oprava súbor prepíše, takže podpis už nebude platný – oprava sa spustí až po "
-"vašom potvrdení."
+"Tento súbor PDF je digitálne podpísaný. Oprava súbor prepíše, takže podpis "
+"už nebude platný – oprava sa spustí až po vašom potvrdení."
 
 #: includes/admin/class-a11yfy-admin.php:190
 #: includes/admin/class-a11yfy-admin.php:593
 #. translators: %d: estimated number of credits.
-msgid "Estimated cost: ~%d credits"
-msgstr "Odhadované náklady: ~%d kreditov"
+msgid "Estimated use: ~%d pages"
+msgstr "Odhadované využitie: ~%d strán"
 
 #: includes/admin/class-a11yfy-admin.php:192
 #: includes/admin/class-a11yfy-admin.php:596
 #. translators: 1: minimum credits, 2: maximum credits.
-msgid "Estimated cost: %1$d–%2$d credits"
-msgstr "Odhadované náklady: %1$d–%2$d kreditov"
+msgid "Estimated use: %1$d–%2$d pages"
+msgstr "Odhadované využitie: %1$d–%2$d strán"
 
 #: includes/admin/class-a11yfy-admin.php:109
 msgid "best effort"
@@ -1304,11 +1350,11 @@ msgstr "v rámci možností"
 #: includes/admin/class-a11yfy-admin.php:110
 #: includes/admin/views/document.php:141
 msgid ""
-"The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available "
-"for free download."
+"The document received the best possible repair but did not fully meet the "
+"PDF/UA-1 standard. The output is available for free download."
 msgstr ""
-"Dokument prešiel čo najkvalitnejšou opravou, avšak úplne nespĺňa štandard PDF/UA-1. Výstup je k dispozícii na bezplatné "
-"stiahnutie."
+"Dokument prešiel čo najkvalitnejšou opravou, avšak úplne nespĺňa štandard "
+"PDF/UA-1. Výstup je k dispozícii na bezplatné stiahnutie."
 
 #: includes/admin/class-a11yfy-admin.php:447
 #: includes/admin/views/settings.php:121
@@ -1316,17 +1362,12 @@ msgstr ""
 msgid "your partner organization"
 msgstr "vaša partnerská organizácia"
 
-#: includes/admin/class-a11yfy-admin.php:453
-#. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Your delegated credit allowance is low (%1$d credits left). It is provided by %2$s — ask them to raise your limit."
-msgstr ""
-"Váš pridelený úverový limit je nízky (zostáva %1$d kreditov). Poskytuje ho spoločnosť %2$s – požiadajte ju o zvýšenie "
-"vášho limitu."
-
 #: includes/admin/class-a11yfy-admin.php:455
 #. translators: %s: parent organization name.
-msgid "Your last remediation was blocked: the delegated credit limit set by %s is exhausted."
-msgstr "Vaša posledná náprava bola zablokovaná: delegovaný úverový limit stanovený %s je vyčerpaný."
+msgid "Your last remediation was blocked: the page limit set by %s is used up."
+msgstr ""
+"Vaša posledná oprava bola zablokovaná: limit stránok nastavený %s je "
+"vyčerpaný."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "The encrypted file is missing its permissions entry"
@@ -1334,15 +1375,20 @@ msgstr "V šifrovanom súbore chýba záznam o oprávneniach"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen "
-"readers may access the content."
+"The file is encrypted but its encryption settings have no permissions "
+"entry, so there is no guarantee that screen readers may access the content."
 msgstr ""
-"Súbor je zašifrovaný, avšak v jeho nastaveniach šifrovania chýba položka týkajúca sa oprávnení, takže nie je zaručené, "
-"že čítačky obrazovky budú mať prístup k jeho obsahu."
+"Súbor je zašifrovaný, avšak v jeho nastaveniach šifrovania chýba položka "
+"týkajúca sa oprávnení, takže nie je zaručené, že čítačky obrazovky budú mať "
+"prístup k jeho obsahu."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
-msgstr "Súbor znovu uložte s nastaveniami šifrovania, ktoré výslovne povoľujú prístup pomocných technológií."
+msgid ""
+"Re-save the file with encryption settings that explicitly allow "
+"assistive-technology access."
+msgstr ""
+"Súbor znovu uložte s nastaveniami šifrovania, ktoré výslovne povoľujú "
+"prístup pomocných technológií."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The encryption blocks screen reader access"
@@ -1350,15 +1396,19 @@ msgstr "Šifrovanie blokuje prístup čítačky obrazovky"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read "
-"the document at all."
+"The file's encryption settings do not allow content extraction by assistive "
+"technology, so a screen reader cannot read the document at all."
 msgstr ""
-"Nastavenia šifrovania súboru neumožňujú extrakciu obsahu pomocou podporných technológií, takže čítačka obrazovky "
-"nedokáže dokument vôbec prečítať."
+"Nastavenia šifrovania súboru neumožňujú extrakciu obsahu pomocou podporných "
+"technológií, takže čítačka obrazovky nedokáže dokument vôbec prečítať."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Re-save the file with encryption settings that allow assistive-technology access."
-msgstr "Súbor znovu uložte s nastaveniami šifrovania, ktoré umožňujú prístup pomocným technológiám."
+msgid ""
+"Re-save the file with encryption settings that allow assistive-technology "
+"access."
+msgstr ""
+"Súbor znovu uložte s nastaveniami šifrovania, ktoré umožňujú prístup "
+"pomocným technológiám."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "Unmarked graphic elements in the document"
@@ -1366,54 +1416,59 @@ msgstr "Neoznačené grafické prvky v dokumente"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. "
-"PDF/UA validators flag these as untagged content."
+"The document contains lines, filled shapes or gradients that are neither "
+"tagged as content nor marked as decorative. PDF/UA validators flag these as "
+"untagged content."
 msgstr ""
-"Dokument obsahuje čiary, vyplnené tvary alebo prechody, ktoré nie sú označené ani ako obsah, ani ako dekoratívne prvky. "
-"Validátory PDF/UA ich označujú ako neoznačený obsah."
+"Dokument obsahuje čiary, vyplnené tvary alebo prechody, ktoré nie sú "
+"označené ani ako obsah, ani ako dekoratívne prvky. Validátory PDF/UA ich "
+"označujú ako neoznačený obsah."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid ""
-"Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry "
-"content."
+"Remediation marks decorative graphics (borders, separators, backgrounds) as "
+"artifacts and tags the ones that carry content."
 msgstr ""
-"Remediácia označuje dekoratívne grafické prvky (rámčeky, oddeľovače, pozadia) ako artefakty a označuje tie, ktoré "
-"obsahujú skutočný obsah."
+"Remediácia označuje dekoratívne grafické prvky (rámčeky, oddeľovače, "
+"pozadia) ako artefakty a označuje tie, ktoré obsahujú skutočný obsah."
 
 #: includes/admin/views/dashboard.php:41
 #. translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name.
-msgid "Delegated credits: %1$d of %2$d left (provided by %3$s)"
-msgstr "Delegované kredity: %1$d zo %2$d zostáva (poskytnuté %3$s)"
+msgid "Available pages: %1$d of %2$d (provided by %3$s)"
+msgstr "Dostupné stránky: %1$d z %2$d (poskytnuté %3$s)"
 
 #: includes/admin/views/dashboard.php:44
 #. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Delegated credits: %1$d (provided by %2$s)"
-msgstr "Delegované kredity: %1$d (poskytnuté %2$s)"
+msgid "Available pages: %1$d (provided by %2$s)"
+msgstr "Dostupné stránky: %1$d (poskytnuté %2$s)"
 
 #: includes/admin/views/dashboard.php:47
 #. translators: %d: remaining delegated credits.
-msgid "Delegated credits: %d"
-msgstr "Delegované kredity: %d"
+msgid "Available pages (shared allowance): %d"
+msgstr "Dostupné stránky (spoločný limit): %d"
 
 #: includes/admin/views/dashboard.php:122
 #. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA/ADA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA/ADA risk)."
+msgid ""
+"The free scan found %d PDF on this site that does not meet the "
+"accessibility requirements (EAA/ADA risk)."
+msgid_plural ""
+"The free scan found %d PDFs on this site that do not meet the accessibility "
+"requirements (EAA/ADA risk)."
 msgstr[0] ""
-"Bezplatná kontrola zistila na tejto stránke %d súborov PDF, ktoré nespĺňajú požiadavky na prístupnosť (riziko podľa "
-"EAA/ADA)."
-msgstr[1] "Bezplatná kontrola zistila na tejto stránke %d súborov PDF, ktoré nespĺňajú požiadavky na prístupnosť (riziko EAA/ADA)."
-msgstr[2] "Bezplatná kontrola zistila na tejto stránke %d súborov PDF, ktoré nespĺňajú požiadavky na prístupnosť (riziko EAA/ADA)."
-
-#: includes/admin/views/dashboard.php:247
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr "%d dokumentov nespĺňa požiadavky na prístupnosť (riziko v súvislosti s EAA/ADA)."
+"Bezplatná kontrola zistila na tejto stránke %d súborov PDF, ktoré nespĺňajú "
+"požiadavky na prístupnosť (riziko podľa EAA/ADA)."
+msgstr[1] ""
+"Bezplatná kontrola zistila na tejto stránke %d súborov PDF, ktoré nespĺňajú "
+"požiadavky na prístupnosť (riziko EAA/ADA)."
+msgstr[2] ""
+"Bezplatná kontrola zistila na tejto stránke %d súborov PDF, ktoré nespĺňajú "
+"požiadavky na prístupnosť (riziko EAA/ADA)."
 
 #: includes/admin/views/dashboard.php:270
 #. translators: 1: minimum credits, 2: maximum credits, 3: current balance.
-msgid "estimated: %1$d–%2$d credits — your balance: %3$d"
-msgstr "odhad: %1$d–%2$d kreditov — váš zostatok: %3$d"
+msgid "estimated: %1$d–%2$d pages — you have %3$d left"
+msgstr "odhad: %1$d–%2$d strán — zostáva vám %3$d"
 
 #: includes/admin/views/document.php:140
 msgid "Best-effort repair applied"
@@ -1424,34 +1479,14 @@ msgstr "Bola použitá oprava na základe maximálneho úsilia"
 msgid "Connected to: %s"
 msgstr "Pripojené k: %s"
 
-#: includes/admin/views/settings.php:125
-#. translators: 1: parent organization name, 2: delegated credit limit.
-msgid ""
-"Note: your credits are provided by %1$s with a separate limit of %2$d credits per period. Whichever cap is reached "
-"first stops remediation."
-msgstr ""
-"Poznámka: Vaše kredity poskytuje %1$s, pričom na jedno obdobie platí samostatný limit %2$d kreditov. Akonáhle sa "
-"dosiahne ktorýkoľvek z týchto limitov, nápravné opatrenia sa zastavia."
-
 #: includes/admin/views/settings.php:128
 #. translators: %s: parent organization name.
-msgid "Note: your credits are provided by %s with its own separate limit. Whichever cap is reached first stops remediation."
-msgstr ""
-"Poznámka: Vaše kredity poskytuje %s, pričom pre ne platí samostatný limit. Akonáhle sa dosiahne ktorýkoľvek z týchto "
-"limitov, náprava sa zastaví."
-
-#: includes/class-a11yfy-queue.php:149
-#. translators: 1: remaining delegated credits, 2: parent organization name.
 msgid ""
-"Your a11yfy delegated credit allowance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Your credits are provided by %2$s — ask them to raise your limit, or switch to your own credits in your a11yfy "
-"organization settings."
+"Note: your pages are provided by %s with its own separate limit. Whichever "
+"limit is reached first stops remediation."
 msgstr ""
-"Váš pridelený kreditný limit v a11yfy klesol na %1$d kreditov. Oprava PDF sa zastaví, keď dosiahne nulu.\n"
-"\n"
-"Vaše kredity poskytuje %2$s — požiadajte ich o zvýšenie limitu alebo prejdite na vlastné kredity v nastaveniach vašej "
-"organizácie v a11yfy."
+"Poznámka: Vaše stránky poskytuje %s s vlastným samostatným limitom. "
+"Akonáhle sa dosiahne ktorýkoľvek z týchto limitov, oprava sa zastaví."
 
 #: includes/admin/views/dashboard.php:168
 msgid "On demand"
@@ -1459,16 +1494,11 @@ msgstr "Na požiadanie"
 
 #: includes/admin/views/dashboard.php:170
 msgid ""
-"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
-"need."
+"Visitors who open a non-accessible PDF can request an accessible version — "
+"you only pay for documents people actually need."
 msgstr ""
-"Návštevníci, ktorí otvoria neprístupný súbor PDF, si môžu vyžiadať prístupnú verziu – platíte len za dokumenty, ktoré "
-"ľudia skutočne potrebujú."
-
-#: includes/admin/views/dashboard.php:227
-#. translators: 1: number of open visitor requests, 2: number of documents.
-msgid "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr "Požiadavky čakajúcich návštevníkov: %1$d (%2$d dokumentov)."
+"Návštevníci, ktorí otvoria neprístupný súbor PDF, si môžu vyžiadať "
+"prístupnú verziu – platíte len za dokumenty, ktoré ľudia skutočne potrebujú."
 
 #: includes/admin/views/settings.php:104
 msgid "On demand (visitor requests)"
@@ -1476,11 +1506,11 @@ msgstr "Na požiadanie (žiadosti návštevníkov)"
 
 #: includes/admin/views/settings.php:105
 msgid ""
-"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
-"demand."
+"when a visitor clicks a non-accessible PDF, they can request an accessible "
+"version — remediation runs only on real demand."
 msgstr ""
-"Keď návštevník klikne na PDF, ktoré nie je prístupné, môže požiadať o prístupnú verziu — oprava sa vykonáva iba na "
-"základe skutočnej požiadavky."
+"Keď návštevník klikne na PDF, ktoré nie je prístupné, môže požiadať o "
+"prístupnú verziu — oprava sa vykonáva iba na základe skutočnej požiadavky."
 
 #: includes/admin/views/settings.php:191
 msgid "Visitor requests (on-demand mode)"
@@ -1488,12 +1518,15 @@ msgstr "Žiadosti návštevníkov (režim na požiadanie)"
 
 #: includes/admin/views/settings.php:193
 msgid ""
-"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
-"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
+"These texts appear in the dialog visitors see when they click a PDF that is "
+"not accessible yet, and in the email they receive when the accessible "
+"version is ready. Leave a field empty to use the built-in text in the site "
+"language."
 msgstr ""
-"Tieto texty sa zobrazujú v dialógovom okne, ktoré sa návštevníkom otvorí po kliknutí na súbor PDF, ktorý ešte nie je "
-"prístupný, a v e-maile, ktorý dostanú, keď bude prístupná verzia pripravená. Ak pole ponecháte prázdne, použije sa "
-"prednastavený text v jazyku webovej stránky."
+"Tieto texty sa zobrazujú v dialógovom okne, ktoré sa návštevníkom otvorí po "
+"kliknutí na súbor PDF, ktorý ešte nie je prístupný, a v e-maile, ktorý "
+"dostanú, keď bude prístupná verzia pripravená. Ak pole ponecháte prázdne, "
+"použije sa prednastavený text v jazyku webovej stránky."
 
 #: includes/admin/views/settings.php:198
 msgid "Dialog title"
@@ -1531,12 +1564,6 @@ msgstr "Potvrdzujúca správa"
 msgid "Dialog accent color"
 msgstr "Farba zvýraznenia v dialógovom okne"
 
-#: includes/admin/views/settings.php:234
-msgid "Used for the dialog buttons. Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
-msgstr ""
-"Používa sa pre tlačidlá v dialógových oknách. Zvoľte dostatočne tmavú farbu: text na tlačidle je biely a vyžaduje "
-"kontrast aspoň 4,5:1."
-
 #: includes/admin/views/settings.php:238
 msgid "Ready-email subject"
 msgstr "Predvolený predmet e-mailu"
@@ -1553,17 +1580,19 @@ msgstr "Text e-mailu pripravený na odoslanie"
 
 #: includes/admin/views/settings.php:255
 msgid ""
-"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
-"visitor used."
+"Placeholders: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Empty = built-in text in the language each visitor used."
 msgstr ""
-"Zástupné symboly: {site_name}, {document_title}, {document_url}, {request_date}. Prázdne = prednastavený text v jazyku, "
-"ktorý používa daný návštevník."
+"Zástupné symboly: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Prázdne = prednastavený text v jazyku, ktorý používa daný "
+"návštevník."
 
 #: includes/class-a11yfy-visitor-notify.php:120
 msgid ""
 "Hello,\n"
 "\n"
-"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
+"Good news: the accessible version of \"{document_title}\" that you "
+"requested on {site_name} is ready.\n"
 "\n"
 "You can download it here:\n"
 "{document_url}\n"
@@ -1574,7 +1603,8 @@ msgid ""
 msgstr ""
 "Dobrý deň,\n"
 "\n"
-"Dobrá správa: bezbariérová verzia „{document_title}“, o ktorú ste požiadali na {site_name}, je pripravená.\n"
+"Dobrá správa: bezbariérová verzia „{document_title}“, o ktorú ste požiadali "
+"na {site_name}, je pripravená.\n"
 "\n"
 "Môžete si ju stiahnuť tu:\n"
 "{document_url}\n"
@@ -1583,28 +1613,10 @@ msgstr ""
 "\n"
 "{site_name}"
 
-#: includes/class-a11yfy-visitor-notify.php:184
-#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
-msgid ""
-"Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n"
-"\n"
-"Waiting requests: %1$d (%2$d documents)\n"
-"Estimated credits needed: up to %3$d\n"
-"\n"
-"The requests are parked and will start automatically once enough credits are available."
-msgstr ""
-"Návštevníci vašej stránky požiadali o prístupné verzie vo formáte PDF, ale váš kreditný zostatok v službe a11yfy "
-"nestačí na pokrytie nákladov na túto prácu.\n"
-"\n"
-"Čakajúce požiadavky: %1$d (%2$d dokumentov)\n"
-"Odhadovaný počet potrebných kreditov: až %3$d\n"
-"\n"
-"Žiadosti sú dočasne pozastavené a spustia sa automaticky, akonáhle bude k dispozícii dostatočné množstvo kreditov."
-
 #: includes/class-a11yfy-visitor-notify.php:197
 #. translators: %s: parent organization name.
-msgid "Your credits are provided by %s — ask them to raise your limit."
-msgstr "Vaše kredity poskytuje spoločnosť %s — požiadajte ich o zvýšenie vášho limitu."
+msgid "Your pages are provided by %s — ask them to raise your limit."
+msgstr "Vaše stránky poskytuje %s — požiadajte ich o zvýšenie vášho limitu."
 
 #: includes/class-a11yfy-visitor-notify.php:203
 #. translators: %s: top-up URL.
@@ -1612,8 +1624,8 @@ msgid "Top up at: %s"
 msgstr "Doplniť na: %s"
 
 #: includes/class-a11yfy-visitor-notify.php:210
-msgid "[a11yfy] Visitor requests are waiting for credits"
-msgstr "[a11yfy] Žiadosti návštevníkov čakajú na kredity"
+msgid "[a11yfy] Visitor requests are waiting for more pages"
+msgstr "[a11yfy] Žiadosti návštevníkov čakajú na ďalšie stránky"
 
 #: includes/class-a11yfy-visitor.php:92
 msgid "An accessible version of this document is already being prepared."
@@ -1621,7 +1633,9 @@ msgstr "Prístupná verzia tohto dokumentu sa už pripravuje."
 
 #: includes/class-a11yfy-visitor.php:93
 msgid "We only use your email address to send this one notification."
-msgstr "Vašu e-mailovú adresu používame výlučne na zaslanie tohto jediného oznámenia."
+msgstr ""
+"Vašu e-mailovú adresu používame výlučne na zaslanie tohto jediného "
+"oznámenia."
 
 #: includes/class-a11yfy-visitor.php:94
 msgid "Please enter a valid email address."
@@ -1645,11 +1659,12 @@ msgstr "Tento dokument zatiaľ nie je dostupný"
 
 #: includes/class-a11yfy-visitor.php:110
 msgid ""
-"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
-"an accessible version."
+"The PDF you are about to open does not currently meet accessibility "
+"requirements. You can open it as it is, or request an accessible version."
 msgstr ""
-"PDF súbor, ktorý sa chystáte otvoriť, momentálne nespĺňa požiadavky na prístupnosť. Môžete ho otvoriť v súčasnej podobe "
-"alebo požiadať o verziu, ktorá je prístupná."
+"PDF súbor, ktorý sa chystáte otvoriť, momentálne nespĺňa požiadavky na "
+"prístupnosť. Môžete ho otvoriť v súčasnej podobe alebo požiadať o verziu, "
+"ktorá je prístupná."
 
 #: includes/class-a11yfy-visitor.php:111
 msgid "Open document"
@@ -1673,7 +1688,9 @@ msgstr "Žiadosť o dokument"
 
 #: includes/class-a11yfy-visitor.php:116
 msgid "Thank you! We will notify you by email once the accessible version is ready."
-msgstr "Ďakujeme! Akonáhle bude bezbariérová verzia pripravená, dáme vám vedieť e-mailom."
+msgstr ""
+"Ďakujeme! Akonáhle bude bezbariérová verzia pripravená, dáme vám vedieť "
+"e-mailom."
 
 #: includes/class-a11yfy-visitor.php:465
 #: includes/class-a11yfy-visitor.php:473
@@ -1710,19 +1727,23 @@ msgstr "Použiť štýl tlačidla z motívu (odporúčané)"
 
 #: includes/admin/views/settings.php:237
 msgid ""
-"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
-"style fall back to the accent color below."
+"Block themes style the dialog buttons exactly like the theme buttons. "
+"Classic themes without a machine-readable button style fall back to the "
+"accent color below."
 msgstr ""
-"Témy typu „Block“ formátujú tlačidlá v dialógových oknách presne tak, ako tlačidlá v danej téme. Klasické témy, ktoré "
-"nemajú štýl tlačidiel čitateľný pre počítač, používajú namiesto toho akcentovú farbu uvedenú nižšie."
+"Témy typu „Block“ formátujú tlačidlá v dialógových oknách presne tak, ako "
+"tlačidlá v danej téme. Klasické témy, ktoré nemajú štýl tlačidiel čitateľný "
+"pre počítač, používajú namiesto toho akcentovú farbu uvedenú nižšie."
 
 #: includes/admin/views/settings.php:245
 msgid ""
-"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
-"is white and needs at least 4.5:1 contrast."
+"Used for the dialog buttons when theme inheritance is off (and as "
+"fallback). Pick a dark enough color: the button label is white and needs at "
+"least 4.5:1 contrast."
 msgstr ""
-"Používa sa pre tlačidlá v dialógových oknách, keď je vypnuté zdedenie motívu (a ako záložné riešenie). Zvoľte "
-"dostatočne tmavú farbu: text na tlačidle je biely a vyžaduje kontrast aspoň 4,5:1."
+"Používa sa pre tlačidlá v dialógových oknách, keď je vypnuté zdedenie "
+"motívu (a ako záložné riešenie). Zvoľte dostatočne tmavú farbu: text na "
+"tlačidle je biely a vyžaduje kontrast aspoň 4,5:1."
 
 #: includes/admin/class-a11yfy-admin.php:114
 msgid "Scan finished: 1 PDF checked."
@@ -1785,23 +1806,35 @@ msgstr "Analýza dokončená: bol zistený 1 typ problému."
 
 #: includes/admin/class-a11yfy-admin.php:234
 msgid "Analysis finished: no machine-detectable issues found."
-msgstr "Analýza bola dokončená: neboli zistené žiadne chyby, ktoré by bolo možné detekovať automaticky."
+msgstr ""
+"Analýza bola dokončená: neboli zistené žiadne chyby, ktoré by bolo možné "
+"detekovať automaticky."
 
 #: includes/admin/class-a11yfy-admin.php:482
 #. translators: %d: number of queued PDFs.
 #, php-format
-msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
-msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr[0] "a11yfy: %d PDF súborov čaká na opravu. Sledujte priebeh na riadiacom paneli a11yfy."
-msgstr[1] "a11yfy: %d súborov PDF v čakacom rade na opravu. Sledujte priebeh na riadiacom paneli a11yfy."
-msgstr[2] "a11yfy: %d súborov PDF v čakacom rade na opravu. Sledujte priebeh na riadiacom paneli a11yfy."
+msgid ""
+"a11yfy: %d PDF queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgid_plural ""
+"a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgstr[0] ""
+"a11yfy: %d súborov PDF v čakacom zozname na opravu. Sledujte priebeh na "
+"riadiacom paneli a11yfy."
+msgstr[1] ""
+"a11yfy: %d súborov PDF v čakacom zozname na opravu. Sledujte priebeh na "
+"riadiacom paneli a11yfy."
+msgstr[2] ""
+"a11yfy: %d súborov PDF v čakacom zozname na opravu. Sledujte priebeh na "
+"riadiacom paneli a11yfy."
 
 #: includes/admin/class-a11yfy-admin.php:645
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d PDF on this site is not accessible"
 msgid_plural "%d PDFs on this site are not accessible"
-msgstr[0] "%d PDF na tejto stránke nie je dostupný"
+msgstr[0] "%d súborov PDF na tejto stránke nie je prístupných"
 msgstr[1] "%d súborov PDF na tejto stránke nie je prístupných"
 msgstr[2] "%d súborov PDF na tejto stránke nie je prístupných"
 
@@ -1810,7 +1843,7 @@ msgstr[2] "%d súborov PDF na tejto stránke nie je prístupných"
 #, php-format
 msgid "(%d issue fixed)"
 msgid_plural "(%d issues fixed)"
-msgstr[0] "(%d problém vyriešený)"
+msgstr[0] "(%d opravených chýb)"
 msgstr[1] "(%d opravených chýb)"
 msgstr[2] "(%d opravených chýb)"
 
@@ -1833,11 +1866,13 @@ msgstr "Štruktúra značiek je prázdna"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
-"in a meaningful order — the document is effectively untagged."
+"The PDF claims to be tagged, but its structure tree contains no elements at "
+"all. A screen reader finds nothing to read in a meaningful order — the "
+"document is effectively untagged."
 msgstr ""
-"PDF súbor sa uvádza ako označený, avšak jeho štruktúrny strom neobsahuje žiadne prvky. Čítačka obrazovky nenájde nič, "
-"čo by mohla prečítať v zmysluplnom poradí – dokument je v podstate neoznačený."
+"PDF súbor sa uvádza ako označený, avšak jeho štruktúrny strom neobsahuje "
+"žiadne prvky. Čítačka obrazovky nenájde nič, čo by mohla prečítať v "
+"zmysluplnom poradí – dokument je v podstate neoznačený."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
 msgid "Remediation builds a complete structure tree for the whole document."
@@ -1849,61 +1884,55 @@ msgstr "Text je označený, ale nie je prepojený so štruktúrou značiek"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
-"tag structure, so this text is skipped as if it were missing."
+"Parts of the text carry content markers, but no element of the tag "
+"structure points to them. Screen readers follow the tag structure, so this "
+"text is skipped as if it were missing."
 msgstr ""
-"Niektoré časti textu obsahujú obsahové značky, avšak žiadny prvok štruktúry značiek na ne neodkazuje. Čítačky obrazovky "
-"sa riadia štruktúrou značiek, preto sa tento text preskočí, ako keby chýbal."
+"Niektoré časti textu obsahujú obsahové značky, avšak žiadny prvok štruktúry "
+"značiek na ne neodkazuje. Čítačky obrazovky sa riadia štruktúrou značiek, "
+"preto sa tento text preskočí, ako keby chýbal."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
-msgstr "Oprava obnoví štruktúru značiek tak, aby každý obsahový prvok patril k nejakému prvku."
+msgid ""
+"Remediation rebuilds the tag structure so every piece of content belongs to "
+"an element."
+msgstr ""
+"Oprava obnoví štruktúru značiek tak, aby každý obsahový prvok patril k "
+"nejakému prvku."
 
 #: includes/admin/views/dashboard.php:223
 #. translators: 1: number of open visitor requests, 2: number of documents.
 #, php-format
 msgid "Waiting visitor requests: %1$d (%2$d document)."
 msgid_plural "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr[0] "Čakajúce požiadavky návštevníkov: %1$d (%2$d dokument)."
-msgstr[1] "Čakajúce požiadavky návštevníkov: %1$d (%2$d dokumentov)."
-msgstr[2] "Čakajúce požiadavky návštevníkov: %1$d (%2$d dokumentov)."
+msgstr[0] "Požiadavky čakajúcich návštevníkov: %1$d (%2$d dokumentov)."
+msgstr[1] "Požiadavky čakajúcich návštevníkov: %1$d (%2$d dokumentov)."
+msgstr[2] "Požiadavky čakajúcich návštevníkov: %1$d (%2$d dokumentov)."
 
 #: includes/admin/views/dashboard.php:290
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d document does not meet the accessibility requirements (EAA/ADA risk)."
 msgid_plural "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr[0] "Dokument %d nespĺňa požiadavky na prístupnosť (riziko v súvislosti s EAA/ADA)."
-msgstr[1] "%d dokumentov nespĺňa požiadavky na prístupnosť (riziko v súvislosti s EAA/ADA)."
-msgstr[2] "%d dokumentov nespĺňa požiadavky na prístupnosť (riziko v súvislosti s EAA/ADA)."
+msgstr[0] ""
+"%d dokumentov nespĺňa požiadavky na prístupnosť (riziko v súvislosti s "
+"EAA/ADA)."
+msgstr[1] ""
+"%d dokumentov nespĺňa požiadavky na prístupnosť (riziko v súvislosti s "
+"EAA/ADA)."
+msgstr[2] ""
+"%d dokumentov nespĺňa požiadavky na prístupnosť (riziko v súvislosti s "
+"EAA/ADA)."
 
 #: includes/admin/views/document.php:210
 msgid "Page preview — use the left and right arrow keys to change pages"
-msgstr "Náhľad stránky — na prechádzanie medzi stránkami použite šípky vľavo a vpravo"
+msgstr ""
+"Náhľad stránky — na prechádzanie medzi stránkami použite šípky vľavo a "
+"vpravo"
 
 #: includes/class-a11yfy-guardrails.php:148
 msgid "The remediated version was overwritten — it can be restored for free."
 msgstr "Opravená verzia bola prepísaná — je možné ju bezplatne obnoviť."
-
-#: includes/class-a11yfy-guardrails.php:165
-#. translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap
-#, php-format
-msgid "Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site."
-msgstr ""
-"Oprava tohto súboru PDF môže spotrebovať až %1$d kreditov, avšak v rámci mesačného limitu kreditov stanoveného pre túto "
-"stránku zostáva už len %2$d."
-
-#: includes/admin/class-a11yfy-admin.php:789
-msgid "Needs manual review"
-msgstr "Vyžaduje ručné posúdenie"
-
-#: includes/admin/class-a11yfy-admin.php:790
-msgid ""
-"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were "
-"used. The pre-check still reports problems — see Details."
-msgstr ""
-"Služba a11yfy nezistila žiadne chyby PDF/UA, ktoré by jej validátor dokázal odhaliť, preto bol súbor ponechaný bez "
-"zmien a neboli použité žiadne kredity. Predbežná kontrola však naďalej hlási problémy – pozri Podrobnosti."
 
 #: includes/admin/class-a11yfy-admin.php:808
 msgid "Could not be scanned"
@@ -1911,11 +1940,233 @@ msgstr "Nepodarilo sa naskenovať"
 
 #: includes/admin/class-a11yfy-admin.php:809
 msgid ""
-"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
-"repaired by remediation."
+"The browser check could not read this file. Make sure it opens in a PDF "
+"reader; damaged files can sometimes still be repaired by remediation."
 msgstr ""
-"Prehliadač nedokázal tento súbor načítať. Skúste ho otvoriť v programe na prezeranie súborov PDF; poškodené súbory sa "
-"niekedy dajú napraviť pomocou nástroja na opravu."
+"Prehliadač nedokázal tento súbor načítať. Skúste ho otvoriť v programe na "
+"prezeranie súborov PDF; poškodené súbory sa niekedy dajú napraviť pomocou "
+"nástroja na opravu."
+
+#: includes/class-a11yfy-visitor.php
+msgid ""
+"Not enough on its own for the ADA Title II web rule. US state and local "
+"governments, public schools and public universities must make covered PDFs "
+"accessible as posted, not only on request. Choose Automatic mode for new "
+"uploads, and fix the forms and other existing PDFs that people still use "
+"for your services."
+msgstr ""
+"To samo o sebe nestačí na splnenie požiadaviek webového predpisu podľa "
+"hlavy II zákona ADA. Štátne a miestne samosprávy v USA, verejné školy a "
+"verejné univerzity musia zabezpečiť prístupnosť príslušných súborov PDF "
+"tak, ako sú zverejnené, a nie len na požiadanie. Pre nové nahraté súbory "
+"zvoľte automatický režim a upravte formuláre a ostatné existujúce súbory "
+"PDF, ktoré ľudia naďalej používajú v súvislosti s vašimi službami."
+
+#: includes/admin/class-a11yfy-admin.php:225
+msgid "Estimated use: ~1 page"
+msgstr "Odhadované využitie: ~1 strana"
+
+#: includes/admin/class-a11yfy-admin.php:538
+#, php-format
+msgid ""
+"Your page allowance is low (%1$d page left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgid_plural ""
+"Your page allowance is low (%1$d pages left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgstr[0] ""
+"Váš limit stránok je nízky (zostáva %1$d stránok). Poskytuje ho %2$s – "
+"požiadajte ich o zvýšenie vášho limitu."
+msgstr[1] ""
+"Váš limit stránok je nízky (zostáva %1$d stránok). Poskytuje ho %2$s – "
+"požiadajte ich o zvýšenie vášho limitu."
+msgstr[2] ""
+"Váš limit stránok je nízky (zostáva %1$d stránok). Poskytuje ho %2$s – "
+"požiadajte ich o zvýšenie vášho limitu."
+
+#: includes/admin/class-a11yfy-admin.php:549
+#, php-format
+msgid "You are running low on pages (%d page left). Remediation will stop at zero."
+msgid_plural "You are running low on pages (%d pages left). Remediation will stop at zero."
+msgstr[0] ""
+"Dochádzajú vám stránky (zostáva %d stránok). Oprava sa zastaví, keď "
+"dosiahne nulu."
+msgstr[1] ""
+"Dochádzajú vám stránky (zostáva %d stránok). Oprava sa zastaví, keď "
+"dosiahne nulu."
+msgstr[2] ""
+"Dochádzajú vám stránky (zostáva %d stránok). Oprava sa zastaví, keď "
+"dosiahne nulu."
+
+#: includes/admin/class-a11yfy-admin.php:722
+#. translators: %d: estimated number of pages.
+#, php-format
+msgid "Estimated use: ~%d page"
+msgid_plural "Estimated use: ~%d pages"
+msgstr[0] "Odhadované využitie: ~%d strán"
+msgstr[1] "Odhadované využitie: ~%d strán"
+msgstr[2] "Odhadované využitie: ~%d strán"
+
+#: includes/admin/class-a11yfy-admin.php:794
+msgid "No errors found"
+msgstr "Nenašli sa žiadne chyby"
+
+#: includes/admin/class-a11yfy-admin.php:795
+msgid ""
+"The a11yfy service found no PDF/UA errors its validator can detect, so the "
+"file was left unchanged and no pages were deducted."
+msgstr ""
+"Služba a11yfy nezistila žiadne chyby PDF/UA, ktoré by jej validátor dokázal "
+"detekovať, takže súbor zostal nezmenený a žiadne stránky neboli odpočítané."
+
+#: includes/admin/views/dashboard.php:63
+#. translators: 1: pages spent this month, 2: monthly cap.
+#, php-format
+msgid "This month: %1$d of %2$d page used"
+msgid_plural "This month: %1$d of %2$d pages used"
+msgstr[0] "Tento mesiac: %1$d z %2$d stránok bolo použitých"
+msgstr[1] "Tento mesiac: %1$d z %2$d stránok bolo použitých"
+msgstr[2] "Tento mesiac: %1$d z %2$d stránok bolo použitých"
+
+#: includes/admin/views/dashboard.php:316
+#. translators: 1: estimated pages, 2: current balance.
+#, php-format
+msgid "estimated: up to ~%1$d page — you have %2$d left"
+msgid_plural "estimated: up to ~%1$d pages — you have %2$d left"
+msgstr[0] "odhad: až ~%1$d strán — zostáva vám %2$d"
+msgstr[1] "odhad: až ~%1$d strán — zostáva vám %2$d"
+msgstr[2] "odhad: až ~%1$d strán — zostáva vám %2$d"
+
+#: includes/admin/views/settings.php:148
+#. translators: 1: parent organization name, 2: delegated page limit.
+#, php-format
+msgid ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d page "
+"per period. Whichever limit is reached first stops remediation."
+msgid_plural ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d pages "
+"per period. Whichever limit is reached first stops remediation."
+msgstr[0] ""
+"Poznámka: Vaše stránky poskytuje %1$s s osobitným limitom %2$d stránok za "
+"obdobie. Akonáhle sa dosiahne ktorýkoľvek z týchto limitov, oprava sa "
+"zastaví."
+msgstr[1] ""
+"Poznámka: Vaše stránky poskytuje %1$s s osobitným limitom %2$d stránok za "
+"obdobie. Akonáhle sa dosiahne ktorýkoľvek z týchto limitov, oprava sa "
+"zastaví."
+msgstr[2] ""
+"Poznámka: Vaše stránky poskytuje %1$s s osobitným limitom %2$d stránok za "
+"obdobie. Akonáhle sa dosiahne ktorýkoľvek z týchto limitov, oprava sa "
+"zastaví."
+
+#: includes/class-a11yfy-guardrails.php:165
+#. translators: 1: estimated pages for this PDF, 2: pages still available under the monthly cap
+#, php-format
+msgid ""
+"Remediating this PDF may use up to %1$d page, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgid_plural ""
+"Remediating this PDF may use up to %1$d pages, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgstr[0] ""
+"Oprava tohto PDF môže spotrebovať až %1$d stránok, ale v rámci mesačného "
+"limitu stránok stanoveného pre túto stránku zostáva už len %2$d."
+msgstr[1] ""
+"Oprava tohto PDF môže spotrebovať až %1$d stránok, ale v rámci mesačného "
+"limitu stránok stanoveného pre túto stránku zostáva už len %2$d."
+msgstr[2] ""
+"Oprava tohto PDF môže spotrebovať až %1$d stránok, ale v rámci mesačného "
+"limitu stránok stanoveného pre túto stránku zostáva už len %2$d."
+
+#: includes/class-a11yfy-queue.php:216
+#. translators: 1: remaining delegated pages, 2: parent organization name.
+#, php-format
+msgid ""
+"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgid_plural ""
+"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgstr[0] ""
+"Váš limit stránok v a11yfy klesol na %1$d stránok. Oprava PDF sa zastaví, "
+"keď dosiahne nulu.\n"
+"\n"
+"Vaše stránky poskytuje %2$s — požiadajte ich o zvýšenie limitu alebo "
+"prejdite na vlastný zostatok stránok v nastaveniach vašej organizácie "
+"a11yfy."
+msgstr[1] ""
+"Váš limit stránok v a11yfy klesol na %1$d stránok. Oprava PDF sa zastaví, "
+"keď dosiahne nulu.\n"
+"\n"
+"Vaše stránky poskytuje %2$s — požiadajte ich o zvýšenie limitu alebo "
+"prejdite na vlastný zostatok stránok v nastaveniach vašej organizácie "
+"a11yfy."
+msgstr[2] ""
+"Váš limit stránok v a11yfy klesol na %1$d stránok. Oprava PDF sa zastaví, "
+"keď dosiahne nulu.\n"
+"\n"
+"Vaše stránky poskytuje %2$s — požiadajte ich o zvýšenie limitu alebo "
+"prejdite na vlastný zostatok stránok v nastaveniach vašej organizácie "
+"a11yfy."
+
+#: includes/class-a11yfy-queue.php:223
+#. translators: 1: page balance, 2: top-up URL.
+#, php-format
+msgid ""
+"You have %1$d a11yfy page left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgid_plural ""
+"You have %1$d a11yfy pages left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgstr[0] ""
+"Zostáva vám %1$d a11yfy stránok. Oprava PDF sa zastaví, keď dosiahnete "
+"nulu.\n"
+"\n"
+"Kúpte si ďalšie stránky na: %2$s"
+msgstr[1] ""
+"Zostáva vám %1$d a11yfy stránok. Oprava PDF sa zastaví, keď dosiahnete "
+"nulu.\n"
+"\n"
+"Kúpte si ďalšie stránky na: %2$s"
+msgstr[2] ""
+"Zostáva vám %1$d a11yfy stránok. Oprava PDF sa zastaví, keď dosiahnete "
+"nulu.\n"
+"\n"
+"Kúpte si ďalšie stránky na: %2$s"
+
+#: includes/class-a11yfy-visitor-notify.php:190
+#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated pages needed.
+#, php-format
+msgid ""
+"Visitors of your site requested accessible PDF versions, but you don't have "
+"enough a11yfy pages left for the work.\n"
+"\n"
+"Waiting requests: %1$d\n"
+"Documents: %2$d\n"
+"Estimated pages needed: up to %3$d\n"
+"\n"
+"The requests are parked and will start automatically once enough pages are "
+"available."
+msgstr ""
+"Návštevníci vašej stránky požiadali o prístupné verzie vo formáte PDF, ale "
+"nemáte na túto úlohu k dispozícii dostatok stránok a11yfy.\n"
+"\n"
+"Čakajúce požiadavky: %1$d\n"
+"Dokumenty: %2$d\n"
+"Odhadovaný počet potrebných stránok: až %3$d\n"
+"\n"
+"Požiadavky sú odložené a spustia sa automaticky, akonáhle bude k dispozícii "
+"dostatok stránok."
 
 #: includes/admin/class-a11yfy-admin.php:128
 msgctxt "remediation job status"

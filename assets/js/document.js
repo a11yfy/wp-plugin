@@ -545,8 +545,8 @@
 	 */
 	/**
 	 * Credit estimate next to the Fix button — the same formula as the web
-	 * app's estimateCreditRange(): born-digital + tagged → pages×1…×3,
-	 * everything else pages×3. The binding quote is computed server-side at
+	 * app's estimateCreditRange(): born-digital + tagged → from the technical
+	 * to the full rate, everything else the full rate. The binding quote is computed server-side at
 	 * diagnostic time; this is orientation only.
 	 */
 	function toggleEstimate( report, visible ) {
@@ -559,10 +559,11 @@
 			node.hidden = true;
 			return;
 		}
-		var min = ( ! report.scannedLikely && report.tagged ) ? pages : pages * 3;
-		var max = pages * 3;
+		var rates = a11yfyDoc.creditRates || { min: 1, max: 1 };
+		var max = pages * rates.max;
+		var min = ( ! report.scannedLikely && report.tagged ) ? pages * rates.min : max;
 		node.textContent = min === max
-			? sprintf( a11yfyDoc.i18n.estimateOne, max )
+			? plural( max, a11yfyDoc.i18n.estimateSingle, a11yfyDoc.i18n.estimateOne )
 			: sprintf( a11yfyDoc.i18n.estimateRange, min, max );
 		node.hidden = false;
 	}

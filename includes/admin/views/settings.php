@@ -117,10 +117,11 @@ $a11yfy_key_error   = isset( $a11yfy_key_errors[ $a11yfy_notice_code ] ) ? $a11y
 							— <?php esc_html_e( 'new PDF uploads are made accessible automatically.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
 						</label><br />
 						<label>
-							<input type="radio" name="a11yfy_mode" value="on_demand" <?php checked( $a11yfy_settings['mode'], 'on_demand' ); ?> />
+							<input type="radio" name="a11yfy_mode" value="on_demand" aria-describedby="a11yfy_mode_on_demand_note" <?php checked( $a11yfy_settings['mode'], 'on_demand' ); ?> />
 							<strong><?php esc_html_e( 'On demand (visitor requests)', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></strong>
 							— <?php esc_html_e( 'when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real demand.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
-						</label><br />
+						</label>
+						<p class="description a11yfy-mode-note" id="a11yfy_mode_on_demand_note"><?php echo esc_html( A11yfy_Visitor::on_demand_notice() ); ?></p>
 						<label>
 							<input type="radio" name="a11yfy_mode" value="manual" <?php checked( $a11yfy_settings['mode'], 'manual' ); ?> />
 							<strong><?php esc_html_e( 'Manual', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></strong>
@@ -130,11 +131,11 @@ $a11yfy_key_error   = isset( $a11yfy_key_errors[ $a11yfy_notice_code ] ) ? $a11y
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><label for="a11yfy_monthly_cap"><?php esc_html_e( 'Monthly credit cap', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></label></th>
+				<th scope="row"><label for="a11yfy_monthly_cap"><?php esc_html_e( 'Monthly page limit', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></label></th>
 				<td>
 					<input type="number" min="0" step="1" id="a11yfy_monthly_cap" name="a11yfy_monthly_cap"
 						value="<?php echo esc_attr( $a11yfy_settings['monthly_cap'] ); ?>" class="small-text" aria-describedby="a11yfy_monthly_cap_desc" />
-					<p class="description" id="a11yfy_monthly_cap_desc"><?php esc_html_e( 'Remediation pauses when this many credits were spent in a calendar month. 0 = no cap.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
+					<p class="description" id="a11yfy_monthly_cap_desc"><?php esc_html_e( 'Remediation pauses when this many PDF pages have been fixed in a calendar month. 0 = no limit.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
 					<?php if ( $a11yfy_delegated ) : ?>
 						<p class="description">
 							<?php
@@ -143,11 +144,11 @@ $a11yfy_key_error   = isset( $a11yfy_key_errors[ $a11yfy_notice_code ] ) ? $a11y
 								$a11yfy_billing_org = __( 'your partner organization', 'a11yfy-pdf-accessibility-checker-fixer' );
 							}
 							if ( isset( $a11yfy_balance['limit'] ) && null !== $a11yfy_balance['limit'] ) {
-								/* translators: 1: parent organization name, 2: delegated credit limit. */
-								echo esc_html( sprintf( __( 'Note: your credits are provided by %1$s with a separate limit of %2$d credits per period. Whichever cap is reached first stops remediation.', 'a11yfy-pdf-accessibility-checker-fixer' ), $a11yfy_billing_org, (int) $a11yfy_balance['limit'] ) );
+								/* translators: 1: parent organization name, 2: delegated page limit. */
+								echo esc_html( sprintf( _n( 'Note: your pages are provided by %1$s with a separate limit of %2$d page per period. Whichever limit is reached first stops remediation.', 'Note: your pages are provided by %1$s with a separate limit of %2$d pages per period. Whichever limit is reached first stops remediation.', (int) $a11yfy_balance['limit'], 'a11yfy-pdf-accessibility-checker-fixer' ), $a11yfy_billing_org, (int) $a11yfy_balance['limit'] ) );
 							} else {
 								/* translators: %s: parent organization name. */
-								echo esc_html( sprintf( __( 'Note: your credits are provided by %s with its own separate limit. Whichever cap is reached first stops remediation.', 'a11yfy-pdf-accessibility-checker-fixer' ), $a11yfy_billing_org ) );
+								echo esc_html( sprintf( __( 'Note: your pages are provided by %s with its own separate limit. Whichever limit is reached first stops remediation.', 'a11yfy-pdf-accessibility-checker-fixer' ), $a11yfy_billing_org ) );
 							}
 							?>
 						</p>
@@ -155,7 +156,7 @@ $a11yfy_key_error   = isset( $a11yfy_key_errors[ $a11yfy_notice_code ] ) ? $a11y
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><label for="a11yfy_low_credit"><?php esc_html_e( 'Low-credit warning below', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></label></th>
+				<th scope="row"><label for="a11yfy_low_credit"><?php esc_html_e( 'Warn when fewer pages are left than', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></label></th>
 				<td>
 					<input type="number" min="0" step="1" id="a11yfy_low_credit" name="a11yfy_low_credit"
 						value="<?php echo esc_attr( $a11yfy_settings['low_credit_threshold'] ); ?>" class="small-text" aria-describedby="a11yfy_low_credit_desc" />
@@ -186,7 +187,7 @@ $a11yfy_key_error   = isset( $a11yfy_key_errors[ $a11yfy_notice_code ] ) ? $a11y
 					<input type="email" id="a11yfy_notify_email" name="a11yfy_notify_email"
 						value="<?php echo esc_attr( $a11yfy_settings['notify_email'] ); ?>" class="regular-text"
 						placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>" aria-describedby="a11yfy_notify_email_desc" />
-					<p class="description" id="a11yfy_notify_email_desc"><?php esc_html_e( 'Low-credit and failure notifications. Empty = site admin email.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
+					<p class="description" id="a11yfy_notify_email_desc"><?php esc_html_e( 'Notifications about failures and running low on pages. Empty = site admin email.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
 				</td>
 			</tr>
 			<tr>

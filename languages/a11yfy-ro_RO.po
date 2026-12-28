@@ -10,11 +10,12 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-07T07:17:03+00:00\n"
-"PO-Revision-Date: 2026-12-19 08:28+0000\n"
+"PO-Revision-Date: 2026-12-28 22:54+0000\n"
 "X-Generator: a11yfy translate-po.mjs (DeepL)\n"
 "X-Domain: a11yfy\n"
 "Language: ro_RO\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2);\n"
 
 #. Plugin Name of the plugin
 msgid "a11yfy – PDF Accessibility Checker & Fixer"
@@ -26,11 +27,12 @@ msgstr "https://a11yfy.com/wordpress"
 
 #. Description of the plugin
 msgid ""
-"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the "
-"a11yfy service."
+"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) "
+"and one-click PDF/UA-1 remediation via the a11yfy service."
 msgstr ""
-"Scanare gratuită a accesibilității fișierelor PDF direct în browser (verificări automate conform Protocolului "
-"Matterhorn) și remediere PDF/UA-1 cu un singur clic prin intermediul serviciului a11yfy."
+"Scanare gratuită a accesibilității fișierelor PDF direct în browser "
+"(verificări automate conform Protocolului Matterhorn) și remediere PDF/UA-1 "
+"cu un singur clic prin intermediul serviciului a11yfy."
 
 #. Author of the plugin
 msgid "a11yfy"
@@ -92,19 +94,29 @@ msgstr "Conectat la a11yfy — cheia API funcționează."
 
 #: includes/admin/class-a11yfy-admin.php:180
 msgid "Connected to a11yfy — instant (webhook) status updates are enabled."
-msgstr "Conectat la a11yfy — actualizările instantanee de stare (webhook) sunt activate."
+msgstr ""
+"Conectat la a11yfy — actualizările instantanee de stare (webhook) sunt "
+"activate."
 
 #: includes/admin/class-a11yfy-admin.php:181
 msgid "Disconnected. The stored API key was removed."
 msgstr "Deconectat. Cheia API stocată a fost eliminată."
 
 #: includes/admin/class-a11yfy-admin.php:182
-msgid "That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved."
-msgstr "Aceasta nu pare a fi o cheie API a11yfy (se aștepta ak_live_… sau ak_test_…). Celelalte setări au fost salvate."
+msgid ""
+"That does not look like an a11yfy API key (expected ak_live_… or "
+"ak_test_…). Other settings were saved."
+msgstr ""
+"Aceasta nu pare a fi o cheie API a11yfy (se aștepta ak_live_… sau "
+"ak_test_…). Celelalte setări au fost salvate."
 
 #: includes/admin/class-a11yfy-admin.php:183
-msgid "a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved."
-msgstr "a11yfy a respins cheia API. Verificați-o pe a11yfy.com, la secțiunea Cont → Chei API. Celelalte setări au fost salvate."
+msgid ""
+"a11yfy rejected the API key. Check it on a11yfy.com under Account → API "
+"keys. Other settings were saved."
+msgstr ""
+"a11yfy a respins cheia API. Verificați-o pe a11yfy.com, la secțiunea Cont → "
+"Chei API. Celelalte setări au fost salvate."
 
 #: includes/admin/class-a11yfy-admin.php:184
 msgid "Connection cancelled on a11yfy.com."
@@ -115,26 +127,22 @@ msgid "Connecting to a11yfy failed — please try again."
 msgstr "Conectarea la a11yfy a eșuat — vă rugăm să încercați din nou."
 
 #: includes/admin/class-a11yfy-admin.php:186
-msgid "The connect response could not be verified (expired or tampered request). Please try again."
-msgstr "Răspunsul la conexiune nu a putut fi verificat (cerere expirată sau modificată). Vă rugăm să încercați din nou."
+msgid ""
+"The connect response could not be verified (expired or tampered request). "
+"Please try again."
+msgstr ""
+"Răspunsul la conexiune nu a putut fi verificat (cerere expirată sau "
+"modificată). Vă rugăm să încercați din nou."
 
 #: includes/admin/class-a11yfy-admin.php:187
 msgid "All set — a11yfy is ready to work."
 msgstr "Gata — a11yfy este pregătit să funcționeze."
 
-#: includes/admin/class-a11yfy-admin.php:202
-#. translators: %d: number of queued PDFs.
-msgid "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr "a11yfy: %d fișiere PDF în așteptare pentru remediere. Urmăriți progresul pe tabloul de bord a11yfy."
-
-#: includes/admin/class-a11yfy-admin.php:219
-#. translators: %d: remaining credits.
-msgid "Your credit balance is low (%d credits left). Remediation will stop at zero."
-msgstr "Soldul tău de credite este scăzut (mai ai %d credite). Remedierea se va opri când ajunge la zero."
-
 #: includes/admin/class-a11yfy-admin.php:220
-msgid "Your last remediation was blocked: not enough credits."
-msgstr "Ultima ta remediere a fost blocată: nu ai suficiente credite."
+msgid "Your last remediation was blocked: not enough pages left."
+msgstr ""
+"Ultima dvs. remediere a fost blocată: nu mai sunt suficiente pagini "
+"disponibile."
 
 #: includes/admin/class-a11yfy-admin.php:223
 msgid "Top up on a11yfy.com"
@@ -162,23 +170,24 @@ msgid "a11yfy background processing is unavailable"
 msgstr "Prelucrarea în fundal a11yfy nu este disponibilă"
 
 #: includes/admin/class-a11yfy-admin.php:254
-msgid "Action Scheduler could not be loaded — remediation status updates will be slow (visit-triggered WP-cron fallback)."
+msgid ""
+"Action Scheduler could not be loaded — remediation status updates will be "
+"slow (visit-triggered WP-cron fallback)."
 msgstr ""
-"Nu s-a putut încărca Action Scheduler — actualizările privind starea remediilor vor fi lente (soluție de rezervă "
-"WP-cron declanșată de vizite)."
+"Nu s-a putut încărca Action Scheduler — actualizările privind starea "
+"remediilor vor fi lente (soluție de rezervă WP-cron declanșată de vizite)."
 
 #: includes/admin/class-a11yfy-admin.php:260
 msgid "a11yfy is not connected"
 msgstr "a11yfy nu este conectat"
 
 #: includes/admin/class-a11yfy-admin.php:261
-msgid "The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → Settings)."
-msgstr "Scanarea gratuită funcționează, dar remedierea fișierelor PDF necesită o cheie API a11yfy (a11yfy → Setări)."
-
-#: includes/admin/class-a11yfy-admin.php:269
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d PDFs on this site are not accessible"
-msgstr "%d fișiere PDF de pe acest site nu sunt accesibile"
+msgid ""
+"The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → "
+"Settings)."
+msgstr ""
+"Scanarea gratuită funcționează, dar remedierea fișierelor PDF necesită o "
+"cheie API a11yfy (a11yfy → Setări)."
 
 #: includes/admin/class-a11yfy-admin.php:270
 msgid "Open the a11yfy Dashboard to review and fix them."
@@ -191,11 +200,6 @@ msgstr "Conform"
 #: includes/admin/class-a11yfy-admin.php:298
 msgid "Remediated"
 msgstr "Remediat"
-
-#: includes/admin/class-a11yfy-admin.php:302
-#. translators: %d: number of issues fixed.
-msgid "(%d issues fixed)"
-msgstr "(%d probleme rezolvate)"
 
 #: includes/admin/class-a11yfy-admin.php:309
 msgid "Remediation in progress…"
@@ -263,17 +267,12 @@ msgstr "Conectat la a11yfy"
 
 #: includes/admin/views/dashboard.php:32
 #. translators: %d: credit balance.
-msgid "Credits: %d"
-msgstr "Credite: %d"
+msgid "Available pages: %d"
+msgstr "Pagini disponibile: %d"
 
 #: includes/admin/views/dashboard.php:34
 msgid "Top up"
 msgstr "Reîncarcă"
-
-#: includes/admin/views/dashboard.php:41
-#. translators: 1: credits spent this month, 2: monthly cap.
-msgid "This month: %1$d / %2$d credits"
-msgstr "În această lună: %1$d / %2$d credite"
 
 #: includes/admin/views/dashboard.php:46
 msgid "Not connected — the free scan works without an account."
@@ -287,14 +286,6 @@ msgstr "Conectează-te la a11yfy"
 msgid "Connected. How should we work?"
 msgstr "Conectați. Cum ar trebui să lucrăm?"
 
-#: includes/admin/views/dashboard.php:65
-#. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA risk)."
-msgstr[0] "Scanarea gratuită a identificat %d fișiere PDF pe acest site care nu îndeplinesc cerințele de accesibilitate (risc EAA)."
-msgstr[1] "Scanarea gratuită a identificat %d fișiere PDF pe acest site care nu îndeplinesc cerințele de accesibilitate (risc EAA)."
-msgstr[2] "Scanarea gratuită a identificat %d fișiere PDF pe acest site care nu îndeplinesc cerințele de accesibilitate (risc EAA)."
-
 #: includes/admin/views/dashboard.php:83
 #: includes/admin/views/settings.php:78
 msgid "How should we work?"
@@ -306,18 +297,17 @@ msgid "Automatic (recommended)"
 msgstr "Automat (recomandat)"
 
 #: includes/admin/views/dashboard.php:90
-msgid "Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically."
-msgstr "Nu trebuie să faci nimic: de fiecare dată când se încarcă un fișier PDF, acesta devine accesibil automat."
-
-#: includes/admin/views/dashboard.php:96
-#. translators: %s: number input for the monthly credit cap.
-msgid "Monthly cap: %s credits"
-msgstr "Limită lunară: %s credite"
+msgid ""
+"Nothing for you to do: whenever a PDF is uploaded, it is made accessible "
+"automatically."
+msgstr ""
+"Nu trebuie să faci nimic: de fiecare dată când se încarcă un fișier PDF, "
+"acesta devine accesibil automat."
 
 #: includes/admin/views/dashboard.php:100
 #: includes/admin/views/settings.php:98
-msgid "Monthly credit cap"
-msgstr "Limita lunară de credit"
+msgid "Monthly page limit"
+msgstr "Limita lunară de pagini"
 
 #: includes/admin/views/dashboard.php:110
 #: includes/admin/views/settings.php:91
@@ -325,16 +315,21 @@ msgid "Manual"
 msgstr "Manual"
 
 #: includes/admin/views/dashboard.php:112
-msgid "You start remediation yourself — in the Media Library or on this Dashboard. Nothing runs without your action."
+msgid ""
+"You start remediation yourself — in the Media Library or on this Dashboard. "
+"Nothing runs without your action."
 msgstr ""
-"Puteți începe remedierea chiar dumneavoastră — în Biblioteca media sau pe acest Tablou de bord. Nimic nu se întâmplă "
-"fără intervenția dumneavoastră."
+"Puteți începe remedierea chiar dumneavoastră — în Biblioteca media sau pe "
+"acest Tablou de bord. Nimic nu se întâmplă fără intervenția dumneavoastră."
 
 #: includes/admin/views/dashboard.php:120
-msgid "Tip: run the free scan below first to see where this site stands — your choice above works either way."
+msgid ""
+"Tip: run the free scan below first to see where this site stands — your "
+"choice above works either way."
 msgstr ""
-"Sfat: efectuați mai întâi scanarea gratuită de mai jos pentru a vedea care este situația acestui site — opțiunea pe "
-"care o alegeți mai sus funcționează în orice caz."
+"Sfat: efectuați mai întâi scanarea gratuită de mai jos pentru a vedea care "
+"este situația acestui site — opțiunea pe care o alegeți mai sus "
+"funcționează în orice caz."
 
 #: includes/admin/views/dashboard.php:126
 msgid "Start working"
@@ -346,11 +341,12 @@ msgstr "Starea fișierului PDF"
 
 #: includes/admin/views/dashboard.php:136
 msgid ""
-"Free technical pre-check against the machine-verifiable PDF/UA-1 checkpoints — runs in your browser, no file leaves "
-"your site."
+"Free technical pre-check against the machine-verifiable PDF/UA-1 "
+"checkpoints — runs in your browser, no file leaves your site."
 msgstr ""
-"Verificare tehnică preliminară gratuită pe baza criteriilor de conformitate PDF/UA-1 verificabile automat — se execută "
-"direct în browserul dumneavoastră, fără ca vreun fișier să părăsească site-ul dumneavoastră."
+"Verificare tehnică preliminară gratuită pe baza criteriilor de conformitate "
+"PDF/UA-1 verificabile automat — se execută direct în browserul "
+"dumneavoastră, fără ca vreun fișier să părăsească site-ul dumneavoastră."
 
 #: includes/admin/views/dashboard.php:142
 msgid "Partially accessible"
@@ -364,19 +360,9 @@ msgstr "Corectat de a11yfy"
 msgid "Scan PDF library"
 msgstr "Bibliotecă de fișiere PDF scanate"
 
-#: includes/admin/views/dashboard.php:161
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA risk)."
-msgstr "%d documente nu îndeplinesc cerințele de accesibilitate (risc EAA)."
-
 #: includes/admin/views/dashboard.php:166
 msgid "Fix all"
 msgstr "Corectează totul"
-
-#: includes/admin/views/dashboard.php:173
-#. translators: 1: estimated credits, 2: current balance.
-msgid "estimated: up to ~%1$d credits — your balance: %2$d"
-msgstr "estimare: până la ~%1$d credite — soldul tău: %2$d"
 
 #: includes/admin/views/dashboard.php:185
 msgid "Remediation jobs"
@@ -399,8 +385,8 @@ msgid "Result"
 msgstr "Rezultat"
 
 #: includes/admin/views/dashboard.php:193
-msgid "Credits"
-msgstr "Credite"
+msgid "Pages used"
+msgstr "Pagini utilizate"
 
 #: includes/admin/views/settings.php:16
 msgid "a11yfy Settings"
@@ -415,10 +401,12 @@ msgid "Connect to a11yfy"
 msgstr "Conectează-te la a11yfy"
 
 #: includes/admin/views/settings.php:32
-msgid "One click: log in or register on a11yfy.com, approve the access, done. Alternatively, paste an API key below."
+msgid ""
+"One click: log in or register on a11yfy.com, approve the access, done. "
+"Alternatively, paste an API key below."
 msgstr ""
-"Un singur clic: autentifică-te sau înregistrează-te pe a11yfy.com, aprobă accesul și gata. Alternativ, poți introduce o "
-"cheie API mai jos."
+"Un singur clic: autentifică-te sau înregistrează-te pe a11yfy.com, aprobă "
+"accesul și gata. Alternativ, poți introduce o cheie API mai jos."
 
 #: includes/admin/views/settings.php:38
 msgid "API key"
@@ -438,28 +426,34 @@ msgstr "Pentru a înlocui cheia, introduceți una nouă mai jos."
 
 #: includes/admin/views/settings.php:57
 #. translators: %s: link to the a11yfy account page.
-msgid "Create a key on %s under Account → API keys. The key is stored encrypted and is never sent to the browser."
+msgid ""
+"Create a key on %s under Account → API keys. The key is stored encrypted "
+"and is never sent to the browser."
 msgstr ""
-"Creați o cheie la %s, în secțiunea Cont → Chei API. Cheia este stocată în formă criptată și nu este niciodată transmisă "
-"către browser."
+"Creați o cheie la %s, în secțiunea Cont → Chei API. Cheia este stocată în "
+"formă criptată și nu este niciodată transmisă către browser."
 
 #: includes/admin/views/settings.php:66
 msgid "Status updates"
 msgstr "Actualizări de stare"
 
 #: includes/admin/views/settings.php:69
-msgid "Instant (webhook) — a11yfy notifies this site the moment a job finishes; polling remains as a safety net."
+msgid ""
+"Instant (webhook) — a11yfy notifies this site the moment a job finishes; "
+"polling remains as a safety net."
 msgstr ""
-"Instant (webhook) — a11yfy notifică acest site imediat ce o sarcină se finalizează; interogarea periodică rămâne ca "
-"măsură de siguranță."
+"Instant (webhook) — a11yfy notifică acest site imediat ce o sarcină se "
+"finalizează; interogarea periodică rămâne ca măsură de siguranță."
 
 #: includes/admin/views/settings.php:71
 msgid ""
-"Polling — the site checks job status in the background. Reconnecting via the button flow enables instant webhook "
-"updates when your site is publicly reachable."
+"Polling — the site checks job status in the background. Reconnecting via "
+"the button flow enables instant webhook updates when your site is publicly "
+"reachable."
 msgstr ""
-"Interogare — site-ul verifică starea sarcinii în fundal. Reconectarea prin intermediul fluxului de butoane permite "
-"actualizări instantanee ale webhook-urilor atunci când site-ul tău este accesibil publicului."
+"Interogare — site-ul verifică starea sarcinii în fundal. Reconectarea prin "
+"intermediul fluxului de butoane permite actualizări instantanee ale "
+"webhook-urilor atunci când site-ul tău este accesibil publicului."
 
 #: includes/admin/views/settings.php:81
 msgid "Mode"
@@ -474,16 +468,22 @@ msgid "you pick what to fix in the Media Library or on the Dashboard."
 msgstr "poți alege ce să editezi în Biblioteca media sau pe Tabloul de bord."
 
 #: includes/admin/views/settings.php:102
-msgid "Remediation pauses when this many credits were spent in a calendar month. 0 = no cap."
-msgstr "Remedierea se întrerupe atunci când se cheltuiesc atâtea credite într-o lună calendaristică. 0 = fără limită."
+msgid ""
+"Remediation pauses when this many PDF pages have been fixed in a calendar "
+"month. 0 = no limit."
+msgstr ""
+"Remedierea se întrerupe atunci când s-a remediat acest număr de pagini PDF "
+"într-o lună calendaristică. 0 = fără limită."
 
 #: includes/admin/views/settings.php:106
-msgid "Low-credit warning below"
-msgstr "Avertisment privind scorul de credit scăzut mai jos"
+msgid "Warn when fewer pages are left than"
+msgstr "Afișează un avertisment când rămân mai puține pagini decât"
 
 #: includes/admin/views/settings.php:110
 msgid "Admin notice + email when the balance drops below this. 0 = off."
-msgstr "Notificare de la administrator + e-mail când soldul scade sub această valoare. 0 = dezactivat."
+msgstr ""
+"Notificare de la administrator + e-mail când soldul scade sub această "
+"valoare. 0 = dezactivat."
 
 #: includes/admin/views/settings.php:114
 msgid "Saving strategy"
@@ -495,7 +495,9 @@ msgstr "Înlocuire directă (recomandată)"
 
 #: includes/admin/views/settings.php:120
 msgid "same URL, original kept as a backup with one-click restore."
-msgstr "aceeași adresă URL, originalul fiind păstrat ca copie de rezervă, cu posibilitatea de restaurare printr-un singur clic."
+msgstr ""
+"aceeași adresă URL, originalul fiind păstrat ca copie de rezervă, cu "
+"posibilitatea de restaurare printr-un singur clic."
 
 #: includes/admin/views/settings.php:124
 msgid "Conservative"
@@ -503,15 +505,21 @@ msgstr "Conservator"
 
 #: includes/admin/views/settings.php:125
 msgid "the original file is never touched; links are swapped when pages render."
-msgstr "fișierul original nu este modificat niciodată; legăturile sunt schimbate în momentul afișării paginilor."
+msgstr ""
+"fișierul original nu este modificat niciodată; legăturile sunt schimbate în "
+"momentul afișării paginilor."
 
 #: includes/admin/views/settings.php:131
 msgid "Notification email"
 msgstr "E-mail de notificare"
 
 #: includes/admin/views/settings.php:136
-msgid "Low-credit and failure notifications. Empty = site admin email."
-msgstr "Notificări privind creditele insuficiente și eșecurile. Gol = adresa de e-mail a administratorului site-ului."
+msgid ""
+"Notifications about failures and running low on pages. Empty = site admin "
+"email."
+msgstr ""
+"Notificări privind erorile și epuizarea paginilor. Gol = adresa de e-mail a "
+"administratorului site-ului."
 
 #: includes/admin/views/settings.php:140
 msgid "On plugin deletion"
@@ -519,7 +527,9 @@ msgstr "La ștergerea pluginului"
 
 #: includes/admin/views/settings.php:145
 msgid "Keep the remediated PDFs (recommended — they are your content)."
-msgstr "Păstrați fișierele PDF remediate (recomandat — acestea reprezintă conținutul dumneavoastră)."
+msgstr ""
+"Păstrați fișierele PDF remediate (recomandat — acestea reprezintă "
+"conținutul dumneavoastră)."
 
 #: includes/admin/views/settings.php:149
 msgid "Restore the original files from backup."
@@ -556,20 +566,25 @@ msgid "This PDF is larger than 50 MB — above the current processing limit."
 msgstr "Acest fișier PDF depășește 50 MB — depășind limita actuală de procesare."
 
 #: includes/class-a11yfy-guardrails.php:40
-msgid "Not enough PHP memory to upload this PDF safely. Raise memory_limit or process a smaller file."
+msgid ""
+"Not enough PHP memory to upload this PDF safely. Raise memory_limit or "
+"process a smaller file."
 msgstr ""
-"Nu există suficientă memorie PHP pentru a încărca acest fișier PDF în condiții de siguranță. Măriți valoarea "
-"parametrului `memory_limit` sau încărcați un fișier mai mic."
+"Nu există suficientă memorie PHP pentru a încărca acest fișier PDF în "
+"condiții de siguranță. Măriți valoarea parametrului `memory_limit` sau "
+"încărcați un fișier mai mic."
 
 #: includes/class-a11yfy-guardrails.php:46
-msgid "The monthly credit cap set for this site has been reached."
-msgstr "S-a atins limita lunară de credit stabilită pentru acest site."
+msgid "The monthly page limit set for this site has been reached."
+msgstr "Limita lunară de pagini stabilită pentru acest site a fost atinsă."
 
 #: includes/class-a11yfy-guardrails.php:53
-msgid "This PDF already passed the accessibility pre-check — skipping to avoid unnecessary credit use."
+msgid ""
+"This PDF already passed the accessibility pre-check — skipped so that no "
+"pages are used up needlessly."
 msgstr ""
-"Acest fișier PDF a trecut deja de verificarea preliminară a accesibilității — se omite pentru a evita utilizarea "
-"inutilă a creditelor."
+"Acest PDF a trecut deja de verificarea preliminară a accesibilității — a "
+"fost omis pentru a nu se consuma pagini în mod inutil."
 
 #: includes/class-a11yfy-guardrails.php:59
 msgid "This exact file was already remediated."
@@ -580,31 +595,26 @@ msgid "A remediation job is already running for this PDF."
 msgstr "Pentru acest fișier PDF este deja în curs o operațiune de remediere."
 
 #: includes/class-a11yfy-queue.php:123
-msgid "[a11yfy] Low credit balance"
-msgstr "[a11yfy] Sold de credit redus"
-
-#: includes/class-a11yfy-queue.php:126
-#. translators: 1: credit balance, 2: top-up URL.
-msgid ""
-"Your a11yfy credit balance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Top up at: %2$s"
-msgstr ""
-"Soldul tău de credite a11yfy a scăzut la %1$d credite. Remedierea fișierelor PDF se va opri când va ajunge la zero.\n"
-"\n"
-"Reîncarcă la: %2$s"
+msgid "[a11yfy] You are running low on pages"
+msgstr "[a11yfy] Vă rămân puține pagini"
 
 #: includes/class-a11yfy-remediate-service.php:151
 msgid "The job did not finish within 2 hours. Please contact a11yfy support."
-msgstr "Sarcina nu s-a finalizat în termen de 2 ore. Vă rugăm să contactați serviciul de asistență a11yfy."
+msgstr ""
+"Sarcina nu s-a finalizat în termen de 2 ore. Vă rugăm să contactați "
+"serviciul de asistență a11yfy."
 
 #: includes/class-a11yfy-remediate-service.php:252
 msgid "The job finished but no output file was provided."
 msgstr "Procesul s-a încheiat, dar nu a fost generat niciun fișier de ieșire."
 
 #: includes/class-a11yfy-replacer.php:41
-msgid "The original file is not stored locally (offload plugin?) — not supported yet."
-msgstr "Fișierul original nu este stocat local (plugin de descărcare?) — această funcție nu este încă disponibilă."
+msgid ""
+"The original file is not stored locally (offload plugin?) — not supported "
+"yet."
+msgstr ""
+"Fișierul original nu este stocat local (plugin de descărcare?) — această "
+"funcție nu este încă disponibilă."
 
 #: includes/class-a11yfy-replacer.php:99
 msgid "Could not download the remediated PDF from a11yfy."
@@ -616,7 +626,9 @@ msgstr "Fișierul descărcat nu este un fișier PDF valid."
 
 #: includes/class-a11yfy-replacer.php:121
 msgid "Could not back up the original PDF — aborting the swap."
-msgstr "Nu s-a putut realiza o copie de rezervă a fișierului PDF original — se întrerupe operațiunea de înlocuire."
+msgstr ""
+"Nu s-a putut realiza o copie de rezervă a fișierului PDF original — se "
+"întrerupe operațiunea de înlocuire."
 
 #: includes/class-a11yfy-replacer.php:130
 msgid "Could not write the remediated PDF over the original."
@@ -666,10 +678,6 @@ msgstr "Nu există fișiere PDF care să corespundă filtrelor selectate."
 msgid "Load more"
 msgstr "Afișează mai multe"
 
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Hide details"
-msgstr "Ascunde detaliile"
-
 #: includes/admin/class-a11yfy-admin.php:81
 msgid "Open in Media Library"
 msgstr "Deschide în Biblioteca media"
@@ -687,35 +695,28 @@ msgstr "Modificat de un alt program"
 msgid "%d×"
 msgstr "%d×"
 
-#: includes/admin/class-a11yfy-admin.php:87
-#. translators: %s: comma-separated page numbers.
-msgid "Affected pages: %s"
-msgstr "Pagini afectate: %s"
-
 #: includes/admin/class-a11yfy-admin.php:88
 msgid "No machine-detectable accessibility issues were found."
 msgstr "Nu s-au identificat probleme de accesibilitate detectabile automat."
 
-#: includes/admin/class-a11yfy-admin.php:89
-msgid "Could not load the details."
-msgstr "Nu s-au putut încărca detaliile."
-
 #: includes/admin/class-a11yfy-admin.php:91
 #. translators: 1: number of failed checks, 2: number of passed checks.
 msgid "%1$d issue types found — %2$d checks passed."
-msgstr "S-au găsit %1$d tipuri de probleme — %2$d verificări au fost trecute cu succes."
+msgstr ""
+"S-au găsit %1$d tipuri de probleme — %2$d verificări au fost trecute cu "
+"succes."
 
 #: includes/admin/class-a11yfy-admin.php:92
 msgid "ShortPixel PDF optimization is now off."
 msgstr "Optimizarea PDF-urilor cu ShortPixel este acum dezactivată."
 
-#: includes/admin/class-a11yfy-ajax.php:234
-msgid "No scan result is stored for this PDF yet — run the scan first."
-msgstr "Încă nu există niciun rezultat al scanării pentru acest fișier PDF — efectuați mai întâi scanarea."
-
 #: includes/admin/class-a11yfy-ajax.php:262
-msgid "Could not change the ShortPixel settings — disable PDF optimization in Settings → ShortPixel."
-msgstr "Nu s-au putut modifica setările ShortPixel — dezactivați optimizarea PDF-urilor din Setări → ShortPixel."
+msgid ""
+"Could not change the ShortPixel settings — disable PDF optimization in "
+"Settings → ShortPixel."
+msgstr ""
+"Nu s-au putut modifica setările ShortPixel — dezactivați optimizarea "
+"PDF-urilor din Setări → ShortPixel."
 
 #: includes/admin/class-a11yfy-scan-report.php:57
 msgid "The PDF has no tag structure at all"
@@ -723,15 +724,19 @@ msgstr "Fișierul PDF nu are deloc o structură de etichete"
 
 #: includes/admin/class-a11yfy-scan-report.php:58
 msgid ""
-"The document contains no structure tree (tags). Screen readers get no headings, paragraphs, lists or tables — the "
-"content is read as an unstructured stream, or not at all."
+"The document contains no structure tree (tags). Screen readers get no "
+"headings, paragraphs, lists or tables — the content is read as an "
+"unstructured stream, or not at all."
 msgstr ""
-"Documentul nu conține nicio structură ierarhică (etichete). Programele de citire a ecranului nu detectează titluri, "
-"paragrafe, liste sau tabele — conținutul este citit ca un flux nestructurat sau nu este citit deloc."
+"Documentul nu conține nicio structură ierarhică (etichete). Programele de "
+"citire a ecranului nu detectează titluri, paragrafe, liste sau tabele — "
+"conținutul este citit ca un flux nestructurat sau nu este citit deloc."
 
 #: includes/admin/class-a11yfy-scan-report.php:60
 msgid "Remediation rebuilds the full tag structure automatically."
-msgstr "Funcția de remediere reconstruiește automat întreaga structură a etichetelor."
+msgstr ""
+"Funcția de remediere reconstruiește automat întreaga structură a "
+"etichetelor."
 
 #: includes/admin/class-a11yfy-scan-report.php:63
 msgid "The PDF does not declare itself as tagged"
@@ -739,15 +744,18 @@ msgstr "Fișierul PDF nu se declară ca fiind etichetat"
 
 #: includes/admin/class-a11yfy-scan-report.php:64
 msgid ""
-"The MarkInfo entry is missing or not set to Marked. Assistive technology cannot trust the tag structure even if parts "
-"of it exist."
+"The MarkInfo entry is missing or not set to Marked. Assistive technology "
+"cannot trust the tag structure even if parts of it exist."
 msgstr ""
-"Intrarea MarkInfo lipsește sau nu este setată la „Marked”. Tehnologia asistivă nu poate considera structura etichetelor "
-"ca fiind fiabilă, chiar dacă anumite părți ale acesteia există."
+"Intrarea MarkInfo lipsește sau nu este setată la „Marked”. Tehnologia "
+"asistivă nu poate considera structura etichetelor ca fiind fiabilă, chiar "
+"dacă anumite părți ale acesteia există."
 
 #: includes/admin/class-a11yfy-scan-report.php:66
 msgid "Remediation sets the tagged-PDF flag together with a valid structure tree."
-msgstr "Funcția „Remediation” setează indicatorul „PDF etichetat” împreună cu un arbore de structură valid."
+msgstr ""
+"Funcția „Remediation” setează indicatorul „PDF etichetat” împreună cu un "
+"arbore de structură valid."
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid "Critical"
@@ -767,30 +775,34 @@ msgstr "S-a detectat un conflict de optimizare a fișierului PDF"
 
 #: includes/admin/views/dashboard.php:63
 msgid ""
-"The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, "
-"language, PDF/UA metadata) — it can also destroy PDFs already remediated with your a11yfy credits."
+"The plugins below compress PDF files. Compression rewrites the PDF and "
+"strips its accessibility structure (tags, language, PDF/UA metadata) — it "
+"can also destroy PDFs you already paid to remediate."
 msgstr ""
-"Pluginurile de mai jos comprimă fișierele PDF. Comprimarea rescrie fișierul PDF și elimină structura de accesibilitate "
-"a acestuia (etichete, limbă, metadate PDF/UA) — de asemenea, poate distruge fișierele PDF care au fost deja adaptate cu "
-"ajutorul creditelor a11yfy."
+"Pluginurile de mai jos comprimă fișierele PDF. Comprimarea rescrie fișierul "
+"PDF și elimină structura sa de accesibilitate (etichete, limbă, metadate "
+"PDF/UA) — de asemenea, poate distruge fișierele PDF pentru care ați plătit "
+"deja pentru remediere."
 
 #: includes/admin/views/dashboard.php:72
-msgid "files remediated by a11yfy are excluded automatically, but every other PDF is still at risk."
-msgstr "fișierele remediate de a11yfy sunt excluse automat, dar toate celelalte fișiere PDF rămân expuse riscului."
+msgid ""
+"files remediated by a11yfy are excluded automatically, but every other PDF "
+"is still at risk."
+msgstr ""
+"fișierele remediate de a11yfy sunt excluse automat, dar toate celelalte "
+"fișiere PDF rămân expuse riscului."
 
 #: includes/admin/views/dashboard.php:74
-msgid "this plugin offers no reliable per-file exclusion — a11yfy cannot protect individual PDFs from it."
+msgid ""
+"this plugin offers no reliable per-file exclusion — a11yfy cannot protect "
+"individual PDFs from it."
 msgstr ""
-"acest plugin nu oferă o opțiune fiabilă de excludere pe fișier — a11yfy nu poate proteja fișierele PDF individuale "
-"împotriva acestuia."
+"acest plugin nu oferă o opțiune fiabilă de excludere pe fișier — a11yfy nu "
+"poate proteja fișierele PDF individuale împotriva acestuia."
 
 #: includes/admin/views/dashboard.php:80
 msgid "Turn off ShortPixel PDF optimization"
 msgstr "Dezactivează optimizarea PDF-urilor cu ShortPixel"
-
-#: includes/class-a11yfy-optimizer-guard.php:55
-msgid "Accessible PDF (a11yfy) — optimization would strip the accessibility tags."
-msgstr "PDF accesibil (a11yfy) — optimizarea ar elimina etichetele de accesibilitate."
 
 #: includes/class-a11yfy-optimizer-guard.php:209
 msgid "PDF optimization conflicts (a11yfy)"
@@ -802,27 +814,32 @@ msgstr "Niciun program de optimizare a imaginilor nu modifică fișierele PDF"
 
 #: includes/class-a11yfy-optimizer-guard.php:223
 msgid ""
-"No active plugin was found that compresses PDF files. PDF compression rewrites the file and strips its accessibility "
-"tags."
+"No active plugin was found that compresses PDF files. PDF compression "
+"rewrites the file and strips its accessibility tags."
 msgstr ""
-"Nu s-a găsit niciun plugin activ care să comprime fișierele PDF. Comprimarea fișierelor PDF rescrie fișierul și elimină "
-"etichetele de accesibilitate ale acestuia."
+"Nu s-a găsit niciun plugin activ care să comprime fișierele PDF. "
+"Comprimarea fișierelor PDF rescrie fișierul și elimină etichetele de "
+"accesibilitate ale acestuia."
 
 #: includes/class-a11yfy-optimizer-guard.php:238
 #. translators: %s: comma-separated plugin names.
 msgid "PDF optimization is enabled in %s — it strips PDF accessibility tags"
-msgstr "Optimizarea PDF-urilor este activată în %s — aceasta elimină etichetele de accesibilitate din fișierele PDF"
+msgstr ""
+"Optimizarea PDF-urilor este activată în %s — aceasta elimină etichetele de "
+"accesibilitate din fișierele PDF"
 
 #: includes/class-a11yfy-optimizer-guard.php:241
 msgid ""
-"Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — "
-"including PDFs already remediated with a11yfy credits. Disable PDF optimization in the plugin settings; a11yfy also "
+"Compressing a PDF rewrites the file and removes its accessibility structure "
+"(tags, language, PDF/UA metadata) — including PDFs already remediated by "
+"a11yfy. Disable PDF optimization in the plugin settings; a11yfy also "
 "protects remediated files individually where the optimizer supports it."
 msgstr ""
-"Comprimarea unui fișier PDF duce la rescrierea acestuia și la eliminarea structurii sale de accesibilitate (etichete, "
-"limbă, metadate PDF/UA) — inclusiv în cazul fișierelor PDF deja remediate cu ajutorul a11yfy. Dezactivați optimizarea "
-"PDF-urilor din setările pluginului; a11yfy protejează, de asemenea, fișierele remediate în mod individual, acolo unde "
-"optimizatorul permite acest lucru."
+"Comprimarea unui PDF rescrie fișierul și elimină structura sa de "
+"accesibilitate (etichete, limbă, metadate PDF/UA) — inclusiv în cazul "
+"PDF-urilor deja remediate de a11yfy. Dezactivați optimizarea PDF-urilor din "
+"setările pluginului; a11yfy protejează, de asemenea, fișierele remediate "
+"individual, acolo unde optimizatorul acceptă această funcție."
 
 #: includes/class-a11yfy-optimizer-guard.php:245
 msgid "Review on the a11yfy Dashboard"
@@ -830,7 +847,9 @@ msgstr "Recenzie privind tabloul de bord a11yfy"
 
 #: includes/class-a11yfy-replacer.php:196
 msgid "No saved copy of the remediated PDF exists — run remediation again."
-msgstr "Nu există nicio copie salvată a fișierului PDF remediat — rulați din nou procesul de remediere."
+msgstr ""
+"Nu există nicio copie salvată a fișierului PDF remediat — rulați din nou "
+"procesul de remediere."
 
 #: includes/class-a11yfy-replacer.php:199
 msgid "Could not write the remediated PDF back over the file."
@@ -847,14 +866,6 @@ msgstr "S-a rezolvat"
 #: includes/admin/class-a11yfy-admin.php:95
 msgid "Still present"
 msgstr "Încă prezent"
-
-#: includes/admin/class-a11yfy-admin.php:96
-msgid "Run the scan again to confirm the current state of the remediated file."
-msgstr "Rulați din nou scanarea pentru a confirma starea actuală a fișierului remediat."
-
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Edit"
-msgstr "Editare"
 
 #: includes/admin/class-a11yfy-admin.php:83
 msgid "Connect your a11yfy account to enable PDF remediation."
@@ -875,19 +886,21 @@ msgstr "Conectează contul"
 
 #: includes/admin/class-a11yfy-admin.php:249
 msgid ""
-"The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host "
-"about the PHP sodium extension. Other settings were saved."
+"The API key could not be stored securely on this server (encryption "
+"unavailable). The key was NOT saved — ask your host about the PHP sodium "
+"extension. Other settings were saved."
 msgstr ""
-"Cheia API nu a putut fi stocată în siguranță pe acest server (criptarea nu este disponibilă). Cheia NU a fost salvată — "
-"întreabă furnizorul de găzduire despre extensia PHP sodium. Celelalte setări au fost salvate."
+"Cheia API nu a putut fi stocată în siguranță pe acest server (criptarea nu "
+"este disponibilă). Cheia NU a fost salvată — întreabă furnizorul de "
+"găzduire despre extensia PHP sodium. Celelalte setări au fost salvate."
 
 #: includes/admin/class-a11yfy-admin.php:283
 msgid ""
-"PDF remediation is currently unavailable. Connect your a11yfy account to enable it — the free scan keeps working either "
-"way."
+"PDF remediation is currently unavailable. Connect your a11yfy account to "
+"enable it — the free scan keeps working either way."
 msgstr ""
-"Remedierea PDF nu este disponibilă momentan. Conectează-ți contul a11yfy pentru a o activa — scanarea gratuită va "
-"continua să funcționeze oricum."
+"Remedierea PDF nu este disponibilă momentan. Conectează-ți contul a11yfy "
+"pentru a o activa — scanarea gratuită va continua să funcționeze oricum."
 
 #: includes/admin/class-a11yfy-admin.php:287
 msgid "Hide this notice"
@@ -898,8 +911,12 @@ msgid "0 = no monthly limit."
 msgstr "0 = fără limită lunară."
 
 #: includes/class-a11yfy-guardrails.php:41
-msgid "This PDF is password-protected or encrypted. Remove the protection, then run remediation again."
-msgstr "Acest PDF este protejat prin parolă sau criptat. Elimină protecția, apoi rulează din nou remedierea."
+msgid ""
+"This PDF is password-protected or encrypted. Remove the protection, then "
+"run remediation again."
+msgstr ""
+"Acest PDF este protejat prin parolă sau criptat. Elimină protecția, apoi "
+"rulează din nou remedierea."
 
 #: includes/class-a11yfy-replacer.php:112
 msgid "The remediated PDF URL is not a valid public https URL."
@@ -989,12 +1006,18 @@ msgstr "Previzualizarea nu a putut fi afișată (analiza funcționează în cont
 
 #: includes/admin/class-a11yfy-admin.php:179
 #. translators: %d: percentage of untagged text.
-msgid "~%d%% of the text is untagged — screen readers skip it or read it out of order."
-msgstr "~%d%% din text nu este etichetat — cititoarele de ecran îl omit sau îl citesc în ordine aleatorie."
+msgid ""
+"~%d%% of the text is untagged — screen readers skip it or read it out of "
+"order."
+msgstr ""
+"~%d%% din text nu este etichetat — cititoarele de ecran îl omit sau îl "
+"citesc în ordine aleatorie."
 
 #: includes/admin/class-a11yfy-admin.php:180
 msgid "Showing the original file (before remediation) — this analysis is not saved."
-msgstr "Se afișează fișierul original (înainte de remediere) — această analiză nu este salvată."
+msgstr ""
+"Se afișează fișierul original (înainte de remediere) — această analiză nu "
+"este salvată."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "An image is invisible to screen readers"
@@ -1002,17 +1025,21 @@ msgstr "O imagine nu este detectată de cititoarele de ecran"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it "
-"exists — even a text description cannot be attached."
+"The image is neither tagged as a Figure nor marked as decorative "
+"(artifact). A screen reader user never learns it exists — even a text "
+"description cannot be attached."
 msgstr ""
-"Imaginea nu este etichetată nici ca „Figură”, nici ca element decorativ (artefact). Un utilizator al unui cititor de "
-"ecran nu află niciodată de existența ei — nici măcar o descriere text nu poate fi atașată."
+"Imaginea nu este etichetată nici ca „Figură”, nici ca element decorativ "
+"(artefact). Un utilizator al unui cititor de ecran nu află niciodată de "
+"existența ei — nici măcar o descriere text nu poate fi atașată."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
+msgid ""
+"Remediation tags real images as Figures with a description and marks "
+"decorative ones as artifacts."
 msgstr ""
-"Funcția de remediere etichetează imaginile reale ca „Figuri”, însoțite de o descriere, iar pe cele decorative le "
-"marchează ca „artefacte”."
+"Funcția de remediere etichetează imaginile reale ca „Figuri”, însoțite de o "
+"descriere, iar pe cele decorative le marchează ca „artefacte”."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The declared document language does not match the text"
@@ -1020,15 +1047,22 @@ msgstr "Limba declarată a documentului nu corespunde cu textul"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and "
-"pronunciation from the declared language, so the content would be read with the wrong voice."
+"The PDF declares one language, but the page text appears to be written in "
+"another. Screen readers pick their voice and pronunciation from the "
+"declared language, so the content would be read with the wrong voice."
 msgstr ""
-"Fișierul PDF specifică o anumită limbă, dar textul paginii pare să fie scris într-o altă limbă. Cititoarele de ecran "
-"își aleg vocea și pronunția în funcție de limba specificată, astfel încât conținutul ar fi citit cu o voce greșită."
+"Fișierul PDF specifică o anumită limbă, dar textul paginii pare să fie "
+"scris într-o altă limbă. Cititoarele de ecran își aleg vocea și pronunția "
+"în funcție de limba specificată, astfel încât conținutul ar fi citit cu o "
+"voce greșită."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation sets the document language to the language the text is actually written in."
-msgstr "Funcția „Remediere” setează limba documentului la limba în care este scris efectiv textul."
+msgid ""
+"Remediation sets the document language to the language the text is actually "
+"written in."
+msgstr ""
+"Funcția „Remediere” setează limba documentului la limba în care este scris "
+"efectiv textul."
 
 #: includes/admin/class-a11yfy-scan-report.php:81
 msgid "The document has no headings at all"
@@ -1036,15 +1070,22 @@ msgstr "Documentul nu conține absolut nicio rubrică"
 
 #: includes/admin/class-a11yfy-scan-report.php:82
 msgid ""
-"The document contains substantial text but not a single heading element. Screen reader users navigate primarily by "
-"headings — without them the document must be read linearly from start to finish."
+"The document contains substantial text but not a single heading element. "
+"Screen reader users navigate primarily by headings — without them the "
+"document must be read linearly from start to finish."
 msgstr ""
-"Documentul conține un text voluminos, dar nu conține niciun element de titlu. Utilizatorii cititoarelor de ecran se "
-"orientează în principal după titluri — fără acestea, documentul trebuie citit liniar, de la început până la sfârșit."
+"Documentul conține un text voluminos, dar nu conține niciun element de "
+"titlu. Utilizatorii cititoarelor de ecran se orientează în principal după "
+"titluri — fără acestea, documentul trebuie citit liniar, de la început până "
+"la sfârșit."
 
 #: includes/admin/class-a11yfy-scan-report.php:84
-msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
-msgstr "Etichetați titlurile secțiunilor ca titluri (H1–H6), astfel încât structura documentului să devină ușor de parcurs."
+msgid ""
+"Tag the section titles as headings (H1–H6) so the document structure "
+"becomes navigable."
+msgstr ""
+"Etichetați titlurile secțiunilor ca titluri (H1–H6), astfel încât structura "
+"documentului să devină ușor de parcurs."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "A long document has no bookmarks"
@@ -1052,15 +1093,19 @@ msgstr "Un document lung nu are marcaje"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive "
-"technology users — jump straight to a section."
+"The document is ten pages or longer but has no bookmark outline. Bookmarks "
+"let every reader — not just assistive technology users — jump straight to a "
+"section."
 msgstr ""
-"Documentul are zece pagini sau mai mult, dar nu conține un plan al marcajelor. Marcajele permit oricărui cititor — nu "
-"doar utilizatorilor de tehnologii asistive — să acceseze direct o secțiune."
+"Documentul are zece pagini sau mai mult, dar nu conține un plan al "
+"marcajelor. Marcajele permit oricărui cititor — nu doar utilizatorilor de "
+"tehnologii asistive — să acceseze direct o secțiune."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid "Add a bookmark outline that mirrors the document’s section structure."
-msgstr "Adăugați o structură de marcaje care să reflecte structura secțiunilor documentului."
+msgstr ""
+"Adăugați o structură de marcaje care să reflecte structura secțiunilor "
+"documentului."
 
 #: includes/admin/class-a11yfy-scan-report.php:93
 msgid "A table has no header cells"
@@ -1068,15 +1113,21 @@ msgstr "Un tabel nu are celule de antet"
 
 #: includes/admin/class-a11yfy-scan-report.php:94
 msgid ""
-"A data table contains no TH header cells. Screen readers announce the matching header before each cell — without "
-"headers the user hears bare numbers with no context."
+"A data table contains no TH header cells. Screen readers announce the "
+"matching header before each cell — without headers the user hears bare "
+"numbers with no context."
 msgstr ""
-"Un tabel de date nu conține celule de antet de tip TH. Cititoarele de ecran anunță antetul corespunzător înaintea "
-"fiecărei celule — în absența anteturilor, utilizatorul aude doar numere, fără niciun context."
+"Un tabel de date nu conține celule de antet de tip TH. Cititoarele de ecran "
+"anunță antetul corespunzător înaintea fiecărei celule — în absența "
+"anteturilor, utilizatorul aude doar numere, fără niciun context."
 
 #: includes/admin/class-a11yfy-scan-report.php:96
-msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
-msgstr "Marcați primul rând și/sau prima coloană ca celule de antet TH, cu un domeniu de aplicare adecvat."
+msgid ""
+"Tag the first row and/or column as TH header cells with an appropriate "
+"Scope."
+msgstr ""
+"Marcați primul rând și/sau prima coloană ca celule de antet TH, cu un "
+"domeniu de aplicare adecvat."
 
 #: includes/admin/class-a11yfy-scan-report.php:99
 msgid "An image description looks like a placeholder"
@@ -1084,15 +1135,19 @@ msgstr "O descriere a imaginii arată ca un element de substituție"
 
 #: includes/admin/class-a11yfy-scan-report.php:100
 msgid ""
-"An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen "
-"reader user learns nothing about what the image actually shows."
+"An image has an alternative text, but it looks like a file name or a "
+"generic placeholder (e.g. “image3.png”). A screen reader user learns "
+"nothing about what the image actually shows."
 msgstr ""
-"O imagine are un text alternativ, dar acesta pare a fi un nume de fișier sau un text de substituție generic (de "
-"exemplu, „image3.png”). Un utilizator care folosește un cititor de ecran nu află nimic despre ceea ce reprezintă de "
-"fapt imaginea."
+"O imagine are un text alternativ, dar acesta pare a fi un nume de fișier "
+"sau un text de substituție generic (de exemplu, „image3.png”). Un "
+"utilizator care folosește un cititor de ecran nu află nimic despre ceea ce "
+"reprezintă de fapt imaginea."
 
 #: includes/admin/class-a11yfy-scan-report.php:102
-msgid "Replace the placeholder with a description that conveys the meaning of the image."
+msgid ""
+"Replace the placeholder with a description that conveys the meaning of the "
+"image."
 msgstr "Înlocuiți textul provizoriu cu o descriere care să redea sensul imaginii."
 
 #: includes/admin/class-a11yfy-scan-report.php:126
@@ -1137,11 +1192,15 @@ msgstr "Alte aspecte tehnice"
 
 #: includes/admin/class-a11yfy-scan-report.php:188
 msgid "Is the reading order logical when the content is read from start to finish?"
-msgstr "Ordinea de citire este logică atunci când conținutul este citit de la început până la sfârșit?"
+msgstr ""
+"Ordinea de citire este logică atunci când conținutul este citit de la "
+"început până la sfârșit?"
 
 #: includes/admin/class-a11yfy-scan-report.php:189
 msgid "Do image descriptions (alt texts) convey the meaning — not just a file name?"
-msgstr "Descrierile imaginilor (textele alternative) redau semnificația — nu doar numele fișierului?"
+msgstr ""
+"Descrierile imaginilor (textele alternative) redau semnificația — nu doar "
+"numele fișierului?"
 
 #: includes/admin/class-a11yfy-scan-report.php:190
 msgid "Is the text contrast sufficient (at least 4.5:1 against the background)?"
@@ -1157,7 +1216,9 @@ msgstr "Tabelele au celule de antet reale și o structură simplă și regulată
 
 #: includes/admin/class-a11yfy-scan-report.php:193
 msgid "Is the document title informative when shown in a reader’s title bar?"
-msgstr "Titlul documentului este informativ atunci când este afișat în bara de titlu a cititorului?"
+msgstr ""
+"Titlul documentului este informativ atunci când este afișat în bara de "
+"titlu a cititorului?"
 
 #: includes/admin/views/document.php:22
 #: includes/admin/views/document.php:49
@@ -1211,16 +1272,20 @@ msgid "Manual review checklist"
 msgstr "Lista de verificare pentru revizuirea manuală"
 
 #: includes/admin/views/document.php:128
-msgid "These aspects cannot be decided by a machine — a quick human review completes the picture."
+msgid ""
+"These aspects cannot be decided by a machine — a quick human review "
+"completes the picture."
 msgstr ""
-"Aceste aspecte nu pot fi stabilite de o mașină — o verificare rapidă efectuată de un om completează imaginea de "
-"ansamblu."
+"Aceste aspecte nu pot fi stabilite de o mașină — o verificare rapidă "
+"efectuată de un om completează imaginea de ansamblu."
 
 #: includes/admin/views/document.php:161
-msgid "The preview is a visual aid — the findings list on the left is the authoritative, screen-reader-friendly report."
+msgid ""
+"The preview is a visual aid — the findings list on the left is the "
+"authoritative, screen-reader-friendly report."
 msgstr ""
-"Previzualizarea este un suport vizual — lista de rezultate din partea stângă reprezintă raportul oficial, compatibil cu "
-"cititoarele de ecran."
+"Previzualizarea este un suport vizual — lista de rezultate din partea "
+"stângă reprezintă raportul oficial, compatibil cu cititoarele de ecran."
 
 #: includes/admin/class-a11yfy-admin.php:167
 msgid "1 finding on this page"
@@ -1230,25 +1295,22 @@ msgstr "1 rezultat pe această pagină"
 msgid "Not sent"
 msgstr "Nu a fost trimis"
 
-#: includes/class-a11yfy-guardrails.php:30
-msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, which would invalidate the signature — send an unsigned "
-"copy instead."
-msgstr ""
-"Acest fișier PDF este semnat digital. Procesul de remediere rescrie fișierul, ceea ce ar invalida semnătura — trimiteți "
-"în schimb o copie nesemnată."
-
 #: includes/class-a11yfy-guardrails.php:31
-msgid "This PDF contains an XFA form, which cannot be preserved during remediation. Convert it to a regular PDF form first."
+msgid ""
+"This PDF contains an XFA form, which cannot be preserved during "
+"remediation. Convert it to a regular PDF form first."
 msgstr ""
-"Acest fișier PDF conține un formular XFA, care nu poate fi păstrat în timpul procesului de remediere. Convertiți-l mai "
-"întâi într-un formular PDF obișnuit."
+"Acest fișier PDF conține un formular XFA, care nu poate fi păstrat în "
+"timpul procesului de remediere. Convertiți-l mai întâi într-un formular PDF "
+"obișnuit."
 
 #: includes/class-a11yfy-guardrails.php:32
-msgid "This PDF is a portfolio (a container of embedded files). Remediate the individual documents instead."
+msgid ""
+"This PDF is a portfolio (a container of embedded files). Remediate the "
+"individual documents instead."
 msgstr ""
-"Acest fișier PDF este un portofoliu (un container care conține fișiere încorporate). Remediați mai bine documentele "
-"individuale."
+"Acest fișier PDF este un portofoliu (un container care conține fișiere "
+"încorporate). Remediați mai bine documentele individuale."
 
 #: includes/admin/class-a11yfy-admin.php:226
 msgid "a11yfy pages"
@@ -1281,31 +1343,33 @@ msgstr "Descărcarea certificatului a eșuat — vă rugăm să încercați din 
 #: includes/admin/class-a11yfy-admin.php:97
 #: includes/admin/class-a11yfy-admin.php:152
 msgid ""
-"This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want "
-"to continue?"
+"This document is digitally signed. Remediation modifies the file, so the "
+"signature will no longer be valid. Do you want to continue?"
 msgstr ""
-"Acest document este semnat digital. Procesul de remediere modifică fișierul, astfel încât semnătura nu va mai fi "
-"valabilă. Doriți să continuați?"
+"Acest document este semnat digital. Procesul de remediere modifică "
+"fișierul, astfel încât semnătura nu va mai fi valabilă. Doriți să "
+"continuați?"
 
 #: includes/class-a11yfy-guardrails.php:35
 msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, so the signature will no longer be valid — the fix only "
-"starts after you confirm."
+"This PDF is digitally signed. Remediation rewrites the file, so the "
+"signature will no longer be valid — the fix only starts after you confirm."
 msgstr ""
-"Acest fișier PDF este semnat digital. Procesul de remediere rescrie fișierul, astfel încât semnătura nu va mai fi "
-"valabilă — remedierea începe abia după ce confirmați."
+"Acest fișier PDF este semnat digital. Procesul de remediere rescrie "
+"fișierul, astfel încât semnătura nu va mai fi valabilă — remedierea începe "
+"abia după ce confirmați."
 
 #: includes/admin/class-a11yfy-admin.php:190
 #: includes/admin/class-a11yfy-admin.php:593
 #. translators: %d: estimated number of credits.
-msgid "Estimated cost: ~%d credits"
-msgstr "Cost estimat: ~%d credite"
+msgid "Estimated use: ~%d pages"
+msgstr "Utilizare estimată: ~%d pagini"
 
 #: includes/admin/class-a11yfy-admin.php:192
 #: includes/admin/class-a11yfy-admin.php:596
 #. translators: 1: minimum credits, 2: maximum credits.
-msgid "Estimated cost: %1$d–%2$d credits"
-msgstr "Cost estimat: %1$d–%2$d credite"
+msgid "Estimated use: %1$d–%2$d pages"
+msgstr "Utilizare estimată: %1$d–%2$d pagini"
 
 #: includes/admin/class-a11yfy-admin.php:109
 msgid "best effort"
@@ -1314,11 +1378,12 @@ msgstr "reparație parțială"
 #: includes/admin/class-a11yfy-admin.php:110
 #: includes/admin/views/document.php:141
 msgid ""
-"The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available "
-"for free download."
+"The document received the best possible repair but did not fully meet the "
+"PDF/UA-1 standard. The output is available for free download."
 msgstr ""
-"Documentul a fost restaurat cât se poate de bine, dar nu respectă în totalitate standardul PDF/UA-1. Fișierul rezultat "
-"poate fi descărcat gratuit."
+"Documentul a fost restaurat cât se poate de bine, dar nu respectă în "
+"totalitate standardul PDF/UA-1. Fișierul rezultat poate fi descărcat "
+"gratuit."
 
 #: includes/admin/class-a11yfy-admin.php:447
 #: includes/admin/views/settings.php:121
@@ -1326,17 +1391,12 @@ msgstr ""
 msgid "your partner organization"
 msgstr "organizația ta parteneră"
 
-#: includes/admin/class-a11yfy-admin.php:453
-#. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Your delegated credit allowance is low (%1$d credits left). It is provided by %2$s — ask them to raise your limit."
-msgstr ""
-"Limita ta de credite delegate e aproape epuizată (mai ai %1$d credite). Este oferită de %2$s — cere-le să îți mărească "
-"limita."
-
 #: includes/admin/class-a11yfy-admin.php:455
 #. translators: %s: parent organization name.
-msgid "Your last remediation was blocked: the delegated credit limit set by %s is exhausted."
-msgstr "Ultima ta remediere a fost blocată: limita de credite delegată stabilită de %s a fost epuizată."
+msgid "Your last remediation was blocked: the page limit set by %s is used up."
+msgstr ""
+"Ultima dvs. remediere a fost blocată: limita de pagini stabilită de %s a "
+"fost atinsă."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "The encrypted file is missing its permissions entry"
@@ -1344,15 +1404,20 @@ msgstr "Fișierului criptat îi lipsește înregistrarea privind permisiunile"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen "
-"readers may access the content."
+"The file is encrypted but its encryption settings have no permissions "
+"entry, so there is no guarantee that screen readers may access the content."
 msgstr ""
-"Fișierul este criptat, dar setările sale de criptare nu conțin nicio intrare referitoare la permisiuni, astfel încât nu "
-"există nicio garanție că cititoarele de ecran vor putea accesa conținutul."
+"Fișierul este criptat, dar setările sale de criptare nu conțin nicio "
+"intrare referitoare la permisiuni, astfel încât nu există nicio garanție că "
+"cititoarele de ecran vor putea accesa conținutul."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
-msgstr "Salvează din nou fișierul cu setări de criptare care permit în mod explicit accesul tehnologiilor de asistență."
+msgid ""
+"Re-save the file with encryption settings that explicitly allow "
+"assistive-technology access."
+msgstr ""
+"Salvează din nou fișierul cu setări de criptare care permit în mod explicit "
+"accesul tehnologiilor de asistență."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The encryption blocks screen reader access"
@@ -1360,15 +1425,20 @@ msgstr "Criptarea blochează accesul cititorului de ecran"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read "
-"the document at all."
+"The file's encryption settings do not allow content extraction by assistive "
+"technology, so a screen reader cannot read the document at all."
 msgstr ""
-"Setările de criptare ale fișierului nu permit extragerea conținutului de către tehnologiile de asistență, astfel încât "
-"un cititor de ecran nu poate citi deloc documentul."
+"Setările de criptare ale fișierului nu permit extragerea conținutului de "
+"către tehnologiile de asistență, astfel încât un cititor de ecran nu poate "
+"citi deloc documentul."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Re-save the file with encryption settings that allow assistive-technology access."
-msgstr "Salvează din nou fișierul cu setări de criptare care permit accesul tehnologiilor de asistență."
+msgid ""
+"Re-save the file with encryption settings that allow assistive-technology "
+"access."
+msgstr ""
+"Salvează din nou fișierul cu setări de criptare care permit accesul "
+"tehnologiilor de asistență."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "Unmarked graphic elements in the document"
@@ -1376,54 +1446,59 @@ msgstr "Elemente grafice nemarcate din document"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. "
-"PDF/UA validators flag these as untagged content."
+"The document contains lines, filled shapes or gradients that are neither "
+"tagged as content nor marked as decorative. PDF/UA validators flag these as "
+"untagged content."
 msgstr ""
-"Documentul conține linii, forme umplute sau degradeuri care nu sunt etichetate ca conținut și nici marcate ca elemente "
-"decorative. Validatoarele PDF/UA le semnalează ca fiind conținut neetichetat."
+"Documentul conține linii, forme umplute sau degradeuri care nu sunt "
+"etichetate ca conținut și nici marcate ca elemente decorative. "
+"Validatoarele PDF/UA le semnalează ca fiind conținut neetichetat."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid ""
-"Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry "
-"content."
+"Remediation marks decorative graphics (borders, separators, backgrounds) as "
+"artifacts and tags the ones that carry content."
 msgstr ""
-"Remedierea marchează grafica decorativă (chenare, separatoare, fundaluri) ca artefacte și etichetează elementele care "
-"poartă conținut."
+"Remedierea marchează grafica decorativă (chenare, separatoare, fundaluri) "
+"ca artefacte și etichetează elementele care poartă conținut."
 
 #: includes/admin/views/dashboard.php:41
 #. translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name.
-msgid "Delegated credits: %1$d of %2$d left (provided by %3$s)"
-msgstr "Credite delegate: %1$d din %2$d rămase (oferite de %3$s)"
+msgid "Available pages: %1$d of %2$d (provided by %3$s)"
+msgstr "Pagini disponibile: %1$d din %2$d (furnizate de %3$s)"
 
 #: includes/admin/views/dashboard.php:44
 #. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Delegated credits: %1$d (provided by %2$s)"
-msgstr "Credite delegate: %1$d (furnizate de %2$s)"
+msgid "Available pages: %1$d (provided by %2$s)"
+msgstr "Pagini disponibile: %1$d (furnizate de %2$s)"
 
 #: includes/admin/views/dashboard.php:47
 #. translators: %d: remaining delegated credits.
-msgid "Delegated credits: %d"
-msgstr "Credite delegate: %d"
+msgid "Available pages (shared allowance): %d"
+msgstr "Pagini disponibile (cotă comună): %d"
 
 #: includes/admin/views/dashboard.php:122
 #. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA/ADA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr[0] "Scanarea gratuită a găsit pe acest site %d fișier PDF care nu îndeplinește cerințele de accesibilitate (risc EAA/ADA)."
-msgstr[1] "Scanarea gratuită a găsit pe acest site %d fișiere PDF care nu îndeplinesc cerințele de accesibilitate (risc EAA/ADA)."
+msgid ""
+"The free scan found %d PDF on this site that does not meet the "
+"accessibility requirements (EAA/ADA risk)."
+msgid_plural ""
+"The free scan found %d PDFs on this site that do not meet the accessibility "
+"requirements (EAA/ADA risk)."
+msgstr[0] ""
+"Scanarea gratuită a găsit pe acest site %d fișier PDF care nu îndeplinește "
+"cerințele de accesibilitate (risc EAA/ADA)."
+msgstr[1] ""
+"Scanarea gratuită a găsit pe acest site %d fișiere PDF care nu îndeplinesc "
+"cerințele de accesibilitate (risc EAA/ADA)."
 msgstr[2] ""
-"Scanarea gratuită a găsit pe acest site %d de fișiere PDF care nu îndeplinesc cerințele de accesibilitate (risc "
-"EAA/ADA)."
-
-#: includes/admin/views/dashboard.php:247
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr "%d documente nu îndeplinesc cerințele de accesibilitate (risc EAA/ADA)."
+"Scanarea gratuită a găsit pe acest site %d de fișiere PDF care nu "
+"îndeplinesc cerințele de accesibilitate (risc EAA/ADA)."
 
 #: includes/admin/views/dashboard.php:270
 #. translators: 1: minimum credits, 2: maximum credits, 3: current balance.
-msgid "estimated: %1$d–%2$d credits — your balance: %3$d"
-msgstr "estimare: %1$d–%2$d credite — soldul tău: %3$d"
+msgid "estimated: %1$d–%2$d pages — you have %3$d left"
+msgstr "estimare: %1$d–%2$d pagini — mai aveți %3$d"
 
 #: includes/admin/views/document.php:140
 msgid "Best-effort repair applied"
@@ -1434,35 +1509,14 @@ msgstr "S-a aplicat cea mai bună reparație posibilă"
 msgid "Connected to: %s"
 msgstr "Conectat la: %s"
 
-#: includes/admin/views/settings.php:125
-#. translators: 1: parent organization name, 2: delegated credit limit.
-msgid ""
-"Note: your credits are provided by %1$s with a separate limit of %2$d credits per period. Whichever cap is reached "
-"first stops remediation."
-msgstr ""
-"Notă: creditele tale sunt furnizate de %1$s, cu o limită separată de %2$d credite pe perioadă. Odată ce se atinge prima "
-"limită, procesul de remediere se oprește."
-
 #: includes/admin/views/settings.php:128
 #. translators: %s: parent organization name.
-msgid "Note: your credits are provided by %s with its own separate limit. Whichever cap is reached first stops remediation."
-msgstr ""
-"Notă: creditele tale sunt furnizate de %s, care are propria limită separată. Atunci când se atinge prima limită, "
-"procesul de remediere se oprește."
-
-#: includes/class-a11yfy-queue.php:149
-#. translators: 1: remaining delegated credits, 2: parent organization name.
 msgid ""
-"Your a11yfy delegated credit allowance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Your credits are provided by %2$s — ask them to raise your limit, or switch to your own credits in your a11yfy "
-"organization settings."
+"Note: your pages are provided by %s with its own separate limit. Whichever "
+"limit is reached first stops remediation."
 msgstr ""
-"Limita de credite delegată în cadrul a11yfy a scăzut la %1$d credite. Remedierea PDF-urilor se va opri când aceasta va "
-"ajunge la zero.\n"
-"\n"
-"Creditele îți sunt furnizate de %2$s — cere-le să-ți mărească limita sau treci la propriile credite din setările "
-"organizației tale a11yfy."
+"Notă: paginile dvs. sunt furnizate de %s, care are propria limită separată. "
+"Remedierea se oprește atunci când se atinge prima limită."
 
 #: includes/admin/views/dashboard.php:168
 msgid "On demand"
@@ -1470,16 +1524,12 @@ msgstr "La cerere"
 
 #: includes/admin/views/dashboard.php:170
 msgid ""
-"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
-"need."
+"Visitors who open a non-accessible PDF can request an accessible version — "
+"you only pay for documents people actually need."
 msgstr ""
-"Vizitatorii care deschid un PDF neaccesibil pot solicita o versiune accesibilă — plătești doar pentru documentele de "
-"care oamenii au cu adevărat nevoie."
-
-#: includes/admin/views/dashboard.php:227
-#. translators: 1: number of open visitor requests, 2: number of documents.
-msgid "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr "Solicitări ale vizitatorilor în așteptare: %1$d (%2$d documente)."
+"Vizitatorii care deschid un PDF neaccesibil pot solicita o versiune "
+"accesibilă — plătești doar pentru documentele de care oamenii au cu "
+"adevărat nevoie."
 
 #: includes/admin/views/settings.php:104
 msgid "On demand (visitor requests)"
@@ -1487,11 +1537,12 @@ msgstr "La cerere (solicitări ale vizitatorilor)"
 
 #: includes/admin/views/settings.php:105
 msgid ""
-"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
-"demand."
+"when a visitor clicks a non-accessible PDF, they can request an accessible "
+"version — remediation runs only on real demand."
 msgstr ""
-"atunci când un vizitator dă clic pe un PDF inaccesibil, acesta poate solicita o versiune accesibilă — procesul de "
-"remediere rulează doar la cerere reală."
+"atunci când un vizitator dă clic pe un PDF inaccesibil, acesta poate "
+"solicita o versiune accesibilă — procesul de remediere rulează doar la "
+"cerere reală."
 
 #: includes/admin/views/settings.php:191
 msgid "Visitor requests (on-demand mode)"
@@ -1499,12 +1550,16 @@ msgstr "Solicitările vizitatorilor (modul la cerere)"
 
 #: includes/admin/views/settings.php:193
 msgid ""
-"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
-"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
+"These texts appear in the dialog visitors see when they click a PDF that is "
+"not accessible yet, and in the email they receive when the accessible "
+"version is ready. Leave a field empty to use the built-in text in the site "
+"language."
 msgstr ""
-"Aceste texte apar în fereastra de dialog afișată vizitatorilor atunci când fac clic pe un fișier PDF care nu este încă "
-"accesibil, precum și în e-mailul pe care îl primesc atunci când versiunea accesibilă este gata. Lăsați un câmp "
-"necompletat pentru a utiliza textul prestabilit în limba site-ului."
+"Aceste texte apar în fereastra de dialog afișată vizitatorilor atunci când "
+"fac clic pe un fișier PDF care nu este încă accesibil, precum și în "
+"e-mailul pe care îl primesc atunci când versiunea accesibilă este gata. "
+"Lăsați un câmp necompletat pentru a utiliza textul prestabilit în limba "
+"site-ului."
 
 #: includes/admin/views/settings.php:198
 msgid "Dialog title"
@@ -1542,12 +1597,6 @@ msgstr "Mesaj de confirmare"
 msgid "Dialog accent color"
 msgstr "Culoare de accent a dialogului"
 
-#: includes/admin/views/settings.php:234
-msgid "Used for the dialog buttons. Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
-msgstr ""
-"Se utilizează pentru butoanele dialogului. Alege o culoare suficient de închisă: textul butonului este alb și necesită "
-"un contrast de cel puțin 4,5:1."
-
 #: includes/admin/views/settings.php:238
 msgid "Ready-email subject"
 msgstr "Subiectul emailului de notificare"
@@ -1564,17 +1613,19 @@ msgstr "Textul emailului de notificare"
 
 #: includes/admin/views/settings.php:255
 msgid ""
-"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
-"visitor used."
+"Placeholders: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Empty = built-in text in the language each visitor used."
 msgstr ""
-"Simboluri de substituție: {site_name}, {document_title}, {document_url}, {request_date}. Câmp gol = text predefinit în "
-"limba utilizată de fiecare vizitator."
+"Simboluri de substituție: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Câmp gol = text predefinit în limba utilizată de fiecare "
+"vizitator."
 
 #: includes/class-a11yfy-visitor-notify.php:120
 msgid ""
 "Hello,\n"
 "\n"
-"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
+"Good news: the accessible version of \"{document_title}\" that you "
+"requested on {site_name} is ready.\n"
 "\n"
 "You can download it here:\n"
 "{document_url}\n"
@@ -1585,7 +1636,8 @@ msgid ""
 msgstr ""
 "Bună ziua,\n"
 "\n"
-"Vești bune: versiunea accesibilă a „{document_title}” pe care ai solicitat-o pe {site_name} este gata.\n"
+"Vești bune: versiunea accesibilă a „{document_title}” pe care ai "
+"solicitat-o pe {site_name} este gata.\n"
 "\n"
 "O poți descărca de aici:\n"
 "{document_url}\n"
@@ -1594,28 +1646,10 @@ msgstr ""
 "\n"
 "{site_name}"
 
-#: includes/class-a11yfy-visitor-notify.php:184
-#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
-msgid ""
-"Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n"
-"\n"
-"Waiting requests: %1$d (%2$d documents)\n"
-"Estimated credits needed: up to %3$d\n"
-"\n"
-"The requests are parked and will start automatically once enough credits are available."
-msgstr ""
-"Vizitatorii site-ului tău au solicitat versiuni PDF accesibile, dar soldul tău de credite a11yfy nu acoperă costul "
-"lucrării.\n"
-"\n"
-"Solicitări ale vizitatorilor în așteptare: %1$d (%2$d documente)\n"
-"Credite estimate necesare: până la %3$d\n"
-"\n"
-"Solicitările sunt puse în așteptare și vor fi procesate automat imediat ce vor fi disponibile suficiente credite."
-
 #: includes/class-a11yfy-visitor-notify.php:197
 #. translators: %s: parent organization name.
-msgid "Your credits are provided by %s — ask them to raise your limit."
-msgstr "Creditele tale sunt oferite de %s — roagă-i să-ți mărească limita."
+msgid "Your pages are provided by %s — ask them to raise your limit."
+msgstr "Paginile dvs. sunt furnizate de %s — solicitați-le să vă mărească limita."
 
 #: includes/class-a11yfy-visitor-notify.php:203
 #. translators: %s: top-up URL.
@@ -1623,8 +1657,8 @@ msgid "Top up at: %s"
 msgstr "Reîncarcă la: %s"
 
 #: includes/class-a11yfy-visitor-notify.php:210
-msgid "[a11yfy] Visitor requests are waiting for credits"
-msgstr "[a11yfy] Solicitările vizitatorilor așteaptă credite"
+msgid "[a11yfy] Visitor requests are waiting for more pages"
+msgstr "[a11yfy] Solicitările vizitatorilor așteaptă mai multe pagini"
 
 #: includes/class-a11yfy-visitor.php:92
 msgid "An accessible version of this document is already being prepared."
@@ -1632,7 +1666,9 @@ msgstr "O versiune accesibilă a acestui document este deja în curs de elaborar
 
 #: includes/class-a11yfy-visitor.php:93
 msgid "We only use your email address to send this one notification."
-msgstr "Folosim adresa ta de email doar pentru a-ți trimite această singură notificare."
+msgstr ""
+"Folosim adresa ta de email doar pentru a-ți trimite această singură "
+"notificare."
 
 #: includes/class-a11yfy-visitor.php:94
 msgid "Please enter a valid email address."
@@ -1656,11 +1692,12 @@ msgstr "Acest document nu este încă accesibil"
 
 #: includes/class-a11yfy-visitor.php:110
 msgid ""
-"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
-"an accessible version."
+"The PDF you are about to open does not currently meet accessibility "
+"requirements. You can open it as it is, or request an accessible version."
 msgstr ""
-"PDF-ul pe care urmează să îl deschizi nu îndeplinește în prezent cerințele de accesibilitate. Îl poți deschide așa cum "
-"este sau poți solicita o versiune accesibilă."
+"PDF-ul pe care urmează să îl deschizi nu îndeplinește în prezent cerințele "
+"de accesibilitate. Îl poți deschide așa cum este sau poți solicita o "
+"versiune accesibilă."
 
 #: includes/class-a11yfy-visitor.php:111
 msgid "Open document"
@@ -1684,7 +1721,9 @@ msgstr "Solicită documentul"
 
 #: includes/class-a11yfy-visitor.php:116
 msgid "Thank you! We will notify you by email once the accessible version is ready."
-msgstr "Îți mulțumim! Te vom anunța prin email imediat ce versiunea accesibilă va fi gata."
+msgstr ""
+"Îți mulțumim! Te vom anunța prin email imediat ce versiunea accesibilă va "
+"fi gata."
 
 #: includes/class-a11yfy-visitor.php:465
 #: includes/class-a11yfy-visitor.php:473
@@ -1721,19 +1760,25 @@ msgstr "Preia stilul butonului din temă (recomandat)"
 
 #: includes/admin/views/settings.php:237
 msgid ""
-"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
-"style fall back to the accent color below."
+"Block themes style the dialog buttons exactly like the theme buttons. "
+"Classic themes without a machine-readable button style fall back to the "
+"accent color below."
 msgstr ""
-"Temele de tip „Block” stilizează butoanele din ferestrele de dialog exact ca butoanele din temă. Temele clasice, care "
-"nu dispun de un stil de buton recunoscut automat, utilizează în schimb culoarea de accent prezentată mai jos."
+"Temele de tip „Block” stilizează butoanele din ferestrele de dialog exact "
+"ca butoanele din temă. Temele clasice, care nu dispun de un stil de buton "
+"recunoscut automat, utilizează în schimb culoarea de accent prezentată mai "
+"jos."
 
 #: includes/admin/views/settings.php:245
 msgid ""
-"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
-"is white and needs at least 4.5:1 contrast."
+"Used for the dialog buttons when theme inheritance is off (and as "
+"fallback). Pick a dark enough color: the button label is white and needs at "
+"least 4.5:1 contrast."
 msgstr ""
-"Se utilizează pentru butoanele dialogului atunci când moștenirea temei este dezactivată (și ca soluție de rezervă). "
-"Alege o culoare suficient de închisă: textul butonului este alb și necesită un contrast de cel puțin 4,5:1."
+"Se utilizează pentru butoanele dialogului atunci când moștenirea temei este "
+"dezactivată (și ca soluție de rezervă). Alege o culoare suficient de "
+"închisă: textul butonului este alb și necesită un contrast de cel puțin "
+"4,5:1."
 
 #: includes/admin/class-a11yfy-admin.php:114
 msgid "Scan finished: 1 PDF checked."
@@ -1801,18 +1846,28 @@ msgstr "Analiza s-a încheiat: nu s-au identificat probleme detectabile automat.
 #: includes/admin/class-a11yfy-admin.php:482
 #. translators: %d: number of queued PDFs.
 #, php-format
-msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
-msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr[0] "a11yfy: %d fișiere PDF în așteptare pentru remediere. Urmăriți progresul pe tabloul de bord a11yfy."
-msgstr[1] "a11yfy: %d fișiere PDF în așteptare pentru remediere. Urmăriți progresul pe tabloul de bord a11yfy."
-msgstr[2] "a11yfy: %d fișiere PDF în așteptare pentru remediere. Urmăriți progresul pe tabloul de bord a11yfy."
+msgid ""
+"a11yfy: %d PDF queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgid_plural ""
+"a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgstr[0] ""
+"a11yfy: %d fișiere PDF în așteptare pentru remediere. Urmăriți progresul pe "
+"tabloul de bord a11yfy."
+msgstr[1] ""
+"a11yfy: %d fișiere PDF în așteptare pentru remediere. Urmăriți progresul pe "
+"tabloul de bord a11yfy."
+msgstr[2] ""
+"a11yfy: %d fișiere PDF în așteptare pentru remediere. Urmăriți progresul pe "
+"tabloul de bord a11yfy."
 
 #: includes/admin/class-a11yfy-admin.php:645
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d PDF on this site is not accessible"
 msgid_plural "%d PDFs on this site are not accessible"
-msgstr[0] "%d dintre fișierele PDF de pe acest site nu sunt accesibile"
+msgstr[0] "%d fișiere PDF de pe acest site nu sunt accesibile"
 msgstr[1] "%d fișiere PDF de pe acest site nu sunt accesibile"
 msgstr[2] "%d fișiere PDF de pe acest site nu sunt accesibile"
 
@@ -1821,7 +1876,7 @@ msgstr[2] "%d fișiere PDF de pe acest site nu sunt accesibile"
 #, php-format
 msgid "(%d issue fixed)"
 msgid_plural "(%d issues fixed)"
-msgstr[0] "(problema %d a fost rezolvată)"
+msgstr[0] "(%d probleme rezolvate)"
 msgstr[1] "(%d probleme rezolvate)"
 msgstr[2] "(%d probleme rezolvate)"
 
@@ -1844,15 +1899,19 @@ msgstr "Structura etichetelor este goală"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
-"in a meaningful order — the document is effectively untagged."
+"The PDF claims to be tagged, but its structure tree contains no elements at "
+"all. A screen reader finds nothing to read in a meaningful order — the "
+"document is effectively untagged."
 msgstr ""
-"Fișierul PDF pretinde că este etichetat, dar arborele său structural nu conține absolut niciun element. Un cititor de "
-"ecran nu găsește nimic de citit într-o ordine logică — documentul este, practic, neetichetat."
+"Fișierul PDF pretinde că este etichetat, dar arborele său structural nu "
+"conține absolut niciun element. Un cititor de ecran nu găsește nimic de "
+"citit într-o ordine logică — documentul este, practic, neetichetat."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
 msgid "Remediation builds a complete structure tree for the whole document."
-msgstr "Procesul de remediere construiește o arbore structural complet pentru întregul document."
+msgstr ""
+"Procesul de remediere construiește o arbore structural complet pentru "
+"întregul document."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "Text is marked but not connected to the tag structure"
@@ -1860,62 +1919,50 @@ msgstr "Textul este marcat, dar nu este legat de structura etichetelor"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
-"tag structure, so this text is skipped as if it were missing."
+"Parts of the text carry content markers, but no element of the tag "
+"structure points to them. Screen readers follow the tag structure, so this "
+"text is skipped as if it were missing."
 msgstr ""
-"Anumite părți ale textului conțin marcatori de conținut, dar niciun element al structurii de etichete nu face referire "
-"la acestea. Cititoarele de ecran urmează structura de etichete, astfel încât acest text este omis, ca și cum ar lipsi."
+"Anumite părți ale textului conțin marcatori de conținut, dar niciun element "
+"al structurii de etichete nu face referire la acestea. Cititoarele de ecran "
+"urmează structura de etichete, astfel încât acest text este omis, ca și cum "
+"ar lipsi."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
-msgstr "Remedierea reconstruiește structura etichetelor, astfel încât fiecare element de conținut să aparțină unui element."
+msgid ""
+"Remediation rebuilds the tag structure so every piece of content belongs to "
+"an element."
+msgstr ""
+"Remedierea reconstruiește structura etichetelor, astfel încât fiecare "
+"element de conținut să aparțină unui element."
 
 #: includes/admin/views/dashboard.php:223
 #. translators: 1: number of open visitor requests, 2: number of documents.
 #, php-format
 msgid "Waiting visitor requests: %1$d (%2$d document)."
 msgid_plural "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr[0] "Solicitări de vizitatori în așteptare: %1$d (%2$d documente)."
-msgstr[1] "Solicitări de vizitatori în așteptare: %1$d (%2$d documente)."
-msgstr[2] "Solicitări de vizitatori în așteptare: %1$d (%2$d documente)."
+msgstr[0] "Solicitări ale vizitatorilor în așteptare: %1$d (%2$d documente)."
+msgstr[1] "Solicitări ale vizitatorilor în așteptare: %1$d (%2$d documente)."
+msgstr[2] "Solicitări ale vizitatorilor în așteptare: %1$d (%2$d documente)."
 
 #: includes/admin/views/dashboard.php:290
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d document does not meet the accessibility requirements (EAA/ADA risk)."
 msgid_plural "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr[0] "Documentul %d nu îndeplinește cerințele de accesibilitate (risc EAA/ADA)."
+msgstr[0] "%d documente nu îndeplinesc cerințele de accesibilitate (risc EAA/ADA)."
 msgstr[1] "%d documente nu îndeplinesc cerințele de accesibilitate (risc EAA/ADA)."
 msgstr[2] "%d documente nu îndeplinesc cerințele de accesibilitate (risc EAA/ADA)."
 
 #: includes/admin/views/document.php:210
 msgid "Page preview — use the left and right arrow keys to change pages"
-msgstr "Previzualizare pagină — folosiți tastele săgeată stânga și dreapta pentru a schimba paginile"
+msgstr ""
+"Previzualizare pagină — folosiți tastele săgeată stânga și dreapta pentru a "
+"schimba paginile"
 
 #: includes/class-a11yfy-guardrails.php:148
 msgid "The remediated version was overwritten — it can be restored for free."
 msgstr "Versiunea remediată a fost suprascrisă — poate fi restaurată gratuit."
-
-#: includes/class-a11yfy-guardrails.php:165
-#. translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap
-#, php-format
-msgid "Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site."
-msgstr ""
-"Remedierea acestui fișier PDF poate consuma până la %1$d credite, dar mai rămân doar %2$d din limita lunară de credite "
-"stabilită pentru acest site."
-
-#: includes/admin/class-a11yfy-admin.php:789
-msgid "Needs manual review"
-msgstr "Necesită verificare manuală"
-
-#: includes/admin/class-a11yfy-admin.php:790
-msgid ""
-"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were "
-"used. The pre-check still reports problems — see Details."
-msgstr ""
-"Serviciul a11yfy nu a identificat nicio eroare PDF/UA pe care validatorul său să o poată detecta, astfel încât fișierul "
-"a rămas neschimbat și nu s-au consumat credite. Verificarea preliminară semnalează în continuare probleme — vezi "
-"Detalii."
 
 #: includes/admin/class-a11yfy-admin.php:808
 msgid "Could not be scanned"
@@ -1923,11 +1970,232 @@ msgstr "Nu s-a putut scana"
 
 #: includes/admin/class-a11yfy-admin.php:809
 msgid ""
-"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
-"repaired by remediation."
+"The browser check could not read this file. Make sure it opens in a PDF "
+"reader; damaged files can sometimes still be repaired by remediation."
 msgstr ""
-"Verificarea din browser nu a putut citi acest fișier. Asigurați-vă că se deschide într-un program de citire a "
-"fișierelor PDF; fișierele deteriorate pot fi uneori reparate prin proceduri de remediere."
+"Verificarea din browser nu a putut citi acest fișier. Asigurați-vă că se "
+"deschide într-un program de citire a fișierelor PDF; fișierele deteriorate "
+"pot fi uneori reparate prin proceduri de remediere."
+
+#: includes/class-a11yfy-visitor.php
+msgid ""
+"Not enough on its own for the ADA Title II web rule. US state and local "
+"governments, public schools and public universities must make covered PDFs "
+"accessible as posted, not only on request. Choose Automatic mode for new "
+"uploads, and fix the forms and other existing PDFs that people still use "
+"for your services."
+msgstr ""
+"Acest lucru nu este suficient în sine pentru a respecta regulamentul web "
+"din Titlul II al ADA. Administrațiile statale și locale din SUA, școlile "
+"publice și universitățile publice trebuie să asigure accesibilitatea "
+"fișierelor PDF vizate încă de la publicare, nu doar la cerere. Alegeți "
+"modul „Automat” pentru fișierele încărcate recent și remediați formularele "
+"și celelalte fișiere PDF existente pe care utilizatorii le folosesc în "
+"continuare pentru serviciile dvs."
+
+#: includes/admin/class-a11yfy-admin.php:225
+msgid "Estimated use: ~1 page"
+msgstr "Utilizare estimată: ~1 pagină"
+
+#: includes/admin/class-a11yfy-admin.php:538
+#, php-format
+msgid ""
+"Your page allowance is low (%1$d page left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgid_plural ""
+"Your page allowance is low (%1$d pages left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgstr[0] ""
+"Limita dvs. de pagini este scăzută (mai aveți %1$d pagini). Aceasta este "
+"furnizată de %2$s — solicitați-le să vă mărească limita."
+msgstr[1] ""
+"Limita dvs. de pagini este scăzută (mai aveți %1$d pagini). Aceasta este "
+"furnizată de %2$s — solicitați-le să vă mărească limita."
+msgstr[2] ""
+"Limita dvs. de pagini este scăzută (mai aveți %1$d pagini). Aceasta este "
+"furnizată de %2$s — solicitați-le să vă mărească limita."
+
+#: includes/admin/class-a11yfy-admin.php:549
+#, php-format
+msgid "You are running low on pages (%d page left). Remediation will stop at zero."
+msgid_plural "You are running low on pages (%d pages left). Remediation will stop at zero."
+msgstr[0] ""
+"Vă rămân puține pagini (%d pagini rămase). Procesul de remediere se va opri "
+"când ajunge la zero."
+msgstr[1] ""
+"Vă rămân puține pagini (%d pagini rămase). Procesul de remediere se va opri "
+"când ajunge la zero."
+msgstr[2] ""
+"Vă rămân puține pagini (%d pagini rămase). Procesul de remediere se va opri "
+"când ajunge la zero."
+
+#: includes/admin/class-a11yfy-admin.php:722
+#. translators: %d: estimated number of pages.
+#, php-format
+msgid "Estimated use: ~%d page"
+msgid_plural "Estimated use: ~%d pages"
+msgstr[0] "Utilizare estimată: ~%d pagini"
+msgstr[1] "Utilizare estimată: ~%d pagini"
+msgstr[2] "Utilizare estimată: ~%d pagini"
+
+#: includes/admin/class-a11yfy-admin.php:794
+msgid "No errors found"
+msgstr "Nu s-au găsit erori"
+
+#: includes/admin/class-a11yfy-admin.php:795
+msgid ""
+"The a11yfy service found no PDF/UA errors its validator can detect, so the "
+"file was left unchanged and no pages were deducted."
+msgstr ""
+"Serviciul a11yfy nu a găsit erori PDF/UA pe care validatorul său să le "
+"poată detecta, așa că fișierul a rămas neschimbat și nu s-a dedus nicio "
+"pagină."
+
+#: includes/admin/views/dashboard.php:63
+#. translators: 1: pages spent this month, 2: monthly cap.
+#, php-format
+msgid "This month: %1$d of %2$d page used"
+msgid_plural "This month: %1$d of %2$d pages used"
+msgstr[0] "Luna aceasta: %1$d din %2$d pagini utilizate"
+msgstr[1] "Luna aceasta: %1$d din %2$d pagini utilizate"
+msgstr[2] "Luna aceasta: %1$d din %2$d pagini utilizate"
+
+#: includes/admin/views/dashboard.php:316
+#. translators: 1: estimated pages, 2: current balance.
+#, php-format
+msgid "estimated: up to ~%1$d page — you have %2$d left"
+msgid_plural "estimated: up to ~%1$d pages — you have %2$d left"
+msgstr[0] "estimare: până la ~%1$d pagini — mai aveți %2$d disponibile"
+msgstr[1] "estimare: până la ~%1$d pagini — mai aveți %2$d disponibile"
+msgstr[2] "estimare: până la ~%1$d pagini — mai aveți %2$d disponibile"
+
+#: includes/admin/views/settings.php:148
+#. translators: 1: parent organization name, 2: delegated page limit.
+#, php-format
+msgid ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d page "
+"per period. Whichever limit is reached first stops remediation."
+msgid_plural ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d pages "
+"per period. Whichever limit is reached first stops remediation."
+msgstr[0] ""
+"Notă: paginile dvs. sunt furnizate de %1$s cu o limită separată de %2$d "
+"pagini pe perioadă. Remedierea se oprește la atingerea primei limite."
+msgstr[1] ""
+"Notă: paginile dvs. sunt furnizate de %1$s cu o limită separată de %2$d "
+"pagini pe perioadă. Remedierea se oprește la atingerea primei limite."
+msgstr[2] ""
+"Notă: paginile dvs. sunt furnizate de %1$s cu o limită separată de %2$d "
+"pagini pe perioadă. Remedierea se oprește la atingerea primei limite."
+
+#: includes/class-a11yfy-guardrails.php:165
+#. translators: 1: estimated pages for this PDF, 2: pages still available under the monthly cap
+#, php-format
+msgid ""
+"Remediating this PDF may use up to %1$d page, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgid_plural ""
+"Remediating this PDF may use up to %1$d pages, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgstr[0] ""
+"Remedierea acestui PDF poate consuma până la %1$d pagini, dar rămân doar "
+"%2$d sub limita lunară de pagini stabilită pentru acest site."
+msgstr[1] ""
+"Remedierea acestui PDF poate consuma până la %1$d pagini, dar rămân doar "
+"%2$d sub limita lunară de pagini stabilită pentru acest site."
+msgstr[2] ""
+"Remedierea acestui PDF poate consuma până la %1$d pagini, dar rămân doar "
+"%2$d sub limita lunară de pagini stabilită pentru acest site."
+
+#: includes/class-a11yfy-queue.php:216
+#. translators: 1: remaining delegated pages, 2: parent organization name.
+#, php-format
+msgid ""
+"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgid_plural ""
+"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgstr[0] ""
+"Limita de pagini a11yfy a scăzut la %1$d pagini. Remedierea documentelor "
+"PDF se va opri când această limită va ajunge la zero.\n"
+"\n"
+"Paginile dvs. sunt furnizate de %2$s — solicitați-le să vă mărească limita "
+"sau treceți la propriul sold de pagini din setările organizației dvs. "
+"a11yfy."
+msgstr[1] ""
+"Limita de pagini a11yfy a scăzut la %1$d pagini. Remedierea documentelor "
+"PDF se va opri când această limită va ajunge la zero.\n"
+"\n"
+"Paginile dvs. sunt furnizate de %2$s — solicitați-le să vă mărească limita "
+"sau treceți la propriul sold de pagini din setările organizației dvs. "
+"a11yfy."
+msgstr[2] ""
+"Limita de pagini a11yfy a scăzut la %1$d pagini. Remedierea documentelor "
+"PDF se va opri când această limită va ajunge la zero.\n"
+"\n"
+"Paginile dvs. sunt furnizate de %2$s — solicitați-le să vă mărească limita "
+"sau treceți la propriul sold de pagini din setările organizației dvs. "
+"a11yfy."
+
+#: includes/class-a11yfy-queue.php:223
+#. translators: 1: page balance, 2: top-up URL.
+#, php-format
+msgid ""
+"You have %1$d a11yfy page left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgid_plural ""
+"You have %1$d a11yfy pages left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgstr[0] ""
+"Mai aveți %1$d a11yfy pagini disponibile. Remedierea PDF-urilor se va opri "
+"când veți ajunge la zero.\n"
+"\n"
+"Cumpărați mai multe pagini la: %2$s"
+msgstr[1] ""
+"Mai aveți %1$d a11yfy pagini disponibile. Remedierea PDF-urilor se va opri "
+"când veți ajunge la zero.\n"
+"\n"
+"Cumpărați mai multe pagini la: %2$s"
+msgstr[2] ""
+"Mai aveți %1$d a11yfy pagini disponibile. Remedierea PDF-urilor se va opri "
+"când veți ajunge la zero.\n"
+"\n"
+"Cumpărați mai multe pagini la: %2$s"
+
+#: includes/class-a11yfy-visitor-notify.php:190
+#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated pages needed.
+#, php-format
+msgid ""
+"Visitors of your site requested accessible PDF versions, but you don't have "
+"enough a11yfy pages left for the work.\n"
+"\n"
+"Waiting requests: %1$d\n"
+"Documents: %2$d\n"
+"Estimated pages needed: up to %3$d\n"
+"\n"
+"The requests are parked and will start automatically once enough pages are "
+"available."
+msgstr ""
+"Vizitatorii site-ului dvs. au solicitat versiuni PDF accesibile, dar nu mai "
+"aveți suficiente pagini a11yfy disponibile pentru această operațiune.\n"
+"\n"
+"Solicitări în așteptare: %1$d\n"
+"Documente: %2$d\n"
+"Număr estimat de pagini necesare: până la %3$d\n"
+"\n"
+"Solicitările sunt puse în așteptare și vor fi procesate automat imediat ce "
+"vor fi disponibile suficiente pagini."
 
 #: includes/admin/class-a11yfy-admin.php:128
 msgctxt "remediation job status"

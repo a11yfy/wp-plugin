@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: a11yfy – PDF Accessibility Checker & Fixer 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-plugin\n"
 "POT-Creation-Date: 2026-07-16T12:10:41+00:00\n"
-"PO-Revision-Date: 2026-12-19 08:28+0000\n"
+"PO-Revision-Date: 2026-12-28 22:54+0000\n"
 "Last-Translator: a11yfy (DeepL machine translation)\n"
 "Language-Team: hu_HU\n"
 "Language: hu_HU\n"
@@ -26,11 +26,12 @@ msgstr "https://a11yfy.com/wordpress"
 
 #. Description of the plugin
 msgid ""
-"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the "
-"a11yfy service."
+"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) "
+"and one-click PDF/UA-1 remediation via the a11yfy service."
 msgstr ""
-"Ingyenes, böngészőben futó PDF-akadálymentességi ellenőrzés (Matterhorn Protocol gépi ellenőrzőpontok) és "
-"egykattintásos PDF/UA-1 akadálymentesítés az a11yfy szolgáltatással."
+"Ingyenes, böngészőben futó PDF-akadálymentességi ellenőrzés (Matterhorn "
+"Protocol gépi ellenőrzőpontok) és egykattintásos PDF/UA-1 akadálymentesítés "
+"az a11yfy szolgáltatással."
 
 #. Author of the plugin
 msgid "a11yfy"
@@ -102,14 +103,6 @@ msgstr "Visszaállítás"
 msgid "Details"
 msgstr "Részletek"
 
-#: includes/admin/class-a11yfy-admin.php:89
-msgid "Edit"
-msgstr "Szerkesztés"
-
-#: includes/admin/class-a11yfy-admin.php:90
-msgid "Hide details"
-msgstr "Részletek elrejtése"
-
 #: includes/admin/class-a11yfy-admin.php:91
 msgid "Open in Media Library"
 msgstr "Megnyitás a Médiatárban"
@@ -127,18 +120,9 @@ msgstr "Egy másik program módosította"
 msgid "%d×"
 msgstr "%d×"
 
-#: includes/admin/class-a11yfy-admin.php:97
-#. translators: %s: comma-separated page numbers.
-msgid "Affected pages: %s"
-msgstr "Érintett oldalak: %s"
-
 #: includes/admin/class-a11yfy-admin.php:98
 msgid "No machine-detectable accessibility issues were found."
 msgstr "Géppel kimutatható akadálymentesítési hiba nem található."
-
-#: includes/admin/class-a11yfy-admin.php:99
-msgid "Could not load the details."
-msgstr "A részleteket nem sikerült betölteni."
 
 #: includes/admin/class-a11yfy-admin.php:101
 #. translators: 1: number of failed checks, 2: number of passed checks.
@@ -161,10 +145,6 @@ msgstr "Javítva"
 msgid "Still present"
 msgstr "Továbbra is fennáll"
 
-#: includes/admin/class-a11yfy-admin.php:106
-msgid "Run the scan again to confirm the current state of the remediated file."
-msgstr "Futtasd újra az ellenőrzést a javított fájl jelenlegi állapotának megerősítéséhez."
-
 #: includes/admin/class-a11yfy-admin.php:125
 #: includes/admin/class-a11yfy-admin.php:285
 msgid "Connect account"
@@ -186,29 +166,40 @@ msgstr "Csatlakoztatva az a11yfy-hoz — az API-kulcs működik."
 
 #: includes/admin/class-a11yfy-admin.php:245
 msgid "Connected to a11yfy — instant (webhook) status updates are enabled."
-msgstr "Csatlakoztatva az a11yfy-hoz — az azonnali (webhook) állapotfrissítés bekapcsolva."
+msgstr ""
+"Csatlakoztatva az a11yfy-hoz — az azonnali (webhook) állapotfrissítés "
+"bekapcsolva."
 
 #: includes/admin/class-a11yfy-admin.php:246
 msgid "Disconnected. The stored API key was removed."
 msgstr "Kapcsolat bontva. A tárolt API-kulcsot eltávolítottuk."
 
 #: includes/admin/class-a11yfy-admin.php:247
-msgid "That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved."
-msgstr "Ez nem tűnik a11yfy API-kulcsnak (ak_live_… vagy ak_test_… formátum várható). A többi beállítást elmentettük."
+msgid ""
+"That does not look like an a11yfy API key (expected ak_live_… or "
+"ak_test_…). Other settings were saved."
+msgstr ""
+"Ez nem tűnik a11yfy API-kulcsnak (ak_live_… vagy ak_test_… formátum "
+"várható). A többi beállítást elmentettük."
 
 #: includes/admin/class-a11yfy-admin.php:248
-msgid "a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved."
+msgid ""
+"a11yfy rejected the API key. Check it on a11yfy.com under Account → API "
+"keys. Other settings were saved."
 msgstr ""
-"Az a11yfy elutasította az API-kulcsot. Ellenőrizd az a11yfy.com oldalon a Fiók → API-kulcsok alatt. A többi beállítást "
-"elmentettük."
+"Az a11yfy elutasította az API-kulcsot. Ellenőrizd az a11yfy.com oldalon a "
+"Fiók → API-kulcsok alatt. A többi beállítást elmentettük."
 
 #: includes/admin/class-a11yfy-admin.php:249
 msgid ""
-"The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host "
-"about the PHP sodium extension. Other settings were saved."
+"The API key could not be stored securely on this server (encryption "
+"unavailable). The key was NOT saved — ask your host about the PHP sodium "
+"extension. Other settings were saved."
 msgstr ""
-"Az API-kulcsot nem sikerült biztonságosan tárolni ezen a szerveren (a titkosítás nem érhető el). A kulcs NEM lett "
-"elmentve — érdeklődj a tárhelyszolgáltatódnál a PHP sodium bővítményről. A többi beállítás mentve lett."
+"Az API-kulcsot nem sikerült biztonságosan tárolni ezen a szerveren (a "
+"titkosítás nem érhető el). A kulcs NEM lett elmentve — érdeklődj a "
+"tárhelyszolgáltatódnál a PHP sodium bővítményről. A többi beállítás mentve "
+"lett."
 
 #: includes/admin/class-a11yfy-admin.php:250
 msgid "Connection cancelled on a11yfy.com."
@@ -219,38 +210,33 @@ msgid "Connecting to a11yfy failed — please try again."
 msgstr "Az a11yfy-csatlakozás nem sikerült — próbáld újra."
 
 #: includes/admin/class-a11yfy-admin.php:252
-msgid "The connect response could not be verified (expired or tampered request). Please try again."
-msgstr "A csatlakozási válasz nem ellenőrizhető (lejárt vagy módosított kérés). Próbáld újra."
+msgid ""
+"The connect response could not be verified (expired or tampered request). "
+"Please try again."
+msgstr ""
+"A csatlakozási válasz nem ellenőrizhető (lejárt vagy módosított kérés). "
+"Próbáld újra."
 
 #: includes/admin/class-a11yfy-admin.php:253
 msgid "All set — a11yfy is ready to work."
 msgstr "Minden kész — az a11yfy munkára fogható."
 
-#: includes/admin/class-a11yfy-admin.php:268
-#. translators: %d: number of queued PDFs.
-msgid "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr "a11yfy: %d PDF akadálymentesítése sorba állítva. A haladást az a11yfy Vezérlőpulton követheted."
-
 #: includes/admin/class-a11yfy-admin.php:283
 msgid ""
-"PDF remediation is currently unavailable. Connect your a11yfy account to enable it — the free scan keeps working either "
-"way."
+"PDF remediation is currently unavailable. Connect your a11yfy account to "
+"enable it — the free scan keeps working either way."
 msgstr ""
-"A PDF-fájlok javítása jelenleg nem elérhető. Csatlakoztasd az a11yfy-fiókodat a bekapcsolásához — az ingyenes "
-"ellenőrzés enélkül is működik."
+"A PDF-fájlok javítása jelenleg nem elérhető. Csatlakoztasd az "
+"a11yfy-fiókodat a bekapcsolásához — az ingyenes ellenőrzés enélkül is "
+"működik."
 
 #: includes/admin/class-a11yfy-admin.php:287
 msgid "Hide this notice"
 msgstr "Értesítés elrejtése"
 
-#: includes/admin/class-a11yfy-admin.php:301
-#. translators: %d: remaining credits.
-msgid "Your credit balance is low (%d credits left). Remediation will stop at zero."
-msgstr "A kreditegyenleged alacsony (%d kredit maradt). Nullánál az akadálymentesítés leáll."
-
 #: includes/admin/class-a11yfy-admin.php:302
-msgid "Your last remediation was blocked: not enough credits."
-msgstr "Az utolsó akadálymentesítés nem futott le: nincs elég kredit."
+msgid "Your last remediation was blocked: not enough pages left."
+msgstr "Az utolsó javítás nem indult el, mert nincs elég oldalad."
 
 #: includes/admin/class-a11yfy-admin.php:305
 msgid "Top up on a11yfy.com"
@@ -279,23 +265,24 @@ msgid "a11yfy background processing is unavailable"
 msgstr "Az a11yfy háttérfeldolgozása nem érhető el"
 
 #: includes/admin/class-a11yfy-admin.php:336
-msgid "Action Scheduler could not be loaded — remediation status updates will be slow (visit-triggered WP-cron fallback)."
+msgid ""
+"Action Scheduler could not be loaded — remediation status updates will be "
+"slow (visit-triggered WP-cron fallback)."
 msgstr ""
-"Az Action Scheduler nem tölthető be — az akadálymentesítési állapotfrissítések lassúak lesznek (látogatás-vezérelt "
-"WP-cron tartalék)."
+"Az Action Scheduler nem tölthető be — az akadálymentesítési "
+"állapotfrissítések lassúak lesznek (látogatás-vezérelt WP-cron tartalék)."
 
 #: includes/admin/class-a11yfy-admin.php:342
 msgid "a11yfy is not connected"
 msgstr "Az a11yfy nincs csatlakoztatva"
 
 #: includes/admin/class-a11yfy-admin.php:343
-msgid "The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → Settings)."
-msgstr "Az ingyenes ellenőrzés működik, de a PDF-ek akadálymentesítéséhez a11yfy API-kulcs kell (a11yfy → Beállítások)."
-
-#: includes/admin/class-a11yfy-admin.php:351
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d PDFs on this site are not accessible"
-msgstr "%d PDF nem akadálymentes ezen az oldalon"
+msgid ""
+"The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → "
+"Settings)."
+msgstr ""
+"Az ingyenes ellenőrzés működik, de a PDF-ek akadálymentesítéséhez a11yfy "
+"API-kulcs kell (a11yfy → Beállítások)."
 
 #: includes/admin/class-a11yfy-admin.php:352
 msgid "Open the a11yfy Dashboard to review and fix them."
@@ -308,11 +295,6 @@ msgstr "Megfelelő"
 #: includes/admin/class-a11yfy-admin.php:380
 msgid "Remediated"
 msgstr "Akadálymentesítve"
-
-#: includes/admin/class-a11yfy-admin.php:384
-#. translators: %d: number of issues fixed.
-msgid "(%d issues fixed)"
-msgstr "(%d hiba javítva)"
 
 #: includes/admin/class-a11yfy-admin.php:391
 msgid "Remediation in progress…"
@@ -372,13 +354,13 @@ msgstr "A munkamenet lejárt — töltsd újra az oldalt."
 msgid "You are not allowed to do that."
 msgstr "Ehhez nincs jogosultságod."
 
-#: includes/admin/class-a11yfy-ajax.php:292
-msgid "No scan result is stored for this PDF yet — run the scan first."
-msgstr "Ehhez a PDF-hez még nincs mentett ellenőrzési eredmény — előbb futtasd az ellenőrzést."
-
 #: includes/admin/class-a11yfy-ajax.php:320
-msgid "Could not change the ShortPixel settings — disable PDF optimization in Settings → ShortPixel."
-msgstr "A ShortPixel beállításait nem sikerült módosítani — kapcsold ki a PDF-optimalizálást a Beállítások → ShortPixel alatt."
+msgid ""
+"Could not change the ShortPixel settings — disable PDF optimization in "
+"Settings → ShortPixel."
+msgstr ""
+"A ShortPixel beállításait nem sikerült módosítani — kapcsold ki a "
+"PDF-optimalizálást a Beállítások → ShortPixel alatt."
 
 #: includes/admin/class-a11yfy-ajax.php:336
 #: includes/admin/class-a11yfy-ajax.php:351
@@ -391,11 +373,13 @@ msgstr "A PDF-ben egyáltalán nincs címkestruktúra"
 
 #: includes/admin/class-a11yfy-scan-report.php:58
 msgid ""
-"The document contains no structure tree (tags). Screen readers get no headings, paragraphs, lists or tables — the "
-"content is read as an unstructured stream, or not at all."
+"The document contains no structure tree (tags). Screen readers get no "
+"headings, paragraphs, lists or tables — the content is read as an "
+"unstructured stream, or not at all."
 msgstr ""
-"A dokumentum nem tartalmaz struktúrafát (címkéket). A képernyőolvasók nem kapnak címsorokat, bekezdéseket, listákat "
-"vagy táblázatokat — a tartalom strukturálatlan folyamként olvasódik fel, vagy sehogy."
+"A dokumentum nem tartalmaz struktúrafát (címkéket). A képernyőolvasók nem "
+"kapnak címsorokat, bekezdéseket, listákat vagy táblázatokat — a tartalom "
+"strukturálatlan folyamként olvasódik fel, vagy sehogy."
 
 #: includes/admin/class-a11yfy-scan-report.php:60
 msgid "Remediation rebuilds the full tag structure automatically."
@@ -407,15 +391,18 @@ msgstr "A PDF nem jelöli magát címkézettként"
 
 #: includes/admin/class-a11yfy-scan-report.php:64
 msgid ""
-"The MarkInfo entry is missing or not set to Marked. Assistive technology cannot trust the tag structure even if parts "
-"of it exist."
+"The MarkInfo entry is missing or not set to Marked. Assistive technology "
+"cannot trust the tag structure even if parts of it exist."
 msgstr ""
-"A MarkInfo bejegyzés hiányzik, vagy nincs Marked értékre állítva. A kisegítő technológiák így akkor sem bízhatnak a "
-"címkestruktúrában, ha annak részei léteznek."
+"A MarkInfo bejegyzés hiányzik, vagy nincs Marked értékre állítva. A "
+"kisegítő technológiák így akkor sem bízhatnak a címkestruktúrában, ha annak "
+"részei léteznek."
 
 #: includes/admin/class-a11yfy-scan-report.php:66
 msgid "Remediation sets the tagged-PDF flag together with a valid structure tree."
-msgstr "A javítás beállítja a címkézett PDF jelölést, érvényes struktúrafával együtt."
+msgstr ""
+"A javítás beállítja a címkézett PDF jelölést, érvényes struktúrafával "
+"együtt."
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid "Critical"
@@ -435,17 +422,12 @@ msgstr "Csatlakoztatva az a11yfy-hoz"
 
 #: includes/admin/views/dashboard.php:34
 #. translators: %d: credit balance.
-msgid "Credits: %d"
-msgstr "Kreditek: %d"
+msgid "Available pages: %d"
+msgstr "Felhasználható oldalak: %d"
 
 #: includes/admin/views/dashboard.php:36
 msgid "Top up"
 msgstr "Feltöltés"
-
-#: includes/admin/views/dashboard.php:43
-#. translators: 1: credits spent this month, 2: monthly cap.
-msgid "This month: %1$d / %2$d credits"
-msgstr "Ebben a hónapban: %1$d / %2$d kredit"
 
 #: includes/admin/views/dashboard.php:48
 msgid "Not connected — the free scan works without an account."
@@ -461,19 +443,30 @@ msgstr "PDF-optimalizálási ütközés észlelhető"
 
 #: includes/admin/views/dashboard.php:65
 msgid ""
-"The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, "
-"language, PDF/UA metadata) — it can also destroy PDFs already remediated with your a11yfy credits."
+"The plugins below compress PDF files. Compression rewrites the PDF and "
+"strips its accessibility structure (tags, language, PDF/UA metadata) — it "
+"can also destroy PDFs you already paid to remediate."
 msgstr ""
-"Az alábbi bővítmények PDF-fájlokat tömörítenek. A tömörítés újraírja a PDF-et, és eltávolítja az akadálymentesítési "
-"struktúráját (címkék, nyelv, PDF/UA-metaadatok) — az a11yfy-kreditjeidből már javított PDF-eket is tönkreteheti."
+"Az alábbi bővítmények tömörítik a PDF-fájlokat. A tömörítés újraírja a "
+"PDF-et, és eltávolítja az akadálymentességi struktúráját (címkék, nyelv, "
+"PDF/UA-metaadatok). Azokat a PDF-eket is tönkreteheti, amelyeknek a "
+"javításáért már fizettél."
 
 #: includes/admin/views/dashboard.php:74
-msgid "files remediated by a11yfy are excluded automatically, but every other PDF is still at risk."
-msgstr "az a11yfy által javított fájlok automatikusan ki vannak zárva, de az összes többi PDF továbbra is veszélyben van."
+msgid ""
+"files remediated by a11yfy are excluded automatically, but every other PDF "
+"is still at risk."
+msgstr ""
+"az a11yfy által javított fájlok automatikusan ki vannak zárva, de az összes "
+"többi PDF továbbra is veszélyben van."
 
 #: includes/admin/views/dashboard.php:76
-msgid "this plugin offers no reliable per-file exclusion — a11yfy cannot protect individual PDFs from it."
-msgstr "ez a bővítmény nem kínál megbízható fájlonkénti kizárást — az a11yfy nem tudja megvédeni tőle az egyes PDF-eket."
+msgid ""
+"this plugin offers no reliable per-file exclusion — a11yfy cannot protect "
+"individual PDFs from it."
+msgstr ""
+"ez a bővítmény nem kínál megbízható fájlonkénti kizárást — az a11yfy nem "
+"tudja megvédeni tőle az egyes PDF-eket."
 
 #: includes/admin/views/dashboard.php:82
 msgid "Turn off ShortPixel PDF optimization"
@@ -482,17 +475,6 @@ msgstr "ShortPixel PDF-optimalizálás kikapcsolása"
 #: includes/admin/views/dashboard.php:94
 msgid "Connected. How should we work?"
 msgstr "Csatlakoztatva. Hogyan dolgozzunk?"
-
-#: includes/admin/views/dashboard.php:102
-#. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA risk)."
-msgstr[0] ""
-"Az ingyenes ellenőrzés %d olyan PDF-et talált ezen az oldalon, amely nem felel meg az akadálymentességi "
-"követelményeknek (EAA-kockázat)."
-msgstr[1] ""
-"Az ingyenes ellenőrzés %d olyan PDF-et talált ezen az oldalon, amelyek nem felelnek meg az akadálymentességi "
-"követelményeknek (EAA-kockázat)."
 
 #: includes/admin/views/dashboard.php:120 includes/admin/views/settings.php:78
 msgid "How should we work?"
@@ -503,17 +485,14 @@ msgid "Automatic (recommended)"
 msgstr "Automatikus (ajánlott)"
 
 #: includes/admin/views/dashboard.php:127
-msgid "Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically."
+msgid ""
+"Nothing for you to do: whenever a PDF is uploaded, it is made accessible "
+"automatically."
 msgstr "Nincs teendőd: a feltöltött PDF-eket automatikusan akadálymentesítjük."
 
-#: includes/admin/views/dashboard.php:133
-#. translators: %s: number input for the monthly credit cap.
-msgid "Monthly cap: %s credits"
-msgstr "Havi keret: %s kredit"
-
 #: includes/admin/views/dashboard.php:137 includes/admin/views/settings.php:98
-msgid "Monthly credit cap"
-msgstr "Havi kreditkeret"
+msgid "Monthly page limit"
+msgstr "Havi oldalkeret"
 
 #: includes/admin/views/dashboard.php:140
 msgid "0 = no monthly limit."
@@ -524,14 +503,20 @@ msgid "Manual"
 msgstr "Manuális"
 
 #: includes/admin/views/dashboard.php:150
-msgid "You start remediation yourself — in the Media Library or on this Dashboard. Nothing runs without your action."
-msgstr "Az akadálymentesítést te indítod el — a Médiatárban vagy ezen a Vezérlőpulton. Semmi nem fut a jóváhagyásod nélkül."
+msgid ""
+"You start remediation yourself — in the Media Library or on this Dashboard. "
+"Nothing runs without your action."
+msgstr ""
+"Az akadálymentesítést te indítod el — a Médiatárban vagy ezen a "
+"Vezérlőpulton. Semmi nem fut a jóváhagyásod nélkül."
 
 #: includes/admin/views/dashboard.php:158
-msgid "Tip: run the free scan below first to see where this site stands — your choice above works either way."
+msgid ""
+"Tip: run the free scan below first to see where this site stands — your "
+"choice above works either way."
 msgstr ""
-"Tipp: futtasd le előbb az alábbi ingyenes ellenőrzést, hogy lásd, hogyan áll az oldal — a fenti választásod mindkét "
-"esetben érvényes."
+"Tipp: futtasd le előbb az alábbi ingyenes ellenőrzést, hogy lásd, hogyan "
+"áll az oldal — a fenti választásod mindkét esetben érvényes."
 
 #: includes/admin/views/dashboard.php:164
 msgid "Start working"
@@ -543,11 +528,12 @@ msgstr "PDF-állapot"
 
 #: includes/admin/views/dashboard.php:174
 msgid ""
-"Free technical pre-check against the machine-verifiable PDF/UA-1 checkpoints — runs in your browser, no file leaves "
-"your site."
+"Free technical pre-check against the machine-verifiable PDF/UA-1 "
+"checkpoints — runs in your browser, no file leaves your site."
 msgstr ""
-"Ingyenes technikai előellenőrzés a géppel ellenőrizhető PDF/UA-1 ellenőrzőpontok szerint — a böngésződben fut, egyetlen "
-"fájl sem hagyja el az oldaladat."
+"Ingyenes technikai előellenőrzés a géppel ellenőrizhető PDF/UA-1 "
+"ellenőrzőpontok szerint — a böngésződben fut, egyetlen fájl sem hagyja el "
+"az oldaladat."
 
 #: includes/admin/views/dashboard.php:182
 msgid "Partially accessible"
@@ -587,19 +573,9 @@ msgstr "Továbbiak betöltése"
 msgid "Scan PDF library"
 msgstr "PDF-könyvtár ellenőrzése"
 
-#: includes/admin/views/dashboard.php:227
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA risk)."
-msgstr "%d dokumentum nem felel meg az akadálymentességi követelményeknek (EAA-kockázat)."
-
 #: includes/admin/views/dashboard.php:232
 msgid "Fix all"
 msgstr "Összes javítása"
-
-#: includes/admin/views/dashboard.php:239
-#. translators: 1: estimated credits, 2: current balance.
-msgid "estimated: up to ~%1$d credits — your balance: %2$d"
-msgstr "becsült költség: legfeljebb ~%1$d kredit — egyenleged: %2$d"
 
 #: includes/admin/views/dashboard.php:251
 msgid "Remediation jobs"
@@ -614,8 +590,8 @@ msgid "Result"
 msgstr "Eredmény"
 
 #: includes/admin/views/dashboard.php:259
-msgid "Credits"
-msgstr "Kredit"
+msgid "Pages used"
+msgstr "Felhasznált oldalak"
 
 #: includes/admin/views/settings.php:16
 msgid "a11yfy Settings"
@@ -630,10 +606,12 @@ msgid "Connect to a11yfy"
 msgstr "Csatlakozás az a11yfy-hoz"
 
 #: includes/admin/views/settings.php:32
-msgid "One click: log in or register on a11yfy.com, approve the access, done. Alternatively, paste an API key below."
+msgid ""
+"One click: log in or register on a11yfy.com, approve the access, done. "
+"Alternatively, paste an API key below."
 msgstr ""
-"Egy kattintás: jelentkezz be vagy regisztrálj az a11yfy.com oldalon, hagyd jóvá a hozzáférést, és kész. Vagy illessz be "
-"egy API-kulcsot alább."
+"Egy kattintás: jelentkezz be vagy regisztrálj az a11yfy.com oldalon, hagyd "
+"jóvá a hozzáférést, és kész. Vagy illessz be egy API-kulcsot alább."
 
 #: includes/admin/views/settings.php:38
 msgid "API key"
@@ -653,28 +631,34 @@ msgstr "A kulcs cseréjéhez illessz be egy újat alább."
 
 #: includes/admin/views/settings.php:57
 #. translators: %s: link to the a11yfy account page.
-msgid "Create a key on %s under Account → API keys. The key is stored encrypted and is never sent to the browser."
+msgid ""
+"Create a key on %s under Account → API keys. The key is stored encrypted "
+"and is never sent to the browser."
 msgstr ""
-"Hozz létre egy kulcsot a %s oldalon a Fiók → API-kulcsok alatt. A kulcsot titkosítva tároljuk, és soha nem küldjük el a "
-"böngészőnek."
+"Hozz létre egy kulcsot a %s oldalon a Fiók → API-kulcsok alatt. A kulcsot "
+"titkosítva tároljuk, és soha nem küldjük el a böngészőnek."
 
 #: includes/admin/views/settings.php:66
 msgid "Status updates"
 msgstr "Állapotfrissítések"
 
 #: includes/admin/views/settings.php:69
-msgid "Instant (webhook) — a11yfy notifies this site the moment a job finishes; polling remains as a safety net."
+msgid ""
+"Instant (webhook) — a11yfy notifies this site the moment a job finishes; "
+"polling remains as a safety net."
 msgstr ""
-"Azonnali (webhook) — az a11yfy azonnal értesíti az oldalt, amint egy feladat elkészül; a lekérdezés biztonsági hálóként "
-"megmarad."
+"Azonnali (webhook) — az a11yfy azonnal értesíti az oldalt, amint egy "
+"feladat elkészül; a lekérdezés biztonsági hálóként megmarad."
 
 #: includes/admin/views/settings.php:71
 msgid ""
-"Polling — the site checks job status in the background. Reconnecting via the button flow enables instant webhook "
-"updates when your site is publicly reachable."
+"Polling — the site checks job status in the background. Reconnecting via "
+"the button flow enables instant webhook updates when your site is publicly "
+"reachable."
 msgstr ""
-"Lekérdezés — az oldal a háttérben ellenőrzi a feladatok állapotát. A gombos csatlakozás újrafuttatása azonnali "
-"webhook-frissítést kapcsol be, ha az oldalad nyilvánosan elérhető."
+"Lekérdezés — az oldal a háttérben ellenőrzi a feladatok állapotát. A gombos "
+"csatlakozás újrafuttatása azonnali webhook-frissítést kapcsol be, ha az "
+"oldalad nyilvánosan elérhető."
 
 #: includes/admin/views/settings.php:81
 msgid "Mode"
@@ -689,12 +673,16 @@ msgid "you pick what to fix in the Media Library or on the Dashboard."
 msgstr "te jelölöd ki, mit javítsunk — a Médiatárban vagy a Vezérlőpulton."
 
 #: includes/admin/views/settings.php:102
-msgid "Remediation pauses when this many credits were spent in a calendar month. 0 = no cap."
-msgstr "Az akadálymentesítés szünetel, ha egy naptári hónapban ennyi kredit elfogyott. 0 = nincs keret."
+msgid ""
+"Remediation pauses when this many PDF pages have been fixed in a calendar "
+"month. 0 = no limit."
+msgstr ""
+"A javítás szünetel, ha egy naptári hónapban ennyi PDF-oldal elfogyott. 0 = "
+"nincs korlát."
 
 #: includes/admin/views/settings.php:106
-msgid "Low-credit warning below"
-msgstr "Alacsony kredit figyelmeztetés ez alatt"
+msgid "Warn when fewer pages are left than"
+msgstr "Figyelmeztetés, ha ennél kevesebb oldal marad"
 
 #: includes/admin/views/settings.php:110
 msgid "Admin notice + email when the balance drops below this. 0 = off."
@@ -710,7 +698,9 @@ msgstr "Csere helyben (ajánlott)"
 
 #: includes/admin/views/settings.php:120
 msgid "same URL, original kept as a backup with one-click restore."
-msgstr "ugyanaz az URL, az eredeti biztonsági másolatként megmarad, egy kattintással visszaállítható."
+msgstr ""
+"ugyanaz az URL, az eredeti biztonsági másolatként megmarad, egy "
+"kattintással visszaállítható."
 
 #: includes/admin/views/settings.php:124
 msgid "Conservative"
@@ -718,15 +708,21 @@ msgstr "Konzervatív"
 
 #: includes/admin/views/settings.php:125
 msgid "the original file is never touched; links are swapped when pages render."
-msgstr "az eredeti fájlhoz nem nyúlunk; a linkeket az oldalak megjelenítésekor cseréljük."
+msgstr ""
+"az eredeti fájlhoz nem nyúlunk; a linkeket az oldalak megjelenítésekor "
+"cseréljük."
 
 #: includes/admin/views/settings.php:131
 msgid "Notification email"
 msgstr "Értesítési e-mail"
 
 #: includes/admin/views/settings.php:136
-msgid "Low-credit and failure notifications. Empty = site admin email."
-msgstr "Alacsony kreditről és hibákról szóló értesítések. Üresen = az oldal admin e-mail-címe."
+msgid ""
+"Notifications about failures and running low on pages. Empty = site admin "
+"email."
+msgstr ""
+"Értesítések a hibákról és a fogyó oldalkeretről. Üresen = az oldal admin "
+"e-mail-címe."
 
 #: includes/admin/views/settings.php:140
 msgid "On plugin deletion"
@@ -770,20 +766,32 @@ msgid "This PDF is larger than 50 MB — above the current processing limit."
 msgstr "Ez a PDF nagyobb 50 MB-nál — a jelenlegi feldolgozási korlát felett van."
 
 #: includes/class-a11yfy-guardrails.php:41
-msgid "This PDF is password-protected or encrypted. Remove the protection, then run remediation again."
-msgstr "Ez a PDF jelszóval védett vagy titkosított. Távolítsd el a védelmet, majd futtasd újra a javítást."
+msgid ""
+"This PDF is password-protected or encrypted. Remove the protection, then "
+"run remediation again."
+msgstr ""
+"Ez a PDF jelszóval védett vagy titkosított. Távolítsd el a védelmet, majd "
+"futtasd újra a javítást."
 
 #: includes/class-a11yfy-guardrails.php:48
-msgid "Not enough PHP memory to upload this PDF safely. Raise memory_limit or process a smaller file."
-msgstr "Nincs elég PHP-memória a PDF biztonságos feltöltéséhez. Emeld a memory_limit értéket, vagy dolgozz fel kisebb fájlt."
+msgid ""
+"Not enough PHP memory to upload this PDF safely. Raise memory_limit or "
+"process a smaller file."
+msgstr ""
+"Nincs elég PHP-memória a PDF biztonságos feltöltéséhez. Emeld a "
+"memory_limit értéket, vagy dolgozz fel kisebb fájlt."
 
 #: includes/class-a11yfy-guardrails.php:54
-msgid "The monthly credit cap set for this site has been reached."
-msgstr "Elérted az oldalra beállított havi kreditkeretet."
+msgid "The monthly page limit set for this site has been reached."
+msgstr "Elérted a webhelyre beállított havi oldalkeretet."
 
 #: includes/class-a11yfy-guardrails.php:61
-msgid "This PDF already passed the accessibility pre-check — skipping to avoid unnecessary credit use."
-msgstr "Ez a PDF már átment az akadálymentességi előellenőrzésen — kihagyjuk, hogy ne fogyjon feleslegesen kredit."
+msgid ""
+"This PDF already passed the accessibility pre-check — skipped so that no "
+"pages are used up needlessly."
+msgstr ""
+"Ez a PDF már átment az akadálymentességi előellenőrzésen, ezért kihagyjuk, "
+"hogy ne fogyjon feleslegesen a kereted."
 
 #: includes/class-a11yfy-guardrails.php:67
 msgid "This exact file was already remediated."
@@ -803,57 +811,58 @@ msgstr "Egyetlen képoptimalizáló sem írja újra a PDF-fájlokat"
 
 #: includes/class-a11yfy-optimizer-guard.php:226
 msgid ""
-"No active plugin was found that compresses PDF files. PDF compression rewrites the file and strips its accessibility "
-"tags."
+"No active plugin was found that compresses PDF files. PDF compression "
+"rewrites the file and strips its accessibility tags."
 msgstr ""
-"Nem található olyan aktív bővítmény, amely PDF-fájlokat tömörítene. A PDF-tömörítés újraírja a fájlt, és eltávolítja az "
-"akadálymentesítési címkéit."
+"Nem található olyan aktív bővítmény, amely PDF-fájlokat tömörítene. A "
+"PDF-tömörítés újraírja a fájlt, és eltávolítja az akadálymentesítési "
+"címkéit."
 
 #: includes/class-a11yfy-optimizer-guard.php:241
 #. translators: %s: comma-separated plugin names.
 msgid "PDF optimization is enabled in %s — it strips PDF accessibility tags"
-msgstr "A(z) %s bővítményben be van kapcsolva a PDF-optimalizálás — ez eltávolítja a PDF-ek akadálymentesítési címkéit"
+msgstr ""
+"A(z) %s bővítményben be van kapcsolva a PDF-optimalizálás — ez eltávolítja "
+"a PDF-ek akadálymentesítési címkéit"
 
 #: includes/class-a11yfy-optimizer-guard.php:244
 msgid ""
-"Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — "
-"including PDFs already remediated with a11yfy credits. Disable PDF optimization in the plugin settings; a11yfy also "
+"Compressing a PDF rewrites the file and removes its accessibility structure "
+"(tags, language, PDF/UA metadata) — including PDFs already remediated by "
+"a11yfy. Disable PDF optimization in the plugin settings; a11yfy also "
 "protects remediated files individually where the optimizer supports it."
 msgstr ""
-"A PDF-tömörítés újraírja a fájlt, és eltávolítja az akadálymentesítési struktúráját (címkék, nyelv, PDF/UA-metaadatok) "
-"— az a11yfy-kreditekből már javított PDF-ekét is. Kapcsold ki a PDF-optimalizálást a bővítmény beállításaiban; az "
-"a11yfy a javított fájlokat egyenként is védi ott, ahol az optimalizáló ezt támogatja."
+"A PDF tömörítése újraírja a fájlt, és eltávolítja az akadálymentességi "
+"struktúráját (címkék, nyelv, PDF/UA-metaadatok), az a11yfy által már "
+"javított PDF-ekét is. Kapcsold ki a PDF-optimalizálást a bővítmény "
+"beállításaiban. Ahol az optimalizáló támogatja, az a11yfy a javított "
+"fájlokat egyenként is védi."
 
 #: includes/class-a11yfy-optimizer-guard.php:248
 msgid "Review on the a11yfy Dashboard"
 msgstr "Áttekintés az a11yfy Vezérlőpulton"
 
 #: includes/class-a11yfy-queue.php:123
-msgid "[a11yfy] Low credit balance"
-msgstr "[a11yfy] Alacsony kreditegyenleg"
-
-#: includes/class-a11yfy-queue.php:126
-#. translators: 1: credit balance, 2: top-up URL.
-msgid ""
-"Your a11yfy credit balance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Top up at: %2$s"
-msgstr ""
-"Az a11yfy-kreditegyenleged %1$d kreditre csökkent. A PDF-akadálymentesítés leáll, ha eléri a nullát.\n"
-"\n"
-"Feltöltés itt: %2$s"
+msgid "[a11yfy] You are running low on pages"
+msgstr "[a11yfy] Fogyóban vannak az oldalaid"
 
 #: includes/class-a11yfy-remediate-service.php:160
 msgid "The job did not finish within 2 hours. Please contact a11yfy support."
-msgstr "A feladat nem készült el 2 órán belül. Fordulj az a11yfy ügyfélszolgálatához."
+msgstr ""
+"A feladat nem készült el 2 órán belül. Fordulj az a11yfy "
+"ügyfélszolgálatához."
 
 #: includes/class-a11yfy-remediate-service.php:270
 msgid "The job finished but no output file was provided."
 msgstr "A feladat elkészült, de nem érkezett kimeneti fájl."
 
 #: includes/class-a11yfy-replacer.php:41
-msgid "The original file is not stored locally (offload plugin?) — not supported yet."
-msgstr "Az eredeti fájl nem helyben tárolódik (offload bővítmény?) — ez egyelőre nem támogatott."
+msgid ""
+"The original file is not stored locally (offload plugin?) — not supported "
+"yet."
+msgstr ""
+"Az eredeti fájl nem helyben tárolódik (offload bővítmény?) — ez egyelőre "
+"nem támogatott."
 
 #: includes/class-a11yfy-replacer.php:112
 msgid "The remediated PDF URL is not a valid public https URL."
@@ -869,7 +878,9 @@ msgstr "A letöltött fájl nem érvényes PDF."
 
 #: includes/class-a11yfy-replacer.php:144
 msgid "Could not back up the original PDF — aborting the swap."
-msgstr "Nem sikerült biztonsági másolatot készíteni az eredeti PDF-ről — a cserét megszakítottuk."
+msgstr ""
+"Nem sikerült biztonsági másolatot készíteni az eredeti PDF-ről — a cserét "
+"megszakítottuk."
 
 #: includes/class-a11yfy-replacer.php:153
 msgid "Could not write the remediated PDF over the original."
@@ -954,8 +965,12 @@ msgstr "Hiba történt — próbáld újra."
 msgid "The preview could not be rendered (the analysis still works)."
 msgstr "Az előnézetet nem sikerült megjeleníteni (az elemzés ettől még működik)."
 
-msgid "~%d%% of the text is untagged — screen readers skip it or read it out of order."
-msgstr "A szöveg ~%d%%-a címkézetlen — a képernyőolvasók kihagyják vagy rossz sorrendben olvassák fel."
+msgid ""
+"~%d%% of the text is untagged — screen readers skip it or read it out of "
+"order."
+msgstr ""
+"A szöveg ~%d%%-a címkézetlen — a képernyőolvasók kihagyják vagy rossz "
+"sorrendben olvassák fel."
 
 msgid "Showing the original file (before remediation) — this analysis is not saved."
 msgstr "Az eredeti (javítás előtti) fájlt látod — ez az elemzés nem kerül mentésre."
@@ -964,50 +979,71 @@ msgid "An image is invisible to screen readers"
 msgstr "Egy kép láthatatlan a képernyőolvasók számára"
 
 msgid ""
-"The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it "
-"exists — even a text description cannot be attached."
+"The image is neither tagged as a Figure nor marked as decorative "
+"(artifact). A screen reader user never learns it exists — even a text "
+"description cannot be attached."
 msgstr ""
-"A kép se Figure-ként nincs címkézve, se dekoratívként (artifact) nincs megjelölve. A képernyőolvasót használó sosem "
-"tudja meg, hogy létezik — még szöveges leírást sem lehet hozzárendelni."
+"A kép se Figure-ként nincs címkézve, se dekoratívként (artifact) nincs "
+"megjelölve. A képernyőolvasót használó sosem tudja meg, hogy létezik — még "
+"szöveges leírást sem lehet hozzárendelni."
 
-msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
-msgstr "A javítás a valódi képeket Figure-ként címkézi fel leírással, a dekoratívakat pedig artifactként jelöli meg."
+msgid ""
+"Remediation tags real images as Figures with a description and marks "
+"decorative ones as artifacts."
+msgstr ""
+"A javítás a valódi képeket Figure-ként címkézi fel leírással, a "
+"dekoratívakat pedig artifactként jelöli meg."
 
 msgid "The declared document language does not match the text"
 msgstr "A megadott dokumentumnyelv nem egyezik a szöveggel"
 
 msgid ""
-"The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and "
-"pronunciation from the declared language, so the content would be read with the wrong voice."
+"The PDF declares one language, but the page text appears to be written in "
+"another. Screen readers pick their voice and pronunciation from the "
+"declared language, so the content would be read with the wrong voice."
 msgstr ""
-"A PDF egy nyelvet ad meg, a szöveg viszont láthatóan más nyelven íródott. A képernyőolvasók a megadott nyelv alapján "
-"választanak hangot és kiejtést, így a tartalom rossz hanggal szólalna meg."
+"A PDF egy nyelvet ad meg, a szöveg viszont láthatóan más nyelven íródott. A "
+"képernyőolvasók a megadott nyelv alapján választanak hangot és kiejtést, "
+"így a tartalom rossz hanggal szólalna meg."
 
-msgid "Remediation sets the document language to the language the text is actually written in."
-msgstr "A javítás a dokumentum nyelvét arra a nyelvre állítja, amelyen a szöveg ténylegesen íródott."
+msgid ""
+"Remediation sets the document language to the language the text is actually "
+"written in."
+msgstr ""
+"A javítás a dokumentum nyelvét arra a nyelvre állítja, amelyen a szöveg "
+"ténylegesen íródott."
 
 msgid "The document has no headings at all"
 msgstr "A dokumentumban egyáltalán nincsenek címsorok"
 
 msgid ""
-"The document contains substantial text but not a single heading element. Screen reader users navigate primarily by "
-"headings — without them the document must be read linearly from start to finish."
+"The document contains substantial text but not a single heading element. "
+"Screen reader users navigate primarily by headings — without them the "
+"document must be read linearly from start to finish."
 msgstr ""
-"A dokumentum jelentős mennyiségű szöveget tartalmaz, de egyetlen címsor-elemet sem. A képernyőolvasót használók "
-"elsősorban címsorok mentén navigálnak — ezek nélkül a dokumentumot elejétől a végéig, lineárisan kell végigolvasni."
+"A dokumentum jelentős mennyiségű szöveget tartalmaz, de egyetlen "
+"címsor-elemet sem. A képernyőolvasót használók elsősorban címsorok mentén "
+"navigálnak — ezek nélkül a dokumentumot elejétől a végéig, lineárisan kell "
+"végigolvasni."
 
-msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
-msgstr "Címkézd fel a szakaszcímeket címsorként (H1–H6), hogy a dokumentum szerkezete navigálhatóvá váljon."
+msgid ""
+"Tag the section titles as headings (H1–H6) so the document structure "
+"becomes navigable."
+msgstr ""
+"Címkézd fel a szakaszcímeket címsorként (H1–H6), hogy a dokumentum "
+"szerkezete navigálhatóvá váljon."
 
 msgid "A long document has no bookmarks"
 msgstr "Egy hosszú dokumentumban nincsenek könyvjelzők"
 
 msgid ""
-"The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive "
-"technology users — jump straight to a section."
+"The document is ten pages or longer but has no bookmark outline. Bookmarks "
+"let every reader — not just assistive technology users — jump straight to a "
+"section."
 msgstr ""
-"A dokumentum legalább tíz oldalas, de nincs könyvjelző-vázlata. A könyvjelzőkkel minden olvasó — nem csak a segítő "
-"technológiát használók — közvetlenül egy adott szakaszra ugorhat."
+"A dokumentum legalább tíz oldalas, de nincs könyvjelző-vázlata. A "
+"könyvjelzőkkel minden olvasó — nem csak a segítő technológiát használók — "
+"közvetlenül egy adott szakaszra ugorhat."
 
 msgid "Add a bookmark outline that mirrors the document’s section structure."
 msgstr "Adj hozzá a dokumentum szakaszszerkezetét tükröző könyvjelző-vázlatot."
@@ -1016,26 +1052,36 @@ msgid "A table has no header cells"
 msgstr "Egy táblázatnak nincsenek fejléccellái"
 
 msgid ""
-"A data table contains no TH header cells. Screen readers announce the matching header before each cell — without "
-"headers the user hears bare numbers with no context."
+"A data table contains no TH header cells. Screen readers announce the "
+"matching header before each cell — without headers the user hears bare "
+"numbers with no context."
 msgstr ""
-"Egy adattáblázat nem tartalmaz TH fejléccellákat. A képernyőolvasók minden cella előtt bemondják a hozzá tartozó "
-"fejlécet — fejlécek nélkül a felhasználó csupasz számokat hall, kontextus nélkül."
+"Egy adattáblázat nem tartalmaz TH fejléccellákat. A képernyőolvasók minden "
+"cella előtt bemondják a hozzá tartozó fejlécet — fejlécek nélkül a "
+"felhasználó csupasz számokat hall, kontextus nélkül."
 
-msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
-msgstr "Címkézd fel az első sort és/vagy oszlopot TH fejléccellaként, megfelelő Scope attribútummal."
+msgid ""
+"Tag the first row and/or column as TH header cells with an appropriate "
+"Scope."
+msgstr ""
+"Címkézd fel az első sort és/vagy oszlopot TH fejléccellaként, megfelelő "
+"Scope attribútummal."
 
 msgid "An image description looks like a placeholder"
 msgstr "Egy képleírás helykitöltőnek tűnik"
 
 msgid ""
-"An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen "
-"reader user learns nothing about what the image actually shows."
+"An image has an alternative text, but it looks like a file name or a "
+"generic placeholder (e.g. “image3.png”). A screen reader user learns "
+"nothing about what the image actually shows."
 msgstr ""
-"Egy képhez tartozik ugyan alternatív szöveg, de az fájlnévnek vagy általános helykitöltőnek tűnik (pl. „image3.png”). A "
-"képernyőolvasót használó semmit sem tud meg arról, mit ábrázol a kép valójában."
+"Egy képhez tartozik ugyan alternatív szöveg, de az fájlnévnek vagy "
+"általános helykitöltőnek tűnik (pl. „image3.png”). A képernyőolvasót "
+"használó semmit sem tud meg arról, mit ábrázol a kép valójában."
 
-msgid "Replace the placeholder with a description that conveys the meaning of the image."
+msgid ""
+"Replace the placeholder with a description that conveys the meaning of the "
+"image."
 msgstr "Cseréld le a helykitöltőt olyan leírásra, amely átadja a kép jelentését."
 
 msgid "Tagging & structure"
@@ -1072,7 +1118,9 @@ msgid "Is the reading order logical when the content is read from start to finis
 msgstr "Logikus-e az olvasási sorrend, ha a tartalmat elejétől a végéig olvassuk?"
 
 msgid "Do image descriptions (alt texts) convey the meaning — not just a file name?"
-msgstr "A képleírások (alt szövegek) a jelentést adják-e át — nem csak egy fájlnevet?"
+msgstr ""
+"A képleírások (alt szövegek) a jelentést adják-e át — nem csak egy "
+"fájlnevet?"
 
 msgid "Is the text contrast sufficient (at least 4.5:1 against the background)?"
 msgstr "Elegendő-e a szöveg kontrasztja (legalább 4,5:1 a háttérhez képest)?"
@@ -1081,7 +1129,9 @@ msgid "Are link texts meaningful on their own (“click here” is not)?"
 msgstr "Önmagukban is értelmesek-e a linkszövegek (a „kattints ide” nem az)?"
 
 msgid "Do tables have real header cells and a simple, regular structure?"
-msgstr "Vannak-e a táblázatoknak valódi fejléccellái és egyszerű, szabályos szerkezetük?"
+msgstr ""
+"Vannak-e a táblázatoknak valódi fejléccellái és egyszerű, szabályos "
+"szerkezetük?"
 
 msgid "Is the document title informative when shown in a reader’s title bar?"
 msgstr "Informatív-e a dokumentum címe, amikor az olvasó címsorában megjelenik?"
@@ -1122,11 +1172,19 @@ msgstr "Akadálymentességi találatok"
 msgid "Manual review checklist"
 msgstr "Kézi ellenőrzőlista"
 
-msgid "These aspects cannot be decided by a machine — a quick human review completes the picture."
-msgstr "Ezeket a szempontokat gép nem tudja eldönteni — egy gyors emberi átnézés teszi teljessé a képet."
+msgid ""
+"These aspects cannot be decided by a machine — a quick human review "
+"completes the picture."
+msgstr ""
+"Ezeket a szempontokat gép nem tudja eldönteni — egy gyors emberi átnézés "
+"teszi teljessé a képet."
 
-msgid "The preview is a visual aid — the findings list on the left is the authoritative, screen-reader-friendly report."
-msgstr "Az előnézet vizuális segédlet — a mérvadó, képernyőolvasó-barát riport a bal oldali találatlista."
+msgid ""
+"The preview is a visual aid — the findings list on the left is the "
+"authoritative, screen-reader-friendly report."
+msgstr ""
+"Az előnézet vizuális segédlet — a mérvadó, képernyőolvasó-barát riport a "
+"bal oldali találatlista."
 
 msgid "1 finding on this page"
 msgstr "1 találat ezen az oldalon"
@@ -1135,23 +1193,21 @@ msgstr "1 találat ezen az oldalon"
 msgid "Not sent"
 msgstr "Nincs elküldve"
 
-#: includes/class-a11yfy-guardrails.php:30
-msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, which would invalidate the signature — send an unsigned "
-"copy instead."
-msgstr ""
-"Ez a PDF digitálisan alá van írva. Az akadálymentesítés átírja a fájlt, ami érvénytelenítené az aláírást — küldjön "
-"helyette aláírás nélküli példányt."
-
 #: includes/class-a11yfy-guardrails.php:31
-msgid "This PDF contains an XFA form, which cannot be preserved during remediation. Convert it to a regular PDF form first."
+msgid ""
+"This PDF contains an XFA form, which cannot be preserved during "
+"remediation. Convert it to a regular PDF form first."
 msgstr ""
-"Ez a PDF XFA-űrlapot tartalmaz, amelyet az akadálymentesítés nem tud megőrizni. Először alakítsa át hagyományos "
-"PDF-űrlappá."
+"Ez a PDF XFA-űrlapot tartalmaz, amelyet az akadálymentesítés nem tud "
+"megőrizni. Először alakítsa át hagyományos PDF-űrlappá."
 
 #: includes/class-a11yfy-guardrails.php:32
-msgid "This PDF is a portfolio (a container of embedded files). Remediate the individual documents instead."
-msgstr "Ez a PDF egy portfólió (beágyazott fájlok gyűjteménye). Ehelyett az egyes beágyazott dokumentumokat akadálymentesítse."
+msgid ""
+"This PDF is a portfolio (a container of embedded files). Remediate the "
+"individual documents instead."
+msgstr ""
+"Ez a PDF egy portfólió (beágyazott fájlok gyűjteménye). Ehelyett az egyes "
+"beágyazott dokumentumokat akadálymentesítse."
 
 #: includes/admin/class-a11yfy-admin.php:226
 msgid "a11yfy pages"
@@ -1184,31 +1240,31 @@ msgstr "Nincs jogosultsága a tanúsítvány letöltéséhez."
 #: includes/admin/class-a11yfy-admin.php:97
 #: includes/admin/class-a11yfy-admin.php:152
 msgid ""
-"This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want "
-"to continue?"
+"This document is digitally signed. Remediation modifies the file, so the "
+"signature will no longer be valid. Do you want to continue?"
 msgstr ""
-"A dokumentum digitálisan alá van írva. Az akadálymentesítés módosítja a fájlt, így az aláírás érvényét veszti. Biztosan "
-"folytatod?"
+"A dokumentum digitálisan alá van írva. Az akadálymentesítés módosítja a "
+"fájlt, így az aláírás érvényét veszti. Biztosan folytatod?"
 
 #: includes/class-a11yfy-guardrails.php:35
 msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, so the signature will no longer be valid — the fix only "
-"starts after you confirm."
+"This PDF is digitally signed. Remediation rewrites the file, so the "
+"signature will no longer be valid — the fix only starts after you confirm."
 msgstr ""
-"Ez a PDF digitálisan alá van írva. A javítás átírja a fájlt, így az aláírás érvényét veszti — a javítás csak a "
-"megerősítésed után indul."
+"Ez a PDF digitálisan alá van írva. A javítás átírja a fájlt, így az aláírás "
+"érvényét veszti — a javítás csak a megerősítésed után indul."
 
 #: includes/admin/class-a11yfy-admin.php:190
 #: includes/admin/class-a11yfy-admin.php:593
 #. translators: %d: estimated number of credits.
-msgid "Estimated cost: ~%d credits"
-msgstr "Becsült költség: ~%d kredit"
+msgid "Estimated use: ~%d pages"
+msgstr "Becsült felhasználás: ~%d oldal"
 
 #: includes/admin/class-a11yfy-admin.php:192
 #: includes/admin/class-a11yfy-admin.php:596
 #. translators: 1: minimum credits, 2: maximum credits.
-msgid "Estimated cost: %1$d–%2$d credits"
-msgstr "Becsült költség: %1$d–%2$d kredit"
+msgid "Estimated use: %1$d–%2$d pages"
+msgstr "Becsült felhasználás: %1$d–%2$d oldal"
 
 #: includes/admin/class-a11yfy-admin.php:109
 msgid "best effort"
@@ -1217,11 +1273,11 @@ msgstr "részleges javítás"
 #: includes/admin/class-a11yfy-admin.php:110
 #: includes/admin/views/document.php:141
 msgid ""
-"The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available "
-"for free download."
+"The document received the best possible repair but did not fully meet the "
+"PDF/UA-1 standard. The output is available for free download."
 msgstr ""
-"A dokumentum a lehető legjobb javítást kapta, de nem felel meg teljes mértékben a PDF/UA-1 szabványnak. A kimeneti fájl "
-"ingyenesen letölthető."
+"A dokumentum a lehető legjobb javítást kapta, de nem felel meg teljes "
+"mértékben a PDF/UA-1 szabványnak. A kimeneti fájl ingyenesen letölthető."
 
 #: includes/admin/class-a11yfy-admin.php:447
 #: includes/admin/views/settings.php:121
@@ -1229,17 +1285,12 @@ msgstr ""
 msgid "your partner organization"
 msgstr "a partnerszervezeted"
 
-#: includes/admin/class-a11yfy-admin.php:453
-#. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Your delegated credit allowance is low (%1$d credits left). It is provided by %2$s — ask them to raise your limit."
-msgstr ""
-"A delegált kreditkereted fogyóban van (még %1$d kredit). A keretet %2$s biztosítja — kérd meg őket, hogy emeljék meg a "
-"limitet."
-
 #: includes/admin/class-a11yfy-admin.php:455
 #. translators: %s: parent organization name.
-msgid "Your last remediation was blocked: the delegated credit limit set by %s is exhausted."
-msgstr "Az utolsó akadálymentesítés nem futott le: a %s által beállított delegált kreditkeret kimerült."
+msgid "Your last remediation was blocked: the page limit set by %s is used up."
+msgstr ""
+"Az utolsó javítás nem indult el, mert elfogyott a keret, amelyet %s "
+"állított be."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "The encrypted file is missing its permissions entry"
@@ -1247,17 +1298,20 @@ msgstr "A titkosított fájlból hiányzik a jogosultsági bejegyzés"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen "
-"readers may access the content."
+"The file is encrypted but its encryption settings have no permissions "
+"entry, so there is no guarantee that screen readers may access the content."
 msgstr ""
-"A fájl titkosított, de a titkosítási beállításai között nincs jogosultsági bejegyzés, így nincs garancia arra, hogy a "
-"képernyőolvasók hozzáférnek a tartalomhoz."
+"A fájl titkosított, de a titkosítási beállításai között nincs jogosultsági "
+"bejegyzés, így nincs garancia arra, hogy a képernyőolvasók hozzáférnek a "
+"tartalomhoz."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
+msgid ""
+"Re-save the file with encryption settings that explicitly allow "
+"assistive-technology access."
 msgstr ""
-"Mentsd el újra a fájlt olyan titkosítási beállításokkal, amelyek kifejezetten engedélyezik a kisegítő technológiák "
-"hozzáférését."
+"Mentsd el újra a fájlt olyan titkosítási beállításokkal, amelyek "
+"kifejezetten engedélyezik a kisegítő technológiák hozzáférését."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The encryption blocks screen reader access"
@@ -1265,15 +1319,20 @@ msgstr "A titkosítás megakadályozza a képernyőolvasók hozzáférését"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read "
-"the document at all."
+"The file's encryption settings do not allow content extraction by assistive "
+"technology, so a screen reader cannot read the document at all."
 msgstr ""
-"A fájl titkosítási beállításai nem engedélyezik a tartalom kinyerését kisegítő technológiával, így a képernyőolvasó "
-"egyáltalán nem tudja felolvasni a dokumentumot."
+"A fájl titkosítási beállításai nem engedélyezik a tartalom kinyerését "
+"kisegítő technológiával, így a képernyőolvasó egyáltalán nem tudja "
+"felolvasni a dokumentumot."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Re-save the file with encryption settings that allow assistive-technology access."
-msgstr "Mentsd újra a fájlt olyan titkosítási beállításokkal, amelyek engedélyezik a kisegítő technológiák hozzáférését."
+msgid ""
+"Re-save the file with encryption settings that allow assistive-technology "
+"access."
+msgstr ""
+"Mentsd újra a fájlt olyan titkosítási beállításokkal, amelyek engedélyezik "
+"a kisegítő technológiák hozzáférését."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "Unmarked graphic elements in the document"
@@ -1281,55 +1340,56 @@ msgstr "A dokumentumban szereplő jelöletlen grafikai elemek"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. "
-"PDF/UA validators flag these as untagged content."
+"The document contains lines, filled shapes or gradients that are neither "
+"tagged as content nor marked as decorative. PDF/UA validators flag these as "
+"untagged content."
 msgstr ""
-"A dokumentum olyan vonalakat, kitöltött alakzatokat vagy színátmeneteket tartalmaz, amelyek sem tartalomként, sem "
-"díszítőelemként nincsenek megjelölve. A PDF/UA-érvényesítők ezeket címkézetlen tartalomként jelzik."
+"A dokumentum olyan vonalakat, kitöltött alakzatokat vagy színátmeneteket "
+"tartalmaz, amelyek sem tartalomként, sem díszítőelemként nincsenek "
+"megjelölve. A PDF/UA-érvényesítők ezeket címkézetlen tartalomként jelzik."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid ""
-"Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry "
-"content."
+"Remediation marks decorative graphics (borders, separators, backgrounds) as "
+"artifacts and tags the ones that carry content."
 msgstr ""
-"A helyreállítás a díszítő grafikákat (keretek, elválasztók, háttérképek) műtermékekként jelöli meg, és címkézi azokat, "
-"amelyek tartalmat hordoznak."
+"A helyreállítás a díszítő grafikákat (keretek, elválasztók, háttérképek) "
+"műtermékekként jelöli meg, és címkézi azokat, amelyek tartalmat hordoznak."
 
 #: includes/admin/views/dashboard.php:41
 #. translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name.
-msgid "Delegated credits: %1$d of %2$d left (provided by %3$s)"
-msgstr "Delegált kreditek: még %1$d a %2$d-ből (biztosítja: %3$s)"
+msgid "Available pages: %1$d of %2$d (provided by %3$s)"
+msgstr "Felhasználható oldalak: %1$d / %2$d (biztosítja: %3$s)"
 
 #: includes/admin/views/dashboard.php:44
 #. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Delegated credits: %1$d (provided by %2$s)"
-msgstr "Delegált kreditek: %1$d (biztosítja: %2$s)"
+msgid "Available pages: %1$d (provided by %2$s)"
+msgstr "Felhasználható oldalak: %1$d (biztosítja: %2$s)"
 
 #: includes/admin/views/dashboard.php:47
 #. translators: %d: remaining delegated credits.
-msgid "Delegated credits: %d"
-msgstr "Delegált kreditek: %d"
+msgid "Available pages (shared allowance): %d"
+msgstr "Felhasználható oldalak (közös keretből): %d"
 
 #: includes/admin/views/dashboard.php:122
 #. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA/ADA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA/ADA risk)."
+msgid ""
+"The free scan found %d PDF on this site that does not meet the "
+"accessibility requirements (EAA/ADA risk)."
+msgid_plural ""
+"The free scan found %d PDFs on this site that do not meet the accessibility "
+"requirements (EAA/ADA risk)."
 msgstr[0] ""
-"Az ingyenes vizsgálat %d olyan PDF-fájlt talált ezen a webhelyen, amely nem felel meg az akadálymentességi "
-"követelményeknek (EAA/ADA-kockázat)."
+"Az ingyenes vizsgálat %d olyan PDF-fájlt talált ezen a webhelyen, amely nem "
+"felel meg az akadálymentességi követelményeknek (EAA/ADA-kockázat)."
 msgstr[1] ""
-"Az ingyenes vizsgálat %d olyan PDF-fájlt talált ezen a webhelyen, amely nem felel meg az akadálymentességi "
-"követelményeknek (EAA/ADA-kockázat)."
-
-#: includes/admin/views/dashboard.php:247
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr "%d dokumentum nem felel meg az akadálymentességi követelményeknek (EAA/ADA-kockázat)."
+"Az ingyenes vizsgálat %d olyan PDF-fájlt talált ezen a webhelyen, amely nem "
+"felel meg az akadálymentességi követelményeknek (EAA/ADA-kockázat)."
 
 #: includes/admin/views/dashboard.php:270
 #. translators: 1: minimum credits, 2: maximum credits, 3: current balance.
-msgid "estimated: %1$d–%2$d credits — your balance: %3$d"
-msgstr "becsült költség: %1$d–%2$d kredit — egyenleged: %3$d"
+msgid "estimated: %1$d–%2$d pages — you have %3$d left"
+msgstr "becsült felhasználás: %1$d–%2$d oldal, még %3$d oldalad van"
 
 #: includes/admin/views/document.php:140
 msgid "Best-effort repair applied"
@@ -1340,45 +1400,25 @@ msgstr "Részleges (best-effort) javítás történt"
 msgid "Connected to: %s"
 msgstr "Csatlakoztatva: %s"
 
-#: includes/admin/views/settings.php:125
-#. translators: 1: parent organization name, 2: delegated credit limit.
-msgid ""
-"Note: your credits are provided by %1$s with a separate limit of %2$d credits per period. Whichever cap is reached "
-"first stops remediation."
-msgstr ""
-"Megjegyzés: a kreditjeidet a %1$s biztosítja, és az egyes időszakokra külön-külön %2$d kreditre vonatkozó korlát "
-"vonatkozik. Amelyik korlátot előbb elérik, az leállítja a helyreállítást."
-
 #: includes/admin/views/settings.php:128
 #. translators: %s: parent organization name.
-msgid "Note: your credits are provided by %s with its own separate limit. Whichever cap is reached first stops remediation."
-msgstr ""
-"Megjegyzés: a kreditjeidet a %s biztosítja, amelynek saját, külön korlátja van. Amelyik korlátot előbb elérik, az "
-"leállítja a helyreállítást."
-
-#: includes/class-a11yfy-queue.php:149
-#. translators: 1: remaining delegated credits, 2: parent organization name.
 msgid ""
-"Your a11yfy delegated credit allowance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Your credits are provided by %2$s — ask them to raise your limit, or switch to your own credits in your a11yfy "
-"organization settings."
+"Note: your pages are provided by %s with its own separate limit. Whichever "
+"limit is reached first stops remediation."
 msgstr ""
-"Az a11yfy-ben rendelkezésre álló kreditkereted %1$d kreditre csökkent. A PDF-javítás leáll, ha a kreditek száma nullára "
-"csökken.\n"
-"\n"
-"A krediteket a %2$s biztosítja — kérd meg őket, hogy emeljék meg a limitet, vagy válts át a saját kreditjeidre az "
-"a11yfy szervezeti beállításaiban."
+"Megjegyzés: az oldalaidat %s biztosítja, saját, külön korláttal. Amelyik "
+"korlátot előbb eléred, az állítja le a javítást."
 
 msgid "This document is not yet accessible"
 msgstr "Ez a dokumentum jelenleg nem akadálymentes"
 
 msgid ""
-"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
-"an accessible version."
+"The PDF you are about to open does not currently meet accessibility "
+"requirements. You can open it as it is, or request an accessible version."
 msgstr ""
-"A megnyitni kívánt PDF jelenleg nem felel meg az akadálymentességi követelményeknek. Megnyithatja így is, vagy "
-"igényelhet belőle akadálymentes változatot."
+"A megnyitni kívánt PDF jelenleg nem felel meg az akadálymentességi "
+"követelményeknek. Megnyithatja így is, vagy igényelhet belőle akadálymentes "
+"változatot."
 
 msgid "Open document"
 msgstr "Dokumentum megnyitása"
@@ -1422,7 +1462,8 @@ msgstr "[%s] Elkészült az akadálymentes dokumentuma"
 msgid ""
 "Hello,\n"
 "\n"
-"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
+"Good news: the accessible version of \"{document_title}\" that you "
+"requested on {site_name} is ready.\n"
 "\n"
 "You can download it here:\n"
 "{document_url}\n"
@@ -1433,8 +1474,8 @@ msgid ""
 msgstr ""
 "Üdvözöljük!\n"
 "\n"
-"Jó hírünk van: elkészült a(z) „{document_title}” dokumentum akadálymentes változata, amelyet a(z) {site_name} oldalon "
-"igényelt.\n"
+"Jó hírünk van: elkészült a(z) „{document_title}” dokumentum akadálymentes "
+"változata, amelyet a(z) {site_name} oldalon igényelt.\n"
 "\n"
 "Innen töltheti le:\n"
 "{document_url}\n"
@@ -1450,32 +1491,33 @@ msgid "On demand (visitor requests)"
 msgstr "Igény szerint (látogatói kérések)"
 
 msgid ""
-"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
-"demand."
+"when a visitor clicks a non-accessible PDF, they can request an accessible "
+"version — remediation runs only on real demand."
 msgstr ""
-"ha egy látogató nem akadálymentes PDF-re kattint, akadálymentes változatot igényelhet — a javítás csak valós igény "
-"esetén fut le."
+"ha egy látogató nem akadálymentes PDF-re kattint, akadálymentes változatot "
+"igényelhet — a javítás csak valós igény esetén fut le."
 
 msgid ""
-"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
-"need."
+"Visitors who open a non-accessible PDF can request an accessible version — "
+"you only pay for documents people actually need."
 msgstr ""
-"A nem akadálymentes PDF-et megnyitó látogatók akadálymentes változatot igényelhetnek — csak azokért a dokumentumokért "
-"fizetsz, amelyekre tényleg szükség van."
-
-msgid "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr "Várakozó látogatói kérések: %1$d (%2$d dokumentum)."
+"A nem akadálymentes PDF-et megnyitó látogatók akadálymentes változatot "
+"igényelhetnek — csak azokért a dokumentumokért fizetsz, amelyekre tényleg "
+"szükség van."
 
 msgid "Visitor requests (on-demand mode)"
 msgstr "Látogatói kérések (igény szerinti mód)"
 
 msgid ""
-"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
-"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
+"These texts appear in the dialog visitors see when they click a PDF that is "
+"not accessible yet, and in the email they receive when the accessible "
+"version is ready. Leave a field empty to use the built-in text in the site "
+"language."
 msgstr ""
-"Ezek a szövegek abban a párbeszédablakban jelennek meg, amelyet a látogatók egy még nem akadálymentes PDF-re kattintva "
-"látnak, valamint az elkészült változatról értesítő e-mailben. Ha egy mezőt üresen hagysz, a beépített szöveg jelenik "
-"meg az oldal nyelvén."
+"Ezek a szövegek abban a párbeszédablakban jelennek meg, amelyet a látogatók "
+"egy még nem akadálymentes PDF-re kattintva látnak, valamint az elkészült "
+"változatról értesítő e-mailben. Ha egy mezőt üresen hagysz, a beépített "
+"szöveg jelenik meg az oldal nyelvén."
 
 msgid "Dialog title"
 msgstr "Párbeszédablak címe"
@@ -1511,21 +1553,25 @@ msgid "Inherit the button style from the theme (recommended)"
 msgstr "Gombstílus öröklése a sablontól (ajánlott)"
 
 msgid ""
-"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
-"style fall back to the accent color below."
+"Block themes style the dialog buttons exactly like the theme buttons. "
+"Classic themes without a machine-readable button style fall back to the "
+"accent color below."
 msgstr ""
-"Blokksablonoknál a párbeszédablak gombjai pontosan a sablon gombstílusát követik. A géppel olvasható gombstílus nélküli "
-"klasszikus sablonoknál a lenti kiemelőszín érvényesül."
+"Blokksablonoknál a párbeszédablak gombjai pontosan a sablon gombstílusát "
+"követik. A géppel olvasható gombstílus nélküli klasszikus sablonoknál a "
+"lenti kiemelőszín érvényesül."
 
 msgid "Dialog accent color"
 msgstr "Párbeszédablak kiemelőszíne"
 
 msgid ""
-"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
-"is white and needs at least 4.5:1 contrast."
+"Used for the dialog buttons when theme inheritance is off (and as "
+"fallback). Pick a dark enough color: the button label is white and needs at "
+"least 4.5:1 contrast."
 msgstr ""
-"A párbeszédablak gombjaihoz használjuk, ha a sablon-öröklés ki van kapcsolva (és tartalékként). Válassz elég sötét "
-"színt: a gombfelirat fehér, és legalább 4,5:1 kontraszt kell hozzá."
+"A párbeszédablak gombjaihoz használjuk, ha a sablon-öröklés ki van "
+"kapcsolva (és tartalékként). Válassz elég sötét színt: a gombfelirat fehér, "
+"és legalább 4,5:1 kontraszt kell hozzá."
 
 msgid "Ready-email subject"
 msgstr "Értesítő e-mail tárgya"
@@ -1534,35 +1580,21 @@ msgid "Ready-email body"
 msgstr "Értesítő e-mail szövege"
 
 msgid ""
-"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
-"visitor used."
+"Placeholders: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Empty = built-in text in the language each visitor used."
 msgstr ""
-"Helyettesítők: {site_name}, {document_title}, {document_url}, {request_date}. Üresen hagyva a beépített szöveg megy ki, "
-"minden látogatónak a saját nyelvén."
+"Helyettesítők: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Üresen hagyva a beépített szöveg megy ki, minden "
+"látogatónak a saját nyelvén."
 
-msgid ""
-"Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n"
-"\n"
-"Waiting requests: %1$d (%2$d documents)\n"
-"Estimated credits needed: up to %3$d\n"
-"\n"
-"The requests are parked and will start automatically once enough credits are available."
-msgstr ""
-"Az oldalad látogatói akadálymentes PDF-változatokat igényeltek, de az a11yfy kreditegyenleged nem fedezi a munkát.\n"
-"\n"
-"Várakozó kérések: %1$d (%2$d dokumentum)\n"
-"Becsült kreditigény: legfeljebb %3$d\n"
-"\n"
-"A kérések várakoznak, és automatikusan elindulnak, amint elegendő kredit áll rendelkezésre."
-
-msgid "Your credits are provided by %s — ask them to raise your limit."
-msgstr "A kreditjeidet %s biztosítja — kérd tőlük a kereted emelését."
+msgid "Your pages are provided by %s — ask them to raise your limit."
+msgstr "Az oldalaidat %s biztosítja, tőlük kérhetsz emelést."
 
 msgid "Top up at: %s"
 msgstr "Feltöltés: %s"
 
-msgid "[a11yfy] Visitor requests are waiting for credits"
-msgstr "[a11yfy] Látogatói kérések várnak kreditre"
+msgid "[a11yfy] Visitor requests are waiting for more pages"
+msgstr "[a11yfy] Látogatói kérések várnak szabad oldalakra"
 
 msgid "a11yfy accessible-document requests"
 msgstr "a11yfy — akadálymentes dokumentumok igénylései"
@@ -1645,26 +1677,34 @@ msgstr "Az elemzés kész: gépileg észlelhető hiba nem található."
 #: includes/admin/class-a11yfy-admin.php:482
 #. translators: %d: number of queued PDFs.
 #, php-format
-msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
-msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr[0] "a11yfy: %d PDF akadálymentesítése sorba állítva. A haladást az a11yfy Vezérlőpulton követheti."
-msgstr[1] "a11yfy: %d PDF akadálymentesítése sorba állítva. A haladást az a11yfy Vezérlőpulton követheti."
+msgid ""
+"a11yfy: %d PDF queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgid_plural ""
+"a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgstr[0] ""
+"a11yfy: %d PDF akadálymentesítése sorba állítva. A haladást az a11yfy "
+"Vezérlőpulton követheted."
+msgstr[1] ""
+"a11yfy: %d PDF akadálymentesítése sorba állítva. A haladást az a11yfy "
+"Vezérlőpulton követheted."
 
 #: includes/admin/class-a11yfy-admin.php:645
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d PDF on this site is not accessible"
 msgid_plural "%d PDFs on this site are not accessible"
-msgstr[0] "A webhelyen %d PDF nem akadálymentes"
-msgstr[1] "A webhelyen %d PDF nem akadálymentes"
+msgstr[0] "%d PDF nem akadálymentes ezen az oldalon"
+msgstr[1] "%d PDF nem akadálymentes ezen az oldalon"
 
 #: includes/admin/class-a11yfy-admin.php:758
 #. translators: %d: number of issues fixed.
 #, php-format
 msgid "(%d issue fixed)"
 msgid_plural "(%d issues fixed)"
-msgstr[0] "(%d hiba kijavítva)"
-msgstr[1] "(%d hiba kijavítva)"
+msgstr[0] "(%d hiba javítva)"
+msgstr[1] "(%d hiba javítva)"
 
 #: includes/admin/class-a11yfy-ajax.php:189
 #: includes/admin/class-a11yfy-ajax.php:209
@@ -1685,11 +1725,13 @@ msgstr "A címkestruktúra üres"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
-"in a meaningful order — the document is effectively untagged."
+"The PDF claims to be tagged, but its structure tree contains no elements at "
+"all. A screen reader finds nothing to read in a meaningful order — the "
+"document is effectively untagged."
 msgstr ""
-"A PDF címkézettnek mondja magát, de a struktúrafájában egyetlen elem sincs. A képernyőolvasó semmit sem talál, amit "
-"értelmes sorrendben felolvashatna — a dokumentum gyakorlatilag címkézetlen."
+"A PDF címkézettnek mondja magát, de a struktúrafájában egyetlen elem sincs. "
+"A képernyőolvasó semmit sem talál, amit értelmes sorrendben felolvashatna — "
+"a dokumentum gyakorlatilag címkézetlen."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
 msgid "Remediation builds a complete structure tree for the whole document."
@@ -1701,31 +1743,41 @@ msgstr "A szöveg jelölt, de nem kapcsolódik a címkestruktúrához"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
-"tag structure, so this text is skipped as if it were missing."
+"Parts of the text carry content markers, but no element of the tag "
+"structure points to them. Screen readers follow the tag structure, so this "
+"text is skipped as if it were missing."
 msgstr ""
-"A szöveg egyes részei tartalomjelölést kaptak, de a címkestruktúra egyetlen eleme sem hivatkozik rájuk. A "
-"képernyőolvasó a címkestruktúrát követi, ezért ezt a szöveget átugorja, mintha nem is létezne."
+"A szöveg egyes részei tartalomjelölést kaptak, de a címkestruktúra egyetlen "
+"eleme sem hivatkozik rájuk. A képernyőolvasó a címkestruktúrát követi, "
+"ezért ezt a szöveget átugorja, mintha nem is létezne."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
-msgstr "Az akadálymentesítés újraépíti a címkestruktúrát, így minden tartalom egy elemhez tartozik."
+msgid ""
+"Remediation rebuilds the tag structure so every piece of content belongs to "
+"an element."
+msgstr ""
+"Az akadálymentesítés újraépíti a címkestruktúrát, így minden tartalom egy "
+"elemhez tartozik."
 
 #: includes/admin/views/dashboard.php:223
 #. translators: 1: number of open visitor requests, 2: number of documents.
 #, php-format
 msgid "Waiting visitor requests: %1$d (%2$d document)."
 msgid_plural "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr[0] "Feldolgozásra váró látogatói kérelmek: %1$d (%2$d dokumentum)."
-msgstr[1] "Feldolgozásra váró látogatói kérelmek: %1$d (%2$d dokumentum)."
+msgstr[0] "Várakozó látogatói kérések: %1$d (%2$d dokumentum)."
+msgstr[1] "Várakozó látogatói kérések: %1$d (%2$d dokumentum)."
 
 #: includes/admin/views/dashboard.php:290
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d document does not meet the accessibility requirements (EAA/ADA risk)."
 msgid_plural "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr[0] "%d dokumentum nem felel meg az akadálymentességi követelményeknek (EAA/ADA-kockázat)."
-msgstr[1] "%d dokumentum nem felel meg az akadálymentességi követelményeknek (EAA/ADA-kockázat)."
+msgstr[0] ""
+"%d dokumentum nem felel meg az akadálymentességi követelményeknek "
+"(EAA/ADA-kockázat)."
+msgstr[1] ""
+"%d dokumentum nem felel meg az akadálymentességi követelményeknek "
+"(EAA/ADA-kockázat)."
 
 #: includes/admin/views/document.php:210
 msgid "Page preview — use the left and right arrow keys to change pages"
@@ -1735,37 +1787,201 @@ msgstr "Oldalelőnézet — a bal és jobb nyílgombokkal válthat az oldalak k�
 msgid "The remediated version was overwritten — it can be restored for free."
 msgstr "A kijavított verziót felülírták — ingyenesen visszaállítható."
 
-#: includes/class-a11yfy-guardrails.php:165
-#. translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap
-#, php-format
-msgid "Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site."
-msgstr ""
-"Ennek a PDF-nek az akadálymentesítése legfeljebb %1$d kreditbe kerülhet, de a webhelyre beállított havi keretből már "
-"csak %2$d maradt."
-
-#: includes/admin/class-a11yfy-admin.php:789
-msgid "Needs manual review"
-msgstr "Kézi ellenőrzés szükséges"
-
-#: includes/admin/class-a11yfy-admin.php:790
-msgid ""
-"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were "
-"used. The pre-check still reports problems — see Details."
-msgstr ""
-"Az a11yfy szolgáltatás validátora nem talált PDF/UA-hibát, ezért a fájl változatlan maradt, és nem vont le kreditet. Az "
-"előzetes ellenőrzés viszont problémákat jelez — lásd a Részleteket."
-
 #: includes/admin/class-a11yfy-admin.php:808
 msgid "Could not be scanned"
 msgstr "Nem sikerült ellenőrizni"
 
 #: includes/admin/class-a11yfy-admin.php:809
 msgid ""
-"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
-"repaired by remediation."
+"The browser check could not read this file. Make sure it opens in a PDF "
+"reader; damaged files can sometimes still be repaired by remediation."
 msgstr ""
-"A böngészős ellenőrzés nem tudta beolvasni ezt a fájlt. Nézd meg, hogy megnyílik-e egy PDF-olvasóban; a sérült fájlokat "
-"az akadálymentesítés néha még helyre tudja hozni."
+"A böngészős ellenőrzés nem tudta beolvasni ezt a fájlt. Nézd meg, hogy "
+"megnyílik-e egy PDF-olvasóban; a sérült fájlokat az akadálymentesítés néha "
+"még helyre tudja hozni."
+
+#: includes/class-a11yfy-visitor.php
+msgid ""
+"Not enough on its own for the ADA Title II web rule. US state and local "
+"governments, public schools and public universities must make covered PDFs "
+"accessible as posted, not only on request. Choose Automatic mode for new "
+"uploads, and fix the forms and other existing PDFs that people still use "
+"for your services."
+msgstr ""
+"Az amerikai ADA Title II webes szabályhoz ez önmagában nem elég. Az "
+"Egyesült Államok állami és helyi önkormányzatainak, állami iskoláinak és "
+"egyetemeinek a szabály alá eső PDF-eket már közzétételkor akadálymentesen "
+"kell elérhetővé tenniük, nem csak kérésre. Az új feltöltésekhez válassza az "
+"Automatikus módot, és javítsa ki az űrlapokat és a többi meglévő PDF-et, "
+"amelyre a szolgáltatások igénybevételéhez ma is szükség van."
+
+#: includes/admin/class-a11yfy-admin.php:225
+msgid "Estimated use: ~1 page"
+msgstr "Becsült felhasználás: ~1 oldal"
+
+#: includes/admin/class-a11yfy-admin.php:538
+#, php-format
+msgid ""
+"Your page allowance is low (%1$d page left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgid_plural ""
+"Your page allowance is low (%1$d pages left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgstr[0] ""
+"Fogyóban az oldalkereted (még %1$d oldal). A keretet %2$s biztosítja, tőlük "
+"kérhetsz emelést."
+msgstr[1] ""
+"Fogyóban az oldalkereted (még %1$d oldal). A keretet %2$s biztosítja, tőlük "
+"kérhetsz emelést."
+
+#: includes/admin/class-a11yfy-admin.php:549
+#, php-format
+msgid "You are running low on pages (%d page left). Remediation will stop at zero."
+msgid_plural "You are running low on pages (%d pages left). Remediation will stop at zero."
+msgstr[0] "Fogyóban vannak az oldalaid (még %d oldal). Nullánál a javítás leáll."
+msgstr[1] "Fogyóban vannak az oldalaid (még %d oldal). Nullánál a javítás leáll."
+
+#: includes/admin/class-a11yfy-admin.php:722
+#. translators: %d: estimated number of pages.
+#, php-format
+msgid "Estimated use: ~%d page"
+msgid_plural "Estimated use: ~%d pages"
+msgstr[0] "Becsült felhasználás: ~%d oldal"
+msgstr[1] "Becsült felhasználás: ~%d oldal"
+
+#: includes/admin/class-a11yfy-admin.php:794
+msgid "No errors found"
+msgstr "Hiba nem található"
+
+#: includes/admin/class-a11yfy-admin.php:795
+msgid ""
+"The a11yfy service found no PDF/UA errors its validator can detect, so the "
+"file was left unchanged and no pages were deducted."
+msgstr ""
+"Az a11yfy szolgáltatás nem talált olyan PDF/UA-hibát, amelyet az "
+"érvényesítője felismerhetett volna, ezért a fájl változatlan maradt, és nem "
+"vontak le oldalakat."
+
+#: includes/admin/views/dashboard.php:63
+#. translators: 1: pages spent this month, 2: monthly cap.
+#, php-format
+msgid "This month: %1$d of %2$d page used"
+msgid_plural "This month: %1$d of %2$d pages used"
+msgstr[0] "Ebben a hónapban felhasznált oldalak: %1$d / %2$d"
+msgstr[1] "Ebben a hónapban felhasznált oldalak: %1$d / %2$d"
+
+#: includes/admin/views/dashboard.php:316
+#. translators: 1: estimated pages, 2: current balance.
+#, php-format
+msgid "estimated: up to ~%1$d page — you have %2$d left"
+msgid_plural "estimated: up to ~%1$d pages — you have %2$d left"
+msgstr[0] "becsült felhasználás: legfeljebb ~%1$d oldal, még %2$d oldalad van"
+msgstr[1] "becsült felhasználás: legfeljebb ~%1$d oldal, még %2$d oldalad van"
+
+#: includes/admin/views/settings.php:148
+#. translators: 1: parent organization name, 2: delegated page limit.
+#, php-format
+msgid ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d page "
+"per period. Whichever limit is reached first stops remediation."
+msgid_plural ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d pages "
+"per period. Whichever limit is reached first stops remediation."
+msgstr[0] ""
+"Megjegyzés: az oldalaidat %1$s biztosítja, időszakonként %2$d oldalas külön "
+"korláttal. Amelyik korlátot előbb eléred, az állítja le a javítást."
+msgstr[1] ""
+"Megjegyzés: az oldalaidat %1$s biztosítja, időszakonként %2$d oldalas külön "
+"korláttal. Amelyik korlátot előbb eléred, az állítja le a javítást."
+
+#: includes/class-a11yfy-guardrails.php:165
+#. translators: 1: estimated pages for this PDF, 2: pages still available under the monthly cap
+#, php-format
+msgid ""
+"Remediating this PDF may use up to %1$d page, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgid_plural ""
+"Remediating this PDF may use up to %1$d pages, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgstr[0] ""
+"Ennek a PDF-nek a javítása legfeljebb %1$d oldalt használhat fel, de a "
+"webhelyre beállított havi keretből már csak %2$d maradt."
+msgstr[1] ""
+"Ennek a PDF-nek a javítása legfeljebb %1$d oldalt használhat fel, de a "
+"webhelyre beállított havi keretből már csak %2$d maradt."
+
+#: includes/class-a11yfy-queue.php:216
+#. translators: 1: remaining delegated pages, 2: parent organization name.
+#, php-format
+msgid ""
+"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgid_plural ""
+"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgstr[0] ""
+"Az a11yfy-oldalkereted %1$d oldalra csökkent. Nullánál a PDF-ek javítása "
+"leáll.\n"
+"\n"
+"Az oldalaidat %2$s biztosítja. Kérj tőlük emelést, vagy válts a saját "
+"keretedre az a11yfy szervezeti beállításaiban."
+msgstr[1] ""
+"Az a11yfy-oldalkereted %1$d oldalra csökkent. Nullánál a PDF-ek javítása "
+"leáll.\n"
+"\n"
+"Az oldalaidat %2$s biztosítja. Kérj tőlük emelést, vagy válts a saját "
+"keretedre az a11yfy szervezeti beállításaiban."
+
+#: includes/class-a11yfy-queue.php:223
+#. translators: 1: page balance, 2: top-up URL.
+#, php-format
+msgid ""
+"You have %1$d a11yfy page left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgid_plural ""
+"You have %1$d a11yfy pages left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgstr[0] ""
+"Még %1$d a11yfy-oldalad van. Nullánál a PDF-ek javítása leáll.\n"
+"\n"
+"Itt vehetsz további oldalakat: %2$s"
+msgstr[1] ""
+"Még %1$d a11yfy-oldalad van. Nullánál a PDF-ek javítása leáll.\n"
+"\n"
+"Itt vehetsz további oldalakat: %2$s"
+
+#: includes/class-a11yfy-visitor-notify.php:190
+#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated pages needed.
+#, php-format
+msgid ""
+"Visitors of your site requested accessible PDF versions, but you don't have "
+"enough a11yfy pages left for the work.\n"
+"\n"
+"Waiting requests: %1$d\n"
+"Documents: %2$d\n"
+"Estimated pages needed: up to %3$d\n"
+"\n"
+"The requests are parked and will start automatically once enough pages are "
+"available."
+msgstr ""
+"A webhelyed látogatói akadálymentes PDF-változatokat kértek, de nincs hozzá "
+"elég a11yfy-oldalad.\n"
+"\n"
+"Várakozó kérések: %1$d\n"
+"Dokumentumok: %2$d\n"
+"Becsült oldalszükséglet: legfeljebb %3$d\n"
+"\n"
+"A kérések várakoznak, és automatikusan elindulnak, amint van elég oldalad."
 
 #: includes/admin/class-a11yfy-admin.php:128
 msgctxt "remediation job status"
@@ -1808,4 +2024,6 @@ msgid "Unknown"
 msgstr "Ismeretlen"
 
 #~ msgid "Accessible PDF (a11yfy) — optimization would strip the accessibility tags."
-#~ msgstr "Akadálymentes PDF (a11yfy) — az optimalizálás eltávolítaná az akadálymentesítési címkéket."
+#~ msgstr ""
+#~ "Akadálymentes PDF (a11yfy) — az optimalizálás eltávolítaná az "
+#~ "akadálymentesítési címkéket."

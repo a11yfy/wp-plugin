@@ -17,7 +17,7 @@ class A11yfy_Admin {
 	// MUST match js/src/version.js — scan_batch() compares stored verdicts
 	// against this constant, so a drift re-scans the whole library on every
 	// admin page load (tests/phpunit/test-engine-version.php gates this).
-	const ENGINE_VERSION = '0.9.0';
+	const ENGINE_VERSION = '0.10.0';
 
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
@@ -166,6 +166,7 @@ class A11yfy_Admin {
 			'a11yfy-document',
 			'a11yfyDoc',
 			array(
+				'creditRates'     => A11yfy_Guardrails::credit_rates(),
 				'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
 				'nonce'           => wp_create_nonce( 'a11yfy_ajax' ),
 				'workerUrl'       => add_query_arg( 'ver', self::ENGINE_VERSION . '-' . A11YFY_VERSION, A11YFY_PLUGIN_URL . 'assets/js/dist/a11yfy-engine.worker.js' ),
@@ -221,10 +222,11 @@ class A11yfy_Admin {
 					/* translators: %d: percentage of untagged text. */
 					'coverage'         => __( '~%d%% of the text is untagged — screen readers skip it or read it out of order.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					'originalNote'     => __( 'Showing the original file (before remediation) — this analysis is not saved.', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					/* translators: %d: estimated number of credits. */
-					'estimateOne'      => __( 'Estimated cost: ~%d credits', 'a11yfy-pdf-accessibility-checker-fixer' ),
-					/* translators: 1: minimum credits, 2: maximum credits. */
-					'estimateRange'    => __( 'Estimated cost: %1$d–%2$d credits', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'estimateSingle'   => __( 'Estimated use: ~1 page', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					/* translators: %d: estimated number of pages. */
+					'estimateOne'      => __( 'Estimated use: ~%d pages', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					/* translators: 1: minimum pages, 2: maximum pages. */
+					'estimateRange'    => __( 'Estimated use: %1$d–%2$d pages', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					// Singular forms of the count strings above (fooOne / foo pattern).
 					'pagesOne'         => __( '1 page', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					/* translators: %d: number of passed checks (exactly 1 issue type was found). */
@@ -342,6 +344,7 @@ class A11yfy_Admin {
 					$notice = 'key_store_failed';
 				} else {
 					set_transient( 'a11yfy_balance', $balance, 15 * MINUTE_IN_SECONDS );
+					A11yfy_Guardrails::store_credit_rates( $balance );
 					$notice = 'connected';
 					// The settings form below the key field IS the mode/cap
 					// decision — no separate wizard for the manual-key path.
@@ -365,7 +368,7 @@ class A11yfy_Admin {
 			array(
 				'mode'                  => self::sanitize_mode( isset( $_POST['a11yfy_mode'] ) ? sanitize_key( wp_unslash( $_POST['a11yfy_mode'] ) ) : '' ),
 				'monthly_cap'           => isset( $_POST['a11yfy_monthly_cap'] ) ? max( 0, (int) $_POST['a11yfy_monthly_cap'] ) : 0,
-				'low_credit_threshold'  => isset( $_POST['a11yfy_low_credit'] ) ? max( 0, (int) $_POST['a11yfy_low_credit'] ) : 100,
+				'low_credit_threshold'  => isset( $_POST['a11yfy_low_credit'] ) ? max( 0, (int) $_POST['a11yfy_low_credit'] ) : 10,
 				'save_strategy'         => ( isset( $_POST['a11yfy_save_strategy'] ) && 'conservative' === $_POST['a11yfy_save_strategy'] ) ? 'conservative' : 'inplace',
 				'notify_email'          => isset( $_POST['a11yfy_notify_email'] ) ? sanitize_email( wp_unslash( $_POST['a11yfy_notify_email'] ) ) : '',
 				'delete_data'           => ( isset( $_POST['a11yfy_delete_data'] ) && 'restore' === $_POST['a11yfy_delete_data'] ) ? 'restore' : 'keep',
@@ -531,10 +534,10 @@ class A11yfy_Admin {
 						'<div class="notice notice-warning is-dismissible"><p><strong>a11yfy:</strong> %s</p></div>',
 						esc_html(
 							isset( $low['available'] )
-								/* translators: 1: remaining delegated credits, 2: parent organization name. */
-								? sprintf( __( 'Your delegated credit allowance is low (%1$d credits left). It is provided by %2$s — ask them to raise your limit.', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $low['available'], $org )
+								/* translators: 1: remaining delegated pages, 2: parent organization name. */
+								? sprintf( _n( 'Your page allowance is low (%1$d page left). It is provided by %2$s — ask them to raise your limit.', 'Your page allowance is low (%1$d pages left). It is provided by %2$s — ask them to raise your limit.', (int) $low['available'], 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $low['available'], $org )
 								/* translators: %s: parent organization name. */
-								: sprintf( __( 'Your last remediation was blocked: the delegated credit limit set by %s is exhausted.', 'a11yfy-pdf-accessibility-checker-fixer' ), $org )
+								: sprintf( __( 'Your last remediation was blocked: the page limit set by %s is used up.', 'a11yfy-pdf-accessibility-checker-fixer' ), $org )
 						)
 					);
 				} else {
@@ -542,9 +545,9 @@ class A11yfy_Admin {
 						'<div class="notice notice-warning is-dismissible"><p><strong>a11yfy:</strong> %s <a href="%s" target="_blank" rel="noopener">%s</a></p></div>',
 						esc_html(
 							isset( $low['available'] )
-								/* translators: %d: remaining credits. */
-								? sprintf( __( 'Your credit balance is low (%d credits left). Remediation will stop at zero.', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $low['available'] )
-								: __( 'Your last remediation was blocked: not enough credits.', 'a11yfy-pdf-accessibility-checker-fixer' )
+								/* translators: %d: remaining pages. */
+								? sprintf( _n( 'You are running low on pages (%d page left). Remediation will stop at zero.', 'You are running low on pages (%d pages left). Remediation will stop at zero.', (int) $low['available'], 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $low['available'] )
+								: __( 'Your last remediation was blocked: not enough pages left.', 'a11yfy-pdf-accessibility-checker-fixer' )
 						),
 						'https://a11yfy.com',
 						esc_html__( 'Top up on a11yfy.com', 'a11yfy-pdf-accessibility-checker-fixer' )
@@ -673,7 +676,8 @@ class A11yfy_Admin {
 	 * File-level credit estimate from the stored client scan.
 	 *
 	 * Mirrors the web app's estimateCreditRange() (web/src/lib/config.ts):
-	 * born-digital + tagged → pages×1 … pages×3, everything else pages×3.
+	 * born-digital + tagged → from the technical to the full rate, everything
+	 * else the full rate (rates: A11yfy_Guardrails::credit_rates()).
 	 * The real quote is locked server-side at diagnostic time (D-07) — this
 	 * is a pre-purchase orientation figure only.
 	 *
@@ -689,15 +693,16 @@ class A11yfy_Admin {
 		if ( $pages < 1 ) {
 			return null;
 		}
+		$rates = A11yfy_Guardrails::credit_rates();
 		if ( empty( $scan['scanned_likely'] ) && ! empty( $scan['tagged'] ) ) {
 			return array(
-				'min' => $pages,
-				'max' => $pages * 3,
+				'min' => $pages * $rates['min'],
+				'max' => $pages * $rates['max'],
 			);
 		}
 		return array(
-			'min' => $pages * 3,
-			'max' => $pages * 3,
+			'min' => $pages * $rates['max'],
+			'max' => $pages * $rates['max'],
 		);
 	}
 
@@ -713,11 +718,11 @@ class A11yfy_Admin {
 			return '';
 		}
 		if ( $estimate['min'] === $estimate['max'] ) {
-			/* translators: %d: estimated number of credits. */
-			return sprintf( __( 'Estimated cost: ~%d credits', 'a11yfy-pdf-accessibility-checker-fixer' ), $estimate['max'] );
+			/* translators: %d: estimated number of pages. */
+			return sprintf( _n( 'Estimated use: ~%d page', 'Estimated use: ~%d pages', $estimate['max'], 'a11yfy-pdf-accessibility-checker-fixer' ), $estimate['max'] );
 		}
-		/* translators: 1: minimum credits, 2: maximum credits. */
-		return sprintf( __( 'Estimated cost: %1$d–%2$d credits', 'a11yfy-pdf-accessibility-checker-fixer' ), $estimate['min'], $estimate['max'] );
+		/* translators: 1: minimum pages, 2: maximum pages. */
+		return sprintf( __( 'Estimated use: %1$d–%2$d pages', 'a11yfy-pdf-accessibility-checker-fixer' ), $estimate['min'], $estimate['max'] );
 	}
 
 	/**
@@ -786,8 +791,8 @@ class A11yfy_Admin {
 
 		$risk = get_post_meta( $attachment_id, '_a11yfy_risk', true );
 		if ( in_array( $risk, array( 'medium', 'high', 'critical' ), true ) && A11yfy_Jobs::current_noop( $attachment_id ) ) {
-			return '<span class="a11yfy-badge a11yfy-badge--med">' . esc_html__( 'Needs manual review', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span> <span class="a11yfy-badge__note">'
-				. esc_html__( 'The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were used. The pre-check still reports problems — see Details.', 'a11yfy-pdf-accessibility-checker-fixer' )
+			return '<span class="a11yfy-badge a11yfy-badge--ok">✓ ' . esc_html__( 'No errors found', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span> <span class="a11yfy-badge__note">'
+				. esc_html__( 'The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no pages were deducted.', 'a11yfy-pdf-accessibility-checker-fixer' )
 				. '</span>';
 		}
 		switch ( $risk ) {

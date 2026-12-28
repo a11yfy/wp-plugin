@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-07T07:17:03+00:00\n"
-"PO-Revision-Date: 2026-12-19 08:28+0000\n"
+"PO-Revision-Date: 2026-12-28 22:54+0000\n"
 "X-Generator: a11yfy translate-po.mjs (DeepL)\n"
 "X-Domain: a11yfy\n"
 "Language: el\n"
@@ -26,11 +26,12 @@ msgstr "https://a11yfy.com/wordpress"
 
 #. Description of the plugin
 msgid ""
-"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the "
-"a11yfy service."
+"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) "
+"and one-click PDF/UA-1 remediation via the a11yfy service."
 msgstr ""
-"Δωρεάν έλεγχος προσβασιμότητας αρχείων PDF απευθείας στον περιηγητή (αυτόματοι έλεγχοι σύμφωνα με το Πρωτόκολλο "
-"Matterhorn) και διόρθωση σύμφωνα με το πρότυπο PDF/UA-1 με ένα μόνο κλικ μέσω της υπηρεσίας a11yfy."
+"Δωρεάν έλεγχος προσβασιμότητας αρχείων PDF απευθείας στον περιηγητή "
+"(αυτόματοι έλεγχοι σύμφωνα με το Πρωτόκολλο Matterhorn) και διόρθωση "
+"σύμφωνα με το πρότυπο PDF/UA-1 με ένα μόνο κλικ μέσω της υπηρεσίας a11yfy."
 
 #. Author of the plugin
 msgid "a11yfy"
@@ -92,23 +93,29 @@ msgstr "Συνδεδεμένο με το a11yfy — το κλειδί API λει
 
 #: includes/admin/class-a11yfy-admin.php:180
 msgid "Connected to a11yfy — instant (webhook) status updates are enabled."
-msgstr "Συνδεδεμένο με το a11yfy — οι άμεσες ενημερώσεις κατάστασης (webhook) είναι ενεργοποιημένες."
+msgstr ""
+"Συνδεδεμένο με το a11yfy — οι άμεσες ενημερώσεις κατάστασης (webhook) είναι "
+"ενεργοποιημένες."
 
 #: includes/admin/class-a11yfy-admin.php:181
 msgid "Disconnected. The stored API key was removed."
 msgstr "Αποσύνδεση. Το αποθηκευμένο κλειδί API καταργήθηκε."
 
 #: includes/admin/class-a11yfy-admin.php:182
-msgid "That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved."
+msgid ""
+"That does not look like an a11yfy API key (expected ak_live_… or "
+"ak_test_…). Other settings were saved."
 msgstr ""
-"Αυτό δεν μοιάζει με κλειδί API του a11yfy (αναμένεται να είναι ak_live_… ή ak_test_…). Οι υπόλοιπες ρυθμίσεις "
-"αποθηκεύτηκαν."
+"Αυτό δεν μοιάζει με κλειδί API του a11yfy (αναμένεται να είναι ak_live_… ή "
+"ak_test_…). Οι υπόλοιπες ρυθμίσεις αποθηκεύτηκαν."
 
 #: includes/admin/class-a11yfy-admin.php:183
-msgid "a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved."
+msgid ""
+"a11yfy rejected the API key. Check it on a11yfy.com under Account → API "
+"keys. Other settings were saved."
 msgstr ""
-"Το a11yfy απέρριψε το κλειδί API. Ελέγξτε το στο a11yfy.com στην ενότητα Λογαριασμός → Κλειδιά API. Οι υπόλοιπες "
-"ρυθμίσεις αποθηκεύτηκαν."
+"Το a11yfy απέρριψε το κλειδί API. Ελέγξτε το στο a11yfy.com στην ενότητα "
+"Λογαριασμός → Κλειδιά API. Οι υπόλοιπες ρυθμίσεις αποθηκεύτηκαν."
 
 #: includes/admin/class-a11yfy-admin.php:184
 msgid "Connection cancelled on a11yfy.com."
@@ -119,26 +126,22 @@ msgid "Connecting to a11yfy failed — please try again."
 msgstr "Η σύνδεση με το a11yfy απέτυχε — παρακαλώ δοκιμάστε ξανά."
 
 #: includes/admin/class-a11yfy-admin.php:186
-msgid "The connect response could not be verified (expired or tampered request). Please try again."
-msgstr "Δεν ήταν δυνατή η επαλήθευση της απόκρισης σύνδεσης (το αίτημα έχει λήξει ή έχει παραποιηθεί). Παρακαλώ δοκιμάστε ξανά."
+msgid ""
+"The connect response could not be verified (expired or tampered request). "
+"Please try again."
+msgstr ""
+"Δεν ήταν δυνατή η επαλήθευση της απόκρισης σύνδεσης (το αίτημα έχει λήξει ή "
+"έχει παραποιηθεί). Παρακαλώ δοκιμάστε ξανά."
 
 #: includes/admin/class-a11yfy-admin.php:187
 msgid "All set — a11yfy is ready to work."
 msgstr "Όλα έτοιμα — το a11yfy είναι έτοιμο για χρήση."
 
-#: includes/admin/class-a11yfy-admin.php:202
-#. translators: %d: number of queued PDFs.
-msgid "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr "a11yfy: %d αρχεία PDF σε αναμονή για διόρθωση. Παρακολουθήστε την πρόοδο στον πίνακα ελέγχου του a11yfy."
-
-#: includes/admin/class-a11yfy-admin.php:219
-#. translators: %d: remaining credits.
-msgid "Your credit balance is low (%d credits left). Remediation will stop at zero."
-msgstr "Το υπόλοιπό σας είναι χαμηλό (απομένουν %d μονάδες). Η αποκατάσταση θα διακοπεί όταν το υπόλοιπο φτάσει στο μηδέν."
-
 #: includes/admin/class-a11yfy-admin.php:220
-msgid "Your last remediation was blocked: not enough credits."
-msgstr "Η τελευταία σας διορθωτική ενέργεια αποκλείστηκε: δεν έχετε αρκετές μονάδες."
+msgid "Your last remediation was blocked: not enough pages left."
+msgstr ""
+"Η τελευταία σας διορθωτική ενέργεια αποκλείστηκε: δεν υπάρχουν αρκετές "
+"σελίδες."
 
 #: includes/admin/class-a11yfy-admin.php:223
 msgid "Top up on a11yfy.com"
@@ -166,27 +169,31 @@ msgid "a11yfy background processing is unavailable"
 msgstr "Η επεξεργασία στο παρασκήνιο του a11yfy δεν είναι διαθέσιμη"
 
 #: includes/admin/class-a11yfy-admin.php:254
-msgid "Action Scheduler could not be loaded — remediation status updates will be slow (visit-triggered WP-cron fallback)."
+msgid ""
+"Action Scheduler could not be loaded — remediation status updates will be "
+"slow (visit-triggered WP-cron fallback)."
 msgstr ""
-"Δεν ήταν δυνατή η φόρτωση του Action Scheduler — οι ενημερώσεις σχετικά με την κατάσταση αποκατάστασης θα είναι αργές "
-"(εναλλακτική λύση WP-cron που ενεργοποιείται με την επίσκεψη)."
+"Δεν ήταν δυνατή η φόρτωση του Action Scheduler — οι ενημερώσεις σχετικά με "
+"την κατάσταση αποκατάστασης θα είναι αργές (εναλλακτική λύση WP-cron που "
+"ενεργοποιείται με την επίσκεψη)."
 
 #: includes/admin/class-a11yfy-admin.php:260
 msgid "a11yfy is not connected"
 msgstr "Το a11yfy δεν είναι συνδεδεμένο"
 
 #: includes/admin/class-a11yfy-admin.php:261
-msgid "The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → Settings)."
-msgstr "Η δωρεάν σάρωση λειτουργεί, αλλά για τη διόρθωση αρχείων PDF απαιτείται κλειδί API του a11yfy (a11yfy → Ρυθμίσεις)."
-
-#: includes/admin/class-a11yfy-admin.php:269
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d PDFs on this site are not accessible"
-msgstr "%d αρχεία PDF σε αυτόν τον ιστότοπο δεν είναι προσβάσιμα"
+msgid ""
+"The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → "
+"Settings)."
+msgstr ""
+"Η δωρεάν σάρωση λειτουργεί, αλλά για τη διόρθωση αρχείων PDF απαιτείται "
+"κλειδί API του a11yfy (a11yfy → Ρυθμίσεις)."
 
 #: includes/admin/class-a11yfy-admin.php:270
 msgid "Open the a11yfy Dashboard to review and fix them."
-msgstr "Ανοίξτε τον πίνακα ελέγχου του a11yfy για να τα ελέγξετε και να τα διορθώσετε."
+msgstr ""
+"Ανοίξτε τον πίνακα ελέγχου του a11yfy για να τα ελέγξετε και να τα "
+"διορθώσετε."
 
 #: includes/admin/class-a11yfy-admin.php:297
 msgid "Compliant"
@@ -195,11 +202,6 @@ msgstr "Σύμφωνο"
 #: includes/admin/class-a11yfy-admin.php:298
 msgid "Remediated"
 msgstr "Αποκαταστάθηκε"
-
-#: includes/admin/class-a11yfy-admin.php:302
-#. translators: %d: number of issues fixed.
-msgid "(%d issues fixed)"
-msgstr "(%d προβλήματα επιλύθηκαν)"
 
 #: includes/admin/class-a11yfy-admin.php:309
 msgid "Remediation in progress…"
@@ -267,17 +269,12 @@ msgstr "Συνδεδεμένο με το a11yfy"
 
 #: includes/admin/views/dashboard.php:32
 #. translators: %d: credit balance.
-msgid "Credits: %d"
-msgstr "Πιστώσεις: %d"
+msgid "Available pages: %d"
+msgstr "Διαθέσιμες σελίδες: %d"
 
 #: includes/admin/views/dashboard.php:34
 msgid "Top up"
 msgstr "Ανανέωση"
-
-#: includes/admin/views/dashboard.php:41
-#. translators: 1: credits spent this month, 2: monthly cap.
-msgid "This month: %1$d / %2$d credits"
-msgstr "Αυτόν τον μήνα: %1$d / %2$d μονάδες"
 
 #: includes/admin/views/dashboard.php:46
 msgid "Not connected — the free scan works without an account."
@@ -291,17 +288,6 @@ msgstr "Σύνδεση a11yfy"
 msgid "Connected. How should we work?"
 msgstr "Συνδεδεμένοι. Πώς πρέπει να δουλεύουμε;"
 
-#: includes/admin/views/dashboard.php:65
-#. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA risk)."
-msgstr[0] ""
-"Η δωρεάν σάρωση εντόπισε %d αρχεία PDF σε αυτόν τον ιστότοπο που δεν πληρούν τις απαιτήσεις προσβασιμότητας (κίνδυνος "
-"EAA)."
-msgstr[1] ""
-"Η δωρεάν σάρωση εντόπισε %d αρχεία PDF σε αυτόν τον ιστότοπο που δεν πληρούν τις απαιτήσεις προσβασιμότητας (κίνδυνος "
-"EAA)."
-
 #: includes/admin/views/dashboard.php:83
 #: includes/admin/views/settings.php:78
 msgid "How should we work?"
@@ -313,18 +299,17 @@ msgid "Automatic (recommended)"
 msgstr "Αυτόματη (συνιστάται)"
 
 #: includes/admin/views/dashboard.php:90
-msgid "Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically."
-msgstr "Δεν χρειάζεται να κάνετε τίποτα: κάθε φορά που ανεβαίνει ένα αρχείο PDF, καθίσταται αυτόματα προσβάσιμο."
-
-#: includes/admin/views/dashboard.php:96
-#. translators: %s: number input for the monthly credit cap.
-msgid "Monthly cap: %s credits"
-msgstr "Μηνιαίο όριο: %s μονάδες"
+msgid ""
+"Nothing for you to do: whenever a PDF is uploaded, it is made accessible "
+"automatically."
+msgstr ""
+"Δεν χρειάζεται να κάνετε τίποτα: κάθε φορά που ανεβαίνει ένα αρχείο PDF, "
+"καθίσταται αυτόματα προσβάσιμο."
 
 #: includes/admin/views/dashboard.php:100
 #: includes/admin/views/settings.php:98
-msgid "Monthly credit cap"
-msgstr "Μηνιαίο πιστωτικό όριο"
+msgid "Monthly page limit"
+msgstr "Μηνιαίο όριο σελίδων"
 
 #: includes/admin/views/dashboard.php:110
 #: includes/admin/views/settings.php:91
@@ -332,16 +317,22 @@ msgid "Manual"
 msgstr "Εγχειρίδιο"
 
 #: includes/admin/views/dashboard.php:112
-msgid "You start remediation yourself — in the Media Library or on this Dashboard. Nothing runs without your action."
+msgid ""
+"You start remediation yourself — in the Media Library or on this Dashboard. "
+"Nothing runs without your action."
 msgstr ""
-"Μπορείτε να ξεκινήσετε τη διόρθωση μόνοι σας — στη Βιβλιοθήκη πολυμέσων ή σε αυτόν τον Πίνακα ελέγχου. Τίποτα δεν "
-"εκτελείται χωρίς τη δική σας παρέμβαση."
+"Μπορείτε να ξεκινήσετε τη διόρθωση μόνοι σας — στη Βιβλιοθήκη πολυμέσων ή "
+"σε αυτόν τον Πίνακα ελέγχου. Τίποτα δεν εκτελείται χωρίς τη δική σας "
+"παρέμβαση."
 
 #: includes/admin/views/dashboard.php:120
-msgid "Tip: run the free scan below first to see where this site stands — your choice above works either way."
+msgid ""
+"Tip: run the free scan below first to see where this site stands — your "
+"choice above works either way."
 msgstr ""
-"Συμβουλή: εκτελέστε πρώτα τον δωρεάν έλεγχο που ακολουθεί για να δείτε πώς τα πάει αυτός ο ιστότοπος — η επιλογή που "
-"κάνατε παραπάνω ισχύει σε κάθε περίπτωση."
+"Συμβουλή: εκτελέστε πρώτα τον δωρεάν έλεγχο που ακολουθεί για να δείτε πώς "
+"τα πάει αυτός ο ιστότοπος — η επιλογή που κάνατε παραπάνω ισχύει σε κάθε "
+"περίπτωση."
 
 #: includes/admin/views/dashboard.php:126
 msgid "Start working"
@@ -353,11 +344,12 @@ msgstr "Κατάσταση αρχείου PDF"
 
 #: includes/admin/views/dashboard.php:136
 msgid ""
-"Free technical pre-check against the machine-verifiable PDF/UA-1 checkpoints — runs in your browser, no file leaves "
-"your site."
+"Free technical pre-check against the machine-verifiable PDF/UA-1 "
+"checkpoints — runs in your browser, no file leaves your site."
 msgstr ""
-"Δωρεάν τεχνικός προ-έλεγχος βάσει των κριτηρίων PDF/UA-1 που μπορούν να επαληθευτούν αυτόματα — εκτελείται στον "
-"περιηγητή σας, χωρίς να αποστέλλεται κανένα αρχείο από τον ιστότοπό σας."
+"Δωρεάν τεχνικός προ-έλεγχος βάσει των κριτηρίων PDF/UA-1 που μπορούν να "
+"επαληθευτούν αυτόματα — εκτελείται στον περιηγητή σας, χωρίς να "
+"αποστέλλεται κανένα αρχείο από τον ιστότοπό σας."
 
 #: includes/admin/views/dashboard.php:142
 msgid "Partially accessible"
@@ -371,19 +363,9 @@ msgstr "Επεξεργάστηκε από τον a11yfy"
 msgid "Scan PDF library"
 msgstr "Σάρωση βιβλιοθήκης PDF"
 
-#: includes/admin/views/dashboard.php:161
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA risk)."
-msgstr "%d έγγραφα δεν πληρούν τις απαιτήσεις προσβασιμότητας (κίνδυνος EAA)."
-
 #: includes/admin/views/dashboard.php:166
 msgid "Fix all"
 msgstr "Διόρθωση όλων"
-
-#: includes/admin/views/dashboard.php:173
-#. translators: 1: estimated credits, 2: current balance.
-msgid "estimated: up to ~%1$d credits — your balance: %2$d"
-msgstr "εκτιμώμενο: έως ~%1$d μονάδες — το υπόλοιπό σας: %2$d"
 
 #: includes/admin/views/dashboard.php:185
 msgid "Remediation jobs"
@@ -406,8 +388,8 @@ msgid "Result"
 msgstr "Αποτέλεσμα"
 
 #: includes/admin/views/dashboard.php:193
-msgid "Credits"
-msgstr "Πιστώσεις"
+msgid "Pages used"
+msgstr "Χρησιμοποιημένες σελίδες"
 
 #: includes/admin/views/settings.php:16
 msgid "a11yfy Settings"
@@ -422,10 +404,12 @@ msgid "Connect to a11yfy"
 msgstr "Σύνδεση με το a11yfy"
 
 #: includes/admin/views/settings.php:32
-msgid "One click: log in or register on a11yfy.com, approve the access, done. Alternatively, paste an API key below."
+msgid ""
+"One click: log in or register on a11yfy.com, approve the access, done. "
+"Alternatively, paste an API key below."
 msgstr ""
-"Με ένα κλικ: συνδεθείτε ή εγγραφείτε στο a11yfy.com, εγκρίνετε την πρόσβαση, και τελειώσατε. Εναλλακτικά, επικολλήστε "
-"ένα κλειδί API παρακάτω."
+"Με ένα κλικ: συνδεθείτε ή εγγραφείτε στο a11yfy.com, εγκρίνετε την "
+"πρόσβαση, και τελειώσατε. Εναλλακτικά, επικολλήστε ένα κλειδί API παρακάτω."
 
 #: includes/admin/views/settings.php:38
 msgid "API key"
@@ -445,28 +429,36 @@ msgstr "Για να αντικαταστήσετε το κλειδί, επικο
 
 #: includes/admin/views/settings.php:57
 #. translators: %s: link to the a11yfy account page.
-msgid "Create a key on %s under Account → API keys. The key is stored encrypted and is never sent to the browser."
+msgid ""
+"Create a key on %s under Account → API keys. The key is stored encrypted "
+"and is never sent to the browser."
 msgstr ""
-"Δημιουργήστε ένα κλειδί στο %s, στην ενότητα Λογαριασμός → Κλειδιά API. Το κλειδί αποθηκεύεται κρυπτογραφημένο και δεν "
-"αποστέλλεται ποτέ στον περιηγητή."
+"Δημιουργήστε ένα κλειδί στο %s, στην ενότητα Λογαριασμός → Κλειδιά API. Το "
+"κλειδί αποθηκεύεται κρυπτογραφημένο και δεν αποστέλλεται ποτέ στον "
+"περιηγητή."
 
 #: includes/admin/views/settings.php:66
 msgid "Status updates"
 msgstr "Ενημερώσεις κατάστασης"
 
 #: includes/admin/views/settings.php:69
-msgid "Instant (webhook) — a11yfy notifies this site the moment a job finishes; polling remains as a safety net."
+msgid ""
+"Instant (webhook) — a11yfy notifies this site the moment a job finishes; "
+"polling remains as a safety net."
 msgstr ""
-"Άμεσα (webhook) — το a11yfy ειδοποιεί αυτόν τον ιστότοπο τη στιγμή που ολοκληρώνεται μια εργασία· η περιοδική έλεγχος "
-"παραμένει ως δίχτυ ασφαλείας."
+"Άμεσα (webhook) — το a11yfy ειδοποιεί αυτόν τον ιστότοπο τη στιγμή που "
+"ολοκληρώνεται μια εργασία· η περιοδική έλεγχος παραμένει ως δίχτυ ασφαλείας."
 
 #: includes/admin/views/settings.php:71
 msgid ""
-"Polling — the site checks job status in the background. Reconnecting via the button flow enables instant webhook "
-"updates when your site is publicly reachable."
+"Polling — the site checks job status in the background. Reconnecting via "
+"the button flow enables instant webhook updates when your site is publicly "
+"reachable."
 msgstr ""
-"Ελέγχος κατάστασης — ο ιστότοπος ελέγχει την κατάσταση της εργασίας στο παρασκήνιο. Η επανασύνδεση μέσω της διαδικασίας "
-"με τα κουμπιά επιτρέπει άμεσες ενημερώσεις μέσω webhook όταν ο ιστότοπός σας είναι προσβάσιμος στο κοινό."
+"Ελέγχος κατάστασης — ο ιστότοπος ελέγχει την κατάσταση της εργασίας στο "
+"παρασκήνιο. Η επανασύνδεση μέσω της διαδικασίας με τα κουμπιά επιτρέπει "
+"άμεσες ενημερώσεις μέσω webhook όταν ο ιστότοπός σας είναι προσβάσιμος στο "
+"κοινό."
 
 #: includes/admin/views/settings.php:81
 msgid "Mode"
@@ -478,19 +470,27 @@ msgstr "Τα νέα αρχεία PDF που ανεβάζονται καθίστ�
 
 #: includes/admin/views/settings.php:92
 msgid "you pick what to fix in the Media Library or on the Dashboard."
-msgstr "επιλέγετε τι θέλετε να διορθώσετε στη Βιβλιοθήκη πολυμέσων ή στον Πίνακα ελέγχου."
+msgstr ""
+"επιλέγετε τι θέλετε να διορθώσετε στη Βιβλιοθήκη πολυμέσων ή στον Πίνακα "
+"ελέγχου."
 
 #: includes/admin/views/settings.php:102
-msgid "Remediation pauses when this many credits were spent in a calendar month. 0 = no cap."
-msgstr "Η αποκατάσταση διακόπτεται όταν ξοδευτεί αυτός ο αριθμός πιστώσεων σε ένα ημερολογιακό μήνα. 0 = χωρίς όριο."
+msgid ""
+"Remediation pauses when this many PDF pages have been fixed in a calendar "
+"month. 0 = no limit."
+msgstr ""
+"Η διόρθωση διακόπτεται όταν έχει ολοκληρωθεί η διόρθωση αυτού του αριθμού "
+"σελίδων PDF σε ένα ημερολογιακό μήνα. 0 = χωρίς όριο."
 
 #: includes/admin/views/settings.php:106
-msgid "Low-credit warning below"
-msgstr "Παρακάτω ακολουθεί προειδοποίηση για χαμηλή πιστοληπτική ικανότητα"
+msgid "Warn when fewer pages are left than"
+msgstr "Να εμφανίζεται προειδοποίηση όταν απομένουν λιγότερες σελίδες από"
 
 #: includes/admin/views/settings.php:110
 msgid "Admin notice + email when the balance drops below this. 0 = off."
-msgstr "Ειδοποίηση διαχειριστή + email όταν το υπόλοιπο πέσει κάτω από αυτό το όριο. 0 = απενεργοποιημένο."
+msgstr ""
+"Ειδοποίηση διαχειριστή + email όταν το υπόλοιπο πέσει κάτω από αυτό το "
+"όριο. 0 = απενεργοποιημένο."
 
 #: includes/admin/views/settings.php:114
 msgid "Saving strategy"
@@ -502,7 +502,9 @@ msgstr "Αντικατάσταση χωρίς αφαίρεση (συνιστάτ
 
 #: includes/admin/views/settings.php:120
 msgid "same URL, original kept as a backup with one-click restore."
-msgstr "ίδια διεύθυνση URL, με το πρωτότυπο να διατηρείται ως αντίγραφο ασφαλείας με δυνατότητα επαναφοράς με ένα κλικ."
+msgstr ""
+"ίδια διεύθυνση URL, με το πρωτότυπο να διατηρείται ως αντίγραφο ασφαλείας "
+"με δυνατότητα επαναφοράς με ένα κλικ."
 
 #: includes/admin/views/settings.php:124
 msgid "Conservative"
@@ -510,15 +512,21 @@ msgstr "Συντηρητικός"
 
 #: includes/admin/views/settings.php:125
 msgid "the original file is never touched; links are swapped when pages render."
-msgstr "το αρχικό αρχείο δεν τροποποιείται ποτέ· οι σύνδεσμοι αντικαθίστανται κατά την εμφάνιση των σελίδων."
+msgstr ""
+"το αρχικό αρχείο δεν τροποποιείται ποτέ· οι σύνδεσμοι αντικαθίστανται κατά "
+"την εμφάνιση των σελίδων."
 
 #: includes/admin/views/settings.php:131
 msgid "Notification email"
 msgstr "Ειδοποιητικό email"
 
 #: includes/admin/views/settings.php:136
-msgid "Low-credit and failure notifications. Empty = site admin email."
-msgstr "Ειδοποιήσεις για χαμηλό υπόλοιπο και αποτυχίες. Κενό = email διαχειριστή ιστότοπου."
+msgid ""
+"Notifications about failures and running low on pages. Empty = site admin "
+"email."
+msgstr ""
+"Ειδοποιήσεις σχετικά με σφάλματα και εξάντληση των σελίδων. Κενό = email "
+"διαχειριστή ιστότοπου."
 
 #: includes/admin/views/settings.php:140
 msgid "On plugin deletion"
@@ -526,7 +534,9 @@ msgstr "Σχετικά με τη διαγραφή προσθηκών"
 
 #: includes/admin/views/settings.php:145
 msgid "Keep the remediated PDFs (recommended — they are your content)."
-msgstr "Φυλάξτε τα επεξεργασμένα αρχεία PDF (συνιστάται — αποτελούν το περιεχόμενό σας)."
+msgstr ""
+"Φυλάξτε τα επεξεργασμένα αρχεία PDF (συνιστάται — αποτελούν το περιεχόμενό "
+"σας)."
 
 #: includes/admin/views/settings.php:149
 msgid "Restore the original files from backup."
@@ -560,23 +570,32 @@ msgstr "Το συνημμένο αρχείο δεν είναι διαθέσιμ�
 
 #: includes/class-a11yfy-guardrails.php:33
 msgid "This PDF is larger than 50 MB — above the current processing limit."
-msgstr "Αυτό το αρχείο PDF έχει μέγεθος μεγαλύτερο από 50 MB — υπερβαίνει το τρέχον όριο επεξεργασίας."
+msgstr ""
+"Αυτό το αρχείο PDF έχει μέγεθος μεγαλύτερο από 50 MB — υπερβαίνει το τρέχον "
+"όριο επεξεργασίας."
 
 #: includes/class-a11yfy-guardrails.php:40
-msgid "Not enough PHP memory to upload this PDF safely. Raise memory_limit or process a smaller file."
+msgid ""
+"Not enough PHP memory to upload this PDF safely. Raise memory_limit or "
+"process a smaller file."
 msgstr ""
-"Δεν υπάρχει αρκετή μνήμη PHP για την ασφαλή μεταφόρτωση αυτού του αρχείου PDF. Αυξήστε την τιμή του memory_limit ή "
-"επεξεργαστείτε ένα μικρότερο αρχείο."
+"Δεν υπάρχει αρκετή μνήμη PHP για την ασφαλή μεταφόρτωση αυτού του αρχείου "
+"PDF. Αυξήστε την τιμή του memory_limit ή επεξεργαστείτε ένα μικρότερο "
+"αρχείο."
 
 #: includes/class-a11yfy-guardrails.php:46
-msgid "The monthly credit cap set for this site has been reached."
-msgstr "Έχει εξαντληθεί το μηνιαίο όριο πίστωσης που έχει οριστεί για αυτόν τον ιστότοπο."
+msgid "The monthly page limit set for this site has been reached."
+msgstr ""
+"Έχει επιτευχθεί το μηνιαίο όριο σελίδων που έχει οριστεί για αυτόν τον "
+"ιστότοπο."
 
 #: includes/class-a11yfy-guardrails.php:53
-msgid "This PDF already passed the accessibility pre-check — skipping to avoid unnecessary credit use."
+msgid ""
+"This PDF already passed the accessibility pre-check — skipped so that no "
+"pages are used up needlessly."
 msgstr ""
-"Αυτό το αρχείο PDF έχει ήδη περάσει τον προκαταρκτικό έλεγχο προσβασιμότητας — παραλείπεται για να αποφευχθεί η άσκοπη "
-"χρήση πιστώσεων."
+"Αυτό το PDF έχει ήδη περάσει τον προκαταρκτικό έλεγχο προσβασιμότητας — "
+"παραλείφθηκε, ώστε να μην καταναλωθούν σελίδες άσκοπα."
 
 #: includes/class-a11yfy-guardrails.php:59
 msgid "This exact file was already remediated."
@@ -587,32 +606,26 @@ msgid "A remediation job is already running for this PDF."
 msgstr "Για αυτό το αρχείο PDF έχει ήδη ξεκινήσει μια διαδικασία διόρθωσης."
 
 #: includes/class-a11yfy-queue.php:123
-msgid "[a11yfy] Low credit balance"
-msgstr "[a11yfy] Χαμηλό υπόλοιπο πίστωσης"
-
-#: includes/class-a11yfy-queue.php:126
-#. translators: 1: credit balance, 2: top-up URL.
-msgid ""
-"Your a11yfy credit balance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Top up at: %2$s"
-msgstr ""
-"Το υπόλοιπό σας στο a11yfy έχει μειωθεί σε %1$d μονάδες. Η διόρθωση αρχείων PDF θα διακοπεί όταν το υπόλοιπο φτάσει στο "
-"μηδέν.\n"
-"\n"
-"Ανανεώστε το υπόλοιπό σας στο: %2$s"
+msgid "[a11yfy] You are running low on pages"
+msgstr "[a11yfy] Οι σελίδες σας τελειώνουν"
 
 #: includes/class-a11yfy-remediate-service.php:151
 msgid "The job did not finish within 2 hours. Please contact a11yfy support."
-msgstr "Η εργασία δεν ολοκληρώθηκε εντός 2 ωρών. Παρακαλούμε επικοινωνήστε με την υποστήριξη του a11yfy."
+msgstr ""
+"Η εργασία δεν ολοκληρώθηκε εντός 2 ωρών. Παρακαλούμε επικοινωνήστε με την "
+"υποστήριξη του a11yfy."
 
 #: includes/class-a11yfy-remediate-service.php:252
 msgid "The job finished but no output file was provided."
 msgstr "Η εργασία ολοκληρώθηκε, αλλά δεν δημιουργήθηκε αρχείο εξόδου."
 
 #: includes/class-a11yfy-replacer.php:41
-msgid "The original file is not stored locally (offload plugin?) — not supported yet."
-msgstr "Το αρχικό αρχείο δεν αποθηκεύεται τοπικά (πρόσθετο εκφόρτωσης;) — δεν υποστηρίζεται ακόμα."
+msgid ""
+"The original file is not stored locally (offload plugin?) — not supported "
+"yet."
+msgstr ""
+"Το αρχικό αρχείο δεν αποθηκεύεται τοπικά (πρόσθετο εκφόρτωσης;) — δεν "
+"υποστηρίζεται ακόμα."
 
 #: includes/class-a11yfy-replacer.php:99
 msgid "Could not download the remediated PDF from a11yfy."
@@ -624,7 +637,9 @@ msgstr "Το αρχείο που κατεβάσατε δεν είναι έγκυ
 
 #: includes/class-a11yfy-replacer.php:121
 msgid "Could not back up the original PDF — aborting the swap."
-msgstr "Δεν ήταν δυνατή η δημιουργία αντιγράφου ασφαλείας του αρχικού αρχείου PDF — διακοπή της ανταλλαγής."
+msgstr ""
+"Δεν ήταν δυνατή η δημιουργία αντιγράφου ασφαλείας του αρχικού αρχείου PDF — "
+"διακοπή της ανταλλαγής."
 
 #: includes/class-a11yfy-replacer.php:130
 msgid "Could not write the remediated PDF over the original."
@@ -632,7 +647,9 @@ msgstr "Δεν ήταν δυνατή η εγγραφή του διορθωμέν
 
 #: includes/class-a11yfy-replacer.php:154
 msgid "Could not store the remediated PDF next to the original."
-msgstr "Δεν ήταν δυνατή η αποθήκευση του διορθωμένου αρχείου PDF δίπλα στο πρωτότυπο."
+msgstr ""
+"Δεν ήταν δυνατή η αποθήκευση του διορθωμένου αρχείου PDF δίπλα στο "
+"πρωτότυπο."
 
 #: includes/class-a11yfy-replacer.php:174
 msgid "No remediated version is recorded for this PDF."
@@ -674,10 +691,6 @@ msgstr "Δεν υπάρχουν αρχεία PDF που να ανταποκρί�
 msgid "Load more"
 msgstr "Φόρτωση περισσότερων"
 
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Hide details"
-msgstr "Απόκρυψη λεπτομερειών"
-
 #: includes/admin/class-a11yfy-admin.php:81
 msgid "Open in Media Library"
 msgstr "Άνοιγμα στη Βιβλιοθήκη πολυμέσων"
@@ -695,18 +708,11 @@ msgstr "Τροποποιήθηκε από άλλο πρόγραμμα"
 msgid "%d×"
 msgstr "%d×"
 
-#: includes/admin/class-a11yfy-admin.php:87
-#. translators: %s: comma-separated page numbers.
-msgid "Affected pages: %s"
-msgstr "Σελίδες που επηρεάζονται: %s"
-
 #: includes/admin/class-a11yfy-admin.php:88
 msgid "No machine-detectable accessibility issues were found."
-msgstr "Δεν εντοπίστηκαν προβλήματα προσβασιμότητας που να μπορούν να ανιχνευθούν από μηχανές."
-
-#: includes/admin/class-a11yfy-admin.php:89
-msgid "Could not load the details."
-msgstr "Δεν ήταν δυνατή η φόρτωση των λεπτομερειών."
+msgstr ""
+"Δεν εντοπίστηκαν προβλήματα προσβασιμότητας που να μπορούν να ανιχνευθούν "
+"από μηχανές."
 
 #: includes/admin/class-a11yfy-admin.php:91
 #. translators: 1: number of failed checks, 2: number of passed checks.
@@ -717,15 +723,13 @@ msgstr "Βρέθηκαν %1$d τύποι προβλημάτων — %2$d έλε�
 msgid "ShortPixel PDF optimization is now off."
 msgstr "Η βελτιστοποίηση PDF του ShortPixel είναι πλέον απενεργοποιημένη."
 
-#: includes/admin/class-a11yfy-ajax.php:234
-msgid "No scan result is stored for this PDF yet — run the scan first."
-msgstr "Δεν έχει αποθηκευτεί ακόμη κανένα αποτέλεσμα σάρωσης για αυτό το PDF — εκτελέστε πρώτα τη σάρωση."
-
 #: includes/admin/class-a11yfy-ajax.php:262
-msgid "Could not change the ShortPixel settings — disable PDF optimization in Settings → ShortPixel."
+msgid ""
+"Could not change the ShortPixel settings — disable PDF optimization in "
+"Settings → ShortPixel."
 msgstr ""
-"Δεν ήταν δυνατή η αλλαγή των ρυθμίσεων του ShortPixel — απενεργοποιήστε τη βελτιστοποίηση PDF από το μενού «Ρυθμίσεις» "
-"→ «ShortPixel»."
+"Δεν ήταν δυνατή η αλλαγή των ρυθμίσεων του ShortPixel — απενεργοποιήστε τη "
+"βελτιστοποίηση PDF από το μενού «Ρυθμίσεις» → «ShortPixel»."
 
 #: includes/admin/class-a11yfy-scan-report.php:57
 msgid "The PDF has no tag structure at all"
@@ -733,11 +737,13 @@ msgstr "Το αρχείο PDF δεν διαθέτει καθόλου δομή ε
 
 #: includes/admin/class-a11yfy-scan-report.php:58
 msgid ""
-"The document contains no structure tree (tags). Screen readers get no headings, paragraphs, lists or tables — the "
-"content is read as an unstructured stream, or not at all."
+"The document contains no structure tree (tags). Screen readers get no "
+"headings, paragraphs, lists or tables — the content is read as an "
+"unstructured stream, or not at all."
 msgstr ""
-"Το έγγραφο δεν περιέχει δέντρο δομής (ετικέτες). Τα προγράμματα ανάγνωσης οθόνης δεν λαμβάνουν επικεφαλίδες, "
-"παραγράφους, λίστες ή πίνακες — το περιεχόμενο διαβάζεται ως μια μη δομημένη ροή ή δεν διαβάζεται καθόλου."
+"Το έγγραφο δεν περιέχει δέντρο δομής (ετικέτες). Τα προγράμματα ανάγνωσης "
+"οθόνης δεν λαμβάνουν επικεφαλίδες, παραγράφους, λίστες ή πίνακες — το "
+"περιεχόμενο διαβάζεται ως μια μη δομημένη ροή ή δεν διαβάζεται καθόλου."
 
 #: includes/admin/class-a11yfy-scan-report.php:60
 msgid "Remediation rebuilds the full tag structure automatically."
@@ -749,15 +755,18 @@ msgstr "Το αρχείο PDF δεν δηλώνεται ως αρχείο με �
 
 #: includes/admin/class-a11yfy-scan-report.php:64
 msgid ""
-"The MarkInfo entry is missing or not set to Marked. Assistive technology cannot trust the tag structure even if parts "
-"of it exist."
+"The MarkInfo entry is missing or not set to Marked. Assistive technology "
+"cannot trust the tag structure even if parts of it exist."
 msgstr ""
-"Η καταχώριση MarkInfo λείπει ή δεν έχει οριστεί ως «Marked». Η τεχνολογία υποβοήθησης δεν μπορεί να βασιστεί στη δομή "
-"των ετικετών, ακόμη και αν υπάρχουν τμήματα αυτής."
+"Η καταχώριση MarkInfo λείπει ή δεν έχει οριστεί ως «Marked». Η τεχνολογία "
+"υποβοήθησης δεν μπορεί να βασιστεί στη δομή των ετικετών, ακόμη και αν "
+"υπάρχουν τμήματα αυτής."
 
 #: includes/admin/class-a11yfy-scan-report.php:66
 msgid "Remediation sets the tagged-PDF flag together with a valid structure tree."
-msgstr "Η αποκατάσταση ορίζει τη σημαία «tagged-PDF» μαζί με ένα έγκυρο δέντρο δομής."
+msgstr ""
+"Η αποκατάσταση ορίζει τη σημαία «tagged-PDF» μαζί με ένα έγκυρο δέντρο "
+"δομής."
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid "Critical"
@@ -769,7 +778,7 @@ msgstr "Σοβαρό"
 
 #: includes/admin/class-a11yfy-scan-report.php:78
 msgid "Minor"
-msgstr "Μικρός"
+msgstr "Ήσσον"
 
 #: includes/admin/views/dashboard.php:61
 msgid "PDF optimization conflict detected"
@@ -777,32 +786,34 @@ msgstr "Εντοπίστηκε σύγκρουση στη βελτιστοποί�
 
 #: includes/admin/views/dashboard.php:63
 msgid ""
-"The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, "
-"language, PDF/UA metadata) — it can also destroy PDFs already remediated with your a11yfy credits."
+"The plugins below compress PDF files. Compression rewrites the PDF and "
+"strips its accessibility structure (tags, language, PDF/UA metadata) — it "
+"can also destroy PDFs you already paid to remediate."
 msgstr ""
-"Τα παρακάτω πρόσθετα συμπιέζουν αρχεία PDF. Η συμπίεση αναδιαμορφώνει το PDF και αφαιρεί τη δομή προσβασιμότητάς του "
-"(ετικέτες, γλώσσα, μεταδεδομένα PDF/UA) — μπορεί επίσης να καταστρέψει αρχεία PDF που έχουν ήδη βελτιωθεί με τις "
-"πιστώσεις σας από το a11yfy."
+"Τα παρακάτω πρόσθετα συμπιέζουν αρχεία PDF. Η συμπίεση αναδιαμορφώνει το "
+"PDF και αφαιρεί τη δομή προσβασιμότητάς του (ετικέτες, γλώσσα, μεταδεδομένα "
+"PDF/UA) — μπορεί επίσης να καταστρέψει αρχεία PDF για τα οποία έχετε ήδη "
+"πληρώσει για την αποκατάστασή τους."
 
 #: includes/admin/views/dashboard.php:72
-msgid "files remediated by a11yfy are excluded automatically, but every other PDF is still at risk."
+msgid ""
+"files remediated by a11yfy are excluded automatically, but every other PDF "
+"is still at risk."
 msgstr ""
-"Τα αρχεία που έχουν υποστεί διόρθωση από το a11yfy εξαιρούνται αυτόματα, αλλά όλα τα άλλα αρχεία PDF εξακολουθούν να "
-"διατρέχουν κίνδυνο."
+"Τα αρχεία που έχουν υποστεί διόρθωση από το a11yfy εξαιρούνται αυτόματα, "
+"αλλά όλα τα άλλα αρχεία PDF εξακολουθούν να διατρέχουν κίνδυνο."
 
 #: includes/admin/views/dashboard.php:74
-msgid "this plugin offers no reliable per-file exclusion — a11yfy cannot protect individual PDFs from it."
+msgid ""
+"this plugin offers no reliable per-file exclusion — a11yfy cannot protect "
+"individual PDFs from it."
 msgstr ""
-"Αυτό το πρόσθετο δεν προσφέρει αξιόπιστη δυνατότητα εξαίρεσης ανά αρχείο — το a11yfy δεν μπορεί να προστατεύσει "
-"μεμονωμένα αρχεία PDF από αυτό."
+"Αυτό το πρόσθετο δεν προσφέρει αξιόπιστη δυνατότητα εξαίρεσης ανά αρχείο — "
+"το a11yfy δεν μπορεί να προστατεύσει μεμονωμένα αρχεία PDF από αυτό."
 
 #: includes/admin/views/dashboard.php:80
 msgid "Turn off ShortPixel PDF optimization"
 msgstr "Απενεργοποίηση της βελτιστοποίησης PDF του ShortPixel"
-
-#: includes/class-a11yfy-optimizer-guard.php:55
-msgid "Accessible PDF (a11yfy) — optimization would strip the accessibility tags."
-msgstr "Προσβάσιμο PDF (a11yfy) — η βελτιστοποίηση θα αφαιρούσε τις ετικέτες προσβασιμότητας."
 
 #: includes/class-a11yfy-optimizer-guard.php:209
 msgid "PDF optimization conflicts (a11yfy)"
@@ -814,27 +825,33 @@ msgstr "Κανένα πρόγραμμα βελτιστοποίησης εικό�
 
 #: includes/class-a11yfy-optimizer-guard.php:223
 msgid ""
-"No active plugin was found that compresses PDF files. PDF compression rewrites the file and strips its accessibility "
-"tags."
+"No active plugin was found that compresses PDF files. PDF compression "
+"rewrites the file and strips its accessibility tags."
 msgstr ""
-"Δεν εντοπίστηκε κανένα ενεργό πρόσθετο που να συμπιέζει αρχεία PDF. Η συμπίεση αρχείων PDF επαναγράφει το αρχείο και "
-"αφαιρεί τις ετικέτες προσβασιμότητάς του."
+"Δεν εντοπίστηκε κανένα ενεργό πρόσθετο που να συμπιέζει αρχεία PDF. Η "
+"συμπίεση αρχείων PDF επαναγράφει το αρχείο και αφαιρεί τις ετικέτες "
+"προσβασιμότητάς του."
 
 #: includes/class-a11yfy-optimizer-guard.php:238
 #. translators: %s: comma-separated plugin names.
 msgid "PDF optimization is enabled in %s — it strips PDF accessibility tags"
-msgstr "Η βελτιστοποίηση PDF είναι ενεργοποιημένη στο %s — αφαιρεί τις ετικέτες προσβασιμότητας του PDF"
+msgstr ""
+"Η βελτιστοποίηση PDF είναι ενεργοποιημένη στο %s — αφαιρεί τις ετικέτες "
+"προσβασιμότητας του PDF"
 
 #: includes/class-a11yfy-optimizer-guard.php:241
 msgid ""
-"Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — "
-"including PDFs already remediated with a11yfy credits. Disable PDF optimization in the plugin settings; a11yfy also "
+"Compressing a PDF rewrites the file and removes its accessibility structure "
+"(tags, language, PDF/UA metadata) — including PDFs already remediated by "
+"a11yfy. Disable PDF optimization in the plugin settings; a11yfy also "
 "protects remediated files individually where the optimizer supports it."
 msgstr ""
-"Η συμπίεση ενός αρχείου PDF επαναγράφει το αρχείο και καταργεί τη δομή προσβασιμότητάς του (ετικέτες, γλώσσα, "
-"μεταδεδομένα PDF/UA) — συμπεριλαμβανομένων των αρχείων PDF που έχουν ήδη υποστεί βελτίωση με το a11yfy. Απενεργοποιήστε "
-"τη βελτιστοποίηση PDF στις ρυθμίσεις του πρόσθετου· το a11yfy προστατεύει επίσης τα αρχεία που έχουν υποστεί βελτίωση "
-"ξεχωριστά, όπου το υποστηρίζει το εργαλείο βελτιστοποίησης."
+"Η συμπίεση ενός PDF επαναγράφει το αρχείο και αφαιρεί τη δομή "
+"προσβασιμότητάς του (ετικέτες, γλώσσα, μεταδεδομένα PDF/UA) — "
+"συμπεριλαμβανομένων των PDF που έχουν ήδη υποστεί επεξεργασία από το "
+"a11yfy. Απενεργοποιήστε τη βελτιστοποίηση PDF στις ρυθμίσεις του πρόσθετου· "
+"το a11yfy προστατεύει επίσης τα επεξεργασμένα αρχεία ξεχωριστά, όπου το "
+"υποστηρίζει το εργαλείο βελτιστοποίησης."
 
 #: includes/class-a11yfy-optimizer-guard.php:245
 msgid "Review on the a11yfy Dashboard"
@@ -842,7 +859,9 @@ msgstr "Αξιολόγηση του πίνακα ελέγχου a11yfy"
 
 #: includes/class-a11yfy-replacer.php:196
 msgid "No saved copy of the remediated PDF exists — run remediation again."
-msgstr "Δεν υπάρχει αποθηκευμένο αντίγραφο του διορθωμένου αρχείου PDF — εκτελέστε ξανά τη διαδικασία διόρθωσης."
+msgstr ""
+"Δεν υπάρχει αποθηκευμένο αντίγραφο του διορθωμένου αρχείου PDF — εκτελέστε "
+"ξανά τη διαδικασία διόρθωσης."
 
 #: includes/class-a11yfy-replacer.php:199
 msgid "Could not write the remediated PDF back over the file."
@@ -860,19 +879,11 @@ msgstr "Διορθώθηκε"
 msgid "Still present"
 msgstr "Εξακολουθεί να υπάρχει"
 
-#: includes/admin/class-a11yfy-admin.php:96
-msgid "Run the scan again to confirm the current state of the remediated file."
-msgstr ""
-"Εκτελέστε ξανά τη σάρωση για να επιβεβαιώσετε την τρέχουσα κατάσταση του αρχείου στο οποίο έχουν εφαρμοστεί διορθωτικές "
-"ενέργειες."
-
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Edit"
-msgstr "Επεξεργασία"
-
 #: includes/admin/class-a11yfy-admin.php:83
 msgid "Connect your a11yfy account to enable PDF remediation."
-msgstr "Συνδέστε τον λογαριασμό σας στο a11yfy για να ενεργοποιήσετε τη διόρθωση PDF."
+msgstr ""
+"Συνδέστε τον λογαριασμό σας στο a11yfy για να ενεργοποιήσετε τη διόρθωση "
+"PDF."
 
 #: includes/admin/class-a11yfy-admin.php:85
 msgid "technical repair"
@@ -889,20 +900,23 @@ msgstr "Σύνδεση λογαριασμού"
 
 #: includes/admin/class-a11yfy-admin.php:249
 msgid ""
-"The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host "
-"about the PHP sodium extension. Other settings were saved."
+"The API key could not be stored securely on this server (encryption "
+"unavailable). The key was NOT saved — ask your host about the PHP sodium "
+"extension. Other settings were saved."
 msgstr ""
-"Το κλειδί API δεν μπόρεσε να αποθηκευτεί με ασφάλεια σε αυτόν τον διακομιστή (η κρυπτογράφηση δεν είναι διαθέσιμη). Το "
-"κλειδί ΔΕΝ αποθηκεύτηκε — ρωτήστε τον πάροχο φιλοξενίας σας σχετικά με την επέκταση PHP sodium. Οι υπόλοιπες ρυθμίσεις "
-"αποθηκεύτηκαν."
+"Το κλειδί API δεν μπόρεσε να αποθηκευτεί με ασφάλεια σε αυτόν τον "
+"διακομιστή (η κρυπτογράφηση δεν είναι διαθέσιμη). Το κλειδί ΔΕΝ "
+"αποθηκεύτηκε — ρωτήστε τον πάροχο φιλοξενίας σας σχετικά με την επέκταση "
+"PHP sodium. Οι υπόλοιπες ρυθμίσεις αποθηκεύτηκαν."
 
 #: includes/admin/class-a11yfy-admin.php:283
 msgid ""
-"PDF remediation is currently unavailable. Connect your a11yfy account to enable it — the free scan keeps working either "
-"way."
+"PDF remediation is currently unavailable. Connect your a11yfy account to "
+"enable it — the free scan keeps working either way."
 msgstr ""
-"Η διόρθωση PDF δεν είναι διαθέσιμη αυτήν τη στιγμή. Συνδέστε τον λογαριασμό σας στο a11yfy για να την ενεργοποιήσετε — "
-"η δωρεάν σάρωση συνεχίζει να λειτουργεί ούτως ή άλλως."
+"Η διόρθωση PDF δεν είναι διαθέσιμη αυτήν τη στιγμή. Συνδέστε τον λογαριασμό "
+"σας στο a11yfy για να την ενεργοποιήσετε — η δωρεάν σάρωση συνεχίζει να "
+"λειτουργεί ούτως ή άλλως."
 
 #: includes/admin/class-a11yfy-admin.php:287
 msgid "Hide this notice"
@@ -913,14 +927,18 @@ msgid "0 = no monthly limit."
 msgstr "0 = χωρίς μηνιαίο όριο."
 
 #: includes/class-a11yfy-guardrails.php:41
-msgid "This PDF is password-protected or encrypted. Remove the protection, then run remediation again."
+msgid ""
+"This PDF is password-protected or encrypted. Remove the protection, then "
+"run remediation again."
 msgstr ""
-"Αυτό το PDF προστατεύεται με κωδικό πρόσβασης ή είναι κρυπτογραφημένο. Καταργήστε την προστασία και, στη συνέχεια, "
-"εκτελέστε ξανά τη διόρθωση."
+"Αυτό το PDF προστατεύεται με κωδικό πρόσβασης ή είναι κρυπτογραφημένο. "
+"Καταργήστε την προστασία και, στη συνέχεια, εκτελέστε ξανά τη διόρθωση."
 
 #: includes/class-a11yfy-replacer.php:112
 msgid "The remediated PDF URL is not a valid public https URL."
-msgstr "Η διεύθυνση URL του διορθωμένου PDF δεν είναι έγκυρη δημόσια διεύθυνση URL https."
+msgstr ""
+"Η διεύθυνση URL του διορθωμένου PDF δεν είναι έγκυρη δημόσια διεύθυνση URL "
+"https."
 
 #: includes/admin/class-a11yfy-admin.php:56
 msgid "Document details"
@@ -1002,16 +1020,24 @@ msgstr "Παρουσιάστηκε κάποιο σφάλμα — παρακαλ�
 
 #: includes/admin/class-a11yfy-admin.php:177
 msgid "The preview could not be rendered (the analysis still works)."
-msgstr "Δεν ήταν δυνατή η εμφάνιση της προεπισκόπησης (η ανάλυση εξακολουθεί να λειτουργεί)."
+msgstr ""
+"Δεν ήταν δυνατή η εμφάνιση της προεπισκόπησης (η ανάλυση εξακολουθεί να "
+"λειτουργεί)."
 
 #: includes/admin/class-a11yfy-admin.php:179
 #. translators: %d: percentage of untagged text.
-msgid "~%d%% of the text is untagged — screen readers skip it or read it out of order."
-msgstr "~%d%% του κειμένου δεν έχει ετικέτες — τα προγράμματα ανάγνωσης οθόνης το παραλείπουν ή το διαβάζουν σε λάθος σειρά."
+msgid ""
+"~%d%% of the text is untagged — screen readers skip it or read it out of "
+"order."
+msgstr ""
+"~%d%% του κειμένου δεν έχει ετικέτες — τα προγράμματα ανάγνωσης οθόνης το "
+"παραλείπουν ή το διαβάζουν σε λάθος σειρά."
 
 #: includes/admin/class-a11yfy-admin.php:180
 msgid "Showing the original file (before remediation) — this analysis is not saved."
-msgstr "Εμφάνιση του αρχικού αρχείου (πριν από τη διόρθωση) — η ανάλυση αυτή δεν αποθηκεύεται."
+msgstr ""
+"Εμφάνιση του αρχικού αρχείου (πριν από τη διόρθωση) — η ανάλυση αυτή δεν "
+"αποθηκεύεται."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "An image is invisible to screen readers"
@@ -1019,17 +1045,22 @@ msgstr "Μια εικόνα δεν είναι ορατή στους αναγνώ
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it "
-"exists — even a text description cannot be attached."
+"The image is neither tagged as a Figure nor marked as decorative "
+"(artifact). A screen reader user never learns it exists — even a text "
+"description cannot be attached."
 msgstr ""
-"Η εικόνα δεν έχει επισημανθεί ούτε ως «Σχήμα» ούτε ως διακοσμητικό στοιχείο (αντικείμενο). Ένας χρήστης προγράμματος "
-"ανάγνωσης οθόνης δεν μαθαίνει ποτέ ότι υπάρχει — δεν είναι δυνατή καν η προσθήκη περιγραφής κειμένου."
+"Η εικόνα δεν έχει επισημανθεί ούτε ως «Σχήμα» ούτε ως διακοσμητικό στοιχείο "
+"(αντικείμενο). Ένας χρήστης προγράμματος ανάγνωσης οθόνης δεν μαθαίνει ποτέ "
+"ότι υπάρχει — δεν είναι δυνατή καν η προσθήκη περιγραφής κειμένου."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
+msgid ""
+"Remediation tags real images as Figures with a description and marks "
+"decorative ones as artifacts."
 msgstr ""
-"Η διαδικασία αποκατάστασης επισημαίνει τις πραγματικές εικόνες ως «Εικόνες» με περιγραφή, ενώ τις διακοσμητικές εικόνες "
-"τις επισημαίνει ως «αντικείμενα»."
+"Η διαδικασία αποκατάστασης επισημαίνει τις πραγματικές εικόνες ως «Εικόνες» "
+"με περιγραφή, ενώ τις διακοσμητικές εικόνες τις επισημαίνει ως "
+"«αντικείμενα»."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The declared document language does not match the text"
@@ -1037,16 +1068,22 @@ msgstr "Η γλώσσα του εγγράφου που έχει δηλωθεί �
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and "
-"pronunciation from the declared language, so the content would be read with the wrong voice."
+"The PDF declares one language, but the page text appears to be written in "
+"another. Screen readers pick their voice and pronunciation from the "
+"declared language, so the content would be read with the wrong voice."
 msgstr ""
-"Το αρχείο PDF δηλώνει μία γλώσσα, αλλά το κείμενο της σελίδας φαίνεται να είναι γραμμένο σε άλλη. Τα προγράμματα "
-"ανάγνωσης οθόνης επιλέγουν τη φωνή και την προφορά τους με βάση τη δηλωμένη γλώσσα, οπότε το περιεχόμενο θα διαβάζεται "
-"με λάθος φωνή."
+"Το αρχείο PDF δηλώνει μία γλώσσα, αλλά το κείμενο της σελίδας φαίνεται να "
+"είναι γραμμένο σε άλλη. Τα προγράμματα ανάγνωσης οθόνης επιλέγουν τη φωνή "
+"και την προφορά τους με βάση τη δηλωμένη γλώσσα, οπότε το περιεχόμενο θα "
+"διαβάζεται με λάθος φωνή."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation sets the document language to the language the text is actually written in."
-msgstr "Η λειτουργία «Διόρθωση» ορίζει τη γλώσσα του εγγράφου ως τη γλώσσα στην οποία είναι πραγματικά γραμμένο το κείμενο."
+msgid ""
+"Remediation sets the document language to the language the text is actually "
+"written in."
+msgstr ""
+"Η λειτουργία «Διόρθωση» ορίζει τη γλώσσα του εγγράφου ως τη γλώσσα στην "
+"οποία είναι πραγματικά γραμμένο το κείμενο."
 
 #: includes/admin/class-a11yfy-scan-report.php:81
 msgid "The document has no headings at all"
@@ -1054,16 +1091,22 @@ msgstr "Το έγγραφο δεν περιέχει καθόλου επικεφ�
 
 #: includes/admin/class-a11yfy-scan-report.php:82
 msgid ""
-"The document contains substantial text but not a single heading element. Screen reader users navigate primarily by "
-"headings — without them the document must be read linearly from start to finish."
+"The document contains substantial text but not a single heading element. "
+"Screen reader users navigate primarily by headings — without them the "
+"document must be read linearly from start to finish."
 msgstr ""
-"Το έγγραφο περιέχει μεγάλο όγκο κειμένου, αλλά δεν περιλαμβάνει ούτε ένα στοιχείο επικεφαλίδας. Οι χρήστες προγραμμάτων "
-"ανάγνωσης οθόνης πλοηγούνται κυρίως μέσω των επικεφαλίδων — χωρίς αυτές, το έγγραφο πρέπει να διαβάζεται γραμμικά από "
-"την αρχή μέχρι το τέλος."
+"Το έγγραφο περιέχει μεγάλο όγκο κειμένου, αλλά δεν περιλαμβάνει ούτε ένα "
+"στοιχείο επικεφαλίδας. Οι χρήστες προγραμμάτων ανάγνωσης οθόνης πλοηγούνται "
+"κυρίως μέσω των επικεφαλίδων — χωρίς αυτές, το έγγραφο πρέπει να διαβάζεται "
+"γραμμικά από την αρχή μέχρι το τέλος."
 
 #: includes/admin/class-a11yfy-scan-report.php:84
-msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
-msgstr "Ορίστε τους τίτλους των ενοτήτων ως επικεφαλίδες (H1–H6), ώστε η δομή του εγγράφου να γίνει πλοηγήσιμη."
+msgid ""
+"Tag the section titles as headings (H1–H6) so the document structure "
+"becomes navigable."
+msgstr ""
+"Ορίστε τους τίτλους των ενοτήτων ως επικεφαλίδες (H1–H6), ώστε η δομή του "
+"εγγράφου να γίνει πλοηγήσιμη."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "A long document has no bookmarks"
@@ -1071,15 +1114,19 @@ msgstr "Ένα μακρύ έγγραφο δεν έχει σελιδοδείκτ�
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive "
-"technology users — jump straight to a section."
+"The document is ten pages or longer but has no bookmark outline. Bookmarks "
+"let every reader — not just assistive technology users — jump straight to a "
+"section."
 msgstr ""
-"Το έγγραφο έχει δέκα σελίδες ή περισσότερες, αλλά δεν διαθέτει δομή σελιδοδεικτών. Οι σελιδοδείκτες επιτρέπουν σε κάθε "
-"αναγνώστη — όχι μόνο στους χρήστες τεχνολογιών υποβοήθησης — να μεταβεί απευθείας σε μια ενότητα."
+"Το έγγραφο έχει δέκα σελίδες ή περισσότερες, αλλά δεν διαθέτει δομή "
+"σελιδοδεικτών. Οι σελιδοδείκτες επιτρέπουν σε κάθε αναγνώστη — όχι μόνο "
+"στους χρήστες τεχνολογιών υποβοήθησης — να μεταβεί απευθείας σε μια ενότητα."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid "Add a bookmark outline that mirrors the document’s section structure."
-msgstr "Προσθέστε ένα πλαίσιο σελιδοδείκτη που να αντανακλά τη δομή των ενοτήτων του εγγράφου."
+msgstr ""
+"Προσθέστε ένα πλαίσιο σελιδοδείκτη που να αντανακλά τη δομή των ενοτήτων "
+"του εγγράφου."
 
 #: includes/admin/class-a11yfy-scan-report.php:93
 msgid "A table has no header cells"
@@ -1087,15 +1134,22 @@ msgstr "Ένας πίνακας δεν έχει κελιά κεφαλίδας"
 
 #: includes/admin/class-a11yfy-scan-report.php:94
 msgid ""
-"A data table contains no TH header cells. Screen readers announce the matching header before each cell — without "
-"headers the user hears bare numbers with no context."
+"A data table contains no TH header cells. Screen readers announce the "
+"matching header before each cell — without headers the user hears bare "
+"numbers with no context."
 msgstr ""
-"Ένας πίνακας δεδομένων δεν περιέχει κελιά κεφαλίδας με το γράμμα «TH». Τα προγράμματα ανάγνωσης οθόνης αναγγέλλουν την "
-"αντίστοιχη κεφαλίδα πριν από κάθε κελί — χωρίς κεφαλίδες, ο χρήστης ακούει απλώς αριθμούς χωρίς κανένα πλαίσιο."
+"Ένας πίνακας δεδομένων δεν περιέχει κελιά κεφαλίδας με το γράμμα «TH». Τα "
+"προγράμματα ανάγνωσης οθόνης αναγγέλλουν την αντίστοιχη κεφαλίδα πριν από "
+"κάθε κελί — χωρίς κεφαλίδες, ο χρήστης ακούει απλώς αριθμούς χωρίς κανένα "
+"πλαίσιο."
 
 #: includes/admin/class-a11yfy-scan-report.php:96
-msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
-msgstr "Ορίστε την πρώτη σειρά και/ή στήλη ως κελιά κεφαλίδας TH με το κατάλληλο πεδίο εφαρμογής."
+msgid ""
+"Tag the first row and/or column as TH header cells with an appropriate "
+"Scope."
+msgstr ""
+"Ορίστε την πρώτη σειρά και/ή στήλη ως κελιά κεφαλίδας TH με το κατάλληλο "
+"πεδίο εφαρμογής."
 
 #: includes/admin/class-a11yfy-scan-report.php:99
 msgid "An image description looks like a placeholder"
@@ -1103,16 +1157,22 @@ msgstr "Η περιγραφή μιας εικόνας μοιάζει με σύμ
 
 #: includes/admin/class-a11yfy-scan-report.php:100
 msgid ""
-"An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen "
-"reader user learns nothing about what the image actually shows."
+"An image has an alternative text, but it looks like a file name or a "
+"generic placeholder (e.g. “image3.png”). A screen reader user learns "
+"nothing about what the image actually shows."
 msgstr ""
-"Μια εικόνα διαθέτει εναλλακτικό κείμενο, αλλά αυτό μοιάζει με όνομα αρχείου ή με γενικό σύμβολο κράτησης θέσης (π.χ. "
-"«image3.png»). Ο χρήστης ενός προγράμματος ανάγνωσης οθόνης δεν μαθαίνει τίποτα σχετικά με το τι απεικονίζει πραγματικά "
-"η εικόνα."
+"Μια εικόνα διαθέτει εναλλακτικό κείμενο, αλλά αυτό μοιάζει με όνομα αρχείου "
+"ή με γενικό σύμβολο κράτησης θέσης (π.χ. «image3.png»). Ο χρήστης ενός "
+"προγράμματος ανάγνωσης οθόνης δεν μαθαίνει τίποτα σχετικά με το τι "
+"απεικονίζει πραγματικά η εικόνα."
 
 #: includes/admin/class-a11yfy-scan-report.php:102
-msgid "Replace the placeholder with a description that conveys the meaning of the image."
-msgstr "Αντικαταστήστε το σύμβολο κράτησης θέσης με μια περιγραφή που να αποδίδει το νόημα της εικόνας."
+msgid ""
+"Replace the placeholder with a description that conveys the meaning of the "
+"image."
+msgstr ""
+"Αντικαταστήστε το σύμβολο κράτησης θέσης με μια περιγραφή που να αποδίδει "
+"το νόημα της εικόνας."
 
 #: includes/admin/class-a11yfy-scan-report.php:126
 msgid "Tagging & structure"
@@ -1156,19 +1216,27 @@ msgstr "Άλλα τεχνικά θέματα"
 
 #: includes/admin/class-a11yfy-scan-report.php:188
 msgid "Is the reading order logical when the content is read from start to finish?"
-msgstr "Είναι λογική η σειρά ανάγνωσης όταν το κείμενο διαβάζεται από την αρχή μέχρι το τέλος;"
+msgstr ""
+"Είναι λογική η σειρά ανάγνωσης όταν το κείμενο διαβάζεται από την αρχή "
+"μέχρι το τέλος;"
 
 #: includes/admin/class-a11yfy-scan-report.php:189
 msgid "Do image descriptions (alt texts) convey the meaning — not just a file name?"
-msgstr "Οι περιγραφές εικόνων (κείμενα alt) μεταδίδουν το νόημα — και όχι απλώς το όνομα του αρχείου;"
+msgstr ""
+"Οι περιγραφές εικόνων (κείμενα alt) μεταδίδουν το νόημα — και όχι απλώς το "
+"όνομα του αρχείου;"
 
 #: includes/admin/class-a11yfy-scan-report.php:190
 msgid "Is the text contrast sufficient (at least 4.5:1 against the background)?"
-msgstr "Είναι επαρκής η αντίθεση του κειμένου (τουλάχιστον 4,5:1 σε σχέση με το φόντο);"
+msgstr ""
+"Είναι επαρκής η αντίθεση του κειμένου (τουλάχιστον 4,5:1 σε σχέση με το "
+"φόντο);"
 
 #: includes/admin/class-a11yfy-scan-report.php:191
 msgid "Are link texts meaningful on their own (“click here” is not)?"
-msgstr "Έχουν τα κείμενα των συνδέσμων νόημα από μόνα τους («κάντε κλικ εδώ» δεν έχει);"
+msgstr ""
+"Έχουν τα κείμενα των συνδέσμων νόημα από μόνα τους («κάντε κλικ εδώ» δεν "
+"έχει);"
 
 #: includes/admin/class-a11yfy-scan-report.php:192
 msgid "Do tables have real header cells and a simple, regular structure?"
@@ -1176,7 +1244,9 @@ msgstr "Οι πίνακες διαθέτουν πραγματικά κελιά �
 
 #: includes/admin/class-a11yfy-scan-report.php:193
 msgid "Is the document title informative when shown in a reader’s title bar?"
-msgstr "Ο τίτλος του εγγράφου παρέχει πληροφορίες όταν εμφανίζεται στη γραμμή τίτλου του προγράμματος ανάγνωσης;"
+msgstr ""
+"Ο τίτλος του εγγράφου παρέχει πληροφορίες όταν εμφανίζεται στη γραμμή "
+"τίτλου του προγράμματος ανάγνωσης;"
 
 #: includes/admin/views/document.php:22
 #: includes/admin/views/document.php:49
@@ -1230,14 +1300,21 @@ msgid "Manual review checklist"
 msgstr "Λίστα ελέγχου για τον χειροκίνητο έλεγχο"
 
 #: includes/admin/views/document.php:128
-msgid "These aspects cannot be decided by a machine — a quick human review completes the picture."
-msgstr "Αυτά τα ζητήματα δεν μπορούν να αποφασιστούν από μια μηχανή — μια γρήγορη ανθρώπινη εξέταση συμπληρώνει την εικόνα."
+msgid ""
+"These aspects cannot be decided by a machine — a quick human review "
+"completes the picture."
+msgstr ""
+"Αυτά τα ζητήματα δεν μπορούν να αποφασιστούν από μια μηχανή — μια γρήγορη "
+"ανθρώπινη εξέταση συμπληρώνει την εικόνα."
 
 #: includes/admin/views/document.php:161
-msgid "The preview is a visual aid — the findings list on the left is the authoritative, screen-reader-friendly report."
+msgid ""
+"The preview is a visual aid — the findings list on the left is the "
+"authoritative, screen-reader-friendly report."
 msgstr ""
-"Η προεπισκόπηση αποτελεί οπτικό βοήθημα — ο κατάλογος των ευρημάτων στα αριστερά αποτελεί την επίσημη έκθεση, η οποία "
-"είναι συμβατή με προγράμματα ανάγνωσης οθόνης."
+"Η προεπισκόπηση αποτελεί οπτικό βοήθημα — ο κατάλογος των ευρημάτων στα "
+"αριστερά αποτελεί την επίσημη έκθεση, η οποία είναι συμβατή με προγράμματα "
+"ανάγνωσης οθόνης."
 
 #: includes/admin/class-a11yfy-admin.php:167
 msgid "1 finding on this page"
@@ -1247,25 +1324,21 @@ msgstr "1 αποτέλεσμα σε αυτή τη σελίδα"
 msgid "Not sent"
 msgstr "Δεν έχει σταλεί"
 
-#: includes/class-a11yfy-guardrails.php:30
-msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, which would invalidate the signature — send an unsigned "
-"copy instead."
-msgstr ""
-"Αυτό το αρχείο PDF φέρει ψηφιακή υπογραφή. Η διόρθωση θα επαναγράψει το αρχείο, γεγονός που θα ακυρώσει την υπογραφή — "
-"στείλτε αντ’ αυτού ένα αντίγραφο χωρίς υπογραφή."
-
 #: includes/class-a11yfy-guardrails.php:31
-msgid "This PDF contains an XFA form, which cannot be preserved during remediation. Convert it to a regular PDF form first."
+msgid ""
+"This PDF contains an XFA form, which cannot be preserved during "
+"remediation. Convert it to a regular PDF form first."
 msgstr ""
-"Αυτό το αρχείο PDF περιέχει μια φόρμα XFA, η οποία δεν μπορεί να διατηρηθεί κατά τη διαδικασία διόρθωσης. Μετατρέψτε το "
-"πρώτα σε μια κανονική φόρμα PDF."
+"Αυτό το αρχείο PDF περιέχει μια φόρμα XFA, η οποία δεν μπορεί να διατηρηθεί "
+"κατά τη διαδικασία διόρθωσης. Μετατρέψτε το πρώτα σε μια κανονική φόρμα PDF."
 
 #: includes/class-a11yfy-guardrails.php:32
-msgid "This PDF is a portfolio (a container of embedded files). Remediate the individual documents instead."
+msgid ""
+"This PDF is a portfolio (a container of embedded files). Remediate the "
+"individual documents instead."
 msgstr ""
-"Αυτό το αρχείο PDF είναι ένα χαρτοφυλάκιο (ένα σύνολο ενσωματωμένων αρχείων). Αντ’ αυτού, διορθώστε τα μεμονωμένα "
-"έγγραφα."
+"Αυτό το αρχείο PDF είναι ένα χαρτοφυλάκιο (ένα σύνολο ενσωματωμένων "
+"αρχείων). Αντ’ αυτού, διορθώστε τα μεμονωμένα έγγραφα."
 
 #: includes/admin/class-a11yfy-admin.php:226
 msgid "a11yfy pages"
@@ -1298,31 +1371,33 @@ msgstr "Η λήψη του πιστοποιητικού απέτυχε — πα�
 #: includes/admin/class-a11yfy-admin.php:97
 #: includes/admin/class-a11yfy-admin.php:152
 msgid ""
-"This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want "
-"to continue?"
+"This document is digitally signed. Remediation modifies the file, so the "
+"signature will no longer be valid. Do you want to continue?"
 msgstr ""
-"Το παρόν έγγραφο φέρει ψηφιακή υπογραφή. Η διόρθωση θα τροποποιήσει το αρχείο, με αποτέλεσμα η υπογραφή να μην είναι "
-"πλέον έγκυρη. Θέλετε να συνεχίσετε;"
+"Το παρόν έγγραφο φέρει ψηφιακή υπογραφή. Η διόρθωση θα τροποποιήσει το "
+"αρχείο, με αποτέλεσμα η υπογραφή να μην είναι πλέον έγκυρη. Θέλετε να "
+"συνεχίσετε;"
 
 #: includes/class-a11yfy-guardrails.php:35
 msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, so the signature will no longer be valid — the fix only "
-"starts after you confirm."
+"This PDF is digitally signed. Remediation rewrites the file, so the "
+"signature will no longer be valid — the fix only starts after you confirm."
 msgstr ""
-"Αυτό το αρχείο PDF φέρει ψηφιακή υπογραφή. Η διόρθωση θα επαναγράψει το αρχείο, οπότε η υπογραφή δεν θα είναι πλέον "
-"έγκυρη — η διόρθωση θα ξεκινήσει μόνο αφού δώσετε την επιβεβαίωσή σας."
+"Αυτό το αρχείο PDF φέρει ψηφιακή υπογραφή. Η διόρθωση θα επαναγράψει το "
+"αρχείο, οπότε η υπογραφή δεν θα είναι πλέον έγκυρη — η διόρθωση θα "
+"ξεκινήσει μόνο αφού δώσετε την επιβεβαίωσή σας."
 
 #: includes/admin/class-a11yfy-admin.php:190
 #: includes/admin/class-a11yfy-admin.php:593
 #. translators: %d: estimated number of credits.
-msgid "Estimated cost: ~%d credits"
-msgstr "Εκτιμώμενο κόστος: ~%d μονάδες"
+msgid "Estimated use: ~%d pages"
+msgstr "Εκτιμώμενη χρήση: ~%d σελίδες"
 
 #: includes/admin/class-a11yfy-admin.php:192
 #: includes/admin/class-a11yfy-admin.php:596
 #. translators: 1: minimum credits, 2: maximum credits.
-msgid "Estimated cost: %1$d–%2$d credits"
-msgstr "Εκτιμώμενο κόστος: %1$d–%2$d μονάδες"
+msgid "Estimated use: %1$d–%2$d pages"
+msgstr "Εκτιμώμενη χρήση: %1$d–%2$d σελίδες"
 
 #: includes/admin/class-a11yfy-admin.php:109
 msgid "best effort"
@@ -1331,11 +1406,11 @@ msgstr "κατά το δυνατόν"
 #: includes/admin/class-a11yfy-admin.php:110
 #: includes/admin/views/document.php:141
 msgid ""
-"The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available "
-"for free download."
+"The document received the best possible repair but did not fully meet the "
+"PDF/UA-1 standard. The output is available for free download."
 msgstr ""
-"Το έγγραφο υποβλήθηκε στην καλύτερη δυνατή επεξεργασία, αλλά δεν πληρούσε πλήρως το πρότυπο PDF/UA-1. Το αποτέλεσμα "
-"είναι διαθέσιμο για δωρεάν λήψη."
+"Το έγγραφο υποβλήθηκε στην καλύτερη δυνατή επεξεργασία, αλλά δεν πληρούσε "
+"πλήρως το πρότυπο PDF/UA-1. Το αποτέλεσμα είναι διαθέσιμο για δωρεάν λήψη."
 
 #: includes/admin/class-a11yfy-admin.php:447
 #: includes/admin/views/settings.php:121
@@ -1343,17 +1418,12 @@ msgstr ""
 msgid "your partner organization"
 msgstr "ο συνεργαζόμενος οργανισμός σας"
 
-#: includes/admin/class-a11yfy-admin.php:453
-#. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Your delegated credit allowance is low (%1$d credits left). It is provided by %2$s — ask them to raise your limit."
-msgstr ""
-"Το όριο πιστωτικών μονάδων που σας έχει ανατεθεί είναι χαμηλό (%1$d πιστωτικές μονάδες απομένουν). Παρέχεται από την "
-"%2$s — ζητήστε τους να αυξήσουν το όριό σας."
-
 #: includes/admin/class-a11yfy-admin.php:455
 #. translators: %s: parent organization name.
-msgid "Your last remediation was blocked: the delegated credit limit set by %s is exhausted."
-msgstr "Η τελευταία σας ενέργεια αποκατάστασης αποκλείστηκε: το όριο πίστωσης που έχει οριστεί από τον %s έχει εξαντληθεί."
+msgid "Your last remediation was blocked: the page limit set by %s is used up."
+msgstr ""
+"Η τελευταία σας διορθωτική ενέργεια αποκλείστηκε: το όριο σελίδων που έχει "
+"οριστεί από το %s έχει εξαντληθεί."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "The encrypted file is missing its permissions entry"
@@ -1361,15 +1431,20 @@ msgstr "Στο κρυπτογραφημένο αρχείο λείπει η κα�
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen "
-"readers may access the content."
+"The file is encrypted but its encryption settings have no permissions "
+"entry, so there is no guarantee that screen readers may access the content."
 msgstr ""
-"Το αρχείο είναι κρυπτογραφημένο, αλλά στις ρυθμίσεις κρυπτογράφησής του δεν υπάρχει καταχώριση δικαιωμάτων, οπότε δεν "
-"υπάρχει εγγύηση ότι τα προγράμματα ανάγνωσης οθόνης θα μπορούν να έχουν πρόσβαση στο περιεχόμενο."
+"Το αρχείο είναι κρυπτογραφημένο, αλλά στις ρυθμίσεις κρυπτογράφησής του δεν "
+"υπάρχει καταχώριση δικαιωμάτων, οπότε δεν υπάρχει εγγύηση ότι τα "
+"προγράμματα ανάγνωσης οθόνης θα μπορούν να έχουν πρόσβαση στο περιεχόμενο."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
-msgstr "Αποθηκεύστε ξανά το αρχείο με ρυθμίσεις κρυπτογράφησης που επιτρέπουν ρητά την πρόσβαση μέσω τεχνολογιών υποστήριξης."
+msgid ""
+"Re-save the file with encryption settings that explicitly allow "
+"assistive-technology access."
+msgstr ""
+"Αποθηκεύστε ξανά το αρχείο με ρυθμίσεις κρυπτογράφησης που επιτρέπουν ρητά "
+"την πρόσβαση μέσω τεχνολογιών υποστήριξης."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The encryption blocks screen reader access"
@@ -1377,15 +1452,20 @@ msgstr "Η κρυπτογράφηση εμποδίζει την πρόσβαση
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read "
-"the document at all."
+"The file's encryption settings do not allow content extraction by assistive "
+"technology, so a screen reader cannot read the document at all."
 msgstr ""
-"Οι ρυθμίσεις κρυπτογράφησης του αρχείου δεν επιτρέπουν την εξαγωγή περιεχομένου μέσω τεχνολογιών υποβοήθησης, επομένως "
-"ένα πρόγραμμα ανάγνωσης οθόνης δεν μπορεί να διαβάσει καθόλου το έγγραφο."
+"Οι ρυθμίσεις κρυπτογράφησης του αρχείου δεν επιτρέπουν την εξαγωγή "
+"περιεχομένου μέσω τεχνολογιών υποβοήθησης, επομένως ένα πρόγραμμα ανάγνωσης "
+"οθόνης δεν μπορεί να διαβάσει καθόλου το έγγραφο."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Re-save the file with encryption settings that allow assistive-technology access."
-msgstr "Αποθηκεύστε ξανά το αρχείο με ρυθμίσεις κρυπτογράφησης που επιτρέπουν την πρόσβαση μέσω τεχνολογιών υποστήριξης."
+msgid ""
+"Re-save the file with encryption settings that allow assistive-technology "
+"access."
+msgstr ""
+"Αποθηκεύστε ξανά το αρχείο με ρυθμίσεις κρυπτογράφησης που επιτρέπουν την "
+"πρόσβαση μέσω τεχνολογιών υποστήριξης."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "Unmarked graphic elements in the document"
@@ -1393,55 +1473,57 @@ msgstr "Γραφικά στοιχεία χωρίς επισήμανση στο �
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. "
-"PDF/UA validators flag these as untagged content."
+"The document contains lines, filled shapes or gradients that are neither "
+"tagged as content nor marked as decorative. PDF/UA validators flag these as "
+"untagged content."
 msgstr ""
-"Το έγγραφο περιέχει γραμμές, γεμάτα σχήματα ή χρωματικές διαβαθμίσεις που δεν έχουν επισημανθεί ούτε ως περιεχόμενο "
-"ούτε ως διακοσμητικά στοιχεία. Τα εργαλεία επικύρωσης PDF/UA τα επισημαίνουν ως περιεχόμενο χωρίς ετικέτα."
+"Το έγγραφο περιέχει γραμμές, γεμάτα σχήματα ή χρωματικές διαβαθμίσεις που "
+"δεν έχουν επισημανθεί ούτε ως περιεχόμενο ούτε ως διακοσμητικά στοιχεία. Τα "
+"εργαλεία επικύρωσης PDF/UA τα επισημαίνουν ως περιεχόμενο χωρίς ετικέτα."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid ""
-"Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry "
-"content."
+"Remediation marks decorative graphics (borders, separators, backgrounds) as "
+"artifacts and tags the ones that carry content."
 msgstr ""
-"Η διαδικασία αποκατάστασης χαρακτηρίζει τα διακοσμητικά γραφικά (περίγραμμα, διαχωριστικά, φόντα) ως τεχνητά στοιχεία "
-"και επισημαίνει εκείνα που περιέχουν περιεχόμενο."
+"Η διαδικασία αποκατάστασης χαρακτηρίζει τα διακοσμητικά γραφικά "
+"(περίγραμμα, διαχωριστικά, φόντα) ως τεχνητά στοιχεία και επισημαίνει "
+"εκείνα που περιέχουν περιεχόμενο."
 
 #: includes/admin/views/dashboard.php:41
 #. translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name.
-msgid "Delegated credits: %1$d of %2$d left (provided by %3$s)"
-msgstr "Πιστώσεις που έχουν εκχωρηθεί: %1$d από %2$d απομένουν (παρέχονται από %3$s)"
+msgid "Available pages: %1$d of %2$d (provided by %3$s)"
+msgstr "Διαθέσιμες σελίδες: %1$d από %2$d (παρέχονται από %3$s)"
 
 #: includes/admin/views/dashboard.php:44
 #. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Delegated credits: %1$d (provided by %2$s)"
-msgstr "Πιστώσεις που έχουν ανατεθεί: %1$d (παρέχονται από %2$s)"
+msgid "Available pages: %1$d (provided by %2$s)"
+msgstr "Διαθέσιμες σελίδες: %1$d (παρέχονται από %2$s)"
 
 #: includes/admin/views/dashboard.php:47
 #. translators: %d: remaining delegated credits.
-msgid "Delegated credits: %d"
-msgstr "Πιστώσεις που έχουν ανατεθεί: %d"
+msgid "Available pages (shared allowance): %d"
+msgstr "Διαθέσιμες σελίδες (κοινόχρηστο όριο): %d"
 
 #: includes/admin/views/dashboard.php:122
 #. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA/ADA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA/ADA risk)."
+msgid ""
+"The free scan found %d PDF on this site that does not meet the "
+"accessibility requirements (EAA/ADA risk)."
+msgid_plural ""
+"The free scan found %d PDFs on this site that do not meet the accessibility "
+"requirements (EAA/ADA risk)."
 msgstr[0] ""
-"Η δωρεάν σάρωση εντόπισε %d αρχεία PDF σε αυτόν τον ιστότοπο που δεν πληρούν τις απαιτήσεις προσβασιμότητας (κίνδυνος "
-"EAA/ADA)."
+"Η δωρεάν σάρωση εντόπισε %d αρχεία PDF σε αυτόν τον ιστότοπο που δεν "
+"πληρούν τις απαιτήσεις προσβασιμότητας (κίνδυνος EAA/ADA)."
 msgstr[1] ""
-"Η δωρεάν σάρωση εντόπισε %d αρχεία PDF σε αυτόν τον ιστότοπο που δεν πληρούν τις απαιτήσεις προσβασιμότητας (κίνδυνος "
-"EAA/ADA)."
-
-#: includes/admin/views/dashboard.php:247
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr "%d έγγραφα δεν πληρούν τις απαιτήσεις προσβασιμότητας (κίνδυνος EAA/ADA)."
+"Η δωρεάν σάρωση εντόπισε %d αρχεία PDF σε αυτόν τον ιστότοπο που δεν "
+"πληρούν τις απαιτήσεις προσβασιμότητας (κίνδυνος EAA/ADA)."
 
 #: includes/admin/views/dashboard.php:270
 #. translators: 1: minimum credits, 2: maximum credits, 3: current balance.
-msgid "estimated: %1$d–%2$d credits — your balance: %3$d"
-msgstr "εκτιμώμενο: %1$d–%2$d μονάδες — το υπόλοιπό σας: %3$d"
+msgid "estimated: %1$d–%2$d pages — you have %3$d left"
+msgstr "εκτίμηση: %1$d–%2$d σελίδες — σας απομένουν %3$d"
 
 #: includes/admin/views/document.php:140
 msgid "Best-effort repair applied"
@@ -1452,35 +1534,14 @@ msgstr "Εφαρμόστηκε επιδιόρθωση με βάση την αρ�
 msgid "Connected to: %s"
 msgstr "Συνδεδεμένος με: %s"
 
-#: includes/admin/views/settings.php:125
-#. translators: 1: parent organization name, 2: delegated credit limit.
-msgid ""
-"Note: your credits are provided by %1$s with a separate limit of %2$d credits per period. Whichever cap is reached "
-"first stops remediation."
-msgstr ""
-"Σημείωση: οι μονάδες σας παρέχονται από το %1$s με ξεχωριστό όριο %2$d μονάδων ανά περίοδο. Η διαδικασία αποκατάστασης "
-"διακόπτεται μόλις επιτευχθεί το πρώτο όριο."
-
 #: includes/admin/views/settings.php:128
 #. translators: %s: parent organization name.
-msgid "Note: your credits are provided by %s with its own separate limit. Whichever cap is reached first stops remediation."
-msgstr ""
-"Σημείωση: οι πιστώσεις σας παρέχονται από το %s, το οποίο έχει το δικό του ξεχωριστό όριο. Η διαδικασία αποκατάστασης "
-"διακόπτεται μόλις επιτευχθεί το πρώτο όριο."
-
-#: includes/class-a11yfy-queue.php:149
-#. translators: 1: remaining delegated credits, 2: parent organization name.
 msgid ""
-"Your a11yfy delegated credit allowance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Your credits are provided by %2$s — ask them to raise your limit, or switch to your own credits in your a11yfy "
-"organization settings."
+"Note: your pages are provided by %s with its own separate limit. Whichever "
+"limit is reached first stops remediation."
 msgstr ""
-"Το όριο πιστώσεων που σας έχει παραχωρηθεί από το a11yfy έχει μειωθεί σε %1$d πιστώσεις. Η διόρθωση αρχείων PDF θα "
-"διακοπεί όταν το όριο φτάσει στο μηδέν.\n"
-"\n"
-"Οι πιστώσεις σας παρέχονται από το %2$s — ζητήστε τους να αυξήσουν το όριό σας ή μεταβείτε στη χρήση των δικών σας "
-"πιστώσεων από τις ρυθμίσεις του οργανισμού σας στο a11yfy."
+"Σημείωση: οι σελίδες σας παρέχονται από το %s με δικό του ξεχωριστό όριο. "
+"Όποιο όριο επιτευχθεί πρώτο, διακόπτει τη διόρθωση."
 
 #: includes/admin/views/dashboard.php:168
 msgid "On demand"
@@ -1488,16 +1549,12 @@ msgstr "Κατόπιν αιτήματος"
 
 #: includes/admin/views/dashboard.php:170
 msgid ""
-"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
-"need."
+"Visitors who open a non-accessible PDF can request an accessible version — "
+"you only pay for documents people actually need."
 msgstr ""
-"Οι επισκέπτες που ανοίγουν ένα μη προσβάσιμο αρχείο PDF μπορούν να ζητήσουν μια προσβάσιμη έκδοση — πληρώνετε μόνο για "
-"τα έγγραφα που χρειάζονται πραγματικά οι χρήστες."
-
-#: includes/admin/views/dashboard.php:227
-#. translators: 1: number of open visitor requests, 2: number of documents.
-msgid "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr "Αιτήματα επισκεπτών σε αναμονή: %1$d (%2$d έγγραφα)."
+"Οι επισκέπτες που ανοίγουν ένα μη προσβάσιμο αρχείο PDF μπορούν να ζητήσουν "
+"μια προσβάσιμη έκδοση — πληρώνετε μόνο για τα έγγραφα που χρειάζονται "
+"πραγματικά οι χρήστες."
 
 #: includes/admin/views/settings.php:104
 msgid "On demand (visitor requests)"
@@ -1505,11 +1562,12 @@ msgstr "Κατόπιν αιτήματος (αιτήματα επισκεπτών
 
 #: includes/admin/views/settings.php:105
 msgid ""
-"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
-"demand."
+"when a visitor clicks a non-accessible PDF, they can request an accessible "
+"version — remediation runs only on real demand."
 msgstr ""
-"Όταν ένας επισκέπτης κάνει κλικ σε ένα μη προσβάσιμο αρχείο PDF, μπορεί να ζητήσει μια προσβάσιμη έκδοση — η διόρθωση "
-"πραγματοποιείται μόνο κατόπιν πραγματικού αιτήματος."
+"Όταν ένας επισκέπτης κάνει κλικ σε ένα μη προσβάσιμο αρχείο PDF, μπορεί να "
+"ζητήσει μια προσβάσιμη έκδοση — η διόρθωση πραγματοποιείται μόνο κατόπιν "
+"πραγματικού αιτήματος."
 
 #: includes/admin/views/settings.php:191
 msgid "Visitor requests (on-demand mode)"
@@ -1517,12 +1575,16 @@ msgstr "Αιτήματα επισκεπτών (λειτουργία κατά π�
 
 #: includes/admin/views/settings.php:193
 msgid ""
-"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
-"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
+"These texts appear in the dialog visitors see when they click a PDF that is "
+"not accessible yet, and in the email they receive when the accessible "
+"version is ready. Leave a field empty to use the built-in text in the site "
+"language."
 msgstr ""
-"Αυτά τα κείμενα εμφανίζονται στο παράθυρο διαλόγου που βλέπουν οι επισκέπτες όταν κάνουν κλικ σε ένα αρχείο PDF που δεν "
-"είναι ακόμη προσβάσιμο, καθώς και στο email που λαμβάνουν όταν η προσβάσιμη έκδοση είναι έτοιμη. Αφήστε ένα πεδίο κενό "
-"για να χρησιμοποιηθεί το ενσωματωμένο κείμενο στη γλώσσα του ιστότοπου."
+"Αυτά τα κείμενα εμφανίζονται στο παράθυρο διαλόγου που βλέπουν οι "
+"επισκέπτες όταν κάνουν κλικ σε ένα αρχείο PDF που δεν είναι ακόμη "
+"προσβάσιμο, καθώς και στο email που λαμβάνουν όταν η προσβάσιμη έκδοση "
+"είναι έτοιμη. Αφήστε ένα πεδίο κενό για να χρησιμοποιηθεί το ενσωματωμένο "
+"κείμενο στη γλώσσα του ιστότοπου."
 
 #: includes/admin/views/settings.php:198
 msgid "Dialog title"
@@ -1560,12 +1622,6 @@ msgstr "Μήνυμα επιβεβαίωσης"
 msgid "Dialog accent color"
 msgstr "Χρώμα έμφασης διαλόγου"
 
-#: includes/admin/views/settings.php:234
-msgid "Used for the dialog buttons. Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
-msgstr ""
-"Χρησιμοποιείται για τα κουμπιά του διαλόγου. Επιλέξτε ένα χρώμα αρκετά σκούρο: η επιγραφή του κουμπιού είναι λευκή και "
-"απαιτεί αναλογία αντίθεσης τουλάχιστον 4,5:1."
-
 #: includes/admin/views/settings.php:238
 msgid "Ready-email subject"
 msgstr "Έτοιμο θέμα email"
@@ -1582,17 +1638,19 @@ msgstr "Έτοιμο κείμενο email"
 
 #: includes/admin/views/settings.php:255
 msgid ""
-"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
-"visitor used."
+"Placeholders: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Empty = built-in text in the language each visitor used."
 msgstr ""
-"Σύμβολα κράτησης θέσης: {site_name}, {document_title}, {document_url}, {request_date}. Κενό = ενσωματωμένο κείμενο στη "
-"γλώσσα που χρησιμοποίησε ο κάθε επισκέπτης."
+"Σύμβολα κράτησης θέσης: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Κενό = ενσωματωμένο κείμενο στη γλώσσα που χρησιμοποίησε ο "
+"κάθε επισκέπτης."
 
 #: includes/class-a11yfy-visitor-notify.php:120
 msgid ""
 "Hello,\n"
 "\n"
-"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
+"Good news: the accessible version of \"{document_title}\" that you "
+"requested on {site_name} is ready.\n"
 "\n"
 "You can download it here:\n"
 "{document_url}\n"
@@ -1603,7 +1661,8 @@ msgid ""
 msgstr ""
 "Γεια σας,\n"
 "\n"
-"Καλά νέα: η προσβάσιμη έκδοση του «{document_title}» που ζητήσατε στο {site_name} είναι έτοιμη.\n"
+"Καλά νέα: η προσβάσιμη έκδοση του «{document_title}» που ζητήσατε στο "
+"{site_name} είναι έτοιμη.\n"
 "\n"
 "Μπορείτε να την κατεβάσετε εδώ:\n"
 "{document_url}\n"
@@ -1612,28 +1671,10 @@ msgstr ""
 "\n"
 "{site_name}"
 
-#: includes/class-a11yfy-visitor-notify.php:184
-#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
-msgid ""
-"Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n"
-"\n"
-"Waiting requests: %1$d (%2$d documents)\n"
-"Estimated credits needed: up to %3$d\n"
-"\n"
-"The requests are parked and will start automatically once enough credits are available."
-msgstr ""
-"Οι επισκέπτες του ιστότοπού σας ζήτησαν προσβάσιμες εκδόσεις σε μορφή PDF, αλλά το υπόλοιπο των πιστώσεών σας στο "
-"a11yfy δεν επαρκεί για την κάλυψη του κόστους.\n"
-"\n"
-"Αιτήματα σε αναμονή: %1$d (%2$d έγγραφα)\n"
-"Εκτιμώμενες πιστώσεις που απαιτούνται: έως %3$d\n"
-"\n"
-"Τα αιτήματα έχουν τεθεί σε αναμονή και θα ξεκινήσουν αυτόματα μόλις διατεθούν αρκετές μονάδες."
-
 #: includes/class-a11yfy-visitor-notify.php:197
 #. translators: %s: parent organization name.
-msgid "Your credits are provided by %s — ask them to raise your limit."
-msgstr "Οι πιστώσεις σας παρέχονται από την %s — ζητήστε τους να αυξήσουν το όριό σας."
+msgid "Your pages are provided by %s — ask them to raise your limit."
+msgstr "Οι σελίδες σας παρέχονται από το %s — ζητήστε τους να αυξήσουν το όριό σας."
 
 #: includes/class-a11yfy-visitor-notify.php:203
 #. translators: %s: top-up URL.
@@ -1641,16 +1682,20 @@ msgid "Top up at: %s"
 msgstr "Ανανέωση στο: %s"
 
 #: includes/class-a11yfy-visitor-notify.php:210
-msgid "[a11yfy] Visitor requests are waiting for credits"
-msgstr "[a11yfy] Οι αιτήσεις των επισκεπτών βρίσκονται σε αναμονή για πιστώσεις"
+msgid "[a11yfy] Visitor requests are waiting for more pages"
+msgstr "[a11yfy] Οι αιτήσεις των επισκεπτών περιμένουν περισσότερες σελίδες"
 
 #: includes/class-a11yfy-visitor.php:92
 msgid "An accessible version of this document is already being prepared."
-msgstr "Μια προσβάσιμη έκδοση αυτού του εγγράφου βρίσκεται ήδη σε φάση προετοιμασίας."
+msgstr ""
+"Μια προσβάσιμη έκδοση αυτού του εγγράφου βρίσκεται ήδη σε φάση "
+"προετοιμασίας."
 
 #: includes/class-a11yfy-visitor.php:93
 msgid "We only use your email address to send this one notification."
-msgstr "Χρησιμοποιούμε τη διεύθυνση ηλεκτρονικού ταχυδρομείου σας αποκλειστικά για την αποστολή αυτής της μίας ειδοποίησης."
+msgstr ""
+"Χρησιμοποιούμε τη διεύθυνση ηλεκτρονικού ταχυδρομείου σας αποκλειστικά για "
+"την αποστολή αυτής της μίας ειδοποίησης."
 
 #: includes/class-a11yfy-visitor.php:94
 msgid "Please enter a valid email address."
@@ -1674,11 +1719,12 @@ msgstr "Το έγγραφο αυτό δεν είναι ακόμη διαθέσι
 
 #: includes/class-a11yfy-visitor.php:110
 msgid ""
-"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
-"an accessible version."
+"The PDF you are about to open does not currently meet accessibility "
+"requirements. You can open it as it is, or request an accessible version."
 msgstr ""
-"Το αρχείο PDF που πρόκειται να ανοίξετε δεν πληροί προς το παρόν τις απαιτήσεις προσβασιμότητας. Μπορείτε να το "
-"ανοίξετε όπως είναι ή να ζητήσετε μια προσβάσιμη έκδοση."
+"Το αρχείο PDF που πρόκειται να ανοίξετε δεν πληροί προς το παρόν τις "
+"απαιτήσεις προσβασιμότητας. Μπορείτε να το ανοίξετε όπως είναι ή να "
+"ζητήσετε μια προσβάσιμη έκδοση."
 
 #: includes/class-a11yfy-visitor.php:111
 msgid "Open document"
@@ -1702,7 +1748,9 @@ msgstr "Αίτηση εγγράφου"
 
 #: includes/class-a11yfy-visitor.php:116
 msgid "Thank you! We will notify you by email once the accessible version is ready."
-msgstr "Ευχαριστούμε! Θα σας ειδοποιήσουμε μέσω email μόλις η προσβάσιμη έκδοση είναι έτοιμη."
+msgstr ""
+"Ευχαριστούμε! Θα σας ειδοποιήσουμε μέσω email μόλις η προσβάσιμη έκδοση "
+"είναι έτοιμη."
 
 #: includes/class-a11yfy-visitor.php:465
 #: includes/class-a11yfy-visitor.php:473
@@ -1739,20 +1787,25 @@ msgstr "Να κληρονομηθεί το στυλ του κουμπιού απ
 
 #: includes/admin/views/settings.php:237
 msgid ""
-"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
-"style fall back to the accent color below."
+"Block themes style the dialog buttons exactly like the theme buttons. "
+"Classic themes without a machine-readable button style fall back to the "
+"accent color below."
 msgstr ""
-"Τα θέματα τύπου «Block» διαμορφώνουν τα κουμπιά των διαλόγων ακριβώς όπως τα κουμπιά του θέματος. Τα κλασικά θέματα που "
-"δεν διαθέτουν στυλ κουμπιών αναγνώσιμο από τον υπολογιστή χρησιμοποιούν ως εναλλακτική λύση το χρώμα έμφασης που "
-"αναφέρεται παρακάτω."
+"Τα θέματα τύπου «Block» διαμορφώνουν τα κουμπιά των διαλόγων ακριβώς όπως "
+"τα κουμπιά του θέματος. Τα κλασικά θέματα που δεν διαθέτουν στυλ κουμπιών "
+"αναγνώσιμο από τον υπολογιστή χρησιμοποιούν ως εναλλακτική λύση το χρώμα "
+"έμφασης που αναφέρεται παρακάτω."
 
 #: includes/admin/views/settings.php:245
 msgid ""
-"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
-"is white and needs at least 4.5:1 contrast."
+"Used for the dialog buttons when theme inheritance is off (and as "
+"fallback). Pick a dark enough color: the button label is white and needs at "
+"least 4.5:1 contrast."
 msgstr ""
-"Χρησιμοποιείται για τα κουμπιά διαλόγου όταν η κληρονομικότητα θέματος είναι απενεργοποιημένη (και ως εφεδρική λύση). "
-"Επιλέξτε ένα χρώμα αρκετά σκούρο: η επιγραφή του κουμπιού είναι λευκή και απαιτεί αναλογία αντίθεσης τουλάχιστον 4,5:1."
+"Χρησιμοποιείται για τα κουμπιά διαλόγου όταν η κληρονομικότητα θέματος "
+"είναι απενεργοποιημένη (και ως εφεδρική λύση). Επιλέξτε ένα χρώμα αρκετά "
+"σκούρο: η επιγραφή του κουμπιού είναι λευκή και απαιτεί αναλογία αντίθεσης "
+"τουλάχιστον 4,5:1."
 
 #: includes/admin/class-a11yfy-admin.php:114
 msgid "Scan finished: 1 PDF checked."
@@ -1815,15 +1868,25 @@ msgstr "Η ανάλυση ολοκληρώθηκε: εντοπίστηκε 1 τ�
 
 #: includes/admin/class-a11yfy-admin.php:234
 msgid "Analysis finished: no machine-detectable issues found."
-msgstr "Η ανάλυση ολοκληρώθηκε: δεν εντοπίστηκαν προβλήματα που να μπορούν να ανιχνευθούν από τον υπολογιστή."
+msgstr ""
+"Η ανάλυση ολοκληρώθηκε: δεν εντοπίστηκαν προβλήματα που να μπορούν να "
+"ανιχνευθούν από τον υπολογιστή."
 
 #: includes/admin/class-a11yfy-admin.php:482
 #. translators: %d: number of queued PDFs.
 #, php-format
-msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
-msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr[0] "a11yfy: %d αρχεία PDF στην ουρά για διόρθωση. Παρακολουθήστε την πρόοδο στον πίνακα ελέγχου του a11yfy."
-msgstr[1] "a11yfy: %d αρχεία PDF σε αναμονή για διόρθωση. Παρακολουθήστε την πρόοδο στον πίνακα ελέγχου του a11yfy."
+msgid ""
+"a11yfy: %d PDF queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgid_plural ""
+"a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgstr[0] ""
+"a11yfy: %d αρχεία PDF σε αναμονή για διόρθωση. Παρακολουθήστε την πρόοδο "
+"στον πίνακα ελέγχου του a11yfy."
+msgstr[1] ""
+"a11yfy: %d αρχεία PDF σε αναμονή για διόρθωση. Παρακολουθήστε την πρόοδο "
+"στον πίνακα ελέγχου του a11yfy."
 
 #: includes/admin/class-a11yfy-admin.php:645
 #. translators: %d: number of non-compliant PDFs.
@@ -1838,7 +1901,7 @@ msgstr[1] "%d αρχεία PDF σε αυτόν τον ιστότοπο δεν ε
 #, php-format
 msgid "(%d issue fixed)"
 msgid_plural "(%d issues fixed)"
-msgstr[0] "(Το πρόβλημα %d επιλύθηκε)"
+msgstr[0] "(%d προβλήματα επιλύθηκαν)"
 msgstr[1] "(%d προβλήματα επιλύθηκαν)"
 
 #: includes/admin/class-a11yfy-ajax.php:189
@@ -1852,7 +1915,9 @@ msgstr "Αυτό το αρχείο δεν είναι PDF στη Βιβλιοθή
 #: includes/admin/class-a11yfy-ajax.php:221
 #: includes/admin/class-a11yfy-ajax.php:232
 msgid "The scan result could not be read — please scan again."
-msgstr "Δεν ήταν δυνατή η ανάγνωση του αποτελέσματος της σάρωσης — παρακαλώ, σαρώστε ξανά."
+msgstr ""
+"Δεν ήταν δυνατή η ανάγνωση του αποτελέσματος της σάρωσης — παρακαλώ, "
+"σαρώστε ξανά."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "The tag structure is empty"
@@ -1860,16 +1925,20 @@ msgstr "Η δομή των ετικετών είναι κενή"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
-"in a meaningful order — the document is effectively untagged."
+"The PDF claims to be tagged, but its structure tree contains no elements at "
+"all. A screen reader finds nothing to read in a meaningful order — the "
+"document is effectively untagged."
 msgstr ""
-"Το αρχείο PDF φέρεται να διαθέτει ετικέτες, αλλά το δέντρο δομής του δεν περιέχει καθόλου στοιχεία. Ένα πρόγραμμα "
-"ανάγνωσης οθόνης δεν εντοπίζει τίποτα που να μπορεί να διαβάσει με λογική σειρά — το έγγραφο είναι ουσιαστικά χωρίς "
-"ετικέτες."
+"Το αρχείο PDF φέρεται να διαθέτει ετικέτες, αλλά το δέντρο δομής του δεν "
+"περιέχει καθόλου στοιχεία. Ένα πρόγραμμα ανάγνωσης οθόνης δεν εντοπίζει "
+"τίποτα που να μπορεί να διαβάσει με λογική σειρά — το έγγραφο είναι "
+"ουσιαστικά χωρίς ετικέτες."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
 msgid "Remediation builds a complete structure tree for the whole document."
-msgstr "Η διαδικασία αποκατάστασης δημιουργεί ένα πλήρες δέντρο δομής για ολόκληρο το έγγραφο."
+msgstr ""
+"Η διαδικασία αποκατάστασης δημιουργεί ένα πλήρες δέντρο δομής για ολόκληρο "
+"το έγγραφο."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "Text is marked but not connected to the tag structure"
@@ -1877,23 +1946,29 @@ msgstr "Το κείμενο έχει επισημανθεί, αλλά δεν σ�
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
-"tag structure, so this text is skipped as if it were missing."
+"Parts of the text carry content markers, but no element of the tag "
+"structure points to them. Screen readers follow the tag structure, so this "
+"text is skipped as if it were missing."
 msgstr ""
-"Ορισμένα τμήματα του κειμένου φέρουν δείκτες περιεχομένου, αλλά κανένα στοιχείο της δομής των ετικετών δεν παραπέμπει "
-"σε αυτά. Τα προγράμματα ανάγνωσης οθόνης ακολουθούν τη δομή των ετικετών, οπότε αυτό το κείμενο παραλείπεται σαν να "
-"λείπει."
+"Ορισμένα τμήματα του κειμένου φέρουν δείκτες περιεχομένου, αλλά κανένα "
+"στοιχείο της δομής των ετικετών δεν παραπέμπει σε αυτά. Τα προγράμματα "
+"ανάγνωσης οθόνης ακολουθούν τη δομή των ετικετών, οπότε αυτό το κείμενο "
+"παραλείπεται σαν να λείπει."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
-msgstr "Η διόρθωση αναδομεί τη δομή των ετικετών, έτσι ώστε κάθε τμήμα περιεχομένου να ανήκει σε ένα στοιχείο."
+msgid ""
+"Remediation rebuilds the tag structure so every piece of content belongs to "
+"an element."
+msgstr ""
+"Η διόρθωση αναδομεί τη δομή των ετικετών, έτσι ώστε κάθε τμήμα περιεχομένου "
+"να ανήκει σε ένα στοιχείο."
 
 #: includes/admin/views/dashboard.php:223
 #. translators: 1: number of open visitor requests, 2: number of documents.
 #, php-format
 msgid "Waiting visitor requests: %1$d (%2$d document)."
 msgid_plural "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr[0] "Αιτήματα επισκεπτών σε αναμονή: %1$d (%2$d έγγραφο)."
+msgstr[0] "Αιτήματα επισκεπτών σε αναμονή: %1$d (%2$d έγγραφα)."
 msgstr[1] "Αιτήματα επισκεπτών σε αναμονή: %1$d (%2$d έγγραφα)."
 
 #: includes/admin/views/dashboard.php:290
@@ -1901,37 +1976,18 @@ msgstr[1] "Αιτήματα επισκεπτών σε αναμονή: %1$d (%2$d
 #, php-format
 msgid "%d document does not meet the accessibility requirements (EAA/ADA risk)."
 msgid_plural "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr[0] "Το έγγραφο %d δεν πληροί τις απαιτήσεις προσβασιμότητας (κίνδυνος EAA/ADA)."
+msgstr[0] "%d έγγραφα δεν πληρούν τις απαιτήσεις προσβασιμότητας (κίνδυνος EAA/ADA)."
 msgstr[1] "%d έγγραφα δεν πληρούν τις απαιτήσεις προσβασιμότητας (κίνδυνος EAA/ADA)."
 
 #: includes/admin/views/document.php:210
 msgid "Page preview — use the left and right arrow keys to change pages"
-msgstr "Προεπισκόπηση σελίδας — χρησιμοποιήστε τα πλήκτρα βέλους αριστερά και δεξιά για να αλλάξετε σελίδα"
+msgstr ""
+"Προεπισκόπηση σελίδας — χρησιμοποιήστε τα πλήκτρα βέλους αριστερά και δεξιά "
+"για να αλλάξετε σελίδα"
 
 #: includes/class-a11yfy-guardrails.php:148
 msgid "The remediated version was overwritten — it can be restored for free."
 msgstr "Η διορθωμένη έκδοση αντικαταστάθηκε — μπορεί να αποκατασταθεί δωρεάν."
-
-#: includes/class-a11yfy-guardrails.php:165
-#. translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap
-#, php-format
-msgid "Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site."
-msgstr ""
-"Η αποκατάσταση αυτού του αρχείου PDF ενδέχεται να καταναλώσει έως και %1$d μονάδες, αλλά απομένουν μόνο %2$d μονάδες "
-"κάτω από το μηνιαίο όριο μονάδων που έχει οριστεί για αυτόν τον ιστότοπο."
-
-#: includes/admin/class-a11yfy-admin.php:789
-msgid "Needs manual review"
-msgstr "Απαιτείται χειροκίνητος έλεγχος"
-
-#: includes/admin/class-a11yfy-admin.php:790
-msgid ""
-"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were "
-"used. The pre-check still reports problems — see Details."
-msgstr ""
-"Η υπηρεσία a11yfy δεν εντόπισε σφάλματα PDF/UA που να μπορεί να ανιχνεύσει ο επαληθευτής της, οπότε το αρχείο παρέμεινε "
-"ως είχε και δεν χρησιμοποιήθηκαν μονάδες. Ο προκαταρκτικός έλεγχος εξακολουθεί να αναφέρει προβλήματα — βλ. "
-"Λεπτομέρειες."
 
 #: includes/admin/class-a11yfy-admin.php:808
 msgid "Could not be scanned"
@@ -1939,11 +1995,209 @@ msgstr "Δεν ήταν δυνατή η σάρωση"
 
 #: includes/admin/class-a11yfy-admin.php:809
 msgid ""
-"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
-"repaired by remediation."
+"The browser check could not read this file. Make sure it opens in a PDF "
+"reader; damaged files can sometimes still be repaired by remediation."
 msgstr ""
-"Ο έλεγχος του προγράμματος περιήγησης δεν μπόρεσε να διαβάσει αυτό το αρχείο. Βεβαιωθείτε ότι ανοίγει σε πρόγραμμα "
-"ανάγνωσης PDF· τα κατεστραμμένα αρχεία μπορούν μερικές φορές να επιδιορθωθούν μέσω διαδικασίας αποκατάστασης."
+"Ο έλεγχος του προγράμματος περιήγησης δεν μπόρεσε να διαβάσει αυτό το "
+"αρχείο. Βεβαιωθείτε ότι ανοίγει σε πρόγραμμα ανάγνωσης PDF· τα "
+"κατεστραμμένα αρχεία μπορούν μερικές φορές να επιδιορθωθούν μέσω "
+"διαδικασίας αποκατάστασης."
+
+#: includes/class-a11yfy-visitor.php
+msgid ""
+"Not enough on its own for the ADA Title II web rule. US state and local "
+"governments, public schools and public universities must make covered PDFs "
+"accessible as posted, not only on request. Choose Automatic mode for new "
+"uploads, and fix the forms and other existing PDFs that people still use "
+"for your services."
+msgstr ""
+"Αυτό από μόνο του δεν αρκεί για τη συμμόρφωση με τον κανονισμό για τον "
+"Τίτλο II του ADA σχετικά με τον ιστό. Οι πολιτειακές και τοπικές "
+"κυβερνήσεις των ΗΠΑ, τα δημόσια σχολεία και τα δημόσια πανεπιστήμια πρέπει "
+"να καθιστούν προσβάσιμα τα PDF που εμπίπτουν στο πεδίο εφαρμογής του "
+"κανονισμού, όπως δημοσιεύονται, και όχι μόνο κατόπιν αιτήματος. Επιλέξτε "
+"την «Αυτόματη» λειτουργία για τις νέες αναρτήσεις και διορθώστε τα έντυπα "
+"και τα άλλα υπάρχοντα PDF που εξακολουθούν να χρησιμοποιούν οι χρήστες για "
+"τις υπηρεσίες σας."
+
+#: includes/admin/class-a11yfy-admin.php:225
+msgid "Estimated use: ~1 page"
+msgstr "Εκτιμώμενη χρήση: ~1 σελίδα"
+
+#: includes/admin/class-a11yfy-admin.php:538
+#, php-format
+msgid ""
+"Your page allowance is low (%1$d page left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgid_plural ""
+"Your page allowance is low (%1$d pages left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgstr[0] ""
+"Το όριο σελίδων σας είναι χαμηλό (%1$d σελίδες απομένουν). Παρέχεται από "
+"την %2$s — ζητήστε τους να αυξήσουν το όριό σας."
+msgstr[1] ""
+"Το όριο σελίδων σας είναι χαμηλό (%1$d σελίδες απομένουν). Παρέχεται από "
+"την %2$s — ζητήστε τους να αυξήσουν το όριό σας."
+
+#: includes/admin/class-a11yfy-admin.php:549
+#, php-format
+msgid "You are running low on pages (%d page left). Remediation will stop at zero."
+msgid_plural "You are running low on pages (%d pages left). Remediation will stop at zero."
+msgstr[0] ""
+"Οι σελίδες σας τελειώνουν (απομένουν %d σελίδες). Η επιδιόρθωση θα "
+"σταματήσει όταν φτάσει στο μηδέν."
+msgstr[1] ""
+"Οι σελίδες σας τελειώνουν (απομένουν %d σελίδες). Η επιδιόρθωση θα "
+"σταματήσει όταν φτάσει στο μηδέν."
+
+#: includes/admin/class-a11yfy-admin.php:722
+#. translators: %d: estimated number of pages.
+#, php-format
+msgid "Estimated use: ~%d page"
+msgid_plural "Estimated use: ~%d pages"
+msgstr[0] "Εκτιμώμενη χρήση: ~%d σελίδες"
+msgstr[1] "Εκτιμώμενη χρήση: ~%d σελίδες"
+
+#: includes/admin/class-a11yfy-admin.php:794
+msgid "No errors found"
+msgstr "Δεν εντοπίστηκαν σφάλματα"
+
+#: includes/admin/class-a11yfy-admin.php:795
+msgid ""
+"The a11yfy service found no PDF/UA errors its validator can detect, so the "
+"file was left unchanged and no pages were deducted."
+msgstr ""
+"Η υπηρεσία a11yfy δεν εντόπισε σφάλματα PDF/UA που να μπορεί να ανιχνεύσει "
+"ο επικυρωτής της, οπότε το αρχείο παρέμεινε αμετάβλητο και δεν αφαιρέθηκαν "
+"σελίδες."
+
+#: includes/admin/views/dashboard.php:63
+#. translators: 1: pages spent this month, 2: monthly cap.
+#, php-format
+msgid "This month: %1$d of %2$d page used"
+msgid_plural "This month: %1$d of %2$d pages used"
+msgstr[0] "Αυτό το μήνα: %1$d από %2$d σελίδες έχουν χρησιμοποιηθεί"
+msgstr[1] "Αυτό το μήνα: %1$d από %2$d σελίδες έχουν χρησιμοποιηθεί"
+
+#: includes/admin/views/dashboard.php:316
+#. translators: 1: estimated pages, 2: current balance.
+#, php-format
+msgid "estimated: up to ~%1$d page — you have %2$d left"
+msgid_plural "estimated: up to ~%1$d pages — you have %2$d left"
+msgstr[0] "εκτίμηση: έως ~%1$d σελίδες — σας απομένουν %2$d"
+msgstr[1] "εκτίμηση: έως ~%1$d σελίδες — σας απομένουν %2$d"
+
+#: includes/admin/views/settings.php:148
+#. translators: 1: parent organization name, 2: delegated page limit.
+#, php-format
+msgid ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d page "
+"per period. Whichever limit is reached first stops remediation."
+msgid_plural ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d pages "
+"per period. Whichever limit is reached first stops remediation."
+msgstr[0] ""
+"Σημείωση: οι σελίδες σας παρέχονται από το %1$s με ξεχωριστό όριο %2$d "
+"σελίδων ανά περίοδο. Όποιο όριο επιτευχθεί πρώτο, διακόπτει τη διόρθωση."
+msgstr[1] ""
+"Σημείωση: οι σελίδες σας παρέχονται από το %1$s με ξεχωριστό όριο %2$d "
+"σελίδων ανά περίοδο. Όποιο όριο επιτευχθεί πρώτο, διακόπτει τη διόρθωση."
+
+#: includes/class-a11yfy-guardrails.php:165
+#. translators: 1: estimated pages for this PDF, 2: pages still available under the monthly cap
+#, php-format
+msgid ""
+"Remediating this PDF may use up to %1$d page, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgid_plural ""
+"Remediating this PDF may use up to %1$d pages, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgstr[0] ""
+"Η επεξεργασία αυτού του PDF ενδέχεται να καταναλώσει έως και %1$d σελίδες, "
+"αλλά μόνο %2$d παραμένουν εντός του μηνιαίου ορίου σελίδων που έχει οριστεί "
+"για αυτόν τον ιστότοπο."
+msgstr[1] ""
+"Η επεξεργασία αυτού του PDF ενδέχεται να καταναλώσει έως και %1$d σελίδες, "
+"αλλά μόνο %2$d παραμένουν εντός του μηνιαίου ορίου σελίδων που έχει οριστεί "
+"για αυτόν τον ιστότοπο."
+
+#: includes/class-a11yfy-queue.php:216
+#. translators: 1: remaining delegated pages, 2: parent organization name.
+#, php-format
+msgid ""
+"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgid_plural ""
+"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgstr[0] ""
+"Το όριο σελίδων σας στο a11yfy έχει μειωθεί σε %1$d σελίδες. Η διόρθωση των "
+"PDF θα σταματήσει όταν φτάσει στο μηδέν.\n"
+"\n"
+"Οι σελίδες σας παρέχονται από το %2$s — ζητήστε τους να αυξήσουν το όριό "
+"σας ή μεταβείτε στο δικό σας υπόλοιπο σελίδων στις ρυθμίσεις του οργανισμού "
+"σας στο a11yfy."
+msgstr[1] ""
+"Το όριο σελίδων σας στο a11yfy έχει μειωθεί σε %1$d σελίδες. Η διόρθωση των "
+"PDF θα σταματήσει όταν φτάσει στο μηδέν.\n"
+"\n"
+"Οι σελίδες σας παρέχονται από το %2$s — ζητήστε τους να αυξήσουν το όριό "
+"σας ή μεταβείτε στο δικό σας υπόλοιπο σελίδων στις ρυθμίσεις του οργανισμού "
+"σας στο a11yfy."
+
+#: includes/class-a11yfy-queue.php:223
+#. translators: 1: page balance, 2: top-up URL.
+#, php-format
+msgid ""
+"You have %1$d a11yfy page left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgid_plural ""
+"You have %1$d a11yfy pages left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgstr[0] ""
+"Σας απομένουν %1$d a11yfy σελίδες. Η διόρθωση του PDF θα σταματήσει όταν "
+"φτάσετε στο μηδέν.\n"
+"\n"
+"Αγοράστε περισσότερες σελίδες στη διεύθυνση: %2$s"
+msgstr[1] ""
+"Σας απομένουν %1$d a11yfy σελίδες. Η διόρθωση του PDF θα σταματήσει όταν "
+"φτάσετε στο μηδέν.\n"
+"\n"
+"Αγοράστε περισσότερες σελίδες στη διεύθυνση: %2$s"
+
+#: includes/class-a11yfy-visitor-notify.php:190
+#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated pages needed.
+#, php-format
+msgid ""
+"Visitors of your site requested accessible PDF versions, but you don't have "
+"enough a11yfy pages left for the work.\n"
+"\n"
+"Waiting requests: %1$d\n"
+"Documents: %2$d\n"
+"Estimated pages needed: up to %3$d\n"
+"\n"
+"The requests are parked and will start automatically once enough pages are "
+"available."
+msgstr ""
+"Οι επισκέπτες του ιστότοπού σας ζήτησαν προσβάσιμες εκδόσεις PDF, αλλά δεν "
+"σας έχουν απομείνει αρκετές σελίδες a11yfy για την εργασία.\n"
+"\n"
+"Αιτήματα σε αναμονή: %1$d\n"
+"Έγγραφα: %2$d\n"
+"Εκτιμώμενος αριθμός σελίδων που απαιτούνται: έως %3$d\n"
+"\n"
+"Τα αιτήματα έχουν τεθεί σε αναμονή και θα ξεκινήσουν αυτόματα μόλις "
+"διατεθούν αρκετές σελίδες."
 
 #: includes/admin/class-a11yfy-admin.php:128
 msgctxt "remediation job status"

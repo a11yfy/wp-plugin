@@ -10,11 +10,12 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-07T07:17:03+00:00\n"
-"PO-Revision-Date: 2026-12-19 08:28+0000\n"
+"PO-Revision-Date: 2026-12-28 22:54+0000\n"
 "X-Generator: a11yfy translate-po.mjs (DeepL)\n"
 "X-Domain: a11yfy\n"
 "Language: lt_LT\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"(n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #. Plugin Name of the plugin
 msgid "a11yfy – PDF Accessibility Checker & Fixer"
@@ -26,11 +27,12 @@ msgstr "https://a11yfy.com/wordpress"
 
 #. Description of the plugin
 msgid ""
-"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the "
-"a11yfy service."
+"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) "
+"and one-click PDF/UA-1 remediation via the a11yfy service."
 msgstr ""
-"Nemokamas PDF prieinamumo patikrinimas naršyklėje (automatiniai „Matterhorn Protocol“ patikrinimai) ir PDF/UA-1 trūkumų "
-"ištaisymas vienu paspaudimu naudojantis „a11yfy“ paslauga."
+"Nemokamas PDF prieinamumo patikrinimas naršyklėje (automatiniai „Matterhorn "
+"Protocol“ patikrinimai) ir PDF/UA-1 trūkumų ištaisymas vienu paspaudimu "
+"naudojantis „a11yfy“ paslauga."
 
 #. Author of the plugin
 msgid "a11yfy"
@@ -92,21 +94,29 @@ msgstr "Prisijungta prie „a11yfy“ — API raktas veikia."
 
 #: includes/admin/class-a11yfy-admin.php:180
 msgid "Connected to a11yfy — instant (webhook) status updates are enabled."
-msgstr "Prijungta prie „a11yfy“ — įjungti momentiniai (webhook) būsenos atnaujinimai."
+msgstr ""
+"Prijungta prie „a11yfy“ — įjungti momentiniai (webhook) būsenos "
+"atnaujinimai."
 
 #: includes/admin/class-a11yfy-admin.php:181
 msgid "Disconnected. The stored API key was removed."
 msgstr "Ryšys nutrauktas. Įrašytas API raktas buvo pašalintas."
 
 #: includes/admin/class-a11yfy-admin.php:182
-msgid "That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved."
-msgstr "Tai neatrodo kaip „a11yfy“ API raktas (turėtų būti „ak_live_…“ arba „ak_test_…“). Kiti nustatymai buvo išsaugoti."
+msgid ""
+"That does not look like an a11yfy API key (expected ak_live_… or "
+"ak_test_…). Other settings were saved."
+msgstr ""
+"Tai neatrodo kaip „a11yfy“ API raktas (turėtų būti „ak_live_…“ arba "
+"„ak_test_…“). Kiti nustatymai buvo išsaugoti."
 
 #: includes/admin/class-a11yfy-admin.php:183
-msgid "a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved."
+msgid ""
+"a11yfy rejected the API key. Check it on a11yfy.com under Account → API "
+"keys. Other settings were saved."
 msgstr ""
-"„a11yfy“ atmetė API raktą. Patikrinkite jį svetainėje a11yfy.com skyriuje „Paskyra“ → „API raktai“. Kiti nustatymai "
-"buvo išsaugoti."
+"„a11yfy“ atmetė API raktą. Patikrinkite jį svetainėje a11yfy.com skyriuje "
+"„Paskyra“ → „API raktai“. Kiti nustatymai buvo išsaugoti."
 
 #: includes/admin/class-a11yfy-admin.php:184
 msgid "Connection cancelled on a11yfy.com."
@@ -117,28 +127,20 @@ msgid "Connecting to a11yfy failed — please try again."
 msgstr "Nepavyko prisijungti prie „a11yfy“ — prašome bandyti dar kartą."
 
 #: includes/admin/class-a11yfy-admin.php:186
-msgid "The connect response could not be verified (expired or tampered request). Please try again."
+msgid ""
+"The connect response could not be verified (expired or tampered request). "
+"Please try again."
 msgstr ""
-"Nepavyko patikrinti prisijungimo atsakymo (pasibaigęs galiojimo laikas arba suklastotas užklausimas). Prašome bandyti "
-"dar kartą."
+"Nepavyko patikrinti prisijungimo atsakymo (pasibaigęs galiojimo laikas arba "
+"suklastotas užklausimas). Prašome bandyti dar kartą."
 
 #: includes/admin/class-a11yfy-admin.php:187
 msgid "All set — a11yfy is ready to work."
 msgstr "Viskas paruošta — „a11yfy“ jau veikia."
 
-#: includes/admin/class-a11yfy-admin.php:202
-#. translators: %d: number of queued PDFs.
-msgid "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr "a11yfy: %d PDF failai, laukiantys taisymo. Stebėkite pažangą „a11yfy“ valdymo pulte."
-
-#: includes/admin/class-a11yfy-admin.php:219
-#. translators: %d: remaining credits.
-msgid "Your credit balance is low (%d credits left). Remediation will stop at zero."
-msgstr "Jūsų kreditų likutis yra mažas (liko %d kreditų). Atkūrimas bus nutrauktas, kai likutis pasieks nulį."
-
 #: includes/admin/class-a11yfy-admin.php:220
-msgid "Your last remediation was blocked: not enough credits."
-msgstr "Jūsų paskutinis taisymas buvo užblokuotas: nepakanka kreditų."
+msgid "Your last remediation was blocked: not enough pages left."
+msgstr "Jūsų paskutinis taisymas buvo užblokuotas: liko per mažai puslapių."
 
 #: includes/admin/class-a11yfy-admin.php:223
 msgid "Top up on a11yfy.com"
@@ -166,27 +168,30 @@ msgid "a11yfy background processing is unavailable"
 msgstr "a11yfy foninis apdorojimas neveikia"
 
 #: includes/admin/class-a11yfy-admin.php:254
-msgid "Action Scheduler could not be loaded — remediation status updates will be slow (visit-triggered WP-cron fallback)."
+msgid ""
+"Action Scheduler could not be loaded — remediation status updates will be "
+"slow (visit-triggered WP-cron fallback)."
 msgstr ""
-"Nepavyko įkelti „Action Scheduler“ — problemų sprendimo būklės atnaujinimai vyks lėtai (dėl apsilankymų suaktyvinamas "
-"„WP-cron“ atsarginis variantas)."
+"Nepavyko įkelti „Action Scheduler“ — problemų sprendimo būklės atnaujinimai "
+"vyks lėtai (dėl apsilankymų suaktyvinamas „WP-cron“ atsarginis variantas)."
 
 #: includes/admin/class-a11yfy-admin.php:260
 msgid "a11yfy is not connected"
 msgstr "„a11yfy“ nėra prijungtas"
 
 #: includes/admin/class-a11yfy-admin.php:261
-msgid "The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → Settings)."
-msgstr "Nemokamas nuskaitymas veikia, tačiau PDF failų taisymui reikalingas „a11yfy“ API raktas („a11yfy“ → „Nustatymai“)."
-
-#: includes/admin/class-a11yfy-admin.php:269
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d PDFs on this site are not accessible"
-msgstr "%d šioje svetainėje esančių PDF failų yra neprieinami"
+msgid ""
+"The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → "
+"Settings)."
+msgstr ""
+"Nemokamas nuskaitymas veikia, tačiau PDF failų taisymui reikalingas "
+"„a11yfy“ API raktas („a11yfy“ → „Nustatymai“)."
 
 #: includes/admin/class-a11yfy-admin.php:270
 msgid "Open the a11yfy Dashboard to review and fix them."
-msgstr "Atidarykite „a11yfy“ valdymo skydą, kad galėtumėte juos peržiūrėti ir ištaisyti."
+msgstr ""
+"Atidarykite „a11yfy“ valdymo skydą, kad galėtumėte juos peržiūrėti ir "
+"ištaisyti."
 
 #: includes/admin/class-a11yfy-admin.php:297
 msgid "Compliant"
@@ -195,11 +200,6 @@ msgstr "Atitinka reikalavimus"
 #: includes/admin/class-a11yfy-admin.php:298
 msgid "Remediated"
 msgstr "Ištaisyta"
-
-#: includes/admin/class-a11yfy-admin.php:302
-#. translators: %d: number of issues fixed.
-msgid "(%d issues fixed)"
-msgstr "(%d ištaisyti trikčiai)"
 
 #: includes/admin/class-a11yfy-admin.php:309
 msgid "Remediation in progress…"
@@ -267,17 +267,12 @@ msgstr "Susietas su a11yfy"
 
 #: includes/admin/views/dashboard.php:32
 #. translators: %d: credit balance.
-msgid "Credits: %d"
-msgstr "Kreditas: %d"
+msgid "Available pages: %d"
+msgstr "Turimi puslapiai: %d"
 
 #: includes/admin/views/dashboard.php:34
 msgid "Top up"
 msgstr "Papildyti sąskaitą"
-
-#: includes/admin/views/dashboard.php:41
-#. translators: 1: credits spent this month, 2: monthly cap.
-msgid "This month: %1$d / %2$d credits"
-msgstr "Šį mėnesį: %1$d / %2$d kreditų"
 
 #: includes/admin/views/dashboard.php:46
 msgid "Not connected — the free scan works without an account."
@@ -291,20 +286,6 @@ msgstr "Prisijunkite prie „a11yfy“"
 msgid "Connected. How should we work?"
 msgstr "Susiję. Kaip turėtume dirbti?"
 
-#: includes/admin/views/dashboard.php:65
-#. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA risk)."
-msgstr[0] ""
-"Atlikus nemokamą patikrinimą, šioje svetainėje buvo rasta %d PDF failų, kurie neatitinka prieinamumo reikalavimų (EAA "
-"rizika)."
-msgstr[1] ""
-"Atlikus nemokamą patikrinimą, šioje svetainėje buvo rasta %d PDF failų, kurie neatitinka prieinamumo reikalavimų (EAA "
-"rizika)."
-msgstr[2] ""
-"Atlikus nemokamą patikrinimą, šioje svetainėje buvo rasta %d PDF failų, kurie neatitinka prieinamumo reikalavimų (EAA "
-"rizika)."
-
 #: includes/admin/views/dashboard.php:83
 #: includes/admin/views/settings.php:78
 msgid "How should we work?"
@@ -316,18 +297,17 @@ msgid "Automatic (recommended)"
 msgstr "Automatinis (rekomenduojama)"
 
 #: includes/admin/views/dashboard.php:90
-msgid "Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically."
-msgstr "Jums nereikia nieko daryti: kiekvieną kartą, kai įkeliama PDF failas, jis automatiškai tampa prieinamas."
-
-#: includes/admin/views/dashboard.php:96
-#. translators: %s: number input for the monthly credit cap.
-msgid "Monthly cap: %s credits"
-msgstr "Mėnesinė riba: %s kreditų"
+msgid ""
+"Nothing for you to do: whenever a PDF is uploaded, it is made accessible "
+"automatically."
+msgstr ""
+"Jums nereikia nieko daryti: kiekvieną kartą, kai įkeliama PDF failas, jis "
+"automatiškai tampa prieinamas."
 
 #: includes/admin/views/dashboard.php:100
 #: includes/admin/views/settings.php:98
-msgid "Monthly credit cap"
-msgstr "Mėnesinė kredito riba"
+msgid "Monthly page limit"
+msgstr "Mėnesinis puslapių limitas"
 
 #: includes/admin/views/dashboard.php:110
 #: includes/admin/views/settings.php:91
@@ -335,14 +315,21 @@ msgid "Manual"
 msgstr "Naudojimo instrukcija"
 
 #: includes/admin/views/dashboard.php:112
-msgid "You start remediation yourself — in the Media Library or on this Dashboard. Nothing runs without your action."
-msgstr "Ištaisymą pradedate patys – medijų bibliotekoje arba šioje valdymo pulto aplinkoje. Be jūsų veiksmų niekas nevyksta."
+msgid ""
+"You start remediation yourself — in the Media Library or on this Dashboard. "
+"Nothing runs without your action."
+msgstr ""
+"Ištaisymą pradedate patys – medijų bibliotekoje arba šioje valdymo pulto "
+"aplinkoje. Be jūsų veiksmų niekas nevyksta."
 
 #: includes/admin/views/dashboard.php:120
-msgid "Tip: run the free scan below first to see where this site stands — your choice above works either way."
+msgid ""
+"Tip: run the free scan below first to see where this site stands — your "
+"choice above works either way."
 msgstr ""
-"Patarimas: pirmiausia atlikite žemiau pateiktą nemokamą patikrinimą, kad sužinotumėte, kaip vertinama ši svetainė – bet "
-"kurį iš aukščiau nurodytų variantų galite pasirinkti."
+"Patarimas: pirmiausia atlikite žemiau pateiktą nemokamą patikrinimą, kad "
+"sužinotumėte, kaip vertinama ši svetainė – bet kurį iš aukščiau nurodytų "
+"variantų galite pasirinkti."
 
 #: includes/admin/views/dashboard.php:126
 msgid "Start working"
@@ -354,11 +341,12 @@ msgstr "PDF būsena"
 
 #: includes/admin/views/dashboard.php:136
 msgid ""
-"Free technical pre-check against the machine-verifiable PDF/UA-1 checkpoints — runs in your browser, no file leaves "
-"your site."
+"Free technical pre-check against the machine-verifiable PDF/UA-1 "
+"checkpoints — runs in your browser, no file leaves your site."
 msgstr ""
-"Nemokama techninė išankstinė patikra pagal kompiuteriu patikrinamus PDF/UA-1 kriterijus — atliekama jūsų naršyklėje, "
-"joks failas nepalieka jūsų svetainės."
+"Nemokama techninė išankstinė patikra pagal kompiuteriu patikrinamus "
+"PDF/UA-1 kriterijus — atliekama jūsų naršyklėje, joks failas nepalieka jūsų "
+"svetainės."
 
 #: includes/admin/views/dashboard.php:142
 msgid "Partially accessible"
@@ -372,19 +360,9 @@ msgstr "Pataisė a11yfy"
 msgid "Scan PDF library"
 msgstr "PDF bibliotekos nuskaitymas"
 
-#: includes/admin/views/dashboard.php:161
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA risk)."
-msgstr "%d dokumentai neatitinka prieinamumo reikalavimų (EAA rizika)."
-
 #: includes/admin/views/dashboard.php:166
 msgid "Fix all"
 msgstr "Ištaisyti viską"
-
-#: includes/admin/views/dashboard.php:173
-#. translators: 1: estimated credits, 2: current balance.
-msgid "estimated: up to ~%1$d credits — your balance: %2$d"
-msgstr "apskaičiuota: iki ~%1$d kreditų — jūsų likutis: %2$d"
 
 #: includes/admin/views/dashboard.php:185
 msgid "Remediation jobs"
@@ -407,8 +385,8 @@ msgid "Result"
 msgstr "Rezultatas"
 
 #: includes/admin/views/dashboard.php:193
-msgid "Credits"
-msgstr "Kreditai"
+msgid "Pages used"
+msgstr "Panaudoti puslapiai"
 
 #: includes/admin/views/settings.php:16
 msgid "a11yfy Settings"
@@ -423,10 +401,13 @@ msgid "Connect to a11yfy"
 msgstr "Prisijunkite prie „a11yfy“"
 
 #: includes/admin/views/settings.php:32
-msgid "One click: log in or register on a11yfy.com, approve the access, done. Alternatively, paste an API key below."
+msgid ""
+"One click: log in or register on a11yfy.com, approve the access, done. "
+"Alternatively, paste an API key below."
 msgstr ""
-"Vienu paspaudimu: prisijunkite arba užsiregistruokite svetainėje a11yfy.com, patvirtinkite prieigą – ir viskas. Taip "
-"pat galite įklijuoti API raktą žemiau."
+"Vienu paspaudimu: prisijunkite arba užsiregistruokite svetainėje "
+"a11yfy.com, patvirtinkite prieigą – ir viskas. Taip pat galite įklijuoti "
+"API raktą žemiau."
 
 #: includes/admin/views/settings.php:38
 msgid "API key"
@@ -446,26 +427,34 @@ msgstr "Norėdami pakeisti raktą, įklijuokite naują žemiau."
 
 #: includes/admin/views/settings.php:57
 #. translators: %s: link to the a11yfy account page.
-msgid "Create a key on %s under Account → API keys. The key is stored encrypted and is never sent to the browser."
-msgstr "Sukurkite raktą %s skyriuje „Paskyra“ → „API raktai“. Raktas saugomas užšifruotas ir niekada nesiunčiamas į naršyklę."
+msgid ""
+"Create a key on %s under Account → API keys. The key is stored encrypted "
+"and is never sent to the browser."
+msgstr ""
+"Sukurkite raktą %s skyriuje „Paskyra“ → „API raktai“. Raktas saugomas "
+"užšifruotas ir niekada nesiunčiamas į naršyklę."
 
 #: includes/admin/views/settings.php:66
 msgid "Status updates"
 msgstr "Būsenos atnaujinimai"
 
 #: includes/admin/views/settings.php:69
-msgid "Instant (webhook) — a11yfy notifies this site the moment a job finishes; polling remains as a safety net."
+msgid ""
+"Instant (webhook) — a11yfy notifies this site the moment a job finishes; "
+"polling remains as a safety net."
 msgstr ""
-"Akimirksniu (webhook) — „a11yfy“ praneša šiai svetainei, vos tik užduotis baigiasi; apklausos funkcija lieka kaip "
-"atsarginė priemonė."
+"Akimirksniu (webhook) — „a11yfy“ praneša šiai svetainei, vos tik užduotis "
+"baigiasi; apklausos funkcija lieka kaip atsarginė priemonė."
 
 #: includes/admin/views/settings.php:71
 msgid ""
-"Polling — the site checks job status in the background. Reconnecting via the button flow enables instant webhook "
-"updates when your site is publicly reachable."
+"Polling — the site checks job status in the background. Reconnecting via "
+"the button flow enables instant webhook updates when your site is publicly "
+"reachable."
 msgstr ""
-"Aptikrinimas — svetainė fone tikrina darbo būseną. Pakartotinis prisijungimas naudojant mygtukų seką užtikrina, kad "
-"„webhook“ duomenys bus atnaujinami iš karto, kai jūsų svetainė taps viešai pasiekiama."
+"Aptikrinimas — svetainė fone tikrina darbo būseną. Pakartotinis "
+"prisijungimas naudojant mygtukų seką užtikrina, kad „webhook“ duomenys bus "
+"atnaujinami iš karto, kai jūsų svetainė taps viešai pasiekiama."
 
 #: includes/admin/views/settings.php:81
 msgid "Mode"
@@ -480,16 +469,22 @@ msgid "you pick what to fix in the Media Library or on the Dashboard."
 msgstr "galite pasirinkti, ką taisyti medijų bibliotekoje arba valdymo pulte."
 
 #: includes/admin/views/settings.php:102
-msgid "Remediation pauses when this many credits were spent in a calendar month. 0 = no cap."
-msgstr "Atkūrimas sustabdomas, kai per kalendorinį mėnesį išleidžiama tiek kreditų. 0 = ribos nėra."
+msgid ""
+"Remediation pauses when this many PDF pages have been fixed in a calendar "
+"month. 0 = no limit."
+msgstr ""
+"Taisymas sustabdomas, kai per kalendorinį mėnesį ištaisomas šis PDF "
+"puslapių skaičius. 0 = neribotas skaičius."
 
 #: includes/admin/views/settings.php:106
-msgid "Low-credit warning below"
-msgstr "Toliau pateikiamas įspėjimas dėl žemo kredito reitingo"
+msgid "Warn when fewer pages are left than"
+msgstr "Įspėti, kai liko mažiau puslapių nei"
 
 #: includes/admin/views/settings.php:110
 msgid "Admin notice + email when the balance drops below this. 0 = off."
-msgstr "Administratoriaus pranešimas + el. laiškas, kai likutis nukrenta žemiau šios ribos. 0 = išjungta."
+msgstr ""
+"Administratoriaus pranešimas + el. laiškas, kai likutis nukrenta žemiau "
+"šios ribos. 0 = išjungta."
 
 #: includes/admin/views/settings.php:114
 msgid "Saving strategy"
@@ -501,7 +496,9 @@ msgstr "Pakeisti vietoje (rekomenduojama)"
 
 #: includes/admin/views/settings.php:120
 msgid "same URL, original kept as a backup with one-click restore."
-msgstr "tas pats URL, originalas išsaugotas kaip atsarginė kopija, kurią galima atkurti vienu paspaudimu."
+msgstr ""
+"tas pats URL, originalas išsaugotas kaip atsarginė kopija, kurią galima "
+"atkurti vienu paspaudimu."
 
 #: includes/admin/views/settings.php:124
 msgid "Conservative"
@@ -509,15 +506,21 @@ msgstr "Konservatyvus"
 
 #: includes/admin/views/settings.php:125
 msgid "the original file is never touched; links are swapped when pages render."
-msgstr "originalus failas niekada nėra keičiamas; nuorodos pakeičiamos, kai puslapiai atvaizduojami."
+msgstr ""
+"originalus failas niekada nėra keičiamas; nuorodos pakeičiamos, kai "
+"puslapiai atvaizduojami."
 
 #: includes/admin/views/settings.php:131
 msgid "Notification email"
 msgstr "Pranešimo el. laiškas"
 
 #: includes/admin/views/settings.php:136
-msgid "Low-credit and failure notifications. Empty = site admin email."
-msgstr "Pranešimai apie nepakankamą kreditų skaičių ir nesėkmes. Tuščia = svetainės administratoriaus el. paštas."
+msgid ""
+"Notifications about failures and running low on pages. Empty = site admin "
+"email."
+msgstr ""
+"Pranešimai apie gedimus ir baigiančius puslapius. Tuščia = svetainės "
+"administratoriaus el. paštas."
 
 #: includes/admin/views/settings.php:140
 msgid "On plugin deletion"
@@ -562,20 +565,24 @@ msgid "This PDF is larger than 50 MB — above the current processing limit."
 msgstr "Šio PDF failo dydis viršija 50 MB – tai viršija dabartinę apdorojimo ribą."
 
 #: includes/class-a11yfy-guardrails.php:40
-msgid "Not enough PHP memory to upload this PDF safely. Raise memory_limit or process a smaller file."
+msgid ""
+"Not enough PHP memory to upload this PDF safely. Raise memory_limit or "
+"process a smaller file."
 msgstr ""
-"PHP atminties nepakanka, kad šį PDF failą būtų galima saugiai įkelti. Padidinkite „memory_limit“ reikšmę arba įkelkite "
-"mažesnį failą."
+"PHP atminties nepakanka, kad šį PDF failą būtų galima saugiai įkelti. "
+"Padidinkite „memory_limit“ reikšmę arba įkelkite mažesnį failą."
 
 #: includes/class-a11yfy-guardrails.php:46
-msgid "The monthly credit cap set for this site has been reached."
-msgstr "Pasiektas šiai svetainei nustatytas mėnesinis kredito limitas."
+msgid "The monthly page limit set for this site has been reached."
+msgstr "Pasiektas šiai svetainei nustatytas mėnesinis puslapių limitas."
 
 #: includes/class-a11yfy-guardrails.php:53
-msgid "This PDF already passed the accessibility pre-check — skipping to avoid unnecessary credit use."
+msgid ""
+"This PDF already passed the accessibility pre-check — skipped so that no "
+"pages are used up needlessly."
 msgstr ""
-"Šis PDF failas jau praėjo prieinamumo išankstinį patikrinimą — praleidžiama, siekiant išvengti nereikalingo kredito "
-"naudojimo."
+"Šis PDF jau praėjo prieinamumo išankstinį patikrinimą — jis buvo "
+"praleistas, kad puslapiai nebūtų eikvojami be reikalo."
 
 #: includes/class-a11yfy-guardrails.php:59
 msgid "This exact file was already remediated."
@@ -586,31 +593,26 @@ msgid "A remediation job is already running for this PDF."
 msgstr "Šio PDF failo taisymo procesas jau vyksta."
 
 #: includes/class-a11yfy-queue.php:123
-msgid "[a11yfy] Low credit balance"
-msgstr "[a11yfy] Mažas kredito likutis"
-
-#: includes/class-a11yfy-queue.php:126
-#. translators: 1: credit balance, 2: top-up URL.
-msgid ""
-"Your a11yfy credit balance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Top up at: %2$s"
-msgstr ""
-"Jūsų „a11yfy“ kredito likutis sumažėjo iki %1$d kreditų. PDF failų taisymas bus sustabdytas, kai likutis pasieks nulį.\n"
-"\n"
-"Papildykite sąskaitą adresu: %2$s"
+msgid "[a11yfy] You are running low on pages"
+msgstr "[a11yfy] Jums baigiasi puslapiai"
 
 #: includes/class-a11yfy-remediate-service.php:151
 msgid "The job did not finish within 2 hours. Please contact a11yfy support."
-msgstr "Užduotis nebuvo užbaigta per 2 valandas. Prašome susisiekti su „a11yfy“ pagalbos tarnyba."
+msgstr ""
+"Užduotis nebuvo užbaigta per 2 valandas. Prašome susisiekti su „a11yfy“ "
+"pagalbos tarnyba."
 
 #: includes/class-a11yfy-remediate-service.php:252
 msgid "The job finished but no output file was provided."
 msgstr "Užduotis baigta, tačiau išvesties failas nebuvo pateiktas."
 
 #: includes/class-a11yfy-replacer.php:41
-msgid "The original file is not stored locally (offload plugin?) — not supported yet."
-msgstr "Originalus failas nėra saugomas lokaliai (iškėlimo įskiepis?) — kol kas nepalaikoma."
+msgid ""
+"The original file is not stored locally (offload plugin?) — not supported "
+"yet."
+msgstr ""
+"Originalus failas nėra saugomas lokaliai (iškėlimo įskiepis?) — kol kas "
+"nepalaikoma."
 
 #: includes/class-a11yfy-replacer.php:99
 msgid "Could not download the remediated PDF from a11yfy."
@@ -622,7 +624,9 @@ msgstr "Atsisiųstas failas nėra tinkamas PDF failas."
 
 #: includes/class-a11yfy-replacer.php:121
 msgid "Could not back up the original PDF — aborting the swap."
-msgstr "Nepavyko sukurti originalaus PDF failo atsarginės kopijos — keitimas nutraukiamas."
+msgstr ""
+"Nepavyko sukurti originalaus PDF failo atsarginės kopijos — keitimas "
+"nutraukiamas."
 
 #: includes/class-a11yfy-replacer.php:130
 msgid "Could not write the remediated PDF over the original."
@@ -672,10 +676,6 @@ msgstr "Nėra PDF failų, atitinkančių pasirinktus filtrus."
 msgid "Load more"
 msgstr "Rodyti daugiau"
 
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Hide details"
-msgstr "Paslėpti informaciją"
-
 #: includes/admin/class-a11yfy-admin.php:81
 msgid "Open in Media Library"
 msgstr "Atidaryti medijų bibliotekoje"
@@ -693,18 +693,9 @@ msgstr "Pakeista kitos programos"
 msgid "%d×"
 msgstr "%d×"
 
-#: includes/admin/class-a11yfy-admin.php:87
-#. translators: %s: comma-separated page numbers.
-msgid "Affected pages: %s"
-msgstr "Paveikti puslapiai: %s"
-
 #: includes/admin/class-a11yfy-admin.php:88
 msgid "No machine-detectable accessibility issues were found."
 msgstr "Nebuvo rasta jokių kompiuterio aptinkamų prieinamumo problemų."
-
-#: includes/admin/class-a11yfy-admin.php:89
-msgid "Could not load the details."
-msgstr "Nepavyko įkelti informacijos."
 
 #: includes/admin/class-a11yfy-admin.php:91
 #. translators: 1: number of failed checks, 2: number of passed checks.
@@ -715,13 +706,13 @@ msgstr "Rasta %1$d problemų tipų — %2$d patikrinimai sėkmingi."
 msgid "ShortPixel PDF optimization is now off."
 msgstr "„ShortPixel“ PDF optimizavimas dabar išjungtas."
 
-#: includes/admin/class-a11yfy-ajax.php:234
-msgid "No scan result is stored for this PDF yet — run the scan first."
-msgstr "Šio PDF failo nuskaitymo rezultatai dar nėra išsaugoti — pirmiausia atlikite nuskaitymą."
-
 #: includes/admin/class-a11yfy-ajax.php:262
-msgid "Could not change the ShortPixel settings — disable PDF optimization in Settings → ShortPixel."
-msgstr "Nepavyko pakeisti „ShortPixel“ nustatymų — išjunkite PDF optimizavimą meniu „Nustatymai“ → „ShortPixel“."
+msgid ""
+"Could not change the ShortPixel settings — disable PDF optimization in "
+"Settings → ShortPixel."
+msgstr ""
+"Nepavyko pakeisti „ShortPixel“ nustatymų — išjunkite PDF optimizavimą meniu "
+"„Nustatymai“ → „ShortPixel“."
 
 #: includes/admin/class-a11yfy-scan-report.php:57
 msgid "The PDF has no tag structure at all"
@@ -729,11 +720,13 @@ msgstr "PDF faile visiškai nėra žymių struktūros"
 
 #: includes/admin/class-a11yfy-scan-report.php:58
 msgid ""
-"The document contains no structure tree (tags). Screen readers get no headings, paragraphs, lists or tables — the "
-"content is read as an unstructured stream, or not at all."
+"The document contains no structure tree (tags). Screen readers get no "
+"headings, paragraphs, lists or tables — the content is read as an "
+"unstructured stream, or not at all."
 msgstr ""
-"Dokumente nėra struktūros medžio (žymių). Ekrano skaitytuvai negauna antraščių, pastraipų, sąrašų ar lentelių – turinys "
-"skaitomas kaip nestruktūruotas srautas arba visai neskaitomas."
+"Dokumente nėra struktūros medžio (žymių). Ekrano skaitytuvai negauna "
+"antraščių, pastraipų, sąrašų ar lentelių – turinys skaitomas kaip "
+"nestruktūruotas srautas arba visai neskaitomas."
 
 #: includes/admin/class-a11yfy-scan-report.php:60
 msgid "Remediation rebuilds the full tag structure automatically."
@@ -745,15 +738,17 @@ msgstr "PDF failas nėra pažymėtas kaip turintis žymes"
 
 #: includes/admin/class-a11yfy-scan-report.php:64
 msgid ""
-"The MarkInfo entry is missing or not set to Marked. Assistive technology cannot trust the tag structure even if parts "
-"of it exist."
+"The MarkInfo entry is missing or not set to Marked. Assistive technology "
+"cannot trust the tag structure even if parts of it exist."
 msgstr ""
-"Trūksta „MarkInfo“ įrašo arba jis nėra nustatytas kaip „Marked“. Pagalbinės technologijos negali pasitikėti žymių "
-"struktūra, net jei jos dalys yra."
+"Trūksta „MarkInfo“ įrašo arba jis nėra nustatytas kaip „Marked“. Pagalbinės "
+"technologijos negali pasitikėti žymių struktūra, net jei jos dalys yra."
 
 #: includes/admin/class-a11yfy-scan-report.php:66
 msgid "Remediation sets the tagged-PDF flag together with a valid structure tree."
-msgstr "Remediation nustato „tagged-PDF“ žymę kartu su galiojančiu struktūros medžiu."
+msgstr ""
+"Remediation nustato „tagged-PDF“ žymę kartu su galiojančiu struktūros "
+"medžiu."
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid "Critical"
@@ -765,7 +760,7 @@ msgstr "Rimta"
 
 #: includes/admin/class-a11yfy-scan-report.php:78
 msgid "Minor"
-msgstr "Nepilnametis"
+msgstr "Nedidelė"
 
 #: includes/admin/views/dashboard.php:61
 msgid "PDF optimization conflict detected"
@@ -773,28 +768,34 @@ msgstr "Aptiktas PDF optimizavimo konfliktas"
 
 #: includes/admin/views/dashboard.php:63
 msgid ""
-"The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, "
-"language, PDF/UA metadata) — it can also destroy PDFs already remediated with your a11yfy credits."
+"The plugins below compress PDF files. Compression rewrites the PDF and "
+"strips its accessibility structure (tags, language, PDF/UA metadata) — it "
+"can also destroy PDFs you already paid to remediate."
 msgstr ""
-"Toliau išvardyti įskiepiai suspaudžia PDF failus. Suspaudimo procesas perrašo PDF failą ir pašalina jo prieinamumo "
-"struktūrą (žymes, kalbą, PDF/UA metaduomenis) — be to, jis gali sugadinti PDF failus, kurie jau buvo patobulinti "
-"naudojant jūsų „a11yfy“ kreditus."
+"Toliau pateikti įskiepiai suspaudžia PDF failus. Suspaudimo procesas "
+"perrašo PDF failą ir pašalina jo prieinamumo struktūrą (žymes, kalbą, "
+"PDF/UA metaduomenis) — taip pat gali sugadinti PDF failus, už kurių "
+"pritaikymą jau sumokėjote."
 
 #: includes/admin/views/dashboard.php:72
-msgid "files remediated by a11yfy are excluded automatically, but every other PDF is still at risk."
-msgstr "„a11yfy“ pataisyti failai automatiškai pašalinami, tačiau visi kiti PDF failai vis dar kelia pavojų."
+msgid ""
+"files remediated by a11yfy are excluded automatically, but every other PDF "
+"is still at risk."
+msgstr ""
+"„a11yfy“ pataisyti failai automatiškai pašalinami, tačiau visi kiti PDF "
+"failai vis dar kelia pavojų."
 
 #: includes/admin/views/dashboard.php:74
-msgid "this plugin offers no reliable per-file exclusion — a11yfy cannot protect individual PDFs from it."
-msgstr "Šis papildinys nesiūlo patikimo atskirų failų išskyrimo — „a11yfy“ negali apsaugoti atskirų PDF failų nuo jo."
+msgid ""
+"this plugin offers no reliable per-file exclusion — a11yfy cannot protect "
+"individual PDFs from it."
+msgstr ""
+"Šis papildinys nesiūlo patikimo atskirų failų išskyrimo — „a11yfy“ negali "
+"apsaugoti atskirų PDF failų nuo jo."
 
 #: includes/admin/views/dashboard.php:80
 msgid "Turn off ShortPixel PDF optimization"
 msgstr "Išjunkite „ShortPixel“ PDF optimizavimą"
-
-#: includes/class-a11yfy-optimizer-guard.php:55
-msgid "Accessible PDF (a11yfy) — optimization would strip the accessibility tags."
-msgstr "Prieinamas PDF (a11yfy) — optimizavimas pašalintų prieinamumo žymes."
 
 #: includes/class-a11yfy-optimizer-guard.php:209
 msgid "PDF optimization conflicts (a11yfy)"
@@ -806,11 +807,11 @@ msgstr "Nė vienas vaizdų optimizavimo įrankis neperrašo PDF failų"
 
 #: includes/class-a11yfy-optimizer-guard.php:223
 msgid ""
-"No active plugin was found that compresses PDF files. PDF compression rewrites the file and strips its accessibility "
-"tags."
+"No active plugin was found that compresses PDF files. PDF compression "
+"rewrites the file and strips its accessibility tags."
 msgstr ""
-"Nerasta nė vieno veikiančio įskiepio, kuris suspaustų PDF failus. Suspaudžiant PDF failą, jis perrašomas ir pašalinamos "
-"jo prieinamumo žymos."
+"Nerasta nė vieno veikiančio įskiepio, kuris suspaustų PDF failus. "
+"Suspaudžiant PDF failą, jis perrašomas ir pašalinamos jo prieinamumo žymos."
 
 #: includes/class-a11yfy-optimizer-guard.php:238
 #. translators: %s: comma-separated plugin names.
@@ -819,13 +820,16 @@ msgstr "%s įjungta PDF optimizacija — ji pašalina PDF prieinamumo žymes"
 
 #: includes/class-a11yfy-optimizer-guard.php:241
 msgid ""
-"Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — "
-"including PDFs already remediated with a11yfy credits. Disable PDF optimization in the plugin settings; a11yfy also "
+"Compressing a PDF rewrites the file and removes its accessibility structure "
+"(tags, language, PDF/UA metadata) — including PDFs already remediated by "
+"a11yfy. Disable PDF optimization in the plugin settings; a11yfy also "
 "protects remediated files individually where the optimizer supports it."
 msgstr ""
-"Suspaudus PDF failą, jis perrašomas ir pašalinama jo prieinamumo struktūra (žymės, kalba, PDF/UA metaduomenys) — "
-"įskaitant ir tuos PDF failus, kurie jau buvo patobulinti naudojant „a11yfy“. Išjunkite PDF optimizavimą įskiepio "
-"nustatymuose; „a11yfy“ taip pat atskirai apsaugo patobulintus failus, jei optimizatorius tai palaiko."
+"Suspaudžiant PDF failą, jis perrašomas ir pašalinama jo prieinamumo "
+"struktūra (žymės, kalba, PDF/UA metaduomenys) — įskaitant PDF failus, "
+"kuriuos jau buvo pataisęs „a11yfy“. Įskiepio nustatymuose išjunkite PDF "
+"optimizavimą; „a11yfy“ taip pat atskirai apsaugo pataisytus failus, jei "
+"optimizatorius tai palaiko."
 
 #: includes/class-a11yfy-optimizer-guard.php:245
 msgid "Review on the a11yfy Dashboard"
@@ -851,14 +855,6 @@ msgstr "Ištaisyta"
 msgid "Still present"
 msgstr "Vis dar yra"
 
-#: includes/admin/class-a11yfy-admin.php:96
-msgid "Run the scan again to confirm the current state of the remediated file."
-msgstr "Vykdykite nuskaitymą dar kartą, kad patvirtintumėte ištaisytos bylos dabartinę būklę."
-
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Edit"
-msgstr "Redaguoti"
-
 #: includes/admin/class-a11yfy-admin.php:83
 msgid "Connect your a11yfy account to enable PDF remediation."
 msgstr "Prijunkite savo „a11yfy“ paskyrą, kad įgalintumėte PDF taisymą."
@@ -878,19 +874,21 @@ msgstr "Prijungti paskyrą"
 
 #: includes/admin/class-a11yfy-admin.php:249
 msgid ""
-"The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host "
-"about the PHP sodium extension. Other settings were saved."
+"The API key could not be stored securely on this server (encryption "
+"unavailable). The key was NOT saved — ask your host about the PHP sodium "
+"extension. Other settings were saved."
 msgstr ""
-"API raktas negalėjo būti saugiai išsaugotas šiame serveryje (šifravimas nepasiekiamas). Raktas NEBUVO išsaugotas — "
-"kreipkitės į savo prieglobos paslaugų teikėją dėl PHP „sodium“ plėtinio. Kiti nustatymai buvo išsaugoti."
+"API raktas negalėjo būti saugiai išsaugotas šiame serveryje (šifravimas "
+"nepasiekiamas). Raktas NEBUVO išsaugotas — kreipkitės į savo prieglobos "
+"paslaugų teikėją dėl PHP „sodium“ plėtinio. Kiti nustatymai buvo išsaugoti."
 
 #: includes/admin/class-a11yfy-admin.php:283
 msgid ""
-"PDF remediation is currently unavailable. Connect your a11yfy account to enable it — the free scan keeps working either "
-"way."
+"PDF remediation is currently unavailable. Connect your a11yfy account to "
+"enable it — the free scan keeps working either way."
 msgstr ""
-"PDF taisymas šiuo metu nepasiekiamas. Prijunkite savo „a11yfy“ paskyrą, kad jį įgalintumėte — nemokamas nuskaitymas "
-"veikia bet kuriuo atveju."
+"PDF taisymas šiuo metu nepasiekiamas. Prijunkite savo „a11yfy“ paskyrą, kad "
+"jį įgalintumėte — nemokamas nuskaitymas veikia bet kuriuo atveju."
 
 #: includes/admin/class-a11yfy-admin.php:287
 msgid "Hide this notice"
@@ -901,8 +899,12 @@ msgid "0 = no monthly limit."
 msgstr "0 = nėra mėnesinio limito."
 
 #: includes/class-a11yfy-guardrails.php:41
-msgid "This PDF is password-protected or encrypted. Remove the protection, then run remediation again."
-msgstr "Šis PDF failas yra apsaugotas slaptažodžiu arba užšifruotas. Pašalinkite apsaugą ir vėl paleiskite taisymą."
+msgid ""
+"This PDF is password-protected or encrypted. Remove the protection, then "
+"run remediation again."
+msgstr ""
+"Šis PDF failas yra apsaugotas slaptažodžiu arba užšifruotas. Pašalinkite "
+"apsaugą ir vėl paleiskite taisymą."
 
 #: includes/class-a11yfy-replacer.php:112
 msgid "The remediated PDF URL is not a valid public https URL."
@@ -992,8 +994,12 @@ msgstr "Peržiūros vaizdo nepavyko atkurti (analizė vis tiek veikia)."
 
 #: includes/admin/class-a11yfy-admin.php:179
 #. translators: %d: percentage of untagged text.
-msgid "~%d%% of the text is untagged — screen readers skip it or read it out of order."
-msgstr "~%d%% teksto nėra pažymėta žymėmis — ekrano skaitytuvai jį praleidžia arba skaito ne eilės tvarka."
+msgid ""
+"~%d%% of the text is untagged — screen readers skip it or read it out of "
+"order."
+msgstr ""
+"~%d%% teksto nėra pažymėta žymėmis — ekrano skaitytuvai jį praleidžia arba "
+"skaito ne eilės tvarka."
 
 #: includes/admin/class-a11yfy-admin.php:180
 msgid "Showing the original file (before remediation) — this analysis is not saved."
@@ -1005,15 +1011,21 @@ msgstr "Ekrano skaitytuvams šis vaizdas nematomas"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it "
-"exists — even a text description cannot be attached."
+"The image is neither tagged as a Figure nor marked as decorative "
+"(artifact). A screen reader user never learns it exists — even a text "
+"description cannot be attached."
 msgstr ""
-"Vaizdas nėra pažymėtas nei kaip paveikslas, nei kaip dekoratyvinis elementas (artefaktas). Ekrano skaitytuvo naudotojas "
-"niekada nesužinos apie jo egzistavimą – netgi negalima pridėti teksto aprašo."
+"Vaizdas nėra pažymėtas nei kaip paveikslas, nei kaip dekoratyvinis "
+"elementas (artefaktas). Ekrano skaitytuvo naudotojas niekada nesužinos apie "
+"jo egzistavimą – netgi negalima pridėti teksto aprašo."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
-msgstr "Remediation tikrus vaizdus pažymi kaip „Paveikslus“ su aprašymu, o dekoratyvinius – kaip „artefaktus“."
+msgid ""
+"Remediation tags real images as Figures with a description and marks "
+"decorative ones as artifacts."
+msgstr ""
+"Remediation tikrus vaizdus pažymi kaip „Paveikslus“ su aprašymu, o "
+"dekoratyvinius – kaip „artefaktus“."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The declared document language does not match the text"
@@ -1021,15 +1033,21 @@ msgstr "Nurodyta dokumento kalba nesutampa su tekstu"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and "
-"pronunciation from the declared language, so the content would be read with the wrong voice."
+"The PDF declares one language, but the page text appears to be written in "
+"another. Screen readers pick their voice and pronunciation from the "
+"declared language, so the content would be read with the wrong voice."
 msgstr ""
-"PDF faile nurodyta viena kalba, tačiau puslapio tekstas, atrodo, parašytas kita kalba. Ekrano skaitytuvai balsą ir "
-"tarimą parenka pagal nurodytą kalbą, todėl turinys būtų skaitomas netinkamu balsu."
+"PDF faile nurodyta viena kalba, tačiau puslapio tekstas, atrodo, parašytas "
+"kita kalba. Ekrano skaitytuvai balsą ir tarimą parenka pagal nurodytą "
+"kalbą, todėl turinys būtų skaitomas netinkamu balsu."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation sets the document language to the language the text is actually written in."
-msgstr "Funkcija „Remediation“ nustato dokumento kalbą pagal tą kalbą, kuria tekstas iš tikrųjų yra parašytas."
+msgid ""
+"Remediation sets the document language to the language the text is actually "
+"written in."
+msgstr ""
+"Funkcija „Remediation“ nustato dokumento kalbą pagal tą kalbą, kuria "
+"tekstas iš tikrųjų yra parašytas."
 
 #: includes/admin/class-a11yfy-scan-report.php:81
 msgid "The document has no headings at all"
@@ -1037,15 +1055,21 @@ msgstr "Dokumente visiškai nėra antraščių"
 
 #: includes/admin/class-a11yfy-scan-report.php:82
 msgid ""
-"The document contains substantial text but not a single heading element. Screen reader users navigate primarily by "
-"headings — without them the document must be read linearly from start to finish."
+"The document contains substantial text but not a single heading element. "
+"Screen reader users navigate primarily by headings — without them the "
+"document must be read linearly from start to finish."
 msgstr ""
-"Dokumente yra daug teksto, tačiau nėra nė vieno antraštės elemento. Ekrano skaitytuvų naudotojai orientuojasi "
-"daugiausia pagal antraštes – be jų dokumentą tenka skaityti linijiniu būdu nuo pradžios iki pabaigos."
+"Dokumente yra daug teksto, tačiau nėra nė vieno antraštės elemento. Ekrano "
+"skaitytuvų naudotojai orientuojasi daugiausia pagal antraštes – be jų "
+"dokumentą tenka skaityti linijiniu būdu nuo pradžios iki pabaigos."
 
 #: includes/admin/class-a11yfy-scan-report.php:84
-msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
-msgstr "Pažymėkite skirsnių pavadinimus kaip antraštes (H1–H6), kad būtų galima lengvai naršyti po dokumento struktūrą."
+msgid ""
+"Tag the section titles as headings (H1–H6) so the document structure "
+"becomes navigable."
+msgstr ""
+"Pažymėkite skirsnių pavadinimus kaip antraštes (H1–H6), kad būtų galima "
+"lengvai naršyti po dokumento struktūrą."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "A long document has no bookmarks"
@@ -1053,11 +1077,13 @@ msgstr "Ilgas dokumentas neturi žymių"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive "
-"technology users — jump straight to a section."
+"The document is ten pages or longer but has no bookmark outline. Bookmarks "
+"let every reader — not just assistive technology users — jump straight to a "
+"section."
 msgstr ""
-"Dokumentas yra dešimties ar daugiau puslapių, tačiau jame nėra žymių struktūros. Žymės leidžia kiekvienam skaitytojui – "
-"ne tik pagalbinių technologijų naudotojams – iš karto pereiti prie tam tikro skirsnio."
+"Dokumentas yra dešimties ar daugiau puslapių, tačiau jame nėra žymių "
+"struktūros. Žymės leidžia kiekvienam skaitytojui – ne tik pagalbinių "
+"technologijų naudotojams – iš karto pereiti prie tam tikro skirsnio."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid "Add a bookmark outline that mirrors the document’s section structure."
@@ -1069,15 +1095,21 @@ msgstr "Lentelėje nėra antraštinių langelių"
 
 #: includes/admin/class-a11yfy-scan-report.php:94
 msgid ""
-"A data table contains no TH header cells. Screen readers announce the matching header before each cell — without "
-"headers the user hears bare numbers with no context."
+"A data table contains no TH header cells. Screen readers announce the "
+"matching header before each cell — without headers the user hears bare "
+"numbers with no context."
 msgstr ""
-"Duomenų lentelėje nėra TH antraštinių langelių. Ekrano skaitytuvai prieš kiekvieną langelį perskaito atitinkamą "
-"antraštę – jei antraščių nėra, vartotojas girdi tik skaičius be jokio konteksto."
+"Duomenų lentelėje nėra TH antraštinių langelių. Ekrano skaitytuvai prieš "
+"kiekvieną langelį perskaito atitinkamą antraštę – jei antraščių nėra, "
+"vartotojas girdi tik skaičius be jokio konteksto."
 
 #: includes/admin/class-a11yfy-scan-report.php:96
-msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
-msgstr "Pažymėkite pirmąją eilutę ir (arba) stulpelį kaip TH antraštės langelius, nurodydami atitinkamą taikymo sritį."
+msgid ""
+"Tag the first row and/or column as TH header cells with an appropriate "
+"Scope."
+msgstr ""
+"Pažymėkite pirmąją eilutę ir (arba) stulpelį kaip TH antraštės langelius, "
+"nurodydami atitinkamą taikymo sritį."
 
 #: includes/admin/class-a11yfy-scan-report.php:99
 msgid "An image description looks like a placeholder"
@@ -1085,15 +1117,21 @@ msgstr "Vaizdo aprašymas atrodo kaip vietos užpildas"
 
 #: includes/admin/class-a11yfy-scan-report.php:100
 msgid ""
-"An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen "
-"reader user learns nothing about what the image actually shows."
+"An image has an alternative text, but it looks like a file name or a "
+"generic placeholder (e.g. “image3.png”). A screen reader user learns "
+"nothing about what the image actually shows."
 msgstr ""
-"Vaizdas turi alternatyvų tekstą, tačiau jis atrodo kaip failo pavadinimas arba bendrasis vietos užpildas (pvz., "
-"„image3.png“). Ekrano skaitytuvo naudotojas negali sužinoti, kas iš tikrųjų pavaizduota vaizde."
+"Vaizdas turi alternatyvų tekstą, tačiau jis atrodo kaip failo pavadinimas "
+"arba bendrasis vietos užpildas (pvz., „image3.png“). Ekrano skaitytuvo "
+"naudotojas negali sužinoti, kas iš tikrųjų pavaizduota vaizde."
 
 #: includes/admin/class-a11yfy-scan-report.php:102
-msgid "Replace the placeholder with a description that conveys the meaning of the image."
-msgstr "Pakeiskite vietą užimantį tekstą aprašymu, kuris perteiktų paveikslėlio prasmę."
+msgid ""
+"Replace the placeholder with a description that conveys the meaning of the "
+"image."
+msgstr ""
+"Pakeiskite vietą užimantį tekstą aprašymu, kuris perteiktų paveikslėlio "
+"prasmę."
 
 #: includes/admin/class-a11yfy-scan-report.php:126
 msgid "Tagging & structure"
@@ -1137,15 +1175,21 @@ msgstr "Kiti techniniai"
 
 #: includes/admin/class-a11yfy-scan-report.php:188
 msgid "Is the reading order logical when the content is read from start to finish?"
-msgstr "Ar skaitymo eiga yra logiška, kai tekstas skaitomas nuo pradžios iki pabaigos?"
+msgstr ""
+"Ar skaitymo eiga yra logiška, kai tekstas skaitomas nuo pradžios iki "
+"pabaigos?"
 
 #: includes/admin/class-a11yfy-scan-report.php:189
 msgid "Do image descriptions (alt texts) convey the meaning — not just a file name?"
-msgstr "Ar vaizdų aprašymai (alternatyvūs tekstai) perteikia prasmę, o ne tik failo pavadinimą?"
+msgstr ""
+"Ar vaizdų aprašymai (alternatyvūs tekstai) perteikia prasmę, o ne tik failo "
+"pavadinimą?"
 
 #: includes/admin/class-a11yfy-scan-report.php:190
 msgid "Is the text contrast sufficient (at least 4.5:1 against the background)?"
-msgstr "Ar teksto kontrastas yra pakankamas (ne mažiau kaip 4,5:1 palyginti su fonu)?"
+msgstr ""
+"Ar teksto kontrastas yra pakankamas (ne mažiau kaip 4,5:1 palyginti su "
+"fonu)?"
 
 #: includes/admin/class-a11yfy-scan-report.php:191
 msgid "Are link texts meaningful on their own (“click here” is not)?"
@@ -1153,11 +1197,15 @@ msgstr "Ar nuorodų tekstai yra prasmingi savaime („spauskite čia“ – ne)?
 
 #: includes/admin/class-a11yfy-scan-report.php:192
 msgid "Do tables have real header cells and a simple, regular structure?"
-msgstr "Ar lentelėse yra tikros antraštinės langelės ir paprasta, reguliari struktūra?"
+msgstr ""
+"Ar lentelėse yra tikros antraštinės langelės ir paprasta, reguliari "
+"struktūra?"
 
 #: includes/admin/class-a11yfy-scan-report.php:193
 msgid "Is the document title informative when shown in a reader’s title bar?"
-msgstr "Ar dokumento pavadinimas yra informatyvus, kai rodomas skaitytojo pavadinimo juostoje?"
+msgstr ""
+"Ar dokumento pavadinimas yra informatyvus, kai rodomas skaitytojo "
+"pavadinimo juostoje?"
 
 #: includes/admin/views/document.php:22
 #: includes/admin/views/document.php:49
@@ -1211,14 +1259,20 @@ msgid "Manual review checklist"
 msgstr "Rankinio peržiūros kontrolinis sąrašas"
 
 #: includes/admin/views/document.php:128
-msgid "These aspects cannot be decided by a machine — a quick human review completes the picture."
-msgstr "Šių aspektų negalima nuspręsti mašina — tik greitas žmogaus patikrinimas leidžia susidaryti išsamų vaizdą."
+msgid ""
+"These aspects cannot be decided by a machine — a quick human review "
+"completes the picture."
+msgstr ""
+"Šių aspektų negalima nuspręsti mašina — tik greitas žmogaus patikrinimas "
+"leidžia susidaryti išsamų vaizdą."
 
 #: includes/admin/views/document.php:161
-msgid "The preview is a visual aid — the findings list on the left is the authoritative, screen-reader-friendly report."
+msgid ""
+"The preview is a visual aid — the findings list on the left is the "
+"authoritative, screen-reader-friendly report."
 msgstr ""
-"Peržiūra yra vizualinė pagalba — kairėje esantis rezultatų sąrašas yra oficiali ataskaita, pritaikyta ekrano "
-"skaitytuvams."
+"Peržiūra yra vizualinė pagalba — kairėje esantis rezultatų sąrašas yra "
+"oficiali ataskaita, pritaikyta ekrano skaitytuvams."
 
 #: includes/admin/class-a11yfy-admin.php:167
 msgid "1 finding on this page"
@@ -1228,23 +1282,21 @@ msgstr "1 rezultatas šiame puslapyje"
 msgid "Not sent"
 msgstr "Neišsiųsta"
 
-#: includes/class-a11yfy-guardrails.php:30
-msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, which would invalidate the signature — send an unsigned "
-"copy instead."
-msgstr ""
-"Šis PDF failas yra pasirašytas skaitmeniniu parašu. Atkūrimas perrašytų failą, o tai panaikintų parašo galiojimą – "
-"vietoj to nusiųskite nepasirašytą kopiją."
-
 #: includes/class-a11yfy-guardrails.php:31
-msgid "This PDF contains an XFA form, which cannot be preserved during remediation. Convert it to a regular PDF form first."
+msgid ""
+"This PDF contains an XFA form, which cannot be preserved during "
+"remediation. Convert it to a regular PDF form first."
 msgstr ""
-"Šiame PDF faile yra XFA forma, kurios negalima išsaugoti atliekant taisymą. Pirmiausia ją konvertuokite į įprastą PDF "
-"formą."
+"Šiame PDF faile yra XFA forma, kurios negalima išsaugoti atliekant taisymą. "
+"Pirmiausia ją konvertuokite į įprastą PDF formą."
 
 #: includes/class-a11yfy-guardrails.php:32
-msgid "This PDF is a portfolio (a container of embedded files). Remediate the individual documents instead."
-msgstr "Šis PDF failas yra rinkinys (įterptų failų rinkinys). Vietoj to ištaisykite atskirus dokumentus."
+msgid ""
+"This PDF is a portfolio (a container of embedded files). Remediate the "
+"individual documents instead."
+msgstr ""
+"Šis PDF failas yra rinkinys (įterptų failų rinkinys). Vietoj to ištaisykite "
+"atskirus dokumentus."
 
 #: includes/admin/class-a11yfy-admin.php:226
 msgid "a11yfy pages"
@@ -1277,31 +1329,32 @@ msgstr "Nepavyko atsisiųsti sertifikato — prašome bandyti dar kartą."
 #: includes/admin/class-a11yfy-admin.php:97
 #: includes/admin/class-a11yfy-admin.php:152
 msgid ""
-"This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want "
-"to continue?"
+"This document is digitally signed. Remediation modifies the file, so the "
+"signature will no longer be valid. Do you want to continue?"
 msgstr ""
-"Šis dokumentas yra pasirašytas skaitmeniniu parašu. Atkūrimo veiksmas pakeis failą, todėl parašas nebegalios. Ar norite "
-"tęsti?"
+"Šis dokumentas yra pasirašytas skaitmeniniu parašu. Atkūrimo veiksmas "
+"pakeis failą, todėl parašas nebegalios. Ar norite tęsti?"
 
 #: includes/class-a11yfy-guardrails.php:35
 msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, so the signature will no longer be valid — the fix only "
-"starts after you confirm."
+"This PDF is digitally signed. Remediation rewrites the file, so the "
+"signature will no longer be valid — the fix only starts after you confirm."
 msgstr ""
-"Šis PDF failas yra pasirašytas skaitmeniniu parašu. Atkūrimo procesas perrašo failą, todėl parašas nebegalios – "
-"taisymas prasidės tik po to, kai patvirtinsite."
+"Šis PDF failas yra pasirašytas skaitmeniniu parašu. Atkūrimo procesas "
+"perrašo failą, todėl parašas nebegalios – taisymas prasidės tik po to, kai "
+"patvirtinsite."
 
 #: includes/admin/class-a11yfy-admin.php:190
 #: includes/admin/class-a11yfy-admin.php:593
 #. translators: %d: estimated number of credits.
-msgid "Estimated cost: ~%d credits"
-msgstr "Numatomos išlaidos: ~%d kreditų"
+msgid "Estimated use: ~%d pages"
+msgstr "Numatomas naudojimas: ~%d puslapių"
 
 #: includes/admin/class-a11yfy-admin.php:192
 #: includes/admin/class-a11yfy-admin.php:596
 #. translators: 1: minimum credits, 2: maximum credits.
-msgid "Estimated cost: %1$d–%2$d credits"
-msgstr "Numatomos išlaidos: %1$d–%2$d kreditų"
+msgid "Estimated use: %1$d–%2$d pages"
+msgstr "Numatomas naudojimas: %1$d–%2$d puslapių"
 
 #: includes/admin/class-a11yfy-admin.php:109
 msgid "best effort"
@@ -1310,11 +1363,11 @@ msgstr "visomis jėgomis"
 #: includes/admin/class-a11yfy-admin.php:110
 #: includes/admin/views/document.php:141
 msgid ""
-"The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available "
-"for free download."
+"The document received the best possible repair but did not fully meet the "
+"PDF/UA-1 standard. The output is available for free download."
 msgstr ""
-"Dokumentas buvo kuo geriausiai atkurtas, tačiau nevisiškai atitiko PDF/UA-1 standartą. Galutinį variantą galima "
-"atsisiųsti nemokamai."
+"Dokumentas buvo kuo geriausiai atkurtas, tačiau nevisiškai atitiko PDF/UA-1 "
+"standartą. Galutinį variantą galima atsisiųsti nemokamai."
 
 #: includes/admin/class-a11yfy-admin.php:447
 #: includes/admin/views/settings.php:121
@@ -1322,15 +1375,12 @@ msgstr ""
 msgid "your partner organization"
 msgstr "jūsų partnerė organizacija"
 
-#: includes/admin/class-a11yfy-admin.php:453
-#. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Your delegated credit allowance is low (%1$d credits left). It is provided by %2$s — ask them to raise your limit."
-msgstr "Jūsų suteiktas kredito limitas yra mažas (liko %1$d kreditų). Jį suteikia %2$s — paprašykite jų padidinti jūsų limitą."
-
 #: includes/admin/class-a11yfy-admin.php:455
 #. translators: %s: parent organization name.
-msgid "Your last remediation was blocked: the delegated credit limit set by %s is exhausted."
-msgstr "Jūsų paskutinis taisomasis veiksmas buvo užblokuotas: %s nustatyta deleguota kredito riba yra išnaudota."
+msgid "Your last remediation was blocked: the page limit set by %s is used up."
+msgstr ""
+"Jūsų paskutinis taisymas buvo užblokuotas: %s nustatytas puslapių limitas "
+"yra išnaudotas."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "The encrypted file is missing its permissions entry"
@@ -1338,17 +1388,20 @@ msgstr "Šifruotame faile trūksta įrašų apie teises"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen "
-"readers may access the content."
+"The file is encrypted but its encryption settings have no permissions "
+"entry, so there is no guarantee that screen readers may access the content."
 msgstr ""
-"Failas yra užšifruotas, tačiau jo šifravimo nustatymuose nėra įrašo apie leidimus, todėl nėra garantijos, kad ekrano "
-"skaitytuvai galės pasiekti jo turinį."
+"Failas yra užšifruotas, tačiau jo šifravimo nustatymuose nėra įrašo apie "
+"leidimus, todėl nėra garantijos, kad ekrano skaitytuvai galės pasiekti jo "
+"turinį."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
+msgid ""
+"Re-save the file with encryption settings that explicitly allow "
+"assistive-technology access."
 msgstr ""
-"Išsaugokite failą iš naujo, nustatydami šifravimo parametrus, kurie aiškiai leidžia naudotis pagalbinėmis "
-"technologijomis."
+"Išsaugokite failą iš naujo, nustatydami šifravimo parametrus, kurie aiškiai "
+"leidžia naudotis pagalbinėmis technologijomis."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The encryption blocks screen reader access"
@@ -1356,15 +1409,19 @@ msgstr "Šifravimas trukdo ekrano skaitytuvui pasiekti turinį"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read "
-"the document at all."
+"The file's encryption settings do not allow content extraction by assistive "
+"technology, so a screen reader cannot read the document at all."
 msgstr ""
-"Failo šifravimo nustatymai neleidžia pagalbinėms technologijoms išgauti turinio, todėl ekrano skaitytuvas negali "
-"perskaityti šio dokumento."
+"Failo šifravimo nustatymai neleidžia pagalbinėms technologijoms išgauti "
+"turinio, todėl ekrano skaitytuvas negali perskaityti šio dokumento."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Re-save the file with encryption settings that allow assistive-technology access."
-msgstr "Išsaugokite failą iš naujo, nustatydami šifravimo parametrus, kurie leidžia naudotis pagalbinėmis technologijomis."
+msgid ""
+"Re-save the file with encryption settings that allow assistive-technology "
+"access."
+msgstr ""
+"Išsaugokite failą iš naujo, nustatydami šifravimo parametrus, kurie leidžia "
+"naudotis pagalbinėmis technologijomis."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "Unmarked graphic elements in the document"
@@ -1372,58 +1429,59 @@ msgstr "Dokumente esantys nepažymėti grafiniai elementai"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. "
-"PDF/UA validators flag these as untagged content."
+"The document contains lines, filled shapes or gradients that are neither "
+"tagged as content nor marked as decorative. PDF/UA validators flag these as "
+"untagged content."
 msgstr ""
-"Dokumente yra linijų, užpildytų figūrų ar spalvų perėjimų, kurie nėra pažymėti nei kaip turinys, nei kaip "
-"dekoratyviniai elementai. PDF/UA tikrinimo programos juos žymi kaip nepažymėtą turinį."
+"Dokumente yra linijų, užpildytų figūrų ar spalvų perėjimų, kurie nėra "
+"pažymėti nei kaip turinys, nei kaip dekoratyviniai elementai. PDF/UA "
+"tikrinimo programos juos žymi kaip nepažymėtą turinį."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid ""
-"Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry "
-"content."
+"Remediation marks decorative graphics (borders, separators, backgrounds) as "
+"artifacts and tags the ones that carry content."
 msgstr ""
-"Remediation dekoratyvinę grafiką (apvaduose, skyrikliuose, fonuose) pažymi kaip artefaktus, o tuos elementus, kuriuose "
-"yra turinys, pažymi žymėmis."
+"Remediation dekoratyvinę grafiką (apvaduose, skyrikliuose, fonuose) pažymi "
+"kaip artefaktus, o tuos elementus, kuriuose yra turinys, pažymi žymėmis."
 
 #: includes/admin/views/dashboard.php:41
 #. translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name.
-msgid "Delegated credits: %1$d of %2$d left (provided by %3$s)"
-msgstr "Perkelti kreditai: liko %1$d iš %2$d (suteikė %3$s)"
+msgid "Available pages: %1$d of %2$d (provided by %3$s)"
+msgstr "Turimi puslapiai: %1$d iš %2$d (pateikė %3$s)"
 
 #: includes/admin/views/dashboard.php:44
 #. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Delegated credits: %1$d (provided by %2$s)"
-msgstr "Perkelti kreditai: %1$d (suteikė %2$s)"
+msgid "Available pages: %1$d (provided by %2$s)"
+msgstr "Turimi puslapiai: %1$d (pateikė %2$s)"
 
 #: includes/admin/views/dashboard.php:47
 #. translators: %d: remaining delegated credits.
-msgid "Delegated credits: %d"
-msgstr "Perkelti kreditai: %d"
+msgid "Available pages (shared allowance): %d"
+msgstr "Laisvi puslapiai (bendras limitas): %d"
 
 #: includes/admin/views/dashboard.php:122
 #. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA/ADA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA/ADA risk)."
+msgid ""
+"The free scan found %d PDF on this site that does not meet the "
+"accessibility requirements (EAA/ADA risk)."
+msgid_plural ""
+"The free scan found %d PDFs on this site that do not meet the accessibility "
+"requirements (EAA/ADA risk)."
 msgstr[0] ""
-"Atlikus nemokamą patikrinimą, šioje svetainėje buvo rasta %d PDF failų, kurie neatitinka prieinamumo reikalavimų "
-"(EAA/ADA rizika)."
+"Atlikus nemokamą patikrinimą, šioje svetainėje buvo rasta %d PDF failų, "
+"kurie neatitinka prieinamumo reikalavimų (EAA/ADA rizika)."
 msgstr[1] ""
-"Atlikus nemokamą patikrinimą, šioje svetainėje buvo rasta %d PDF failų, kurie neatitinka prieinamumo reikalavimų "
-"(EAA/ADA rizika)."
+"Atlikus nemokamą patikrinimą, šioje svetainėje buvo rasta %d PDF failų, "
+"kurie neatitinka prieinamumo reikalavimų (EAA/ADA rizika)."
 msgstr[2] ""
-"Atlikus nemokamą patikrinimą, šioje svetainėje buvo rasta %d PDF failų, kurie neatitinka prieinamumo reikalavimų "
-"(EAA/ADA rizika)."
-
-#: includes/admin/views/dashboard.php:247
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr "%d dokumentai neatitinka prieinamumo reikalavimų (EAA/ADA rizika)."
+"Atlikus nemokamą patikrinimą, šioje svetainėje buvo rasta %d PDF failų, "
+"kurie neatitinka prieinamumo reikalavimų (EAA/ADA rizika)."
 
 #: includes/admin/views/dashboard.php:270
 #. translators: 1: minimum credits, 2: maximum credits, 3: current balance.
-msgid "estimated: %1$d–%2$d credits — your balance: %3$d"
-msgstr "numatoma: %1$d–%2$d kreditų — jūsų likutis: %3$d"
+msgid "estimated: %1$d–%2$d pages — you have %3$d left"
+msgstr "apytikris skaičius: %1$d–%2$d puslapių — jums liko %3$d"
 
 #: includes/admin/views/document.php:140
 msgid "Best-effort repair applied"
@@ -1434,35 +1492,14 @@ msgstr "Taikomas „best-effort“ atkūrimo metodas"
 msgid "Connected to: %s"
 msgstr "Prijungta prie: %s"
 
-#: includes/admin/views/settings.php:125
-#. translators: 1: parent organization name, 2: delegated credit limit.
-msgid ""
-"Note: your credits are provided by %1$s with a separate limit of %2$d credits per period. Whichever cap is reached "
-"first stops remediation."
-msgstr ""
-"Pastaba: jūsų kreditus suteikia %1$s, o kiekvienam laikotarpiui nustatytas atskiras %2$d kreditų limitas. Pasiekus bet "
-"kurį iš šių limitų, koregavimas bus nutrauktas."
-
 #: includes/admin/views/settings.php:128
 #. translators: %s: parent organization name.
-msgid "Note: your credits are provided by %s with its own separate limit. Whichever cap is reached first stops remediation."
-msgstr ""
-"Pastaba: jūsų kreditus suteikia %s, ir jiems taikoma atskira riba. Pasiekus bet kurią iš šių ribų, atkūrimas bus "
-"nutrauktas."
-
-#: includes/class-a11yfy-queue.php:149
-#. translators: 1: remaining delegated credits, 2: parent organization name.
 msgid ""
-"Your a11yfy delegated credit allowance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Your credits are provided by %2$s — ask them to raise your limit, or switch to your own credits in your a11yfy "
-"organization settings."
+"Note: your pages are provided by %s with its own separate limit. Whichever "
+"limit is reached first stops remediation."
 msgstr ""
-"Jūsų „a11yfy“ perduotų kreditų limitas sumažėjo iki %1$d kreditų. PDF failų taisymas bus sustabdytas, kai limitas "
-"pasieks nulį.\n"
-"\n"
-"Jūsų kreditus suteikia %2$s — paprašykite jų padidinti limitą arba „a11yfy“ organizacijos nustatymuose pereikite prie "
-"savo kreditų."
+"Pastaba: jūsų puslapius teikia %s, kuriam taikomas atskiras limitas. "
+"Pasiekus bet kurį iš šių limitų, taisymas sustabdomas."
 
 #: includes/admin/views/dashboard.php:168
 msgid "On demand"
@@ -1470,16 +1507,11 @@ msgstr "Pagal užsakymą"
 
 #: includes/admin/views/dashboard.php:170
 msgid ""
-"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
-"need."
+"Visitors who open a non-accessible PDF can request an accessible version — "
+"you only pay for documents people actually need."
 msgstr ""
-"Lankytojai, atidarę nepritaikytą PDF failą, gali paprašyti prieinamos versijos – mokate tik už tuos dokumentus, kurių "
-"žmonėms iš tikrųjų reikia."
-
-#: includes/admin/views/dashboard.php:227
-#. translators: 1: number of open visitor requests, 2: number of documents.
-msgid "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr "Laukiančių lankytojų užklausų skaičius: %1$d (%2$d dokumentai)."
+"Lankytojai, atidarę nepritaikytą PDF failą, gali paprašyti prieinamos "
+"versijos – mokate tik už tuos dokumentus, kurių žmonėms iš tikrųjų reikia."
 
 #: includes/admin/views/settings.php:104
 msgid "On demand (visitor requests)"
@@ -1487,11 +1519,12 @@ msgstr "Pagal užklausą (lankytojų prašymai)"
 
 #: includes/admin/views/settings.php:105
 msgid ""
-"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
-"demand."
+"when a visitor clicks a non-accessible PDF, they can request an accessible "
+"version — remediation runs only on real demand."
 msgstr ""
-"kai lankytojas paspaudžia neprieinamą PDF failą, jis gali paprašyti prieinamos versijos — failo pritaikymas atliekamas "
-"tik esant realiam poreikiui."
+"kai lankytojas paspaudžia neprieinamą PDF failą, jis gali paprašyti "
+"prieinamos versijos — failo pritaikymas atliekamas tik esant realiam "
+"poreikiui."
 
 #: includes/admin/views/settings.php:191
 msgid "Visitor requests (on-demand mode)"
@@ -1499,12 +1532,15 @@ msgstr "Lankytojų užklausos (užsakymo režimas)"
 
 #: includes/admin/views/settings.php:193
 msgid ""
-"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
-"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
+"These texts appear in the dialog visitors see when they click a PDF that is "
+"not accessible yet, and in the email they receive when the accessible "
+"version is ready. Leave a field empty to use the built-in text in the site "
+"language."
 msgstr ""
-"Šie tekstai rodomi dialogo lange, kurį lankytojai mato, kai paspaudžia dar neprieinamą PDF failą, taip pat el. laiške, "
-"kurį jie gauna, kai prieinama versija yra paruošta. Palikite laukelį tuščią, jei norite naudoti įdiegtą tekstą "
-"svetainės kalba."
+"Šie tekstai rodomi dialogo lange, kurį lankytojai mato, kai paspaudžia dar "
+"neprieinamą PDF failą, taip pat el. laiške, kurį jie gauna, kai prieinama "
+"versija yra paruošta. Palikite laukelį tuščią, jei norite naudoti įdiegtą "
+"tekstą svetainės kalba."
 
 #: includes/admin/views/settings.php:198
 msgid "Dialog title"
@@ -1542,12 +1578,6 @@ msgstr "Patvirtinimo pranešimas"
 msgid "Dialog accent color"
 msgstr "Dialogo akcento spalva"
 
-#: includes/admin/views/settings.php:234
-msgid "Used for the dialog buttons. Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
-msgstr ""
-"Naudojama dialogo lango mygtukams. Pasirinkite pakankamai tamsią spalvą: mygtuko užrašas yra baltas, todėl reikia "
-"užtikrinti ne mažesnį kaip 4,5:1 kontrastą."
-
 #: includes/admin/views/settings.php:238
 msgid "Ready-email subject"
 msgstr "Parengtas el. laiško temos pavadinimas"
@@ -1564,17 +1594,18 @@ msgstr "Parengtas el. laiško tekstas"
 
 #: includes/admin/views/settings.php:255
 msgid ""
-"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
-"visitor used."
+"Placeholders: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Empty = built-in text in the language each visitor used."
 msgstr ""
-"Vietos laikikliai: {site_name}, {document_title}, {document_url}, {request_date}. Tuščia vieta = įterptas tekstas "
-"lankytojo pasirinkta kalba."
+"Vietos laikikliai: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Tuščia vieta = įterptas tekstas lankytojo pasirinkta kalba."
 
 #: includes/class-a11yfy-visitor-notify.php:120
 msgid ""
 "Hello,\n"
 "\n"
-"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
+"Good news: the accessible version of \"{document_title}\" that you "
+"requested on {site_name} is ready.\n"
 "\n"
 "You can download it here:\n"
 "{document_url}\n"
@@ -1585,7 +1616,8 @@ msgid ""
 msgstr ""
 "Sveiki,\n"
 "\n"
-"Geros naujienos: jūsų {site_name} prašyta „{document_title}“ versija, pritaikyta žmonėms su negalia, jau paruošta.\n"
+"Geros naujienos: jūsų {site_name} prašyta „{document_title}“ versija, "
+"pritaikyta žmonėms su negalia, jau paruošta.\n"
 "\n"
 "Ją galite atsisiųsti čia:\n"
 "{document_url}\n"
@@ -1594,28 +1626,10 @@ msgstr ""
 "\n"
 "{site_name}"
 
-#: includes/class-a11yfy-visitor-notify.php:184
-#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
-msgid ""
-"Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n"
-"\n"
-"Waiting requests: %1$d (%2$d documents)\n"
-"Estimated credits needed: up to %3$d\n"
-"\n"
-"The requests are parked and will start automatically once enough credits are available."
-msgstr ""
-"Jūsų svetainės lankytojai paprašė prieinamų PDF versijų, tačiau jūsų „a11yfy“ kreditų likutis nepadengia šio darbo "
-"išlaidų.\n"
-"\n"
-"Laukiančių užklausų skaičius: %1$d (%2$d dokumentai)\n"
-"Numatomas reikalingų kreditų skaičius: iki %3$d\n"
-"\n"
-"Prašymai yra atidėti ir bus pradėti vykdyti automatiškai, kai bus pakankamai kreditų."
-
 #: includes/class-a11yfy-visitor-notify.php:197
 #. translators: %s: parent organization name.
-msgid "Your credits are provided by %s — ask them to raise your limit."
-msgstr "Jūsų kreditus suteikia %s — paprašykite jų padidinti jūsų limitą."
+msgid "Your pages are provided by %s — ask them to raise your limit."
+msgstr "Jūsų puslapius teikia %s — paprašykite jų padidinti jūsų limitą."
 
 #: includes/class-a11yfy-visitor-notify.php:203
 #. translators: %s: top-up URL.
@@ -1623,8 +1637,8 @@ msgid "Top up at: %s"
 msgstr "Papildykite sąskaitą: %s"
 
 #: includes/class-a11yfy-visitor-notify.php:210
-msgid "[a11yfy] Visitor requests are waiting for credits"
-msgstr "[a11yfy] Lankytojų užklausos laukia kreditų"
+msgid "[a11yfy] Visitor requests are waiting for more pages"
+msgstr "[a11yfy] Lankytojų užklausos laukia daugiau puslapių"
 
 #: includes/class-a11yfy-visitor.php:92
 msgid "An accessible version of this document is already being prepared."
@@ -1632,7 +1646,9 @@ msgstr "Šio dokumento versija, pritaikyta žmonėms su negalia, jau rengiama."
 
 #: includes/class-a11yfy-visitor.php:93
 msgid "We only use your email address to send this one notification."
-msgstr "Jūsų el. pašto adresą naudojame tik tam, kad išsiųstume šį vienintelį pranešimą."
+msgstr ""
+"Jūsų el. pašto adresą naudojame tik tam, kad išsiųstume šį vienintelį "
+"pranešimą."
 
 #: includes/class-a11yfy-visitor.php:94
 msgid "Please enter a valid email address."
@@ -1656,11 +1672,12 @@ msgstr "Šis dokumentas dar nėra prieinamas"
 
 #: includes/class-a11yfy-visitor.php:110
 msgid ""
-"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
-"an accessible version."
+"The PDF you are about to open does not currently meet accessibility "
+"requirements. You can open it as it is, or request an accessible version."
 msgstr ""
-"PDF failas, kurį ketinate atidaryti, šiuo metu neatitinka prieinamumo reikalavimų. Galite jį atidaryti tokį, koks yra, "
-"arba paprašyti pateikti prieinamą versiją."
+"PDF failas, kurį ketinate atidaryti, šiuo metu neatitinka prieinamumo "
+"reikalavimų. Galite jį atidaryti tokį, koks yra, arba paprašyti pateikti "
+"prieinamą versiją."
 
 #: includes/class-a11yfy-visitor.php:111
 msgid "Open document"
@@ -1721,19 +1738,23 @@ msgstr "Paveldėti mygtuko stilių iš temos (rekomenduojama)"
 
 #: includes/admin/views/settings.php:237
 msgid ""
-"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
-"style fall back to the accent color below."
+"Block themes style the dialog buttons exactly like the theme buttons. "
+"Classic themes without a machine-readable button style fall back to the "
+"accent color below."
 msgstr ""
-"„Block“ temos dialogų langų mygtukus formatuoja lygiai taip pat, kaip ir temos mygtukus. Klasikinės temos, kuriose nėra "
-"kompiuteriui suprantamo mygtukų stiliaus, naudoja žemiau nurodytą akcento spalvą."
+"„Block“ temos dialogų langų mygtukus formatuoja lygiai taip pat, kaip ir "
+"temos mygtukus. Klasikinės temos, kuriose nėra kompiuteriui suprantamo "
+"mygtukų stiliaus, naudoja žemiau nurodytą akcento spalvą."
 
 #: includes/admin/views/settings.php:245
 msgid ""
-"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
-"is white and needs at least 4.5:1 contrast."
+"Used for the dialog buttons when theme inheritance is off (and as "
+"fallback). Pick a dark enough color: the button label is white and needs at "
+"least 4.5:1 contrast."
 msgstr ""
-"Naudojama dialogo langų mygtukams, kai išjungtas temos paveldėjimas (ir kaip atsarginis variantas). Pasirinkite "
-"pakankamai tamsią spalvą: mygtuko užrašas yra baltas, todėl reikia užtikrinti bent 4,5:1 kontrastą."
+"Naudojama dialogo langų mygtukams, kai išjungtas temos paveldėjimas (ir "
+"kaip atsarginis variantas). Pasirinkite pakankamai tamsią spalvą: mygtuko "
+"užrašas yra baltas, todėl reikia užtikrinti bent 4,5:1 kontrastą."
 
 #: includes/admin/class-a11yfy-admin.php:114
 msgid "Scan finished: 1 PDF checked."
@@ -1801,27 +1822,37 @@ msgstr "Analizė baigta: nerasta jokių kompiuterio aptinkamų problemų."
 #: includes/admin/class-a11yfy-admin.php:482
 #. translators: %d: number of queued PDFs.
 #, php-format
-msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
-msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr[0] "a11yfy: %d PDF failai įtraukti į taisymo eilę. Stebėkite pažangą „a11yfy“ valdymo pulte."
-msgstr[1] "a11yfy: %d PDF failai, laukiantys taisymo. Stebėkite pažangą „a11yfy“ valdymo pulte."
-msgstr[2] "a11yfy: %d PDF failai, laukiantys taisymo. Stebėkite pažangą „a11yfy“ valdymo pulte."
+msgid ""
+"a11yfy: %d PDF queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgid_plural ""
+"a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgstr[0] ""
+"a11yfy: %d PDF failai, laukiantys taisymo. Stebėkite pažangą „a11yfy“ "
+"valdymo pulte."
+msgstr[1] ""
+"a11yfy: %d PDF failai, laukiantys taisymo. Stebėkite pažangą „a11yfy“ "
+"valdymo pulte."
+msgstr[2] ""
+"a11yfy: %d PDF failai, laukiantys taisymo. Stebėkite pažangą „a11yfy“ "
+"valdymo pulte."
 
 #: includes/admin/class-a11yfy-admin.php:645
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d PDF on this site is not accessible"
 msgid_plural "%d PDFs on this site are not accessible"
-msgstr[0] "%d šioje svetainėje esantys PDF failai nėra prieinami"
-msgstr[1] "%d šioje svetainėje esantys PDF failai nėra prieinami"
-msgstr[2] "%d šioje svetainėje esantys PDF failai nėra prieinami"
+msgstr[0] "%d šioje svetainėje esančių PDF failų yra neprieinami"
+msgstr[1] "%d šioje svetainėje esančių PDF failų yra neprieinami"
+msgstr[2] "%d šioje svetainėje esančių PDF failų yra neprieinami"
 
 #: includes/admin/class-a11yfy-admin.php:758
 #. translators: %d: number of issues fixed.
 #, php-format
 msgid "(%d issue fixed)"
 msgid_plural "(%d issues fixed)"
-msgstr[0] "(%d problema išspręsta)"
+msgstr[0] "(%d ištaisyti trikčiai)"
 msgstr[1] "(%d ištaisyti trikčiai)"
 msgstr[2] "(%d ištaisyti trikčiai)"
 
@@ -1844,11 +1875,13 @@ msgstr "Žymių struktūra yra tuščia"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
-"in a meaningful order — the document is effectively untagged."
+"The PDF claims to be tagged, but its structure tree contains no elements at "
+"all. A screen reader finds nothing to read in a meaningful order — the "
+"document is effectively untagged."
 msgstr ""
-"PDF faile nurodyta, kad jis yra pažymėtas žymėmis, tačiau jo struktūros medyje nėra jokių elementų. Ekrano skaitytuvas "
-"neranda nieko, ką galėtų perskaityti prasminga tvarka – iš esmės dokumentas yra nepažymėtas žymėmis."
+"PDF faile nurodyta, kad jis yra pažymėtas žymėmis, tačiau jo struktūros "
+"medyje nėra jokių elementų. Ekrano skaitytuvas neranda nieko, ką galėtų "
+"perskaityti prasminga tvarka – iš esmės dokumentas yra nepažymėtas žymėmis."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
 msgid "Remediation builds a complete structure tree for the whole document."
@@ -1860,61 +1893,49 @@ msgstr "Tekstas yra pažymėtas, tačiau nesusietas su žymių struktūra"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
-"tag structure, so this text is skipped as if it were missing."
+"Parts of the text carry content markers, but no element of the tag "
+"structure points to them. Screen readers follow the tag structure, so this "
+"text is skipped as if it were missing."
 msgstr ""
-"Kai kuriose teksto dalyse yra turinio žymekliai, tačiau nė vienas žymių struktūros elementas į juos nenurodo. Ekrano "
-"skaitytuvai vadovaujasi žymių struktūra, todėl šis tekstas praleidžiamas taip, tarsi jo iš viso nebūtų."
+"Kai kuriose teksto dalyse yra turinio žymekliai, tačiau nė vienas žymių "
+"struktūros elementas į juos nenurodo. Ekrano skaitytuvai vadovaujasi žymių "
+"struktūra, todėl šis tekstas praleidžiamas taip, tarsi jo iš viso nebūtų."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
-msgstr "Ištaisymo procesas pertvarko žymių struktūrą taip, kad kiekviena turinio dalis priklausytų vienam elementui."
+msgid ""
+"Remediation rebuilds the tag structure so every piece of content belongs to "
+"an element."
+msgstr ""
+"Ištaisymo procesas pertvarko žymių struktūrą taip, kad kiekviena turinio "
+"dalis priklausytų vienam elementui."
 
 #: includes/admin/views/dashboard.php:223
 #. translators: 1: number of open visitor requests, 2: number of documents.
 #, php-format
 msgid "Waiting visitor requests: %1$d (%2$d document)."
 msgid_plural "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr[0] "Laukiami lankytojų užklausimai: %1$d (%2$d dokumentas)."
-msgstr[1] "Laukiami lankytojų užklausimai: %1$d (%2$d dokumentai)."
-msgstr[2] "Laukiami lankytojų užklausimai: %1$d (%2$d dokumentai)."
+msgstr[0] "Laukiančių lankytojų užklausų skaičius: %1$d (%2$d dokumentai)."
+msgstr[1] "Laukiančių lankytojų užklausų skaičius: %1$d (%2$d dokumentai)."
+msgstr[2] "Laukiančių lankytojų užklausų skaičius: %1$d (%2$d dokumentai)."
 
 #: includes/admin/views/dashboard.php:290
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d document does not meet the accessibility requirements (EAA/ADA risk)."
 msgid_plural "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr[0] "%d dokumentas neatitinka prieinamumo reikalavimų (EAA/ADA rizika)."
+msgstr[0] "%d dokumentai neatitinka prieinamumo reikalavimų (EAA/ADA rizika)."
 msgstr[1] "%d dokumentai neatitinka prieinamumo reikalavimų (EAA/ADA rizika)."
 msgstr[2] "%d dokumentai neatitinka prieinamumo reikalavimų (EAA/ADA rizika)."
 
 #: includes/admin/views/document.php:210
 msgid "Page preview — use the left and right arrow keys to change pages"
-msgstr "Puslapio peržiūra — naudokite kairės ir dešinės rodyklių klavišus, kad pereitumėte į kitus puslapius"
+msgstr ""
+"Puslapio peržiūra — naudokite kairės ir dešinės rodyklių klavišus, kad "
+"pereitumėte į kitus puslapius"
 
 #: includes/class-a11yfy-guardrails.php:148
 msgid "The remediated version was overwritten — it can be restored for free."
 msgstr "Atkurta versija buvo perrašyta — ją galima atkurti nemokamai."
-
-#: includes/class-a11yfy-guardrails.php:165
-#. translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap
-#, php-format
-msgid "Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site."
-msgstr ""
-"Šio PDF failo taisymas gali sunaudoti iki %1$d kreditų, tačiau pagal šiai svetainei nustatytą mėnesio kreditų limitą "
-"liks tik %2$d."
-
-#: includes/admin/class-a11yfy-admin.php:789
-msgid "Needs manual review"
-msgstr "Reikia peržiūrėti rankiniu būdu"
-
-#: includes/admin/class-a11yfy-admin.php:790
-msgid ""
-"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were "
-"used. The pre-check still reports problems — see Details."
-msgstr ""
-"„a11yfy“ paslauga nerado jokių PDF/UA klaidų, kurias galėtų aptikti jos tikrinimo programa, todėl failas liko "
-"nepakeistas ir kredito taškai nebuvo panaudoti. Išankstinis patikrinimas vis dar rodo problemas – žr. „Išsamiau“."
 
 #: includes/admin/class-a11yfy-admin.php:808
 msgid "Could not be scanned"
@@ -1922,11 +1943,229 @@ msgstr "Nepavyko nuskaityti"
 
 #: includes/admin/class-a11yfy-admin.php:809
 msgid ""
-"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
-"repaired by remediation."
+"The browser check could not read this file. Make sure it opens in a PDF "
+"reader; damaged files can sometimes still be repaired by remediation."
 msgstr ""
-"Naršyklė negalėjo atidaryti šio failo. Patikrinkite, ar jis atsidaro PDF skaityklėje; sugadinti failai kartais vis "
-"dėlto gali būti atkurti naudojant atkūrimo funkciją."
+"Naršyklė negalėjo atidaryti šio failo. Patikrinkite, ar jis atsidaro PDF "
+"skaityklėje; sugadinti failai kartais vis dėlto gali būti atkurti naudojant "
+"atkūrimo funkciją."
+
+#: includes/class-a11yfy-visitor.php
+msgid ""
+"Not enough on its own for the ADA Title II web rule. US state and local "
+"governments, public schools and public universities must make covered PDFs "
+"accessible as posted, not only on request. Choose Automatic mode for new "
+"uploads, and fix the forms and other existing PDFs that people still use "
+"for your services."
+msgstr ""
+"To nepakanka, kad būtų laikomasi ADA II dalies interneto taisyklių. JAV "
+"valstijų ir vietos valdžios institucijos, valstybinės mokyklos ir "
+"valstybiniai universitetai privalo užtikrinti, kad atitinkami PDF failai "
+"būtų prieinami jau nuo jų paskelbimo momento, o ne tik gavus prašymą. "
+"Naujiems failams pasirinkite automatinį režimą, o formas ir kitus esamus "
+"PDF failus, kuriuos žmonės vis dar naudoja jūsų paslaugoms gauti, "
+"patikslinkite."
+
+#: includes/admin/class-a11yfy-admin.php:225
+msgid "Estimated use: ~1 page"
+msgstr "Numatomas naudojimas: ~1 puslapis"
+
+#: includes/admin/class-a11yfy-admin.php:538
+#, php-format
+msgid ""
+"Your page allowance is low (%1$d page left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgid_plural ""
+"Your page allowance is low (%1$d pages left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgstr[0] ""
+"Jūsų puslapių limitas yra mažas (liko %1$d puslapių). Jį suteikia %2$s — "
+"paprašykite jų padidinti jūsų limitą."
+msgstr[1] ""
+"Jūsų puslapių limitas yra mažas (liko %1$d puslapių). Jį suteikia %2$s — "
+"paprašykite jų padidinti jūsų limitą."
+msgstr[2] ""
+"Jūsų puslapių limitas yra mažas (liko %1$d puslapių). Jį suteikia %2$s — "
+"paprašykite jų padidinti jūsų limitą."
+
+#: includes/admin/class-a11yfy-admin.php:549
+#, php-format
+msgid "You are running low on pages (%d page left). Remediation will stop at zero."
+msgid_plural "You are running low on pages (%d pages left). Remediation will stop at zero."
+msgstr[0] ""
+"Jums baigiasi puslapiai (liko %d puslapių). Taisymas bus nutrauktas, kai "
+"liks nulis puslapių."
+msgstr[1] ""
+"Jums baigiasi puslapiai (liko %d puslapių). Taisymas bus nutrauktas, kai "
+"liks nulis puslapių."
+msgstr[2] ""
+"Jums baigiasi puslapiai (liko %d puslapių). Taisymas bus nutrauktas, kai "
+"liks nulis puslapių."
+
+#: includes/admin/class-a11yfy-admin.php:722
+#. translators: %d: estimated number of pages.
+#, php-format
+msgid "Estimated use: ~%d page"
+msgid_plural "Estimated use: ~%d pages"
+msgstr[0] "Numatomas naudojimas: ~%d puslapių"
+msgstr[1] "Numatomas naudojimas: ~%d puslapių"
+msgstr[2] "Numatomas naudojimas: ~%d puslapių"
+
+#: includes/admin/class-a11yfy-admin.php:794
+msgid "No errors found"
+msgstr "Klaidų nerasta"
+
+#: includes/admin/class-a11yfy-admin.php:795
+msgid ""
+"The a11yfy service found no PDF/UA errors its validator can detect, so the "
+"file was left unchanged and no pages were deducted."
+msgstr ""
+"„a11yfy“ paslauga nerado jokių PDF/UA klaidų, kurias galėtų aptikti jos "
+"validatorius, todėl failas buvo paliktas nepakeistas ir puslapių skaičius "
+"nebuvo sumažintas."
+
+#: includes/admin/views/dashboard.php:63
+#. translators: 1: pages spent this month, 2: monthly cap.
+#, php-format
+msgid "This month: %1$d of %2$d page used"
+msgid_plural "This month: %1$d of %2$d pages used"
+msgstr[0] "Šį mėnesį: %1$d iš %2$d puslapių panaudota"
+msgstr[1] "Šį mėnesį: %1$d iš %2$d puslapių panaudota"
+msgstr[2] "Šį mėnesį: %1$d iš %2$d puslapių panaudota"
+
+#: includes/admin/views/dashboard.php:316
+#. translators: 1: estimated pages, 2: current balance.
+#, php-format
+msgid "estimated: up to ~%1$d page — you have %2$d left"
+msgid_plural "estimated: up to ~%1$d pages — you have %2$d left"
+msgstr[0] "apytikris skaičius: iki ~%1$d puslapių — jums liko %2$d"
+msgstr[1] "apytikris skaičius: iki ~%1$d puslapių — jums liko %2$d"
+msgstr[2] "apytikris skaičius: iki ~%1$d puslapių — jums liko %2$d"
+
+#: includes/admin/views/settings.php:148
+#. translators: 1: parent organization name, 2: delegated page limit.
+#, php-format
+msgid ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d page "
+"per period. Whichever limit is reached first stops remediation."
+msgid_plural ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d pages "
+"per period. Whichever limit is reached first stops remediation."
+msgstr[0] ""
+"Pastaba: jūsų puslapius teikia %1$s, taikant atskirą %2$d puslapių per "
+"laikotarpį limitą. Pasiekus bet kurį iš šių limitų, taisymas sustabdomas."
+msgstr[1] ""
+"Pastaba: jūsų puslapius teikia %1$s, taikant atskirą %2$d puslapių per "
+"laikotarpį limitą. Pasiekus bet kurį iš šių limitų, taisymas sustabdomas."
+msgstr[2] ""
+"Pastaba: jūsų puslapius teikia %1$s, taikant atskirą %2$d puslapių per "
+"laikotarpį limitą. Pasiekus bet kurį iš šių limitų, taisymas sustabdomas."
+
+#: includes/class-a11yfy-guardrails.php:165
+#. translators: 1: estimated pages for this PDF, 2: pages still available under the monthly cap
+#, php-format
+msgid ""
+"Remediating this PDF may use up to %1$d page, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgid_plural ""
+"Remediating this PDF may use up to %1$d pages, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgstr[0] ""
+"Šio PDF taisymas gali sunaudoti iki %1$d puslapių, tačiau pagal šiai "
+"svetainei nustatytą mėnesio puslapių limitą liks tik %2$d."
+msgstr[1] ""
+"Šio PDF taisymas gali sunaudoti iki %1$d puslapių, tačiau pagal šiai "
+"svetainei nustatytą mėnesio puslapių limitą liks tik %2$d."
+msgstr[2] ""
+"Šio PDF taisymas gali sunaudoti iki %1$d puslapių, tačiau pagal šiai "
+"svetainei nustatytą mėnesio puslapių limitą liks tik %2$d."
+
+#: includes/class-a11yfy-queue.php:216
+#. translators: 1: remaining delegated pages, 2: parent organization name.
+#, php-format
+msgid ""
+"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgid_plural ""
+"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgstr[0] ""
+"Jūsų „a11yfy“ puslapių limitas sumažėjo iki %1$d puslapių. PDF taisymas bus "
+"sustabdytas, kai limitas pasieks nulį.\n"
+"\n"
+"Jūsų puslapius teikia %2$s — paprašykite jų padidinti limitą arba per "
+"„a11yfy“ organizacijos nustatymus perjunkite į savo puslapių balansą."
+msgstr[1] ""
+"Jūsų „a11yfy“ puslapių limitas sumažėjo iki %1$d puslapių. PDF taisymas bus "
+"sustabdytas, kai limitas pasieks nulį.\n"
+"\n"
+"Jūsų puslapius teikia %2$s — paprašykite jų padidinti limitą arba per "
+"„a11yfy“ organizacijos nustatymus perjunkite į savo puslapių balansą."
+msgstr[2] ""
+"Jūsų „a11yfy“ puslapių limitas sumažėjo iki %1$d puslapių. PDF taisymas bus "
+"sustabdytas, kai limitas pasieks nulį.\n"
+"\n"
+"Jūsų puslapius teikia %2$s — paprašykite jų padidinti limitą arba per "
+"„a11yfy“ organizacijos nustatymus perjunkite į savo puslapių balansą."
+
+#: includes/class-a11yfy-queue.php:223
+#. translators: 1: page balance, 2: top-up URL.
+#, php-format
+msgid ""
+"You have %1$d a11yfy page left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgid_plural ""
+"You have %1$d a11yfy pages left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgstr[0] ""
+"Jums liko %1$d a11yfy puslapių. PDF taisymas bus sustabdytas, kai skaičius "
+"pasieks nulį.\n"
+"\n"
+"Įsigykite daugiau puslapių adresu: %2$s"
+msgstr[1] ""
+"Jums liko %1$d a11yfy puslapių. PDF taisymas bus sustabdytas, kai skaičius "
+"pasieks nulį.\n"
+"\n"
+"Įsigykite daugiau puslapių adresu: %2$s"
+msgstr[2] ""
+"Jums liko %1$d a11yfy puslapių. PDF taisymas bus sustabdytas, kai skaičius "
+"pasieks nulį.\n"
+"\n"
+"Įsigykite daugiau puslapių adresu: %2$s"
+
+#: includes/class-a11yfy-visitor-notify.php:190
+#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated pages needed.
+#, php-format
+msgid ""
+"Visitors of your site requested accessible PDF versions, but you don't have "
+"enough a11yfy pages left for the work.\n"
+"\n"
+"Waiting requests: %1$d\n"
+"Documents: %2$d\n"
+"Estimated pages needed: up to %3$d\n"
+"\n"
+"The requests are parked and will start automatically once enough pages are "
+"available."
+msgstr ""
+"Jūsų svetainės lankytojai paprašė prieinamų PDF versijų, tačiau jums "
+"nebeliko pakankamai „a11yfy“ puslapių šiam darbui atlikti.\n"
+"\n"
+"Laukiančių užklausų skaičius: %1$d\n"
+"Dokumentų skaičius: %2$d\n"
+"Numatomas reikalingų puslapių skaičius: iki %3$d\n"
+"\n"
+"Užklausos yra atidėtos ir bus pradėtos vykdyti automatiškai, kai tik bus "
+"pakankamai puslapių."
 
 #: includes/admin/class-a11yfy-admin.php:128
 msgctxt "remediation job status"

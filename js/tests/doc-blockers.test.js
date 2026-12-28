@@ -46,6 +46,22 @@ describe('doc-blockers', () => {
     expect(report.portfolio).toBe(false);
   });
 
+  it('does not treat Adobe usage rights (UR3) as a signature', async () => {
+    const buffer = await buildPdf((doc) => {
+      const ctx = doc.context;
+      const sig = ctx.obj({
+        Type: 'Sig',
+        Filter: 'Adobe.PPKLite',
+        ByteRange: [0, 100, 200, 100],
+        Contents: PDFHexString.of('00'.repeat(16)),
+        Reference: [{ Type: 'SigRef', TransformMethod: 'UR3' }],
+      });
+      doc.catalog.set(PDFName.of('Perms'), ctx.obj({ UR3: ctx.register(sig) }));
+    });
+    const report = await analyze(buffer);
+    expect(report.signed).toBe(false);
+  });
+
   it('detects an XFA form', async () => {
     const buffer = await buildPdf((doc) => {
       const ctx = doc.context;

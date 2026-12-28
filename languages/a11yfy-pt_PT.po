@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-07T07:17:03+00:00\n"
-"PO-Revision-Date: 2026-12-19 08:28+0000\n"
+"PO-Revision-Date: 2026-12-28 22:54+0000\n"
 "X-Generator: a11yfy translate-po.mjs (DeepL)\n"
 "X-Domain: a11yfy\n"
 "Language: pt_PT\n"
@@ -26,11 +26,13 @@ msgstr "https://a11yfy.com/wordpress"
 
 #. Description of the plugin
 msgid ""
-"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the "
-"a11yfy service."
+"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) "
+"and one-click PDF/UA-1 remediation via the a11yfy service."
 msgstr ""
-"Análise gratuita da acessibilidade de ficheiros PDF diretamente no navegador (verificações automáticas do Protocolo "
-"Matterhorn) e correção de conformidade com a norma PDF/UA-1 com um único clique, através do serviço a11yfy."
+"Análise gratuita da acessibilidade de ficheiros PDF diretamente no "
+"navegador (verificações automáticas do Protocolo Matterhorn) e correção de "
+"conformidade com a norma PDF/UA-1 com um único clique, através do serviço "
+"a11yfy."
 
 #. Author of the plugin
 msgid "a11yfy"
@@ -92,23 +94,29 @@ msgstr "Ligado ao a11yfy — a chave da API funciona."
 
 #: includes/admin/class-a11yfy-admin.php:180
 msgid "Connected to a11yfy — instant (webhook) status updates are enabled."
-msgstr "Ligado ao a11yfy — as atualizações de estado instantâneas (webhook) estão ativadas."
+msgstr ""
+"Ligado ao a11yfy — as atualizações de estado instantâneas (webhook) estão "
+"ativadas."
 
 #: includes/admin/class-a11yfy-admin.php:181
 msgid "Disconnected. The stored API key was removed."
 msgstr "Desligado. A chave API guardada foi removida."
 
 #: includes/admin/class-a11yfy-admin.php:182
-msgid "That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved."
+msgid ""
+"That does not look like an a11yfy API key (expected ak_live_… or "
+"ak_test_…). Other settings were saved."
 msgstr ""
-"Isso não parece ser uma chave API do a11yfy (esperava-se ak_live_… ou ak_test_…). As restantes definições foram "
-"guardadas."
+"Isso não parece ser uma chave API do a11yfy (esperava-se ak_live_… ou "
+"ak_test_…). As restantes definições foram guardadas."
 
 #: includes/admin/class-a11yfy-admin.php:183
-msgid "a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved."
+msgid ""
+"a11yfy rejected the API key. Check it on a11yfy.com under Account → API "
+"keys. Other settings were saved."
 msgstr ""
-"O a11yfy rejeitou a chave API. Verifique-a em a11yfy.com, em Conta → Chaves API. As restantes definições foram "
-"guardadas."
+"O a11yfy rejeitou a chave API. Verifique-a em a11yfy.com, em Conta → Chaves "
+"API. As restantes definições foram guardadas."
 
 #: includes/admin/class-a11yfy-admin.php:184
 msgid "Connection cancelled on a11yfy.com."
@@ -119,26 +127,20 @@ msgid "Connecting to a11yfy failed — please try again."
 msgstr "Falha ao estabelecer ligação ao a11yfy — por favor, tente novamente."
 
 #: includes/admin/class-a11yfy-admin.php:186
-msgid "The connect response could not be verified (expired or tampered request). Please try again."
-msgstr "Não foi possível verificar a resposta da ligação (pedido expirado ou adulterado). Por favor, tente novamente."
+msgid ""
+"The connect response could not be verified (expired or tampered request). "
+"Please try again."
+msgstr ""
+"Não foi possível verificar a resposta da ligação (pedido expirado ou "
+"adulterado). Por favor, tente novamente."
 
 #: includes/admin/class-a11yfy-admin.php:187
 msgid "All set — a11yfy is ready to work."
 msgstr "Está tudo pronto — o a11yfy está pronto a funcionar."
 
-#: includes/admin/class-a11yfy-admin.php:202
-#. translators: %d: number of queued PDFs.
-msgid "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr "a11yfy: %d PDFs em fila para correção. Acompanhe o progresso no Painel do a11yfy."
-
-#: includes/admin/class-a11yfy-admin.php:219
-#. translators: %d: remaining credits.
-msgid "Your credit balance is low (%d credits left). Remediation will stop at zero."
-msgstr "O seu saldo de créditos está baixo (%d créditos restantes). A correção será interrompida quando chegar a zero."
-
 #: includes/admin/class-a11yfy-admin.php:220
-msgid "Your last remediation was blocked: not enough credits."
-msgstr "A sua última correção foi bloqueada: créditos insuficientes."
+msgid "Your last remediation was blocked: not enough pages left."
+msgstr "A sua última correção foi bloqueada: não restam páginas suficientes."
 
 #: includes/admin/class-a11yfy-admin.php:223
 msgid "Top up on a11yfy.com"
@@ -166,23 +168,24 @@ msgid "a11yfy background processing is unavailable"
 msgstr "O processamento em segundo plano do a11yfy não está disponível"
 
 #: includes/admin/class-a11yfy-admin.php:254
-msgid "Action Scheduler could not be loaded — remediation status updates will be slow (visit-triggered WP-cron fallback)."
+msgid ""
+"Action Scheduler could not be loaded — remediation status updates will be "
+"slow (visit-triggered WP-cron fallback)."
 msgstr ""
-"Não foi possível carregar o Action Scheduler — as atualizações do estado de correção serão lentas (recurso alternativo "
-"WP-cron acionado por visitas)."
+"Não foi possível carregar o Action Scheduler — as atualizações do estado de "
+"correção serão lentas (recurso alternativo WP-cron acionado por visitas)."
 
 #: includes/admin/class-a11yfy-admin.php:260
 msgid "a11yfy is not connected"
 msgstr "O a11yfy não está ligado"
 
 #: includes/admin/class-a11yfy-admin.php:261
-msgid "The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → Settings)."
-msgstr "A análise gratuita funciona, mas a correção de ficheiros PDF requer uma chave API da a11yfy (a11yfy → Definições)."
-
-#: includes/admin/class-a11yfy-admin.php:269
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d PDFs on this site are not accessible"
-msgstr "%d PDFs neste site não são acessíveis"
+msgid ""
+"The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → "
+"Settings)."
+msgstr ""
+"A análise gratuita funciona, mas a correção de ficheiros PDF requer uma "
+"chave API da a11yfy (a11yfy → Definições)."
 
 #: includes/admin/class-a11yfy-admin.php:270
 msgid "Open the a11yfy Dashboard to review and fix them."
@@ -195,11 +198,6 @@ msgstr "Em conformidade"
 #: includes/admin/class-a11yfy-admin.php:298
 msgid "Remediated"
 msgstr "Remediado"
-
-#: includes/admin/class-a11yfy-admin.php:302
-#. translators: %d: number of issues fixed.
-msgid "(%d issues fixed)"
-msgstr "(%d problemas resolvidos)"
 
 #: includes/admin/class-a11yfy-admin.php:309
 msgid "Remediation in progress…"
@@ -267,17 +265,12 @@ msgstr "Ligado ao a11yfy"
 
 #: includes/admin/views/dashboard.php:32
 #. translators: %d: credit balance.
-msgid "Credits: %d"
-msgstr "Créditos: %d"
+msgid "Available pages: %d"
+msgstr "Páginas disponíveis: %d"
 
 #: includes/admin/views/dashboard.php:34
 msgid "Top up"
 msgstr "Recarregar"
-
-#: includes/admin/views/dashboard.php:41
-#. translators: 1: credits spent this month, 2: monthly cap.
-msgid "This month: %1$d / %2$d credits"
-msgstr "Este mês: %1$d / %2$d créditos"
 
 #: includes/admin/views/dashboard.php:46
 msgid "Not connected — the free scan works without an account."
@@ -291,13 +284,6 @@ msgstr "Ligar a11yfy"
 msgid "Connected. How should we work?"
 msgstr "Conectados. Como devemos trabalhar?"
 
-#: includes/admin/views/dashboard.php:65
-#. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA risk)."
-msgstr[0] "A análise gratuita detetou %d ficheiros PDF neste site que não cumprem os requisitos de acessibilidade (risco EAA)."
-msgstr[1] "A análise gratuita detetou %d ficheiros PDF neste site que não cumprem os requisitos de acessibilidade (risco EAA)."
-
 #: includes/admin/views/dashboard.php:83
 #: includes/admin/views/settings.php:78
 msgid "How should we work?"
@@ -309,18 +295,17 @@ msgid "Automatic (recommended)"
 msgstr "Automático (recomendado)"
 
 #: includes/admin/views/dashboard.php:90
-msgid "Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically."
-msgstr "Não precisa de fazer nada: sempre que um PDF for carregado, fica automaticamente disponível."
-
-#: includes/admin/views/dashboard.php:96
-#. translators: %s: number input for the monthly credit cap.
-msgid "Monthly cap: %s credits"
-msgstr "Limite mensal: %s créditos"
+msgid ""
+"Nothing for you to do: whenever a PDF is uploaded, it is made accessible "
+"automatically."
+msgstr ""
+"Não precisa de fazer nada: sempre que um PDF for carregado, fica "
+"automaticamente disponível."
 
 #: includes/admin/views/dashboard.php:100
 #: includes/admin/views/settings.php:98
-msgid "Monthly credit cap"
-msgstr "Limite de crédito mensal"
+msgid "Monthly page limit"
+msgstr "Limite mensal de páginas"
 
 #: includes/admin/views/dashboard.php:110
 #: includes/admin/views/settings.php:91
@@ -328,16 +313,20 @@ msgid "Manual"
 msgstr "Manual"
 
 #: includes/admin/views/dashboard.php:112
-msgid "You start remediation yourself — in the Media Library or on this Dashboard. Nothing runs without your action."
+msgid ""
+"You start remediation yourself — in the Media Library or on this Dashboard. "
+"Nothing runs without your action."
 msgstr ""
-"É o próprio utilizador que dá início à correção — na Biblioteca de Multimédia ou neste Painel de Controlo. Nada "
-"funciona sem a sua intervenção."
+"É o próprio utilizador que dá início à correção — na Biblioteca de "
+"Multimédia ou neste Painel de Controlo. Nada funciona sem a sua intervenção."
 
 #: includes/admin/views/dashboard.php:120
-msgid "Tip: run the free scan below first to see where this site stands — your choice above works either way."
+msgid ""
+"Tip: run the free scan below first to see where this site stands — your "
+"choice above works either way."
 msgstr ""
-"Dica: execute primeiro a análise gratuita abaixo para ver qual é a situação deste site — a sua escolha acima funciona "
-"de qualquer forma."
+"Dica: execute primeiro a análise gratuita abaixo para ver qual é a situação "
+"deste site — a sua escolha acima funciona de qualquer forma."
 
 #: includes/admin/views/dashboard.php:126
 msgid "Start working"
@@ -349,11 +338,12 @@ msgstr "Estado do PDF"
 
 #: includes/admin/views/dashboard.php:136
 msgid ""
-"Free technical pre-check against the machine-verifiable PDF/UA-1 checkpoints — runs in your browser, no file leaves "
-"your site."
+"Free technical pre-check against the machine-verifiable PDF/UA-1 "
+"checkpoints — runs in your browser, no file leaves your site."
 msgstr ""
-"Pré-verificação técnica gratuita com base nos critérios de verificação PDF/UA-1 verificáveis por máquina — é executada "
-"no seu navegador, sem que nenhum ficheiro saia do seu site."
+"Pré-verificação técnica gratuita com base nos critérios de verificação "
+"PDF/UA-1 verificáveis por máquina — é executada no seu navegador, sem que "
+"nenhum ficheiro saia do seu site."
 
 #: includes/admin/views/dashboard.php:142
 msgid "Partially accessible"
@@ -367,19 +357,9 @@ msgstr "Corrigido por a11yfy"
 msgid "Scan PDF library"
 msgstr "Digitalizar biblioteca de PDF"
 
-#: includes/admin/views/dashboard.php:161
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA risk)."
-msgstr "%d documentos não cumprem os requisitos de acessibilidade (risco EAA)."
-
 #: includes/admin/views/dashboard.php:166
 msgid "Fix all"
 msgstr "Corrigir tudo"
-
-#: includes/admin/views/dashboard.php:173
-#. translators: 1: estimated credits, 2: current balance.
-msgid "estimated: up to ~%1$d credits — your balance: %2$d"
-msgstr "estimado: até ~%1$d créditos — o seu saldo: %2$d"
 
 #: includes/admin/views/dashboard.php:185
 msgid "Remediation jobs"
@@ -402,8 +382,8 @@ msgid "Result"
 msgstr "Resultado"
 
 #: includes/admin/views/dashboard.php:193
-msgid "Credits"
-msgstr "Créditos"
+msgid "Pages used"
+msgstr "Páginas utilizadas"
 
 #: includes/admin/views/settings.php:16
 msgid "a11yfy Settings"
@@ -418,10 +398,12 @@ msgid "Connect to a11yfy"
 msgstr "Ligar-se ao a11yfy"
 
 #: includes/admin/views/settings.php:32
-msgid "One click: log in or register on a11yfy.com, approve the access, done. Alternatively, paste an API key below."
+msgid ""
+"One click: log in or register on a11yfy.com, approve the access, done. "
+"Alternatively, paste an API key below."
 msgstr ""
-"Um clique: inicie sessão ou registe-se em a11yfy.com, autorize o acesso e está feito. Em alternativa, cole uma chave "
-"API abaixo."
+"Um clique: inicie sessão ou registe-se em a11yfy.com, autorize o acesso e "
+"está feito. Em alternativa, cole uma chave API abaixo."
 
 #: includes/admin/views/settings.php:38
 msgid "API key"
@@ -441,28 +423,34 @@ msgstr "Para substituir a chave, cole uma nova abaixo."
 
 #: includes/admin/views/settings.php:57
 #. translators: %s: link to the a11yfy account page.
-msgid "Create a key on %s under Account → API keys. The key is stored encrypted and is never sent to the browser."
+msgid ""
+"Create a key on %s under Account → API keys. The key is stored encrypted "
+"and is never sent to the browser."
 msgstr ""
-"Crie uma chave em %s, na secção Conta → Chaves API. A chave é armazenada de forma encriptada e nunca é enviada para o "
-"navegador."
+"Crie uma chave em %s, na secção Conta → Chaves API. A chave é armazenada de "
+"forma encriptada e nunca é enviada para o navegador."
 
 #: includes/admin/views/settings.php:66
 msgid "Status updates"
 msgstr "Atualizações de estado"
 
 #: includes/admin/views/settings.php:69
-msgid "Instant (webhook) — a11yfy notifies this site the moment a job finishes; polling remains as a safety net."
+msgid ""
+"Instant (webhook) — a11yfy notifies this site the moment a job finishes; "
+"polling remains as a safety net."
 msgstr ""
-"Instantâneo (webhook) — o a11yfy notifica este site assim que uma tarefa é concluída; a consulta periódica mantém-se "
-"como medida de segurança."
+"Instantâneo (webhook) — o a11yfy notifica este site assim que uma tarefa é "
+"concluída; a consulta periódica mantém-se como medida de segurança."
 
 #: includes/admin/views/settings.php:71
 msgid ""
-"Polling — the site checks job status in the background. Reconnecting via the button flow enables instant webhook "
-"updates when your site is publicly reachable."
+"Polling — the site checks job status in the background. Reconnecting via "
+"the button flow enables instant webhook updates when your site is publicly "
+"reachable."
 msgstr ""
-"Sondagem — o site verifica o estado da tarefa em segundo plano. A reconexão através do fluxo de botões permite "
-"atualizações instantâneas do webhook quando o seu site estiver acessível ao público."
+"Sondagem — o site verifica o estado da tarefa em segundo plano. A reconexão "
+"através do fluxo de botões permite atualizações instantâneas do webhook "
+"quando o seu site estiver acessível ao público."
 
 #: includes/admin/views/settings.php:81
 msgid "Mode"
@@ -474,19 +462,27 @@ msgstr "Os novos ficheiros PDF carregados ficam disponíveis automaticamente."
 
 #: includes/admin/views/settings.php:92
 msgid "you pick what to fix in the Media Library or on the Dashboard."
-msgstr "podes escolher o que corrigir na Biblioteca de multimédia ou no Painel de controlo."
+msgstr ""
+"podes escolher o que corrigir na Biblioteca de multimédia ou no Painel de "
+"controlo."
 
 #: includes/admin/views/settings.php:102
-msgid "Remediation pauses when this many credits were spent in a calendar month. 0 = no cap."
-msgstr "A remediação é suspensa quando se atingir este número de créditos num mês civil. 0 = sem limite."
+msgid ""
+"Remediation pauses when this many PDF pages have been fixed in a calendar "
+"month. 0 = no limit."
+msgstr ""
+"A correção é suspensa quando este número de páginas PDF tiver sido "
+"corrigido num mês civil. 0 = sem limite."
 
 #: includes/admin/views/settings.php:106
-msgid "Low-credit warning below"
-msgstr "Aviso sobre crédito baixo abaixo"
+msgid "Warn when fewer pages are left than"
+msgstr "Avisar quando restarem menos páginas do que"
 
 #: includes/admin/views/settings.php:110
 msgid "Admin notice + email when the balance drops below this. 0 = off."
-msgstr "Aviso de administração + e-mail quando o saldo ficar abaixo deste valor. 0 = desativado."
+msgstr ""
+"Aviso de administração + e-mail quando o saldo ficar abaixo deste valor. 0 "
+"= desativado."
 
 #: includes/admin/views/settings.php:114
 msgid "Saving strategy"
@@ -498,7 +494,9 @@ msgstr "Substituir no local (recomendado)"
 
 #: includes/admin/views/settings.php:120
 msgid "same URL, original kept as a backup with one-click restore."
-msgstr "O mesmo URL, com o original guardado como cópia de segurança e recuperação com um clique."
+msgstr ""
+"O mesmo URL, com o original guardado como cópia de segurança e recuperação "
+"com um clique."
 
 #: includes/admin/views/settings.php:124
 msgid "Conservative"
@@ -506,15 +504,21 @@ msgstr "Conservador"
 
 #: includes/admin/views/settings.php:125
 msgid "the original file is never touched; links are swapped when pages render."
-msgstr "O ficheiro original nunca é alterado; as ligações são substituídas quando as páginas são apresentadas."
+msgstr ""
+"O ficheiro original nunca é alterado; as ligações são substituídas quando "
+"as páginas são apresentadas."
 
 #: includes/admin/views/settings.php:131
 msgid "Notification email"
 msgstr "E-mail de notificação"
 
 #: includes/admin/views/settings.php:136
-msgid "Low-credit and failure notifications. Empty = site admin email."
-msgstr "Notificações de créditos baixos e de insucesso. Vazio = e-mail do administrador do site."
+msgid ""
+"Notifications about failures and running low on pages. Empty = site admin "
+"email."
+msgstr ""
+"Notificações sobre falhas e quando as páginas estão a esgotar-se. Vazio = "
+"e-mail do administrador do site."
 
 #: includes/admin/views/settings.php:140
 msgid "On plugin deletion"
@@ -559,20 +563,24 @@ msgid "This PDF is larger than 50 MB — above the current processing limit."
 msgstr "Este PDF tem mais de 50 MB — o que excede o limite de processamento atual."
 
 #: includes/class-a11yfy-guardrails.php:40
-msgid "Not enough PHP memory to upload this PDF safely. Raise memory_limit or process a smaller file."
+msgid ""
+"Not enough PHP memory to upload this PDF safely. Raise memory_limit or "
+"process a smaller file."
 msgstr ""
-"Não há memória PHP suficiente para carregar este PDF em segurança. Aumente o valor de `memory_limit` ou utilize um "
-"ficheiro mais pequeno."
+"Não há memória PHP suficiente para carregar este PDF em segurança. Aumente "
+"o valor de `memory_limit` ou utilize um ficheiro mais pequeno."
 
 #: includes/class-a11yfy-guardrails.php:46
-msgid "The monthly credit cap set for this site has been reached."
-msgstr "O limite mensal de crédito definido para este site foi atingido."
+msgid "The monthly page limit set for this site has been reached."
+msgstr "O limite mensal de páginas definido para este site foi atingido."
 
 #: includes/class-a11yfy-guardrails.php:53
-msgid "This PDF already passed the accessibility pre-check — skipping to avoid unnecessary credit use."
+msgid ""
+"This PDF already passed the accessibility pre-check — skipped so that no "
+"pages are used up needlessly."
 msgstr ""
-"Este PDF já passou na verificação preliminar de acessibilidade — saltando esta etapa para evitar o uso desnecessário de "
-"créditos."
+"Este PDF já passou na verificação prévia de acessibilidade — foi ignorado "
+"para que nenhuma página fosse consumida desnecessariamente."
 
 #: includes/class-a11yfy-guardrails.php:59
 msgid "This exact file was already remediated."
@@ -583,31 +591,26 @@ msgid "A remediation job is already running for this PDF."
 msgstr "Já está a decorrer um processo de correção para este PDF."
 
 #: includes/class-a11yfy-queue.php:123
-msgid "[a11yfy] Low credit balance"
-msgstr "[a11yfy] Saldo de crédito baixo"
-
-#: includes/class-a11yfy-queue.php:126
-#. translators: 1: credit balance, 2: top-up URL.
-msgid ""
-"Your a11yfy credit balance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Top up at: %2$s"
-msgstr ""
-"O seu saldo de créditos a11yfy está agora em %1$d créditos. A correção de PDF será interrompida quando atingir zero.\n"
-"\n"
-"Recarregue em: %2$s"
+msgid "[a11yfy] You are running low on pages"
+msgstr "[a11yfy] Está a ficar sem páginas"
 
 #: includes/class-a11yfy-remediate-service.php:151
 msgid "The job did not finish within 2 hours. Please contact a11yfy support."
-msgstr "A tarefa não foi concluída no prazo de 2 horas. Por favor, contacte o apoio técnico da a11yfy."
+msgstr ""
+"A tarefa não foi concluída no prazo de 2 horas. Por favor, contacte o apoio "
+"técnico da a11yfy."
 
 #: includes/class-a11yfy-remediate-service.php:252
 msgid "The job finished but no output file was provided."
 msgstr "O trabalho foi concluído, mas não foi fornecido nenhum ficheiro de saída."
 
 #: includes/class-a11yfy-replacer.php:41
-msgid "The original file is not stored locally (offload plugin?) — not supported yet."
-msgstr "O ficheiro original não é guardado localmente (plug-in de transferência?) — ainda não é suportado."
+msgid ""
+"The original file is not stored locally (offload plugin?) — not supported "
+"yet."
+msgstr ""
+"O ficheiro original não é guardado localmente (plug-in de transferência?) — "
+"ainda não é suportado."
 
 #: includes/class-a11yfy-replacer.php:99
 msgid "Could not download the remediated PDF from a11yfy."
@@ -619,7 +622,9 @@ msgstr "O ficheiro descarregado não é um PDF válido."
 
 #: includes/class-a11yfy-replacer.php:121
 msgid "Could not back up the original PDF — aborting the swap."
-msgstr "Não foi possível fazer a cópia de segurança do PDF original — a troca está a ser interrompida."
+msgstr ""
+"Não foi possível fazer a cópia de segurança do PDF original — a troca está "
+"a ser interrompida."
 
 #: includes/class-a11yfy-replacer.php:130
 msgid "Could not write the remediated PDF over the original."
@@ -669,10 +674,6 @@ msgstr "Não existem ficheiros PDF que correspondam aos filtros selecionados."
 msgid "Load more"
 msgstr "Carregar mais"
 
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Hide details"
-msgstr "Ocultar detalhes"
-
 #: includes/admin/class-a11yfy-admin.php:81
 msgid "Open in Media Library"
 msgstr "Abrir na Biblioteca Multimédia"
@@ -690,35 +691,28 @@ msgstr "Alterado por outro programa"
 msgid "%d×"
 msgstr "%d×"
 
-#: includes/admin/class-a11yfy-admin.php:87
-#. translators: %s: comma-separated page numbers.
-msgid "Affected pages: %s"
-msgstr "Páginas afetadas: %s"
-
 #: includes/admin/class-a11yfy-admin.php:88
 msgid "No machine-detectable accessibility issues were found."
 msgstr "Não foram detetados problemas de acessibilidade detetáveis por máquinas."
 
-#: includes/admin/class-a11yfy-admin.php:89
-msgid "Could not load the details."
-msgstr "Não foi possível carregar os detalhes."
-
 #: includes/admin/class-a11yfy-admin.php:91
 #. translators: 1: number of failed checks, 2: number of passed checks.
 msgid "%1$d issue types found — %2$d checks passed."
-msgstr "Foram encontrados %1$d tipos de problemas — %2$d verificações foram bem-sucedidas."
+msgstr ""
+"Foram encontrados %1$d tipos de problemas — %2$d verificações foram "
+"bem-sucedidas."
 
 #: includes/admin/class-a11yfy-admin.php:92
 msgid "ShortPixel PDF optimization is now off."
 msgstr "A otimização de PDF do ShortPixel está agora desativada."
 
-#: includes/admin/class-a11yfy-ajax.php:234
-msgid "No scan result is stored for this PDF yet — run the scan first."
-msgstr "Ainda não foi guardado nenhum resultado de digitalização para este PDF — execute primeiro a digitalização."
-
 #: includes/admin/class-a11yfy-ajax.php:262
-msgid "Could not change the ShortPixel settings — disable PDF optimization in Settings → ShortPixel."
-msgstr "Não foi possível alterar as definições do ShortPixel — desative a otimização de PDF em Definições → ShortPixel."
+msgid ""
+"Could not change the ShortPixel settings — disable PDF optimization in "
+"Settings → ShortPixel."
+msgstr ""
+"Não foi possível alterar as definições do ShortPixel — desative a "
+"otimização de PDF em Definições → ShortPixel."
 
 #: includes/admin/class-a11yfy-scan-report.php:57
 msgid "The PDF has no tag structure at all"
@@ -726,11 +720,13 @@ msgstr "O PDF não possui qualquer estrutura de etiquetas"
 
 #: includes/admin/class-a11yfy-scan-report.php:58
 msgid ""
-"The document contains no structure tree (tags). Screen readers get no headings, paragraphs, lists or tables — the "
-"content is read as an unstructured stream, or not at all."
+"The document contains no structure tree (tags). Screen readers get no "
+"headings, paragraphs, lists or tables — the content is read as an "
+"unstructured stream, or not at all."
 msgstr ""
-"O documento não contém nenhuma árvore de estrutura (etiquetas). Os leitores de ecrã não detetam títulos, parágrafos, "
-"listas ou tabelas — o conteúdo é lido como um fluxo não estruturado, ou nem sequer é lido."
+"O documento não contém nenhuma árvore de estrutura (etiquetas). Os leitores "
+"de ecrã não detetam títulos, parágrafos, listas ou tabelas — o conteúdo é "
+"lido como um fluxo não estruturado, ou nem sequer é lido."
 
 #: includes/admin/class-a11yfy-scan-report.php:60
 msgid "Remediation rebuilds the full tag structure automatically."
@@ -742,15 +738,18 @@ msgstr "O PDF não se identifica como um ficheiro com etiquetas"
 
 #: includes/admin/class-a11yfy-scan-report.php:64
 msgid ""
-"The MarkInfo entry is missing or not set to Marked. Assistive technology cannot trust the tag structure even if parts "
-"of it exist."
+"The MarkInfo entry is missing or not set to Marked. Assistive technology "
+"cannot trust the tag structure even if parts of it exist."
 msgstr ""
-"A entrada MarkInfo está em falta ou não está definida como «Marcado». A tecnologia de assistência não pode confiar na "
-"estrutura das etiquetas, mesmo que parte desta exista."
+"A entrada MarkInfo está em falta ou não está definida como «Marcado». A "
+"tecnologia de assistência não pode confiar na estrutura das etiquetas, "
+"mesmo que parte desta exista."
 
 #: includes/admin/class-a11yfy-scan-report.php:66
 msgid "Remediation sets the tagged-PDF flag together with a valid structure tree."
-msgstr "A remediação define o indicador de PDF com tags juntamente com uma árvore de estrutura válida."
+msgstr ""
+"A remediação define o indicador de PDF com tags juntamente com uma árvore "
+"de estrutura válida."
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid "Critical"
@@ -770,29 +769,33 @@ msgstr "Detetado conflito na otimização do PDF"
 
 #: includes/admin/views/dashboard.php:63
 msgid ""
-"The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, "
-"language, PDF/UA metadata) — it can also destroy PDFs already remediated with your a11yfy credits."
+"The plugins below compress PDF files. Compression rewrites the PDF and "
+"strips its accessibility structure (tags, language, PDF/UA metadata) — it "
+"can also destroy PDFs you already paid to remediate."
 msgstr ""
-"Os plugins abaixo comprimem ficheiros PDF. A compressão reescreve o PDF e elimina a sua estrutura de acessibilidade "
-"(etiquetas, idioma, metadados PDF/UA) — pode também danificar PDFs já adaptados com os vossos créditos do a11yfy."
+"Os plugins abaixo comprimem ficheiros PDF. A compressão reescreve o PDF e "
+"elimina a sua estrutura de acessibilidade (etiquetas, idioma, metadados "
+"PDF/UA) — pode também destruir PDFs que já tenha pago para corrigir."
 
 #: includes/admin/views/dashboard.php:72
-msgid "files remediated by a11yfy are excluded automatically, but every other PDF is still at risk."
-msgstr "Os ficheiros corrigidos pelo a11yfy são excluídos automaticamente, mas todos os outros ficheiros PDF continuam em risco."
+msgid ""
+"files remediated by a11yfy are excluded automatically, but every other PDF "
+"is still at risk."
+msgstr ""
+"Os ficheiros corrigidos pelo a11yfy são excluídos automaticamente, mas "
+"todos os outros ficheiros PDF continuam em risco."
 
 #: includes/admin/views/dashboard.php:74
-msgid "this plugin offers no reliable per-file exclusion — a11yfy cannot protect individual PDFs from it."
+msgid ""
+"this plugin offers no reliable per-file exclusion — a11yfy cannot protect "
+"individual PDFs from it."
 msgstr ""
-"Este plugin não oferece uma exclusão fiável por ficheiro — o a11yfy não consegue proteger ficheiros PDF individuais "
-"contra ele."
+"Este plugin não oferece uma exclusão fiável por ficheiro — o a11yfy não "
+"consegue proteger ficheiros PDF individuais contra ele."
 
 #: includes/admin/views/dashboard.php:80
 msgid "Turn off ShortPixel PDF optimization"
 msgstr "Desativar a otimização de PDF do ShortPixel"
-
-#: includes/class-a11yfy-optimizer-guard.php:55
-msgid "Accessible PDF (a11yfy) — optimization would strip the accessibility tags."
-msgstr "PDF acessível (a11yfy) — a otimização eliminaria as etiquetas de acessibilidade."
 
 #: includes/class-a11yfy-optimizer-guard.php:209
 msgid "PDF optimization conflicts (a11yfy)"
@@ -804,26 +807,32 @@ msgstr "Nenhum otimizador de imagens está a reescrever ficheiros PDF"
 
 #: includes/class-a11yfy-optimizer-guard.php:223
 msgid ""
-"No active plugin was found that compresses PDF files. PDF compression rewrites the file and strips its accessibility "
-"tags."
+"No active plugin was found that compresses PDF files. PDF compression "
+"rewrites the file and strips its accessibility tags."
 msgstr ""
-"Não foi encontrado nenhum plugin ativo que comprima ficheiros PDF. A compressão de PDF reescreve o ficheiro e remove as "
-"suas etiquetas de acessibilidade."
+"Não foi encontrado nenhum plugin ativo que comprima ficheiros PDF. A "
+"compressão de PDF reescreve o ficheiro e remove as suas etiquetas de "
+"acessibilidade."
 
 #: includes/class-a11yfy-optimizer-guard.php:238
 #. translators: %s: comma-separated plugin names.
 msgid "PDF optimization is enabled in %s — it strips PDF accessibility tags"
-msgstr "A otimização de PDF está ativada em %s — remove as etiquetas de acessibilidade do PDF"
+msgstr ""
+"A otimização de PDF está ativada em %s — remove as etiquetas de "
+"acessibilidade do PDF"
 
 #: includes/class-a11yfy-optimizer-guard.php:241
 msgid ""
-"Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — "
-"including PDFs already remediated with a11yfy credits. Disable PDF optimization in the plugin settings; a11yfy also "
+"Compressing a PDF rewrites the file and removes its accessibility structure "
+"(tags, language, PDF/UA metadata) — including PDFs already remediated by "
+"a11yfy. Disable PDF optimization in the plugin settings; a11yfy also "
 "protects remediated files individually where the optimizer supports it."
 msgstr ""
-"A compressão de um PDF reescreve o ficheiro e remove a sua estrutura de acessibilidade (etiquetas, idioma, metadados "
-"PDF/UA) — incluindo PDFs já adaptados com créditos do a11yfy. Desative a otimização de PDF nas definições do plugin; o "
-"a11yfy também protege individualmente os ficheiros adaptados, sempre que o otimizador o permita."
+"A compressão de um PDF reescreve o ficheiro e remove a sua estrutura de "
+"acessibilidade (etiquetas, idioma, metadados PDF/UA) — incluindo PDFs já "
+"adaptados pelo a11yfy. Desative a otimização de PDF nas definições do "
+"plugin; o a11yfy também protege individualmente os ficheiros adaptados, "
+"sempre que o otimizador o permitir."
 
 #: includes/class-a11yfy-optimizer-guard.php:245
 msgid "Review on the a11yfy Dashboard"
@@ -831,7 +840,9 @@ msgstr "Análise do painel de controlo do a11yfy"
 
 #: includes/class-a11yfy-replacer.php:196
 msgid "No saved copy of the remediated PDF exists — run remediation again."
-msgstr "Não existe nenhuma cópia guardada do PDF corrigido — execute novamente a correção."
+msgstr ""
+"Não existe nenhuma cópia guardada do PDF corrigido — execute novamente a "
+"correção."
 
 #: includes/class-a11yfy-replacer.php:199
 msgid "Could not write the remediated PDF back over the file."
@@ -848,14 +859,6 @@ msgstr "Corrigido"
 #: includes/admin/class-a11yfy-admin.php:95
 msgid "Still present"
 msgstr "Ainda presente"
-
-#: includes/admin/class-a11yfy-admin.php:96
-msgid "Run the scan again to confirm the current state of the remediated file."
-msgstr "Execute novamente a verificação para confirmar o estado atual do ficheiro corrigido."
-
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Edit"
-msgstr "Editar"
 
 #: includes/admin/class-a11yfy-admin.php:83
 msgid "Connect your a11yfy account to enable PDF remediation."
@@ -876,19 +879,23 @@ msgstr "Ligar conta"
 
 #: includes/admin/class-a11yfy-admin.php:249
 msgid ""
-"The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host "
-"about the PHP sodium extension. Other settings were saved."
+"The API key could not be stored securely on this server (encryption "
+"unavailable). The key was NOT saved — ask your host about the PHP sodium "
+"extension. Other settings were saved."
 msgstr ""
-"A chave API não pôde ser armazenada de forma segura neste servidor (encriptação indisponível). A chave NÃO foi guardada "
-"— contacte o seu alojamento sobre a extensão PHP sodium. As outras definições foram guardadas."
+"A chave API não pôde ser armazenada de forma segura neste servidor "
+"(encriptação indisponível). A chave NÃO foi guardada — contacte o seu "
+"alojamento sobre a extensão PHP sodium. As outras definições foram "
+"guardadas."
 
 #: includes/admin/class-a11yfy-admin.php:283
 msgid ""
-"PDF remediation is currently unavailable. Connect your a11yfy account to enable it — the free scan keeps working either "
-"way."
+"PDF remediation is currently unavailable. Connect your a11yfy account to "
+"enable it — the free scan keeps working either way."
 msgstr ""
-"A remediação de PDF está atualmente indisponível. Ligue a sua conta a11yfy para a ativar — a verificação gratuita "
-"continua a funcionar de qualquer forma."
+"A remediação de PDF está atualmente indisponível. Ligue a sua conta a11yfy "
+"para a ativar — a verificação gratuita continua a funcionar de qualquer "
+"forma."
 
 #: includes/admin/class-a11yfy-admin.php:287
 msgid "Hide this notice"
@@ -899,8 +906,12 @@ msgid "0 = no monthly limit."
 msgstr "0 = sem limite mensal."
 
 #: includes/class-a11yfy-guardrails.php:41
-msgid "This PDF is password-protected or encrypted. Remove the protection, then run remediation again."
-msgstr "Este PDF está protegido por palavra-passe ou encriptado. Remova a proteção e execute a remediação novamente."
+msgid ""
+"This PDF is password-protected or encrypted. Remove the protection, then "
+"run remediation again."
+msgstr ""
+"Este PDF está protegido por palavra-passe ou encriptado. Remova a proteção "
+"e execute a remediação novamente."
 
 #: includes/class-a11yfy-replacer.php:112
 msgid "The remediated PDF URL is not a valid public https URL."
@@ -986,16 +997,24 @@ msgstr "Ocorreu um erro — por favor, tente novamente."
 
 #: includes/admin/class-a11yfy-admin.php:177
 msgid "The preview could not be rendered (the analysis still works)."
-msgstr "Não foi possível apresentar a pré-visualização (a análise continua a funcionar)."
+msgstr ""
+"Não foi possível apresentar a pré-visualização (a análise continua a "
+"funcionar)."
 
 #: includes/admin/class-a11yfy-admin.php:179
 #. translators: %d: percentage of untagged text.
-msgid "~%d%% of the text is untagged — screen readers skip it or read it out of order."
-msgstr "~%d%% do texto não está marcado — os leitores de ecrã ignoram-no ou lêem-no fora de ordem."
+msgid ""
+"~%d%% of the text is untagged — screen readers skip it or read it out of "
+"order."
+msgstr ""
+"~%d%% do texto não está marcado — os leitores de ecrã ignoram-no ou lêem-no "
+"fora de ordem."
 
 #: includes/admin/class-a11yfy-admin.php:180
 msgid "Showing the original file (before remediation) — this analysis is not saved."
-msgstr "Apresentação do ficheiro original (antes da correção) — esta análise não é guardada."
+msgstr ""
+"Apresentação do ficheiro original (antes da correção) — esta análise não é "
+"guardada."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "An image is invisible to screen readers"
@@ -1003,17 +1022,21 @@ msgstr "Uma imagem é invisível para os leitores de ecrã"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it "
-"exists — even a text description cannot be attached."
+"The image is neither tagged as a Figure nor marked as decorative "
+"(artifact). A screen reader user never learns it exists — even a text "
+"description cannot be attached."
 msgstr ""
-"A imagem não está identificada como «Figura» nem marcada como decorativa (artefacto). Um utilizador de um leitor de "
-"ecrã nunca fica a saber que ela existe — nem sequer é possível anexar uma descrição textual."
+"A imagem não está identificada como «Figura» nem marcada como decorativa "
+"(artefacto). Um utilizador de um leitor de ecrã nunca fica a saber que ela "
+"existe — nem sequer é possível anexar uma descrição textual."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
+msgid ""
+"Remediation tags real images as Figures with a description and marks "
+"decorative ones as artifacts."
 msgstr ""
-"A remediação classifica as imagens reais como «Figuras», acompanhadas de uma descrição, e classifica as imagens "
-"decorativas como «artefactos»."
+"A remediação classifica as imagens reais como «Figuras», acompanhadas de "
+"uma descrição, e classifica as imagens decorativas como «artefactos»."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The declared document language does not match the text"
@@ -1021,15 +1044,21 @@ msgstr "A língua do documento indicada não corresponde ao texto"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and "
-"pronunciation from the declared language, so the content would be read with the wrong voice."
+"The PDF declares one language, but the page text appears to be written in "
+"another. Screen readers pick their voice and pronunciation from the "
+"declared language, so the content would be read with the wrong voice."
 msgstr ""
-"O PDF indica um idioma, mas o texto da página parece estar escrito noutro. Os leitores de ecrã selecionam a voz e a "
-"pronúncia com base no idioma indicado, pelo que o conteúdo seria lido com a voz errada."
+"O PDF indica um idioma, mas o texto da página parece estar escrito noutro. "
+"Os leitores de ecrã selecionam a voz e a pronúncia com base no idioma "
+"indicado, pelo que o conteúdo seria lido com a voz errada."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation sets the document language to the language the text is actually written in."
-msgstr "A correção define o idioma do documento como o idioma em que o texto está efetivamente escrito."
+msgid ""
+"Remediation sets the document language to the language the text is actually "
+"written in."
+msgstr ""
+"A correção define o idioma do documento como o idioma em que o texto está "
+"efetivamente escrito."
 
 #: includes/admin/class-a11yfy-scan-report.php:81
 msgid "The document has no headings at all"
@@ -1037,15 +1066,22 @@ msgstr "O documento não tem quaisquer títulos"
 
 #: includes/admin/class-a11yfy-scan-report.php:82
 msgid ""
-"The document contains substantial text but not a single heading element. Screen reader users navigate primarily by "
-"headings — without them the document must be read linearly from start to finish."
+"The document contains substantial text but not a single heading element. "
+"Screen reader users navigate primarily by headings — without them the "
+"document must be read linearly from start to finish."
 msgstr ""
-"O documento contém bastante texto, mas não possui nenhum elemento de título. Os utilizadores de leitores de ecrã "
-"orientam-se principalmente através dos títulos — sem eles, o documento tem de ser lido linearmente do início ao fim."
+"O documento contém bastante texto, mas não possui nenhum elemento de "
+"título. Os utilizadores de leitores de ecrã orientam-se principalmente "
+"através dos títulos — sem eles, o documento tem de ser lido linearmente do "
+"início ao fim."
 
 #: includes/admin/class-a11yfy-scan-report.php:84
-msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
-msgstr "Marque os títulos das secções como cabeçalhos (H1–H6) para que a estrutura do documento se torne navegável."
+msgid ""
+"Tag the section titles as headings (H1–H6) so the document structure "
+"becomes navigable."
+msgstr ""
+"Marque os títulos das secções como cabeçalhos (H1–H6) para que a estrutura "
+"do documento se torne navegável."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "A long document has no bookmarks"
@@ -1053,15 +1089,19 @@ msgstr "Um documento extenso não tem marcadores"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive "
-"technology users — jump straight to a section."
+"The document is ten pages or longer but has no bookmark outline. Bookmarks "
+"let every reader — not just assistive technology users — jump straight to a "
+"section."
 msgstr ""
-"O documento tem dez páginas ou mais, mas não possui uma estrutura de marcadores. Os marcadores permitem que qualquer "
-"leitor — e não apenas os utilizadores de tecnologias de apoio — aceda diretamente a uma secção."
+"O documento tem dez páginas ou mais, mas não possui uma estrutura de "
+"marcadores. Os marcadores permitem que qualquer leitor — e não apenas os "
+"utilizadores de tecnologias de apoio — aceda diretamente a uma secção."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid "Add a bookmark outline that mirrors the document’s section structure."
-msgstr "Adicione um esboço de marcadores que reflita a estrutura das secções do documento."
+msgstr ""
+"Adicione um esboço de marcadores que reflita a estrutura das secções do "
+"documento."
 
 #: includes/admin/class-a11yfy-scan-report.php:93
 msgid "A table has no header cells"
@@ -1069,15 +1109,21 @@ msgstr "Uma tabela não tem células de cabeçalho"
 
 #: includes/admin/class-a11yfy-scan-report.php:94
 msgid ""
-"A data table contains no TH header cells. Screen readers announce the matching header before each cell — without "
-"headers the user hears bare numbers with no context."
+"A data table contains no TH header cells. Screen readers announce the "
+"matching header before each cell — without headers the user hears bare "
+"numbers with no context."
 msgstr ""
-"Uma tabela de dados não contém células de cabeçalho TH. Os leitores de ecrã anunciam o cabeçalho correspondente antes "
-"de cada célula — sem cabeçalhos, o utilizador ouve apenas números, sem qualquer contexto."
+"Uma tabela de dados não contém células de cabeçalho TH. Os leitores de ecrã "
+"anunciam o cabeçalho correspondente antes de cada célula — sem cabeçalhos, "
+"o utilizador ouve apenas números, sem qualquer contexto."
 
 #: includes/admin/class-a11yfy-scan-report.php:96
-msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
-msgstr "Marque a primeira linha e/ou coluna como células de cabeçalho TH com um Âmbito adequado."
+msgid ""
+"Tag the first row and/or column as TH header cells with an appropriate "
+"Scope."
+msgstr ""
+"Marque a primeira linha e/ou coluna como células de cabeçalho TH com um "
+"Âmbito adequado."
 
 #: includes/admin/class-a11yfy-scan-report.php:99
 msgid "An image description looks like a placeholder"
@@ -1085,15 +1131,22 @@ msgstr "A descrição de uma imagem parece um espaço reservado"
 
 #: includes/admin/class-a11yfy-scan-report.php:100
 msgid ""
-"An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen "
-"reader user learns nothing about what the image actually shows."
+"An image has an alternative text, but it looks like a file name or a "
+"generic placeholder (e.g. “image3.png”). A screen reader user learns "
+"nothing about what the image actually shows."
 msgstr ""
-"Uma imagem tem um texto alternativo, mas este parece um nome de ficheiro ou um marcador de lugar genérico (por exemplo, "
-"«image3.png»). Um utilizador de um leitor de ecrã não fica a saber nada sobre o que a imagem realmente mostra."
+"Uma imagem tem um texto alternativo, mas este parece um nome de ficheiro ou "
+"um marcador de lugar genérico (por exemplo, «image3.png»). Um utilizador de "
+"um leitor de ecrã não fica a saber nada sobre o que a imagem realmente "
+"mostra."
 
 #: includes/admin/class-a11yfy-scan-report.php:102
-msgid "Replace the placeholder with a description that conveys the meaning of the image."
-msgstr "Substitua o texto provisório por uma descrição que transmita o significado da imagem."
+msgid ""
+"Replace the placeholder with a description that conveys the meaning of the "
+"image."
+msgstr ""
+"Substitua o texto provisório por uma descrição que transmita o significado "
+"da imagem."
 
 #: includes/admin/class-a11yfy-scan-report.php:126
 msgid "Tagging & structure"
@@ -1141,7 +1194,9 @@ msgstr "A ordem de leitura é lógica quando o conteúdo é lido do início ao f
 
 #: includes/admin/class-a11yfy-scan-report.php:189
 msgid "Do image descriptions (alt texts) convey the meaning — not just a file name?"
-msgstr "As descrições das imagens (textos alternativos) transmitem o significado — e não apenas o nome do ficheiro?"
+msgstr ""
+"As descrições das imagens (textos alternativos) transmitem o significado — "
+"e não apenas o nome do ficheiro?"
 
 #: includes/admin/class-a11yfy-scan-report.php:190
 msgid "Is the text contrast sufficient (at least 4.5:1 against the background)?"
@@ -1157,7 +1212,9 @@ msgstr "As tabelas têm células de cabeçalho reais e uma estrutura simples e r
 
 #: includes/admin/class-a11yfy-scan-report.php:193
 msgid "Is the document title informative when shown in a reader’s title bar?"
-msgstr "O título do documento é informativo quando aparece na barra de título do leitor?"
+msgstr ""
+"O título do documento é informativo quando aparece na barra de título do "
+"leitor?"
 
 #: includes/admin/views/document.php:22
 #: includes/admin/views/document.php:49
@@ -1211,14 +1268,20 @@ msgid "Manual review checklist"
 msgstr "Lista de verificação para revisão manual"
 
 #: includes/admin/views/document.php:128
-msgid "These aspects cannot be decided by a machine — a quick human review completes the picture."
-msgstr "Estes aspetos não podem ser decididos por uma máquina — uma rápida revisão humana completa o quadro."
+msgid ""
+"These aspects cannot be decided by a machine — a quick human review "
+"completes the picture."
+msgstr ""
+"Estes aspetos não podem ser decididos por uma máquina — uma rápida revisão "
+"humana completa o quadro."
 
 #: includes/admin/views/document.php:161
-msgid "The preview is a visual aid — the findings list on the left is the authoritative, screen-reader-friendly report."
+msgid ""
+"The preview is a visual aid — the findings list on the left is the "
+"authoritative, screen-reader-friendly report."
 msgstr ""
-"A pré-visualização é um recurso visual — a lista de resultados à esquerda constitui o relatório oficial, compatível com "
-"leitores de ecrã."
+"A pré-visualização é um recurso visual — a lista de resultados à esquerda "
+"constitui o relatório oficial, compatível com leitores de ecrã."
 
 #: includes/admin/class-a11yfy-admin.php:167
 msgid "1 finding on this page"
@@ -1228,23 +1291,21 @@ msgstr "1 resultado nesta página"
 msgid "Not sent"
 msgstr "Não enviado"
 
-#: includes/class-a11yfy-guardrails.php:30
-msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, which would invalidate the signature — send an unsigned "
-"copy instead."
-msgstr ""
-"Este PDF está assinado digitalmente. A correção reescreve o ficheiro, o que invalidaria a assinatura — envie, em vez "
-"disso, uma cópia não assinada."
-
 #: includes/class-a11yfy-guardrails.php:31
-msgid "This PDF contains an XFA form, which cannot be preserved during remediation. Convert it to a regular PDF form first."
+msgid ""
+"This PDF contains an XFA form, which cannot be preserved during "
+"remediation. Convert it to a regular PDF form first."
 msgstr ""
-"Este PDF contém um formulário XFA, que não pode ser preservado durante a correção. Converta-o primeiro num formulário "
-"PDF normal."
+"Este PDF contém um formulário XFA, que não pode ser preservado durante a "
+"correção. Converta-o primeiro num formulário PDF normal."
 
 #: includes/class-a11yfy-guardrails.php:32
-msgid "This PDF is a portfolio (a container of embedded files). Remediate the individual documents instead."
-msgstr "Este PDF é um portfólio (um conjunto de ficheiros incorporados). Em vez disso, corrija os documentos individualmente."
+msgid ""
+"This PDF is a portfolio (a container of embedded files). Remediate the "
+"individual documents instead."
+msgstr ""
+"Este PDF é um portfólio (um conjunto de ficheiros incorporados). Em vez "
+"disso, corrija os documentos individualmente."
 
 #: includes/admin/class-a11yfy-admin.php:226
 msgid "a11yfy pages"
@@ -1277,31 +1338,32 @@ msgstr "O download do certificado falhou — por favor, tente novamente."
 #: includes/admin/class-a11yfy-admin.php:97
 #: includes/admin/class-a11yfy-admin.php:152
 msgid ""
-"This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want "
-"to continue?"
+"This document is digitally signed. Remediation modifies the file, so the "
+"signature will no longer be valid. Do you want to continue?"
 msgstr ""
-"Este documento está assinado digitalmente. A correção altera o ficheiro, pelo que a assinatura deixará de ser válida. "
-"Deseja continuar?"
+"Este documento está assinado digitalmente. A correção altera o ficheiro, "
+"pelo que a assinatura deixará de ser válida. Deseja continuar?"
 
 #: includes/class-a11yfy-guardrails.php:35
 msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, so the signature will no longer be valid — the fix only "
-"starts after you confirm."
+"This PDF is digitally signed. Remediation rewrites the file, so the "
+"signature will no longer be valid — the fix only starts after you confirm."
 msgstr ""
-"Este PDF está assinado digitalmente. A correção reescreve o ficheiro, pelo que a assinatura deixará de ser válida — a "
-"correção só terá início depois de confirmar."
+"Este PDF está assinado digitalmente. A correção reescreve o ficheiro, pelo "
+"que a assinatura deixará de ser válida — a correção só terá início depois "
+"de confirmar."
 
 #: includes/admin/class-a11yfy-admin.php:190
 #: includes/admin/class-a11yfy-admin.php:593
 #. translators: %d: estimated number of credits.
-msgid "Estimated cost: ~%d credits"
-msgstr "Custo estimado: ~%d créditos"
+msgid "Estimated use: ~%d pages"
+msgstr "Utilização estimada: ~%d páginas"
 
 #: includes/admin/class-a11yfy-admin.php:192
 #: includes/admin/class-a11yfy-admin.php:596
 #. translators: 1: minimum credits, 2: maximum credits.
-msgid "Estimated cost: %1$d–%2$d credits"
-msgstr "Custo estimado: %1$d–%2$d créditos"
+msgid "Estimated use: %1$d–%2$d pages"
+msgstr "Utilização estimada: %1$d–%2$d páginas"
 
 #: includes/admin/class-a11yfy-admin.php:109
 msgid "best effort"
@@ -1310,11 +1372,12 @@ msgstr "reparação parcial"
 #: includes/admin/class-a11yfy-admin.php:110
 #: includes/admin/views/document.php:141
 msgid ""
-"The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available "
-"for free download."
+"The document received the best possible repair but did not fully meet the "
+"PDF/UA-1 standard. The output is available for free download."
 msgstr ""
-"O documento foi submetido à melhor reparação possível, mas não cumpriu integralmente a norma PDF/UA-1. O ficheiro "
-"resultante está disponível para download gratuito."
+"O documento foi submetido à melhor reparação possível, mas não cumpriu "
+"integralmente a norma PDF/UA-1. O ficheiro resultante está disponível para "
+"download gratuito."
 
 #: includes/admin/class-a11yfy-admin.php:447
 #: includes/admin/views/settings.php:121
@@ -1322,17 +1385,12 @@ msgstr ""
 msgid "your partner organization"
 msgstr "a sua organização parceira"
 
-#: includes/admin/class-a11yfy-admin.php:453
-#. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Your delegated credit allowance is low (%1$d credits left). It is provided by %2$s — ask them to raise your limit."
-msgstr ""
-"O seu limite de créditos delegados está baixo (restam %1$d créditos). É disponibilizado por %2$s — peça-lhes que "
-"aumentem o seu limite."
-
 #: includes/admin/class-a11yfy-admin.php:455
 #. translators: %s: parent organization name.
-msgid "Your last remediation was blocked: the delegated credit limit set by %s is exhausted."
-msgstr "A sua última correção foi bloqueada: o limite de crédito delegado definido por %s esgotou-se."
+msgid "Your last remediation was blocked: the page limit set by %s is used up."
+msgstr ""
+"A sua última correção foi bloqueada: o limite de páginas definido por %s "
+"foi esgotado."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "The encrypted file is missing its permissions entry"
@@ -1340,17 +1398,20 @@ msgstr "Falta a entrada de permissões no ficheiro encriptado"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen "
-"readers may access the content."
+"The file is encrypted but its encryption settings have no permissions "
+"entry, so there is no guarantee that screen readers may access the content."
 msgstr ""
-"O ficheiro está encriptado, mas as suas definições de encriptação não incluem qualquer entrada relativa a permissões, "
-"pelo que não há garantia de que os leitores de ecrã possam aceder ao conteúdo."
+"O ficheiro está encriptado, mas as suas definições de encriptação não "
+"incluem qualquer entrada relativa a permissões, pelo que não há garantia de "
+"que os leitores de ecrã possam aceder ao conteúdo."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
+msgid ""
+"Re-save the file with encryption settings that explicitly allow "
+"assistive-technology access."
 msgstr ""
-"Guarde novamente o ficheiro com definições de encriptação que permitam explicitamente o acesso por parte de tecnologias "
-"de apoio."
+"Guarde novamente o ficheiro com definições de encriptação que permitam "
+"explicitamente o acesso por parte de tecnologias de apoio."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The encryption blocks screen reader access"
@@ -1358,15 +1419,20 @@ msgstr "A encriptação impede o acesso dos leitores de ecrã"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read "
-"the document at all."
+"The file's encryption settings do not allow content extraction by assistive "
+"technology, so a screen reader cannot read the document at all."
 msgstr ""
-"As definições de encriptação do ficheiro não permitem a extração de conteúdo por tecnologias de apoio, pelo que um "
-"leitor de ecrã não consegue ler o documento de todo."
+"As definições de encriptação do ficheiro não permitem a extração de "
+"conteúdo por tecnologias de apoio, pelo que um leitor de ecrã não consegue "
+"ler o documento de todo."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Re-save the file with encryption settings that allow assistive-technology access."
-msgstr "Guarde novamente o ficheiro com definições de encriptação que permitam o acesso por parte de tecnologias de apoio."
+msgid ""
+"Re-save the file with encryption settings that allow assistive-technology "
+"access."
+msgstr ""
+"Guarde novamente o ficheiro com definições de encriptação que permitam o "
+"acesso por parte de tecnologias de apoio."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "Unmarked graphic elements in the document"
@@ -1374,51 +1440,56 @@ msgstr "Elementos gráficos não identificados no documento"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. "
-"PDF/UA validators flag these as untagged content."
+"The document contains lines, filled shapes or gradients that are neither "
+"tagged as content nor marked as decorative. PDF/UA validators flag these as "
+"untagged content."
 msgstr ""
-"O documento contém linhas, formas preenchidas ou gradientes que não estão identificados como conteúdo nem marcados como "
-"decorativos. Os validadores PDF/UA assinalam estes elementos como conteúdo não identificado."
+"O documento contém linhas, formas preenchidas ou gradientes que não estão "
+"identificados como conteúdo nem marcados como decorativos. Os validadores "
+"PDF/UA assinalam estes elementos como conteúdo não identificado."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid ""
-"Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry "
-"content."
+"Remediation marks decorative graphics (borders, separators, backgrounds) as "
+"artifacts and tags the ones that carry content."
 msgstr ""
-"A correção identifica os elementos gráficos decorativos (bordas, separadores, fundos) como artefactos e assinala "
-"aqueles que contêm conteúdo."
+"A correção identifica os elementos gráficos decorativos (bordas, "
+"separadores, fundos) como artefactos e assinala aqueles que contêm conteúdo."
 
 #: includes/admin/views/dashboard.php:41
 #. translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name.
-msgid "Delegated credits: %1$d of %2$d left (provided by %3$s)"
-msgstr "Créditos delegados: %1$d de %2$d restantes (fornecidos por %3$s)"
+msgid "Available pages: %1$d of %2$d (provided by %3$s)"
+msgstr "Páginas disponíveis: %1$d de %2$d (fornecidas por %3$s)"
 
 #: includes/admin/views/dashboard.php:44
 #. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Delegated credits: %1$d (provided by %2$s)"
-msgstr "Créditos delegados: %1$d (concedidos por %2$s)"
+msgid "Available pages: %1$d (provided by %2$s)"
+msgstr "Páginas disponíveis: %1$d (fornecidas por %2$s)"
 
 #: includes/admin/views/dashboard.php:47
 #. translators: %d: remaining delegated credits.
-msgid "Delegated credits: %d"
-msgstr "Créditos delegados: %d"
+msgid "Available pages (shared allowance): %d"
+msgstr "Páginas disponíveis (quota partilhada): %d"
 
 #: includes/admin/views/dashboard.php:122
 #. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA/ADA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr[0] "A análise gratuita detetou %d ficheiros PDF neste site que não cumprem os requisitos de acessibilidade (risco EAA/ADA)."
-msgstr[1] "A análise gratuita detetou %d ficheiros PDF neste site que não cumprem os requisitos de acessibilidade (risco EAA/ADA)."
-
-#: includes/admin/views/dashboard.php:247
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr "%d documentos não cumprem os requisitos de acessibilidade (risco EAA/ADA)."
+msgid ""
+"The free scan found %d PDF on this site that does not meet the "
+"accessibility requirements (EAA/ADA risk)."
+msgid_plural ""
+"The free scan found %d PDFs on this site that do not meet the accessibility "
+"requirements (EAA/ADA risk)."
+msgstr[0] ""
+"A análise gratuita detetou %d ficheiros PDF neste site que não cumprem os "
+"requisitos de acessibilidade (risco EAA/ADA)."
+msgstr[1] ""
+"A análise gratuita detetou %d ficheiros PDF neste site que não cumprem os "
+"requisitos de acessibilidade (risco EAA/ADA)."
 
 #: includes/admin/views/dashboard.php:270
 #. translators: 1: minimum credits, 2: maximum credits, 3: current balance.
-msgid "estimated: %1$d–%2$d credits — your balance: %3$d"
-msgstr "estimado: %1$d–%2$d créditos — o seu saldo: %3$d"
+msgid "estimated: %1$d–%2$d pages — you have %3$d left"
+msgstr "estimativa: %1$d–%2$d páginas — restam-lhe %3$d"
 
 #: includes/admin/views/document.php:140
 msgid "Best-effort repair applied"
@@ -1429,35 +1500,14 @@ msgstr "Reparação «best-effort» aplicada"
 msgid "Connected to: %s"
 msgstr "Ligado a: %s"
 
-#: includes/admin/views/settings.php:125
-#. translators: 1: parent organization name, 2: delegated credit limit.
-msgid ""
-"Note: your credits are provided by %1$s with a separate limit of %2$d credits per period. Whichever cap is reached "
-"first stops remediation."
-msgstr ""
-"Nota: os seus créditos são fornecidos pela %1$s, com um limite separado de %2$d créditos por período. O limite que for "
-"atingido primeiro interrompe a remediação."
-
 #: includes/admin/views/settings.php:128
 #. translators: %s: parent organization name.
-msgid "Note: your credits are provided by %s with its own separate limit. Whichever cap is reached first stops remediation."
-msgstr ""
-"Nota: os seus créditos são fornecidos pela %s, que tem o seu próprio limite. O limite que for atingido primeiro "
-"interrompe a correção."
-
-#: includes/class-a11yfy-queue.php:149
-#. translators: 1: remaining delegated credits, 2: parent organization name.
 msgid ""
-"Your a11yfy delegated credit allowance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Your credits are provided by %2$s — ask them to raise your limit, or switch to your own credits in your a11yfy "
-"organization settings."
+"Note: your pages are provided by %s with its own separate limit. Whichever "
+"limit is reached first stops remediation."
 msgstr ""
-"O seu saldo de créditos delegados no a11yfy está reduzido a %1$d créditos. A correção de PDF será interrompida quando "
-"atingir zero.\n"
-"\n"
-"Os seus créditos são fornecidos pela %2$s — peça-lhes para aumentarem o seu limite ou mude para os seus próprios "
-"créditos nas definições da sua organização no a11yfy."
+"Nota: as suas páginas são fornecidas pelo %s com o seu próprio limite "
+"separado. O limite que for atingido primeiro interrompe a correção."
 
 #: includes/admin/views/dashboard.php:168
 msgid "On demand"
@@ -1465,16 +1515,11 @@ msgstr "A pedido"
 
 #: includes/admin/views/dashboard.php:170
 msgid ""
-"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
-"need."
+"Visitors who open a non-accessible PDF can request an accessible version — "
+"you only pay for documents people actually need."
 msgstr ""
-"Os visitantes que abrirem um PDF não acessível podem solicitar uma versão acessível — só paga pelos documentos de que "
-"as pessoas realmente precisam."
-
-#: includes/admin/views/dashboard.php:227
-#. translators: 1: number of open visitor requests, 2: number of documents.
-msgid "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr "Pedidos de visitantes em espera: %1$d (%2$d documentos)."
+"Os visitantes que abrirem um PDF não acessível podem solicitar uma versão "
+"acessível — só paga pelos documentos de que as pessoas realmente precisam."
 
 #: includes/admin/views/settings.php:104
 msgid "On demand (visitor requests)"
@@ -1482,11 +1527,11 @@ msgstr "A pedido (pedidos dos visitantes)"
 
 #: includes/admin/views/settings.php:105
 msgid ""
-"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
-"demand."
+"when a visitor clicks a non-accessible PDF, they can request an accessible "
+"version — remediation runs only on real demand."
 msgstr ""
-"Quando um visitante clica num PDF não acessível, pode solicitar uma versão acessível — a correção só é executada quando "
-"existe uma necessidade real."
+"Quando um visitante clica num PDF não acessível, pode solicitar uma versão "
+"acessível — a correção só é executada quando existe uma necessidade real."
 
 #: includes/admin/views/settings.php:191
 msgid "Visitor requests (on-demand mode)"
@@ -1494,12 +1539,15 @@ msgstr "Pedidos de visitantes (modo a pedido)"
 
 #: includes/admin/views/settings.php:193
 msgid ""
-"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
-"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
+"These texts appear in the dialog visitors see when they click a PDF that is "
+"not accessible yet, and in the email they receive when the accessible "
+"version is ready. Leave a field empty to use the built-in text in the site "
+"language."
 msgstr ""
-"Estes textos aparecem na caixa de diálogo que os visitantes veem quando clicam num PDF que ainda não está acessível e "
-"no e-mail que recebem quando a versão acessível estiver pronta. Deixe um campo em branco para utilizar o texto "
-"predefinido no idioma do site."
+"Estes textos aparecem na caixa de diálogo que os visitantes veem quando "
+"clicam num PDF que ainda não está acessível e no e-mail que recebem quando "
+"a versão acessível estiver pronta. Deixe um campo em branco para utilizar o "
+"texto predefinido no idioma do site."
 
 #: includes/admin/views/settings.php:198
 msgid "Dialog title"
@@ -1537,12 +1585,6 @@ msgstr "Mensagem de confirmação"
 msgid "Dialog accent color"
 msgstr "Cor de destaque da caixa de diálogo"
 
-#: includes/admin/views/settings.php:234
-msgid "Used for the dialog buttons. Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
-msgstr ""
-"Utilizada nos botões da caixa de diálogo. Escolha uma cor suficientemente escura: o texto do botão é branco e requer um "
-"contraste de, pelo menos, 4,5:1."
-
 #: includes/admin/views/settings.php:238
 msgid "Ready-email subject"
 msgstr "Assunto do e-mail de documento pronto"
@@ -1559,17 +1601,19 @@ msgstr "Corpo do e-mail de documento pronto"
 
 #: includes/admin/views/settings.php:255
 msgid ""
-"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
-"visitor used."
+"Placeholders: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Empty = built-in text in the language each visitor used."
 msgstr ""
-"Espaços reservados: {site_name}, {document_title}, {document_url}, {request_date}. Vazio = texto predefinido no idioma "
-"utilizado por cada visitante."
+"Espaços reservados: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Vazio = texto predefinido no idioma utilizado por cada "
+"visitante."
 
 #: includes/class-a11yfy-visitor-notify.php:120
 msgid ""
 "Hello,\n"
 "\n"
-"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
+"Good news: the accessible version of \"{document_title}\" that you "
+"requested on {site_name} is ready.\n"
 "\n"
 "You can download it here:\n"
 "{document_url}\n"
@@ -1580,7 +1624,8 @@ msgid ""
 msgstr ""
 "Olá,\n"
 "\n"
-"Boas notícias: a versão acessível de «{document_title}» que solicitou em {site_name} já está pronta.\n"
+"Boas notícias: a versão acessível de «{document_title}» que solicitou em "
+"{site_name} já está pronta.\n"
 "\n"
 "Pode descarregá-la aqui:\n"
 "{document_url}\n"
@@ -1589,28 +1634,12 @@ msgstr ""
 "\n"
 "{site_name}"
 
-#: includes/class-a11yfy-visitor-notify.php:184
-#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
-msgid ""
-"Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n"
-"\n"
-"Waiting requests: %1$d (%2$d documents)\n"
-"Estimated credits needed: up to %3$d\n"
-"\n"
-"The requests are parked and will start automatically once enough credits are available."
-msgstr ""
-"Os visitantes do seu site solicitaram versões em PDF acessíveis, mas o seu saldo de créditos no a11yfy não é suficiente "
-"para cobrir o trabalho.\n"
-"\n"
-"Pedidos em espera: %1$d (%2$d documentos)\n"
-"Créditos estimados necessários: até %3$d\n"
-"\n"
-"Os pedidos estão em espera e serão processados automaticamente assim que houver créditos suficientes disponíveis."
-
 #: includes/class-a11yfy-visitor-notify.php:197
 #. translators: %s: parent organization name.
-msgid "Your credits are provided by %s — ask them to raise your limit."
-msgstr "O seu crédito é concedido pela %s — peça-lhes para aumentarem o seu limite."
+msgid "Your pages are provided by %s — ask them to raise your limit."
+msgstr ""
+"As suas páginas são fornecidas por %s — peça-lhes para aumentarem o seu "
+"limite."
 
 #: includes/class-a11yfy-visitor-notify.php:203
 #. translators: %s: top-up URL.
@@ -1618,8 +1647,8 @@ msgid "Top up at: %s"
 msgstr "Recarregar em: %s"
 
 #: includes/class-a11yfy-visitor-notify.php:210
-msgid "[a11yfy] Visitor requests are waiting for credits"
-msgstr "[a11yfy] Os pedidos dos visitantes estão à espera de créditos"
+msgid "[a11yfy] Visitor requests are waiting for more pages"
+msgstr "[a11yfy] Os pedidos dos visitantes estão à espera de mais páginas"
 
 #: includes/class-a11yfy-visitor.php:92
 msgid "An accessible version of this document is already being prepared."
@@ -1627,7 +1656,9 @@ msgstr "Já está a ser preparada uma versão acessível deste documento."
 
 #: includes/class-a11yfy-visitor.php:93
 msgid "We only use your email address to send this one notification."
-msgstr "Utilizamos o seu endereço de e-mail apenas para enviar esta única notificação."
+msgstr ""
+"Utilizamos o seu endereço de e-mail apenas para enviar esta única "
+"notificação."
 
 #: includes/class-a11yfy-visitor.php:94
 msgid "Please enter a valid email address."
@@ -1651,11 +1682,12 @@ msgstr "Este documento ainda não é acessível"
 
 #: includes/class-a11yfy-visitor.php:110
 msgid ""
-"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
-"an accessible version."
+"The PDF you are about to open does not currently meet accessibility "
+"requirements. You can open it as it is, or request an accessible version."
 msgstr ""
-"O ficheiro PDF que está prestes a abrir não cumpre, neste momento, os requisitos de acessibilidade. Pode abri-lo tal "
-"como está ou solicitar uma versão acessível."
+"O ficheiro PDF que está prestes a abrir não cumpre, neste momento, os "
+"requisitos de acessibilidade. Pode abri-lo tal como está ou solicitar uma "
+"versão acessível."
 
 #: includes/class-a11yfy-visitor.php:111
 msgid "Open document"
@@ -1679,7 +1711,9 @@ msgstr "Solicitar documento"
 
 #: includes/class-a11yfy-visitor.php:116
 msgid "Thank you! We will notify you by email once the accessible version is ready."
-msgstr "Obrigado! Entraremos em contacto consigo por e-mail assim que a versão acessível estiver pronta."
+msgstr ""
+"Obrigado! Entraremos em contacto consigo por e-mail assim que a versão "
+"acessível estiver pronta."
 
 #: includes/class-a11yfy-visitor.php:465
 #: includes/class-a11yfy-visitor.php:473
@@ -1716,19 +1750,23 @@ msgstr "Herdar o estilo dos botões do tema (recomendado)"
 
 #: includes/admin/views/settings.php:237
 msgid ""
-"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
-"style fall back to the accent color below."
+"Block themes style the dialog buttons exactly like the theme buttons. "
+"Classic themes without a machine-readable button style fall back to the "
+"accent color below."
 msgstr ""
-"Os temas de bloco aplicam o mesmo estilo aos botões das caixas de diálogo que aos botões do tema. Os temas clássicos "
-"que não dispoem de um estilo de botão legível por máquina recorrem à cor de destaque indicada abaixo."
+"Os temas de bloco aplicam o mesmo estilo aos botões das caixas de diálogo "
+"que aos botões do tema. Os temas clássicos que não dispoem de um estilo de "
+"botão legível por máquina recorrem à cor de destaque indicada abaixo."
 
 #: includes/admin/views/settings.php:245
 msgid ""
-"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
-"is white and needs at least 4.5:1 contrast."
+"Used for the dialog buttons when theme inheritance is off (and as "
+"fallback). Pick a dark enough color: the button label is white and needs at "
+"least 4.5:1 contrast."
 msgstr ""
-"Utilizada nos botões da caixa de diálogo quando a herança do tema está desativada (e como alternativa). Escolha uma cor "
-"suficientemente escura: o texto do botão é branco e requer um contraste de, pelo menos, 4,5:1."
+"Utilizada nos botões da caixa de diálogo quando a herança do tema está "
+"desativada (e como alternativa). Escolha uma cor suficientemente escura: o "
+"texto do botão é branco e requer um contraste de, pelo menos, 4,5:1."
 
 #: includes/admin/class-a11yfy-admin.php:114
 msgid "Scan finished: 1 PDF checked."
@@ -1796,17 +1834,25 @@ msgstr "Análise concluída: não foram detetados problemas detetáveis por comp
 #: includes/admin/class-a11yfy-admin.php:482
 #. translators: %d: number of queued PDFs.
 #, php-format
-msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
-msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr[0] "a11yfy: %d PDF em fila para correção. Acompanhe o progresso no Painel do a11yfy."
-msgstr[1] "a11yfy: %d PDFs na fila para correção. Acompanhe o progresso no Painel do a11yfy."
+msgid ""
+"a11yfy: %d PDF queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgid_plural ""
+"a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgstr[0] ""
+"a11yfy: %d PDFs em fila para correção. Acompanhe o progresso no Painel do "
+"a11yfy."
+msgstr[1] ""
+"a11yfy: %d PDFs em fila para correção. Acompanhe o progresso no Painel do "
+"a11yfy."
 
 #: includes/admin/class-a11yfy-admin.php:645
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d PDF on this site is not accessible"
 msgid_plural "%d PDFs on this site are not accessible"
-msgstr[0] "%d dos ficheiros PDF deste site não são acessíveis"
+msgstr[0] "%d PDFs neste site não são acessíveis"
 msgstr[1] "%d PDFs neste site não são acessíveis"
 
 #: includes/admin/class-a11yfy-admin.php:758
@@ -1814,7 +1860,7 @@ msgstr[1] "%d PDFs neste site não são acessíveis"
 #, php-format
 msgid "(%d issue fixed)"
 msgid_plural "(%d issues fixed)"
-msgstr[0] "(Problema %d resolvido)"
+msgstr[0] "(%d problemas resolvidos)"
 msgstr[1] "(%d problemas resolvidos)"
 
 #: includes/admin/class-a11yfy-ajax.php:189
@@ -1828,7 +1874,9 @@ msgstr "Este ficheiro não é um PDF na Biblioteca Multimédia."
 #: includes/admin/class-a11yfy-ajax.php:221
 #: includes/admin/class-a11yfy-ajax.php:232
 msgid "The scan result could not be read — please scan again."
-msgstr "Não foi possível ler o resultado da digitalização — por favor, digitalize novamente."
+msgstr ""
+"Não foi possível ler o resultado da digitalização — por favor, digitalize "
+"novamente."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "The tag structure is empty"
@@ -1836,11 +1884,13 @@ msgstr "A estrutura das etiquetas está vazia"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
-"in a meaningful order — the document is effectively untagged."
+"The PDF claims to be tagged, but its structure tree contains no elements at "
+"all. A screen reader finds nothing to read in a meaningful order — the "
+"document is effectively untagged."
 msgstr ""
-"O PDF afirma estar marcado, mas a sua árvore de estrutura não contém quaisquer elementos. Um leitor de ecrã não "
-"encontra nada para ler numa ordem significativa — o documento está, na prática, sem marcação."
+"O PDF afirma estar marcado, mas a sua árvore de estrutura não contém "
+"quaisquer elementos. Um leitor de ecrã não encontra nada para ler numa "
+"ordem significativa — o documento está, na prática, sem marcação."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
 msgid "Remediation builds a complete structure tree for the whole document."
@@ -1852,22 +1902,29 @@ msgstr "O texto está marcado, mas não está ligado à estrutura das etiquetas"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
-"tag structure, so this text is skipped as if it were missing."
+"Parts of the text carry content markers, but no element of the tag "
+"structure points to them. Screen readers follow the tag structure, so this "
+"text is skipped as if it were missing."
 msgstr ""
-"Algumas partes do texto contêm marcadores de conteúdo, mas nenhum elemento da estrutura de etiquetas remete para elas. "
-"Os leitores de ecrã seguem a estrutura de etiquetas, pelo que este texto é ignorado como se estivesse em falta."
+"Algumas partes do texto contêm marcadores de conteúdo, mas nenhum elemento "
+"da estrutura de etiquetas remete para elas. Os leitores de ecrã seguem a "
+"estrutura de etiquetas, pelo que este texto é ignorado como se estivesse em "
+"falta."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
-msgstr "A correção reconstrói a estrutura das etiquetas, de modo a que cada parte do conteúdo pertença a um elemento."
+msgid ""
+"Remediation rebuilds the tag structure so every piece of content belongs to "
+"an element."
+msgstr ""
+"A correção reconstrói a estrutura das etiquetas, de modo a que cada parte "
+"do conteúdo pertença a um elemento."
 
 #: includes/admin/views/dashboard.php:223
 #. translators: 1: number of open visitor requests, 2: number of documents.
 #, php-format
 msgid "Waiting visitor requests: %1$d (%2$d document)."
 msgid_plural "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr[0] "Pedidos de visitantes em espera: %1$d (%2$d documento)."
+msgstr[0] "Pedidos de visitantes em espera: %1$d (%2$d documentos)."
 msgstr[1] "Pedidos de visitantes em espera: %1$d (%2$d documentos)."
 
 #: includes/admin/views/dashboard.php:290
@@ -1875,36 +1932,18 @@ msgstr[1] "Pedidos de visitantes em espera: %1$d (%2$d documentos)."
 #, php-format
 msgid "%d document does not meet the accessibility requirements (EAA/ADA risk)."
 msgid_plural "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr[0] "O documento %d não cumpre os requisitos de acessibilidade (risco EAA/ADA)."
+msgstr[0] "%d documentos não cumprem os requisitos de acessibilidade (risco EAA/ADA)."
 msgstr[1] "%d documentos não cumprem os requisitos de acessibilidade (risco EAA/ADA)."
 
 #: includes/admin/views/document.php:210
 msgid "Page preview — use the left and right arrow keys to change pages"
-msgstr "Pré-visualização da página — utilize as teclas de seta para a esquerda e para a direita para mudar de página"
+msgstr ""
+"Pré-visualização da página — utilize as teclas de seta para a esquerda e "
+"para a direita para mudar de página"
 
 #: includes/class-a11yfy-guardrails.php:148
 msgid "The remediated version was overwritten — it can be restored for free."
 msgstr "A versão corrigida foi substituída — pode ser restaurada gratuitamente."
-
-#: includes/class-a11yfy-guardrails.php:165
-#. translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap
-#, php-format
-msgid "Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site."
-msgstr ""
-"A correção deste PDF pode consumir até %1$d créditos, mas restam apenas %2$d dentro do limite mensal de créditos "
-"definido para este site."
-
-#: includes/admin/class-a11yfy-admin.php:789
-msgid "Needs manual review"
-msgstr "Necessita de revisão manual"
-
-#: includes/admin/class-a11yfy-admin.php:790
-msgid ""
-"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were "
-"used. The pre-check still reports problems — see Details."
-msgstr ""
-"O serviço a11yfy não encontrou quaisquer erros PDF/UA que o seu validador consiga detetar, pelo que o ficheiro "
-"permaneceu inalterado e não foram utilizados créditos. A verificação prévia continua a indicar problemas — ver Detalhes."
 
 #: includes/admin/class-a11yfy-admin.php:808
 msgid "Could not be scanned"
@@ -1912,11 +1951,207 @@ msgstr "Não foi possível digitalizar"
 
 #: includes/admin/class-a11yfy-admin.php:809
 msgid ""
-"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
-"repaired by remediation."
+"The browser check could not read this file. Make sure it opens in a PDF "
+"reader; damaged files can sometimes still be repaired by remediation."
 msgstr ""
-"A verificação do navegador não conseguiu ler este ficheiro. Certifique-se de que o ficheiro abre num leitor de PDF; por "
-"vezes, os ficheiros danificados ainda podem ser reparados através de um processo de recuperação."
+"A verificação do navegador não conseguiu ler este ficheiro. Certifique-se "
+"de que o ficheiro abre num leitor de PDF; por vezes, os ficheiros "
+"danificados ainda podem ser reparados através de um processo de recuperação."
+
+#: includes/class-a11yfy-visitor.php
+msgid ""
+"Not enough on its own for the ADA Title II web rule. US state and local "
+"governments, public schools and public universities must make covered PDFs "
+"accessible as posted, not only on request. Choose Automatic mode for new "
+"uploads, and fix the forms and other existing PDFs that people still use "
+"for your services."
+msgstr ""
+"Por si só, isto não é suficiente para cumprir a norma relativa à web do "
+"Título II da ADA. Os governos estaduais e locais dos EUA, as escolas "
+"públicas e as universidades públicas devem tornar os ficheiros PDF "
+"abrangidos pela norma acessíveis assim que forem publicados, e não apenas "
+"mediante pedido. Escolha o modo Automático para novos ficheiros carregados "
+"e corrija os formulários e outros ficheiros PDF existentes que as pessoas "
+"ainda utilizam para aceder aos seus serviços."
+
+#: includes/admin/class-a11yfy-admin.php:225
+msgid "Estimated use: ~1 page"
+msgstr "Utilização estimada: ~1 página"
+
+#: includes/admin/class-a11yfy-admin.php:538
+#, php-format
+msgid ""
+"Your page allowance is low (%1$d page left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgid_plural ""
+"Your page allowance is low (%1$d pages left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgstr[0] ""
+"O seu limite de páginas está baixo (%1$d páginas restantes). Este serviço é "
+"fornecido pela %2$s — peça-lhes para aumentarem o seu limite."
+msgstr[1] ""
+"O seu limite de páginas está baixo (%1$d páginas restantes). Este serviço é "
+"fornecido pela %2$s — peça-lhes para aumentarem o seu limite."
+
+#: includes/admin/class-a11yfy-admin.php:549
+#, php-format
+msgid "You are running low on pages (%d page left). Remediation will stop at zero."
+msgid_plural "You are running low on pages (%d pages left). Remediation will stop at zero."
+msgstr[0] ""
+"Está a ficar sem páginas (restam %d páginas). A correção irá parar quando "
+"chegar a zero."
+msgstr[1] ""
+"Está a ficar sem páginas (restam %d páginas). A correção irá parar quando "
+"chegar a zero."
+
+#: includes/admin/class-a11yfy-admin.php:722
+#. translators: %d: estimated number of pages.
+#, php-format
+msgid "Estimated use: ~%d page"
+msgid_plural "Estimated use: ~%d pages"
+msgstr[0] "Utilização estimada: ~%d páginas"
+msgstr[1] "Utilização estimada: ~%d páginas"
+
+#: includes/admin/class-a11yfy-admin.php:794
+msgid "No errors found"
+msgstr "Não foram encontrados erros"
+
+#: includes/admin/class-a11yfy-admin.php:795
+msgid ""
+"The a11yfy service found no PDF/UA errors its validator can detect, so the "
+"file was left unchanged and no pages were deducted."
+msgstr ""
+"O serviço a11yfy não encontrou erros PDF/UA que o seu validador pudesse "
+"detetar, pelo que o ficheiro foi deixado inalterado e não foram deduzidas "
+"quaisquer páginas."
+
+#: includes/admin/views/dashboard.php:63
+#. translators: 1: pages spent this month, 2: monthly cap.
+#, php-format
+msgid "This month: %1$d of %2$d page used"
+msgid_plural "This month: %1$d of %2$d pages used"
+msgstr[0] "Este mês: %1$d de %2$d páginas utilizadas"
+msgstr[1] "Este mês: %1$d de %2$d páginas utilizadas"
+
+#: includes/admin/views/dashboard.php:316
+#. translators: 1: estimated pages, 2: current balance.
+#, php-format
+msgid "estimated: up to ~%1$d page — you have %2$d left"
+msgid_plural "estimated: up to ~%1$d pages — you have %2$d left"
+msgstr[0] "estimativa: até ~%1$d páginas — restam-lhe %2$d"
+msgstr[1] "estimativa: até ~%1$d páginas — restam-lhe %2$d"
+
+#: includes/admin/views/settings.php:148
+#. translators: 1: parent organization name, 2: delegated page limit.
+#, php-format
+msgid ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d page "
+"per period. Whichever limit is reached first stops remediation."
+msgid_plural ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d pages "
+"per period. Whichever limit is reached first stops remediation."
+msgstr[0] ""
+"Nota: as suas páginas são fornecidas por %1$s com um limite separado de "
+"%2$d páginas por período. O limite que for atingido primeiro interrompe a "
+"correção."
+msgstr[1] ""
+"Nota: as suas páginas são fornecidas por %1$s com um limite separado de "
+"%2$d páginas por período. O limite que for atingido primeiro interrompe a "
+"correção."
+
+#: includes/class-a11yfy-guardrails.php:165
+#. translators: 1: estimated pages for this PDF, 2: pages still available under the monthly cap
+#, php-format
+msgid ""
+"Remediating this PDF may use up to %1$d page, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgid_plural ""
+"Remediating this PDF may use up to %1$d pages, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgstr[0] ""
+"A correção deste PDF pode consumir até %1$d páginas, mas restam apenas %2$d "
+"dentro do limite mensal de páginas definido para este site."
+msgstr[1] ""
+"A correção deste PDF pode consumir até %1$d páginas, mas restam apenas %2$d "
+"dentro do limite mensal de páginas definido para este site."
+
+#: includes/class-a11yfy-queue.php:216
+#. translators: 1: remaining delegated pages, 2: parent organization name.
+#, php-format
+msgid ""
+"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgid_plural ""
+"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgstr[0] ""
+"O seu limite de páginas no a11yfy está reduzido para %1$d páginas. A "
+"correção de PDF será interrompida quando atingir zero.\n"
+"\n"
+"As suas páginas são fornecidas por %2$s — peça-lhes para aumentarem o seu "
+"limite ou mude para o seu próprio saldo de páginas nas definições da sua "
+"organização no a11yfy."
+msgstr[1] ""
+"O seu limite de páginas no a11yfy está reduzido para %1$d páginas. A "
+"correção de PDF será interrompida quando atingir zero.\n"
+"\n"
+"As suas páginas são fornecidas por %2$s — peça-lhes para aumentarem o seu "
+"limite ou mude para o seu próprio saldo de páginas nas definições da sua "
+"organização no a11yfy."
+
+#: includes/class-a11yfy-queue.php:223
+#. translators: 1: page balance, 2: top-up URL.
+#, php-format
+msgid ""
+"You have %1$d a11yfy page left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgid_plural ""
+"You have %1$d a11yfy pages left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgstr[0] ""
+"Ainda tem %1$d páginas a11yfy disponíveis. A correção do PDF será "
+"interrompida quando chegar a zero.\n"
+"\n"
+"Compre mais páginas em: %2$s"
+msgstr[1] ""
+"Ainda tem %1$d páginas a11yfy disponíveis. A correção do PDF será "
+"interrompida quando chegar a zero.\n"
+"\n"
+"Compre mais páginas em: %2$s"
+
+#: includes/class-a11yfy-visitor-notify.php:190
+#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated pages needed.
+#, php-format
+msgid ""
+"Visitors of your site requested accessible PDF versions, but you don't have "
+"enough a11yfy pages left for the work.\n"
+"\n"
+"Waiting requests: %1$d\n"
+"Documents: %2$d\n"
+"Estimated pages needed: up to %3$d\n"
+"\n"
+"The requests are parked and will start automatically once enough pages are "
+"available."
+msgstr ""
+"Os visitantes do seu site solicitaram versões em PDF acessíveis, mas já não "
+"dispõe de páginas a11yfy suficientes para realizar o trabalho.\n"
+"\n"
+"Pedidos em espera: %1$d\n"
+"Documentos: %2$d\n"
+"Estimativa de páginas necessárias: até %3$d\n"
+"\n"
+"Os pedidos estão em espera e serão processados automaticamente assim que "
+"houver páginas suficientes disponíveis."
 
 #: includes/admin/class-a11yfy-admin.php:128
 msgctxt "remediation job status"

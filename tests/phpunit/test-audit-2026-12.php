@@ -317,7 +317,9 @@ class Test_A11yfy_Audit_2026_12 extends WP_UnitTestCase {
 
 		$this->assertNotNull( A11yfy_Jobs::current_noop( $id ) );
 		$this->assertNotContains( $id, A11yfy_Admin::non_compliant_ids() );
-		$this->assertStringContainsString( 'Needs manual review', A11yfy_Admin::badge_html( $id ) );
+		$badge = A11yfy_Admin::badge_html( $id );
+		$this->assertStringContainsString( 'No errors found', $badge );
+		$this->assertStringNotContainsString( 'manual review', $badge );
 		$this->assertSame( '', A11yfy_Admin::fixable_estimate_label( $id ) );
 
 		// New bytes (re-upload): the old noop no longer applies.

@@ -186,8 +186,8 @@ class A11yfy_Visitor_Notify {
 		$balance  = A11yfy_Queue::balance();
 
 		$body = sprintf(
-			/* translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed. */
-			__( "Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n\nWaiting requests: %1\$d (%2\$d documents)\nEstimated credits needed: up to %3\$d\n\nThe requests are parked and will start automatically once enough credits are available.", 'a11yfy-pdf-accessibility-checker-fixer' ),
+			/* translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated pages needed. */
+			__( "Visitors of your site requested accessible PDF versions, but you don't have enough a11yfy pages left for the work.\n\nWaiting requests: %1\$d\nDocuments: %2\$d\nEstimated pages needed: up to %3\$d\n\nThe requests are parked and will start automatically once enough pages are available.", 'a11yfy-pdf-accessibility-checker-fixer' ),
 			$counts['requests'],
 			$counts['documents'],
 			(int) $estimate['max']
@@ -200,7 +200,7 @@ class A11yfy_Visitor_Notify {
 			$org   = '' !== $org ? $org : __( 'your partner organization', 'a11yfy-pdf-accessibility-checker-fixer' );
 			$body .= "\n\n" . sprintf(
 				/* translators: %s: parent organization name. */
-				__( 'Your credits are provided by %s — ask them to raise your limit.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+				__( 'Your pages are provided by %s — ask them to raise your limit.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				$org
 			);
 		} else {
@@ -213,7 +213,7 @@ class A11yfy_Visitor_Notify {
 
 		$sent = wp_mail(
 			A11yfy_Settings::notify_email(),
-			__( '[a11yfy] Visitor requests are waiting for credits', 'a11yfy-pdf-accessibility-checker-fixer' ),
+			__( '[a11yfy] Visitor requests are waiting for more pages', 'a11yfy-pdf-accessibility-checker-fixer' ),
 			$body
 		);
 		if ( $sent ) {

@@ -234,8 +234,8 @@ msgid "The a11yfy plugin gives you two things:"
 msgstr "O plugin a11yfy oferece-lhe duas coisas:"
 
 #. Found in description paragraph.
-msgid "https://youtu.be/O3wbNx5PUdA"
-msgstr "https://youtu.be/O3wbNx5PUdA"
+msgid "https://youtu.be/wNWWeTRLY3c"
+msgstr "https://youtu.be/wNWWeTRLY3c"
 
 #. Found in description paragraph.
 msgid "See the plugin in action (58 seconds):"

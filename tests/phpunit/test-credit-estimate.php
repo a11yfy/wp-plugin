@@ -9,6 +9,18 @@
 
 class Test_A11yfy_Credit_Estimate extends WP_UnitTestCase {
 
+	public function set_up() {
+		parent::set_up();
+		// Different rates on purpose: the range logic must keep working.
+		update_option(
+			A11yfy_Guardrails::RATES_OPTION,
+			array(
+				'min' => 1,
+				'max' => 3,
+			)
+		);
+	}
+
 	private function make_pdf( $scan = null ) {
 		static $n = 0;
 		$n++;
@@ -105,5 +117,54 @@ class Test_A11yfy_Credit_Estimate extends WP_UnitTestCase {
 
 		$this->assertSame( $row['min'], $estimate['min'] );
 		$this->assertSame( $row['max'], $estimate['max'] );
+	}
+
+	public function test_rates_sent_by_the_service_replace_the_defaults() {
+		A11yfy_Guardrails::store_credit_rates(
+			array(
+				'credits'          => 100,
+				'credits_per_page' => array(
+					'technical' => 1,
+					'full'      => 1,
+				),
+			)
+		);
+		$tagged = $this->make_pdf( $this->client_scan( 18, true ) );
+		$bare   = $this->make_pdf();
+
+		$this->assertSame(
+			array(
+				'min' => 23,
+				'max' => 23,
+			),
+			A11yfy_Guardrails::estimate( array( $tagged, $bare ) )
+		);
+		$this->assertSame( 'Estimated use: ~18 pages', A11yfy_Admin::credit_estimate_label( $tagged ) );
+	}
+
+	public function test_missing_or_nonsense_rates_keep_the_defaults() {
+		delete_option( A11yfy_Guardrails::RATES_OPTION );
+		A11yfy_Guardrails::store_credit_rates( array( 'credits' => 100 ) );
+		A11yfy_Guardrails::store_credit_rates(
+			array(
+				'credits_per_page' => array(
+					'technical' => 3,
+					'full'      => 0,
+				),
+			)
+		);
+		$this->assertSame(
+			array(
+				'min' => 1,
+				'max' => 1,
+			),
+			A11yfy_Guardrails::credit_rates()
+		);
+	}
+
+	public function test_label_uses_the_singular_for_one_page() {
+		delete_option( A11yfy_Guardrails::RATES_OPTION );
+		$id = $this->make_pdf( $this->client_scan( 1, false ) );
+		$this->assertSame( 'Estimated use: ~1 page', A11yfy_Admin::credit_estimate_label( $id ) );
 	}
 }

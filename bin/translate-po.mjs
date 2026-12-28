@@ -21,6 +21,11 @@ const API_KEY = PROVIDER === "l10n" ? process.env.L10N_API_KEY : process.env.DEE
 const API_URL = process.env.DEEPL_API_URL ?? "https://api-free.deepl.com/v2/translate";
 if (!API_KEY) { console.error(`${PROVIDER === "l10n" ? "L10N" : "DEEPL"}_API_KEY hiányzik`); process.exit(1); }
 
+const DEEPL_CONTEXT =
+	"User interface of a WordPress plugin that makes PDF documents accessible. " +
+	"'Pages' always means pages of PDF documents. The customer buys a number of PDF pages, " +
+	"and fixing a document uses up as many as it has. It never means web pages.";
+
 const POT_PATH = "languages/a11yfy.pot";
 
 // WP locale → { deepl, plural, nplurals, singularSlot }
@@ -84,6 +89,8 @@ async function deeplBatch(texts, target) {
 		body.append("source_lang", "EN");
 		body.append("target_lang", target);
 		body.append("preserve_formatting", "1");
+		// Nem fordul le és nem számít a keretbe, csak az értelmezést segíti.
+		body.append("context", DEEPL_CONTEXT);
 		const res = await fetch(API_URL, {
 			method: "POST",
 			headers: { Authorization: `DeepL-Auth-Key ${API_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },

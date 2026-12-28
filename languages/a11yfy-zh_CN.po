@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-07T07:17:03+00:00\n"
-"PO-Revision-Date: 2026-12-19 08:28+0000\n"
+"PO-Revision-Date: 2026-12-28 22:55+0000\n"
 "X-Generator: a11yfy translate-po.mjs (DeepL)\n"
 "X-Domain: a11yfy\n"
 "Language: zh_CN\n"
@@ -26,9 +26,11 @@ msgstr "https://a11yfy.com/wordpress"
 
 #. Description of the plugin
 msgid ""
-"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the "
-"a11yfy service."
-msgstr "通过 a11yfy 服务，提供免费的浏览器内 PDF 可访问性扫描（基于 Matterhorn Protocol 的机器检查）以及一键式 PDF/UA-1 修复功能。"
+"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) "
+"and one-click PDF/UA-1 remediation via the a11yfy service."
+msgstr ""
+"通过 a11yfy 服务，提供免费的浏览器内 PDF 可访问性扫描（基于 Matterhorn Protocol 的机器检查）以及一键式 "
+"PDF/UA-1 修复功能。"
 
 #. Author of the plugin
 msgid "a11yfy"
@@ -97,11 +99,15 @@ msgid "Disconnected. The stored API key was removed."
 msgstr "已断开连接。存储的 API 密钥已被删除。"
 
 #: includes/admin/class-a11yfy-admin.php:182
-msgid "That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved."
+msgid ""
+"That does not look like an a11yfy API key (expected ak_live_… or "
+"ak_test_…). Other settings were saved."
 msgstr "这看起来不像是一个 a11yfy API 密钥（预期应为 ak_live_… 或 ak_test_…）。其他设置已保存。"
 
 #: includes/admin/class-a11yfy-admin.php:183
-msgid "a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved."
+msgid ""
+"a11yfy rejected the API key. Check it on a11yfy.com under Account → API "
+"keys. Other settings were saved."
 msgstr "a11yfy 拒绝了该 API 密钥。请在 a11yfy.com 的“账户”→“API 密钥”下进行检查。其他设置已保存。"
 
 #: includes/admin/class-a11yfy-admin.php:184
@@ -113,26 +119,18 @@ msgid "Connecting to a11yfy failed — please try again."
 msgstr "连接 a11yfy 失败——请重试。"
 
 #: includes/admin/class-a11yfy-admin.php:186
-msgid "The connect response could not be verified (expired or tampered request). Please try again."
+msgid ""
+"The connect response could not be verified (expired or tampered request). "
+"Please try again."
 msgstr "无法验证连接响应（请求已过期或被篡改）。请重试。"
 
 #: includes/admin/class-a11yfy-admin.php:187
 msgid "All set — a11yfy is ready to work."
 msgstr "一切就绪——a11yfy 已准备好投入使用。"
 
-#: includes/admin/class-a11yfy-admin.php:202
-#. translators: %d: number of queued PDFs.
-msgid "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr "a11yfy：%d 个 PDF 文件已加入修复队列。请在 a11yfy 仪表盘上查看进度。"
-
-#: includes/admin/class-a11yfy-admin.php:219
-#. translators: %d: remaining credits.
-msgid "Your credit balance is low (%d credits left). Remediation will stop at zero."
-msgstr "您的积分余额较低（剩余 %d 积分）。积分归零时，补救措施将停止。"
-
 #: includes/admin/class-a11yfy-admin.php:220
-msgid "Your last remediation was blocked: not enough credits."
-msgstr "您上次提交的补救措施被阻止：积分不足。"
+msgid "Your last remediation was blocked: not enough pages left."
+msgstr "您的上次修复操作被阻止：剩余页面不足。"
 
 #: includes/admin/class-a11yfy-admin.php:223
 msgid "Top up on a11yfy.com"
@@ -160,7 +158,9 @@ msgid "a11yfy background processing is unavailable"
 msgstr "a11yfy 后台处理不可用"
 
 #: includes/admin/class-a11yfy-admin.php:254
-msgid "Action Scheduler could not be loaded — remediation status updates will be slow (visit-triggered WP-cron fallback)."
+msgid ""
+"Action Scheduler could not be loaded — remediation status updates will be "
+"slow (visit-triggered WP-cron fallback)."
 msgstr "无法加载 Action Scheduler — 修复状态更新将变慢（由访问触发的 WP-cron 备用方案）。"
 
 #: includes/admin/class-a11yfy-admin.php:260
@@ -168,13 +168,10 @@ msgid "a11yfy is not connected"
 msgstr "a11yfy 未连接"
 
 #: includes/admin/class-a11yfy-admin.php:261
-msgid "The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → Settings)."
+msgid ""
+"The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → "
+"Settings)."
 msgstr "免费扫描功能正常，但修复 PDF 文件需要一个 a11yfy API 密钥（a11yfy → 设置）。"
-
-#: includes/admin/class-a11yfy-admin.php:269
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d PDFs on this site are not accessible"
-msgstr "%d 个 PDF 文件在本站无法访问"
 
 #: includes/admin/class-a11yfy-admin.php:270
 msgid "Open the a11yfy Dashboard to review and fix them."
@@ -187,11 +184,6 @@ msgstr "符合要求的"
 #: includes/admin/class-a11yfy-admin.php:298
 msgid "Remediated"
 msgstr "已修复"
-
-#: includes/admin/class-a11yfy-admin.php:302
-#. translators: %d: number of issues fixed.
-msgid "(%d issues fixed)"
-msgstr "(已修复 %d 个问题)"
 
 #: includes/admin/class-a11yfy-admin.php:309
 msgid "Remediation in progress…"
@@ -259,17 +251,12 @@ msgstr "与 a11yfy 相关"
 
 #: includes/admin/views/dashboard.php:32
 #. translators: %d: credit balance.
-msgid "Credits: %d"
-msgstr "字幕：%d"
+msgid "Available pages: %d"
+msgstr "可用页面：%d"
 
 #: includes/admin/views/dashboard.php:34
 msgid "Top up"
 msgstr "充值"
-
-#: includes/admin/views/dashboard.php:41
-#. translators: 1: credits spent this month, 2: monthly cap.
-msgid "This month: %1$d / %2$d credits"
-msgstr "本月：%1$d / %2$d 积分"
 
 #: includes/admin/views/dashboard.php:46
 msgid "Not connected — the free scan works without an account."
@@ -283,12 +270,6 @@ msgstr "连接 a11yfy"
 msgid "Connected. How should we work?"
 msgstr "互联。我们该如何工作？"
 
-#: includes/admin/views/dashboard.php:65
-#. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA risk)."
-msgstr[0] "免费扫描发现，本网站上有 %d 个 PDF 文件不符合无障碍要求（EAA 风险）。"
-
 #: includes/admin/views/dashboard.php:83
 #: includes/admin/views/settings.php:78
 msgid "How should we work?"
@@ -300,18 +281,15 @@ msgid "Automatic (recommended)"
 msgstr "自动（推荐）"
 
 #: includes/admin/views/dashboard.php:90
-msgid "Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically."
+msgid ""
+"Nothing for you to do: whenever a PDF is uploaded, it is made accessible "
+"automatically."
 msgstr "您无需做任何操作：每当上传 PDF 文件时，系统会自动使其可供访问。"
-
-#: includes/admin/views/dashboard.php:96
-#. translators: %s: number input for the monthly credit cap.
-msgid "Monthly cap: %s credits"
-msgstr "每月上限：%s 积分"
 
 #: includes/admin/views/dashboard.php:100
 #: includes/admin/views/settings.php:98
-msgid "Monthly credit cap"
-msgstr "每月信用额度上限"
+msgid "Monthly page limit"
+msgstr "每月页面限额"
 
 #: includes/admin/views/dashboard.php:110
 #: includes/admin/views/settings.php:91
@@ -319,11 +297,15 @@ msgid "Manual"
 msgstr "手册"
 
 #: includes/admin/views/dashboard.php:112
-msgid "You start remediation yourself — in the Media Library or on this Dashboard. Nothing runs without your action."
+msgid ""
+"You start remediation yourself — in the Media Library or on this Dashboard. "
+"Nothing runs without your action."
 msgstr "您可以自行启动修复操作——在“媒体库”或此“仪表盘”中。若不采取行动，任何操作都不会执行。"
 
 #: includes/admin/views/dashboard.php:120
-msgid "Tip: run the free scan below first to see where this site stands — your choice above works either way."
+msgid ""
+"Tip: run the free scan below first to see where this site stands — your "
+"choice above works either way."
 msgstr "提示：请先运行下方的免费扫描，了解该网站的状况——无论您在上面选择哪种方式，结果都一样。"
 
 #: includes/admin/views/dashboard.php:126
@@ -336,8 +318,8 @@ msgstr "PDF 状态"
 
 #: includes/admin/views/dashboard.php:136
 msgid ""
-"Free technical pre-check against the machine-verifiable PDF/UA-1 checkpoints — runs in your browser, no file leaves "
-"your site."
+"Free technical pre-check against the machine-verifiable PDF/UA-1 "
+"checkpoints — runs in your browser, no file leaves your site."
 msgstr "根据可由机器验证的 PDF/UA-1 检查点进行免费技术预检——在您的浏览器中运行，文件不会离开您的网站。"
 
 #: includes/admin/views/dashboard.php:142
@@ -352,19 +334,9 @@ msgstr "由 a11yfy 修正"
 msgid "Scan PDF library"
 msgstr "扫描 PDF 库"
 
-#: includes/admin/views/dashboard.php:161
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA risk)."
-msgstr "%d 份文档不符合无障碍要求（EAA 风险）。"
-
 #: includes/admin/views/dashboard.php:166
 msgid "Fix all"
 msgstr "全部修复"
-
-#: includes/admin/views/dashboard.php:173
-#. translators: 1: estimated credits, 2: current balance.
-msgid "estimated: up to ~%1$d credits — your balance: %2$d"
-msgstr "预计：最多约 %1$d 积分 — 您的余额：%2$d"
 
 #: includes/admin/views/dashboard.php:185
 msgid "Remediation jobs"
@@ -387,8 +359,8 @@ msgid "Result"
 msgstr "结果"
 
 #: includes/admin/views/dashboard.php:193
-msgid "Credits"
-msgstr "点数"
+msgid "Pages used"
+msgstr "已使用的页面"
 
 #: includes/admin/views/settings.php:16
 msgid "a11yfy Settings"
@@ -403,7 +375,9 @@ msgid "Connect to a11yfy"
 msgstr "连接到 a11yfy"
 
 #: includes/admin/views/settings.php:32
-msgid "One click: log in or register on a11yfy.com, approve the access, done. Alternatively, paste an API key below."
+msgid ""
+"One click: log in or register on a11yfy.com, approve the access, done. "
+"Alternatively, paste an API key below."
 msgstr "只需一步：在 a11yfy.com 上登录或注册，批准访问权限，即可完成。或者，您也可以在下方粘贴 API 密钥。"
 
 #: includes/admin/views/settings.php:38
@@ -424,7 +398,9 @@ msgstr "要替换该密钥，请在下方粘贴一个新的密钥。"
 
 #: includes/admin/views/settings.php:57
 #. translators: %s: link to the a11yfy account page.
-msgid "Create a key on %s under Account → API keys. The key is stored encrypted and is never sent to the browser."
+msgid ""
+"Create a key on %s under Account → API keys. The key is stored encrypted "
+"and is never sent to the browser."
 msgstr "在“账户”→“API密钥”下为 %s 创建一个密钥。该密钥以加密形式存储，绝不会发送至浏览器。"
 
 #: includes/admin/views/settings.php:66
@@ -432,13 +408,16 @@ msgid "Status updates"
 msgstr "状态更新"
 
 #: includes/admin/views/settings.php:69
-msgid "Instant (webhook) — a11yfy notifies this site the moment a job finishes; polling remains as a safety net."
+msgid ""
+"Instant (webhook) — a11yfy notifies this site the moment a job finishes; "
+"polling remains as a safety net."
 msgstr "即时（webhook）——a11yfy会在任务完成的第一时间通知本网站；轮询机制仍作为备用方案保留。"
 
 #: includes/admin/views/settings.php:71
 msgid ""
-"Polling — the site checks job status in the background. Reconnecting via the button flow enables instant webhook "
-"updates when your site is publicly reachable."
+"Polling — the site checks job status in the background. Reconnecting via "
+"the button flow enables instant webhook updates when your site is publicly "
+"reachable."
 msgstr "轮询——该网站会在后台检查任务状态。通过按钮流程重新连接，可在您的网站对公众开放时实现即时 webhook 更新。"
 
 #: includes/admin/views/settings.php:81
@@ -454,12 +433,14 @@ msgid "you pick what to fix in the Media Library or on the Dashboard."
 msgstr "您可以在“媒体库”或“仪表盘”中选择要修复的内容。"
 
 #: includes/admin/views/settings.php:102
-msgid "Remediation pauses when this many credits were spent in a calendar month. 0 = no cap."
-msgstr "当一个日历月内消耗的积分达到此数值时，修复操作将暂停。0 表示无上限。"
+msgid ""
+"Remediation pauses when this many PDF pages have been fixed in a calendar "
+"month. 0 = no limit."
+msgstr "当一个日历月内修复的 PDF 页面达到此数量时，修复操作将暂停。0 表示无限制。"
 
 #: includes/admin/views/settings.php:106
-msgid "Low-credit warning below"
-msgstr "以下内容涉及低信用评分警告"
+msgid "Warn when fewer pages are left than"
+msgstr "当剩余页数少于"
 
 #: includes/admin/views/settings.php:110
 msgid "Admin notice + email when the balance drops below this. 0 = off."
@@ -490,8 +471,10 @@ msgid "Notification email"
 msgstr "通知邮件"
 
 #: includes/admin/views/settings.php:136
-msgid "Low-credit and failure notifications. Empty = site admin email."
-msgstr "学分不足和不及格通知。为空 = 网站管理员邮箱。"
+msgid ""
+"Notifications about failures and running low on pages. Empty = site admin "
+"email."
+msgstr "关于操作失败和页面余额不足的通知。空值 = 网站管理员邮箱。"
 
 #: includes/admin/views/settings.php:140
 msgid "On plugin deletion"
@@ -536,16 +519,20 @@ msgid "This PDF is larger than 50 MB — above the current processing limit."
 msgstr "该 PDF 文件大小超过 50 MB，超出了当前的处理限制。"
 
 #: includes/class-a11yfy-guardrails.php:40
-msgid "Not enough PHP memory to upload this PDF safely. Raise memory_limit or process a smaller file."
+msgid ""
+"Not enough PHP memory to upload this PDF safely. Raise memory_limit or "
+"process a smaller file."
 msgstr "PHP 内存不足，无法安全上传此 PDF 文件。请提高 memory_limit 值，或处理较小的文件。"
 
 #: includes/class-a11yfy-guardrails.php:46
-msgid "The monthly credit cap set for this site has been reached."
-msgstr "本网站设定的月度信用额度已用尽。"
+msgid "The monthly page limit set for this site has been reached."
+msgstr "本网站设定的月页面配额已用尽。"
 
 #: includes/class-a11yfy-guardrails.php:53
-msgid "This PDF already passed the accessibility pre-check — skipping to avoid unnecessary credit use."
-msgstr "该 PDF 文件已通过无障碍预检——跳过此步骤以避免不必要地消耗配额。"
+msgid ""
+"This PDF already passed the accessibility pre-check — skipped so that no "
+"pages are used up needlessly."
+msgstr "该 PDF 已通过无障碍预检查——此步骤被跳过，以避免不必要地消耗页面配额。"
 
 #: includes/class-a11yfy-guardrails.php:59
 msgid "This exact file was already remediated."
@@ -556,19 +543,8 @@ msgid "A remediation job is already running for this PDF."
 msgstr "针对此 PDF 的修复任务已开始运行。"
 
 #: includes/class-a11yfy-queue.php:123
-msgid "[a11yfy] Low credit balance"
-msgstr "[a11yfy] 账户余额不足"
-
-#: includes/class-a11yfy-queue.php:126
-#. translators: 1: credit balance, 2: top-up URL.
-msgid ""
-"Your a11yfy credit balance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Top up at: %2$s"
-msgstr ""
-"您的 a11yfy 积分余额已降至 %1$d 积分。当余额为零时，PDF 修复功能将停止。\n"
-"\n"
-"请前往 %2$s 充值"
+msgid "[a11yfy] You are running low on pages"
+msgstr "[a11yfy] 您的页面数量即将用尽"
 
 #: includes/class-a11yfy-remediate-service.php:151
 msgid "The job did not finish within 2 hours. Please contact a11yfy support."
@@ -579,7 +555,9 @@ msgid "The job finished but no output file was provided."
 msgstr "任务已完成，但未提供输出文件。"
 
 #: includes/class-a11yfy-replacer.php:41
-msgid "The original file is not stored locally (offload plugin?) — not supported yet."
+msgid ""
+"The original file is not stored locally (offload plugin?) — not supported "
+"yet."
 msgstr "原始文件未存储在本地（卸载插件？）——目前尚不支持。"
 
 #: includes/class-a11yfy-replacer.php:99
@@ -642,10 +620,6 @@ msgstr "没有符合所选筛选条件的 PDF 文件。"
 msgid "Load more"
 msgstr "加载更多"
 
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Hide details"
-msgstr "隐藏详细信息"
-
 #: includes/admin/class-a11yfy-admin.php:81
 msgid "Open in Media Library"
 msgstr "在媒体库中打开"
@@ -663,18 +637,9 @@ msgstr "被另一个程序修改了"
 msgid "%d×"
 msgstr "%d×"
 
-#: includes/admin/class-a11yfy-admin.php:87
-#. translators: %s: comma-separated page numbers.
-msgid "Affected pages: %s"
-msgstr "受影响的页面：%s"
-
 #: includes/admin/class-a11yfy-admin.php:88
 msgid "No machine-detectable accessibility issues were found."
 msgstr "未发现任何可被机器检测到的无障碍问题。"
-
-#: includes/admin/class-a11yfy-admin.php:89
-msgid "Could not load the details."
-msgstr "无法加载详细信息。"
 
 #: includes/admin/class-a11yfy-admin.php:91
 #. translators: 1: number of failed checks, 2: number of passed checks.
@@ -685,12 +650,10 @@ msgstr "%1$d 种问题类型被发现 — %2$d 项检查通过。"
 msgid "ShortPixel PDF optimization is now off."
 msgstr "ShortPixel PDF 优化功能现已关闭。"
 
-#: includes/admin/class-a11yfy-ajax.php:234
-msgid "No scan result is stored for this PDF yet — run the scan first."
-msgstr "该 PDF 目前尚未存储任何扫描结果——请先进行扫描。"
-
 #: includes/admin/class-a11yfy-ajax.php:262
-msgid "Could not change the ShortPixel settings — disable PDF optimization in Settings → ShortPixel."
+msgid ""
+"Could not change the ShortPixel settings — disable PDF optimization in "
+"Settings → ShortPixel."
 msgstr "无法更改 ShortPixel 设置——请在“设置”→“ShortPixel”中禁用 PDF 优化功能。"
 
 #: includes/admin/class-a11yfy-scan-report.php:57
@@ -699,8 +662,9 @@ msgstr "该 PDF 文件完全没有标签结构"
 
 #: includes/admin/class-a11yfy-scan-report.php:58
 msgid ""
-"The document contains no structure tree (tags). Screen readers get no headings, paragraphs, lists or tables — the "
-"content is read as an unstructured stream, or not at all."
+"The document contains no structure tree (tags). Screen readers get no "
+"headings, paragraphs, lists or tables — the content is read as an "
+"unstructured stream, or not at all."
 msgstr "该文档中没有结构树（标签）。屏幕阅读器无法获取标题、段落、列表或表格——内容要么被作为无结构的数据流朗读，要么根本无法被读取。"
 
 #: includes/admin/class-a11yfy-scan-report.php:60
@@ -713,8 +677,8 @@ msgstr "该 PDF 文件未声明为带标签的文件"
 
 #: includes/admin/class-a11yfy-scan-report.php:64
 msgid ""
-"The MarkInfo entry is missing or not set to Marked. Assistive technology cannot trust the tag structure even if parts "
-"of it exist."
+"The MarkInfo entry is missing or not set to Marked. Assistive technology "
+"cannot trust the tag structure even if parts of it exist."
 msgstr "缺少 MarkInfo 条目，或者其值未设置为“Marked”。即使标签结构的部分内容存在，辅助技术也无法信任该标签结构。"
 
 #: includes/admin/class-a11yfy-scan-report.php:66
@@ -727,11 +691,11 @@ msgstr "关键"
 
 #: includes/admin/class-a11yfy-scan-report.php:77
 msgid "Serious"
-msgstr "严肃的"
+msgstr "严重"
 
 #: includes/admin/class-a11yfy-scan-report.php:78
 msgid "Minor"
-msgstr "次要的"
+msgstr "轻微"
 
 #: includes/admin/views/dashboard.php:61
 msgid "PDF optimization conflict detected"
@@ -739,25 +703,28 @@ msgstr "检测到 PDF 优化冲突"
 
 #: includes/admin/views/dashboard.php:63
 msgid ""
-"The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, "
-"language, PDF/UA metadata) — it can also destroy PDFs already remediated with your a11yfy credits."
-msgstr "以下插件可对 PDF 文件进行压缩。压缩过程会重写 PDF 文件并剥离其无障碍结构（标签、语言、PDF/UA 元数据）——此外，它还可能破坏那些已使用您的 a11yfy 积分进行无障碍修复的 PDF 文件。"
+"The plugins below compress PDF files. Compression rewrites the PDF and "
+"strips its accessibility structure (tags, language, PDF/UA metadata) — it "
+"can also destroy PDFs you already paid to remediate."
+msgstr ""
+"以下插件可对 PDF 文件进行压缩。压缩过程会重写 PDF 文件并剥离其无障碍结构（标签、语言、PDF/UA "
+"元数据）——这甚至可能破坏您已付费修复过的 PDF 文件。"
 
 #: includes/admin/views/dashboard.php:72
-msgid "files remediated by a11yfy are excluded automatically, but every other PDF is still at risk."
+msgid ""
+"files remediated by a11yfy are excluded automatically, but every other PDF "
+"is still at risk."
 msgstr "由 a11yfy 修复的文件会被自动排除，但其他所有 PDF 文件仍存在风险。"
 
 #: includes/admin/views/dashboard.php:74
-msgid "this plugin offers no reliable per-file exclusion — a11yfy cannot protect individual PDFs from it."
+msgid ""
+"this plugin offers no reliable per-file exclusion — a11yfy cannot protect "
+"individual PDFs from it."
 msgstr "该插件无法提供可靠的按文件排除功能——a11yfy 无法保护单个 PDF 文件免受其影响。"
 
 #: includes/admin/views/dashboard.php:80
 msgid "Turn off ShortPixel PDF optimization"
 msgstr "关闭 ShortPixel PDF 优化功能"
-
-#: includes/class-a11yfy-optimizer-guard.php:55
-msgid "Accessible PDF (a11yfy) — optimization would strip the accessibility tags."
-msgstr "无障碍 PDF (a11yfy) — 优化过程会删除无障碍标签。"
 
 #: includes/class-a11yfy-optimizer-guard.php:209
 msgid "PDF optimization conflicts (a11yfy)"
@@ -769,8 +736,8 @@ msgstr "没有任何图像优化工具会重写 PDF 文件"
 
 #: includes/class-a11yfy-optimizer-guard.php:223
 msgid ""
-"No active plugin was found that compresses PDF files. PDF compression rewrites the file and strips its accessibility "
-"tags."
+"No active plugin was found that compresses PDF files. PDF compression "
+"rewrites the file and strips its accessibility tags."
 msgstr "未找到可压缩 PDF 文件的已启用插件。PDF 压缩会重写文件并移除其辅助功能标签。"
 
 #: includes/class-a11yfy-optimizer-guard.php:238
@@ -780,10 +747,13 @@ msgstr "%s 中已启用 PDF 优化功能——该功能会移除 PDF 的辅助�
 
 #: includes/class-a11yfy-optimizer-guard.php:241
 msgid ""
-"Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — "
-"including PDFs already remediated with a11yfy credits. Disable PDF optimization in the plugin settings; a11yfy also "
+"Compressing a PDF rewrites the file and removes its accessibility structure "
+"(tags, language, PDF/UA metadata) — including PDFs already remediated by "
+"a11yfy. Disable PDF optimization in the plugin settings; a11yfy also "
 "protects remediated files individually where the optimizer supports it."
-msgstr "压缩 PDF 文件会重写该文件并清除其无障碍结构（标签、语言、PDF/UA 元数据）——包括已通过 a11yfy 修复的 PDF 文件。请在插件设置中禁用 PDF 优化功能；在优化器支持的情况下，a11yfy 还会单独保护已修复的文件。"
+msgstr ""
+"压缩 PDF 会重写文件并清除其无障碍结构（标签、语言、PDF/UA 元数据）——包括已由 a11yfy 进行无障碍修复的 PDF "
+"文件。请在插件设置中禁用 PDF 优化功能；在优化器支持的情况下，a11yfy 还会单独保护已修复的文件。"
 
 #: includes/class-a11yfy-optimizer-guard.php:245
 msgid "Review on the a11yfy Dashboard"
@@ -809,14 +779,6 @@ msgstr "已修复"
 msgid "Still present"
 msgstr "仍然存在"
 
-#: includes/admin/class-a11yfy-admin.php:96
-msgid "Run the scan again to confirm the current state of the remediated file."
-msgstr "请再次运行扫描，以确认已修复文件的当前状态。"
-
-#: includes/admin/class-a11yfy-admin.php:80
-msgid "Edit"
-msgstr "编辑"
-
 #: includes/admin/class-a11yfy-admin.php:83
 msgid "Connect your a11yfy account to enable PDF remediation."
 msgstr "连接您的 a11yfy 账户以启用 PDF 修复功能。"
@@ -836,14 +798,15 @@ msgstr "连接账户"
 
 #: includes/admin/class-a11yfy-admin.php:249
 msgid ""
-"The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host "
-"about the PHP sodium extension. Other settings were saved."
+"The API key could not be stored securely on this server (encryption "
+"unavailable). The key was NOT saved — ask your host about the PHP sodium "
+"extension. Other settings were saved."
 msgstr "无法在此服务器上安全存储 API 密钥（加密功能不可用）。密钥未保存 — 请咨询您的主机服务商关于 PHP sodium 扩展的问题。其他设置已保存。"
 
 #: includes/admin/class-a11yfy-admin.php:283
 msgid ""
-"PDF remediation is currently unavailable. Connect your a11yfy account to enable it — the free scan keeps working either "
-"way."
+"PDF remediation is currently unavailable. Connect your a11yfy account to "
+"enable it — the free scan keeps working either way."
 msgstr "PDF 修复功能当前不可用。请连接您的 a11yfy 账户以启用该功能 — 免费扫描功能不受影响，仍可正常使用。"
 
 #: includes/admin/class-a11yfy-admin.php:287
@@ -855,7 +818,9 @@ msgid "0 = no monthly limit."
 msgstr "0 = 无月度限制。"
 
 #: includes/class-a11yfy-guardrails.php:41
-msgid "This PDF is password-protected or encrypted. Remove the protection, then run remediation again."
+msgid ""
+"This PDF is password-protected or encrypted. Remove the protection, then "
+"run remediation again."
 msgstr "此 PDF 受密码保护或已加密。请移除保护后，再次运行修复。"
 
 #: includes/class-a11yfy-replacer.php:112
@@ -946,7 +911,9 @@ msgstr "无法渲染预览（分析功能仍可正常使用）。"
 
 #: includes/admin/class-a11yfy-admin.php:179
 #. translators: %d: percentage of untagged text.
-msgid "~%d%% of the text is untagged — screen readers skip it or read it out of order."
+msgid ""
+"~%d%% of the text is untagged — screen readers skip it or read it out of "
+"order."
 msgstr "~%d%% 的文本未添加标签——屏幕阅读器会跳过这些内容或按错误顺序朗读。"
 
 #: includes/admin/class-a11yfy-admin.php:180
@@ -959,12 +926,15 @@ msgstr "屏幕阅读器无法识别该图片"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it "
-"exists — even a text description cannot be attached."
+"The image is neither tagged as a Figure nor marked as decorative "
+"(artifact). A screen reader user never learns it exists — even a text "
+"description cannot be attached."
 msgstr "该图像既未标记为“图”，也未标记为装饰性内容（图示）。屏幕阅读器用户根本无法得知它的存在——甚至无法为其添加文本描述。"
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
+msgid ""
+"Remediation tags real images as Figures with a description and marks "
+"decorative ones as artifacts."
 msgstr "修复功能会将真实图像标记为“图”，并附上描述，而将装饰性图像标记为“艺术品”。"
 
 #: includes/admin/class-a11yfy-scan-report.php:75
@@ -973,12 +943,15 @@ msgstr "声明的文档语言与文本不匹配"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and "
-"pronunciation from the declared language, so the content would be read with the wrong voice."
+"The PDF declares one language, but the page text appears to be written in "
+"another. Screen readers pick their voice and pronunciation from the "
+"declared language, so the content would be read with the wrong voice."
 msgstr "该 PDF 文件声明的语言与页面文本实际使用的语言不同。屏幕阅读器会根据声明的语言来选择语音和发音，因此内容会被用错误的语音朗读出来。"
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation sets the document language to the language the text is actually written in."
+msgid ""
+"Remediation sets the document language to the language the text is actually "
+"written in."
 msgstr "“修正”功能会将文档语言设置为文本实际使用的语言。"
 
 #: includes/admin/class-a11yfy-scan-report.php:81
@@ -987,12 +960,15 @@ msgstr "该文档中完全没有标题"
 
 #: includes/admin/class-a11yfy-scan-report.php:82
 msgid ""
-"The document contains substantial text but not a single heading element. Screen reader users navigate primarily by "
-"headings — without them the document must be read linearly from start to finish."
+"The document contains substantial text but not a single heading element. "
+"Screen reader users navigate primarily by headings — without them the "
+"document must be read linearly from start to finish."
 msgstr "该文档包含大量正文内容，却没有一个标题元素。屏幕阅读器用户主要通过标题进行导航——如果没有标题，就必须从头到尾按顺序逐行阅读该文档。"
 
 #: includes/admin/class-a11yfy-scan-report.php:84
-msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
+msgid ""
+"Tag the section titles as headings (H1–H6) so the document structure "
+"becomes navigable."
 msgstr "将各部分标题标记为标题（H1–H6），以便文档结构便于导航。"
 
 #: includes/admin/class-a11yfy-scan-report.php:87
@@ -1001,8 +977,9 @@ msgstr "一篇长文档没有书签"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive "
-"technology users — jump straight to a section."
+"The document is ten pages or longer but has no bookmark outline. Bookmarks "
+"let every reader — not just assistive technology users — jump straight to a "
+"section."
 msgstr "该文档有十页或更长，但没有书签大纲。书签可让每位读者——而不仅仅是辅助技术用户——直接跳转到某个章节。"
 
 #: includes/admin/class-a11yfy-scan-report.php:90
@@ -1015,12 +992,15 @@ msgstr "表格中没有表头单元格"
 
 #: includes/admin/class-a11yfy-scan-report.php:94
 msgid ""
-"A data table contains no TH header cells. Screen readers announce the matching header before each cell — without "
-"headers the user hears bare numbers with no context."
+"A data table contains no TH header cells. Screen readers announce the "
+"matching header before each cell — without headers the user hears bare "
+"numbers with no context."
 msgstr "数据表中没有TH标题单元格。屏幕阅读器会在每个单元格前读出对应的标题——如果没有标题，用户听到的只是脱离上下文的单纯数字。"
 
 #: includes/admin/class-a11yfy-scan-report.php:96
-msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
+msgid ""
+"Tag the first row and/or column as TH header cells with an appropriate "
+"Scope."
 msgstr "将第一行和/或第一列标记为 TH 标题单元格，并设置适当的范围。"
 
 #: includes/admin/class-a11yfy-scan-report.php:99
@@ -1029,12 +1009,15 @@ msgstr "图片描述看起来像一个占位符"
 
 #: includes/admin/class-a11yfy-scan-report.php:100
 msgid ""
-"An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen "
-"reader user learns nothing about what the image actually shows."
+"An image has an alternative text, but it looks like a file name or a "
+"generic placeholder (e.g. “image3.png”). A screen reader user learns "
+"nothing about what the image actually shows."
 msgstr "某张图片虽然有替代文本，但该文本看起来像是一个文件名或通用占位符（例如“image3.png”）。屏幕阅读器用户无法从中了解图片实际显示的内容。"
 
 #: includes/admin/class-a11yfy-scan-report.php:102
-msgid "Replace the placeholder with a description that conveys the meaning of the image."
+msgid ""
+"Replace the placeholder with a description that conveys the meaning of the "
+"image."
 msgstr "请将占位符替换为能准确传达图片含义的描述。"
 
 #: includes/admin/class-a11yfy-scan-report.php:126
@@ -1153,11 +1136,15 @@ msgid "Manual review checklist"
 msgstr "人工审核检查清单"
 
 #: includes/admin/views/document.php:128
-msgid "These aspects cannot be decided by a machine — a quick human review completes the picture."
+msgid ""
+"These aspects cannot be decided by a machine — a quick human review "
+"completes the picture."
 msgstr "这些方面无法由机器来决定——只需经过人类的快速审核，就能全面了解情况。"
 
 #: includes/admin/views/document.php:161
-msgid "The preview is a visual aid — the findings list on the left is the authoritative, screen-reader-friendly report."
+msgid ""
+"The preview is a visual aid — the findings list on the left is the "
+"authoritative, screen-reader-friendly report."
 msgstr "预览仅供参考——左侧的“结果列表”才是权威且适合屏幕阅读器的报告。"
 
 #: includes/admin/class-a11yfy-admin.php:167
@@ -1168,18 +1155,16 @@ msgstr "本页有 1 条搜索结果"
 msgid "Not sent"
 msgstr "未发送"
 
-#: includes/class-a11yfy-guardrails.php:30
-msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, which would invalidate the signature — send an unsigned "
-"copy instead."
-msgstr "此 PDF 文件带有数字签名。修复操作会重写该文件，从而导致签名失效——请改发一份未签名的副本。"
-
 #: includes/class-a11yfy-guardrails.php:31
-msgid "This PDF contains an XFA form, which cannot be preserved during remediation. Convert it to a regular PDF form first."
+msgid ""
+"This PDF contains an XFA form, which cannot be preserved during "
+"remediation. Convert it to a regular PDF form first."
 msgstr "此 PDF 文件包含一个 XFA 表单，在修复过程中无法保留该表单。请先将其转换为普通 PDF 表单。"
 
 #: includes/class-a11yfy-guardrails.php:32
-msgid "This PDF is a portfolio (a container of embedded files). Remediate the individual documents instead."
+msgid ""
+"This PDF is a portfolio (a container of embedded files). Remediate the "
+"individual documents instead."
 msgstr "此 PDF 文件是一个组合文件（包含嵌入文件的容器）。请改对单个文档进行修复。"
 
 #: includes/admin/class-a11yfy-admin.php:226
@@ -1213,27 +1198,27 @@ msgstr "证书下载失败——请重试。"
 #: includes/admin/class-a11yfy-admin.php:97
 #: includes/admin/class-a11yfy-admin.php:152
 msgid ""
-"This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want "
-"to continue?"
+"This document is digitally signed. Remediation modifies the file, so the "
+"signature will no longer be valid. Do you want to continue?"
 msgstr "此文档已进行数字签名。修复操作会修改该文件，因此签名将不再有效。您要继续吗？"
 
 #: includes/class-a11yfy-guardrails.php:35
 msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, so the signature will no longer be valid — the fix only "
-"starts after you confirm."
+"This PDF is digitally signed. Remediation rewrites the file, so the "
+"signature will no longer be valid — the fix only starts after you confirm."
 msgstr "此 PDF 文件带有数字签名。修复操作会重写该文件，因此签名将不再有效——只有在您确认后，修复操作才会开始。"
 
 #: includes/admin/class-a11yfy-admin.php:190
 #: includes/admin/class-a11yfy-admin.php:593
 #. translators: %d: estimated number of credits.
-msgid "Estimated cost: ~%d credits"
-msgstr "预计费用：约%d积分"
+msgid "Estimated use: ~%d pages"
+msgstr "预计使用量：约 %d 页"
 
 #: includes/admin/class-a11yfy-admin.php:192
 #: includes/admin/class-a11yfy-admin.php:596
 #. translators: 1: minimum credits, 2: maximum credits.
-msgid "Estimated cost: %1$d–%2$d credits"
-msgstr "预计费用：%1$d–%2$d 学分"
+msgid "Estimated use: %1$d–%2$d pages"
+msgstr "预计使用量：%1$d–%2$d 页"
 
 #: includes/admin/class-a11yfy-admin.php:109
 msgid "best effort"
@@ -1242,8 +1227,8 @@ msgstr "尽最大努力"
 #: includes/admin/class-a11yfy-admin.php:110
 #: includes/admin/views/document.php:141
 msgid ""
-"The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available "
-"for free download."
+"The document received the best possible repair but did not fully meet the "
+"PDF/UA-1 standard. The output is available for free download."
 msgstr "该文档已得到最佳修复，但尚未完全符合 PDF/UA-1 标准。修复后的文件可供免费下载。"
 
 #: includes/admin/class-a11yfy-admin.php:447
@@ -1252,15 +1237,10 @@ msgstr "该文档已得到最佳修复，但尚未完全符合 PDF/UA-1 标准�
 msgid "your partner organization"
 msgstr "您的合作伙伴组织"
 
-#: includes/admin/class-a11yfy-admin.php:453
-#. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Your delegated credit allowance is low (%1$d credits left). It is provided by %2$s — ask them to raise your limit."
-msgstr "您的授权信用额度较低（剩余 %1$d 信用额度）。该额度由 %2$s 提供——请联系他们提高您的额度。"
-
 #: includes/admin/class-a11yfy-admin.php:455
 #. translators: %s: parent organization name.
-msgid "Your last remediation was blocked: the delegated credit limit set by %s is exhausted."
-msgstr "您的上次补救操作被阻止：%s 设定的授权信用额度已用尽。"
+msgid "Your last remediation was blocked: the page limit set by %s is used up."
+msgstr "您的上次修复操作被阻止：%s 设定的页面配额已用尽。"
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "The encrypted file is missing its permissions entry"
@@ -1268,12 +1248,14 @@ msgstr "该加密文件缺少权限条目"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen "
-"readers may access the content."
+"The file is encrypted but its encryption settings have no permissions "
+"entry, so there is no guarantee that screen readers may access the content."
 msgstr "该文件虽已加密，但其加密设置中未包含权限条目，因此无法保证屏幕阅读器能够访问其内容。"
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
+msgid ""
+"Re-save the file with encryption settings that explicitly allow "
+"assistive-technology access."
 msgstr "使用明确允许辅助技术访问的加密设置重新保存该文件。"
 
 #: includes/admin/class-a11yfy-scan-report.php:75
@@ -1282,12 +1264,14 @@ msgstr "加密功能会阻止屏幕阅读器访问"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read "
-"the document at all."
+"The file's encryption settings do not allow content extraction by assistive "
+"technology, so a screen reader cannot read the document at all."
 msgstr "该文件的加密设置不允许辅助技术提取内容，因此屏幕阅读器完全无法朗读该文档。"
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Re-save the file with encryption settings that allow assistive-technology access."
+msgid ""
+"Re-save the file with encryption settings that allow assistive-technology "
+"access."
 msgstr "使用允许辅助技术访问的加密设置重新保存该文件。"
 
 #: includes/admin/class-a11yfy-scan-report.php:87
@@ -1296,46 +1280,46 @@ msgstr "文档中未标记的图形元素"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. "
-"PDF/UA validators flag these as untagged content."
+"The document contains lines, filled shapes or gradients that are neither "
+"tagged as content nor marked as decorative. PDF/UA validators flag these as "
+"untagged content."
 msgstr "该文档中包含既未被标记为内容，也未被标记为装饰性的线条、实心形状或渐变。PDF/UA 验证器会将这些内容标记为“未标记内容”。"
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid ""
-"Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry "
-"content."
+"Remediation marks decorative graphics (borders, separators, backgrounds) as "
+"artifacts and tags the ones that carry content."
 msgstr "修复功能会将装饰性图形（边框、分隔线、背景）标记为伪影，并对包含内容的图形进行标记。"
 
 #: includes/admin/views/dashboard.php:41
 #. translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name.
-msgid "Delegated credits: %1$d of %2$d left (provided by %3$s)"
-msgstr "已分配积分：%1$d，剩余 %2$d（由 %3$s 提供）"
+msgid "Available pages: %1$d of %2$d (provided by %3$s)"
+msgstr "可用页面：%1$d 共 %2$d 页（由 %3$s 提供）"
 
 #: includes/admin/views/dashboard.php:44
 #. translators: 1: remaining delegated credits, 2: parent organization name.
-msgid "Delegated credits: %1$d (provided by %2$s)"
-msgstr "委托积分：%1$d（由 %2$s 提供）"
+msgid "Available pages: %1$d (provided by %2$s)"
+msgstr "可用页面：%1$d（由 %2$s 提供）"
 
 #: includes/admin/views/dashboard.php:47
 #. translators: %d: remaining delegated credits.
-msgid "Delegated credits: %d"
-msgstr "已分配学分：%d"
+msgid "Available pages (shared allowance): %d"
+msgstr "可用页面（共享配额）：%d"
 
 #: includes/admin/views/dashboard.php:122
 #. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA/ADA risk)."
-msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA/ADA risk)."
+msgid ""
+"The free scan found %d PDF on this site that does not meet the "
+"accessibility requirements (EAA/ADA risk)."
+msgid_plural ""
+"The free scan found %d PDFs on this site that do not meet the accessibility "
+"requirements (EAA/ADA risk)."
 msgstr[0] "免费扫描发现，本网站上有 %d 个 PDF 文件不符合无障碍要求（存在 EAA/ADA 风险）。"
-
-#: includes/admin/views/dashboard.php:247
-#. translators: %d: number of non-compliant PDFs.
-msgid "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr "有 %d 份文档不符合无障碍要求（存在 EAA/ADA 风险）。"
 
 #: includes/admin/views/dashboard.php:270
 #. translators: 1: minimum credits, 2: maximum credits, 3: current balance.
-msgid "estimated: %1$d–%2$d credits — your balance: %3$d"
-msgstr "预计：%1$d–%2$d 学分 — 您的剩余学分：%3$d"
+msgid "estimated: %1$d–%2$d pages — you have %3$d left"
+msgstr "预计：%1$d–%2$d 页 — 您还剩 %3$d 页"
 
 #: includes/admin/views/document.php:140
 msgid "Best-effort repair applied"
@@ -1346,29 +1330,12 @@ msgstr "已应用“尽最大努力”修复机制"
 msgid "Connected to: %s"
 msgstr "已连接至：%s"
 
-#: includes/admin/views/settings.php:125
-#. translators: 1: parent organization name, 2: delegated credit limit.
-msgid ""
-"Note: your credits are provided by %1$s with a separate limit of %2$d credits per period. Whichever cap is reached "
-"first stops remediation."
-msgstr "注意：您的积分由 %1$s 提供，每个周期设有 %2$d 积分的单独上限。无论哪项上限先达到，补救措施都将停止。"
-
 #: includes/admin/views/settings.php:128
 #. translators: %s: parent organization name.
-msgid "Note: your credits are provided by %s with its own separate limit. Whichever cap is reached first stops remediation."
-msgstr "注意：您的积分由 %s 提供，且有其独立的上限。无论哪一方的上限先达到，补救措施都会停止。"
-
-#: includes/class-a11yfy-queue.php:149
-#. translators: 1: remaining delegated credits, 2: parent organization name.
 msgid ""
-"Your a11yfy delegated credit allowance is down to %1$d credits. PDF remediation will stop when it reaches zero.\n"
-"\n"
-"Your credits are provided by %2$s — ask them to raise your limit, or switch to your own credits in your a11yfy "
-"organization settings."
-msgstr ""
-"您的 a11yfy 委托积分额度已降至 %1$d 积分。当积分降至零时，PDF 修复功能将停止。\n"
-"\n"
-"您的积分由 %2$s 提供——请联系他们提高您的额度，或在 a11yfy 组织设置中切换为使用您自己的积分。"
+"Note: your pages are provided by %s with its own separate limit. Whichever "
+"limit is reached first stops remediation."
+msgstr "注意：您的页面由 %s 提供，且有其独立的配额限制。无论哪一方的配额先用尽，修复操作都会停止。"
 
 #: includes/admin/views/dashboard.php:168
 msgid "On demand"
@@ -1376,14 +1343,9 @@ msgstr "按需"
 
 #: includes/admin/views/dashboard.php:170
 msgid ""
-"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
-"need."
+"Visitors who open a non-accessible PDF can request an accessible version — "
+"you only pay for documents people actually need."
 msgstr "访问者若打开了无法无障碍访问的 PDF 文件，可以申请获取无障碍版本——您只需为用户实际需要的文档付费。"
-
-#: includes/admin/views/dashboard.php:227
-#. translators: 1: number of open visitor requests, 2: number of documents.
-msgid "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr "待处理的访客请求：%1$d（%2$d份文件）。"
 
 #: includes/admin/views/settings.php:104
 msgid "On demand (visitor requests)"
@@ -1391,8 +1353,8 @@ msgstr "按需（访客请求）"
 
 #: includes/admin/views/settings.php:105
 msgid ""
-"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
-"demand."
+"when a visitor clicks a non-accessible PDF, they can request an accessible "
+"version — remediation runs only on real demand."
 msgstr "当访客点击一个不可访问的 PDF 文件时，他们可以请求获取可访问版本——修复操作仅在实际需求时才会执行。"
 
 #: includes/admin/views/settings.php:191
@@ -1401,9 +1363,13 @@ msgstr "访客请求（按需模式）"
 
 #: includes/admin/views/settings.php:193
 msgid ""
-"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
-"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
-msgstr "这些文本会显示在访客点击尚未提供无障碍版本的 PDF 文件时看到的对话框中，以及在无障碍版本准备就绪后收到的电子邮件中。若留空该字段，则使用网站语言的默认文本。"
+"These texts appear in the dialog visitors see when they click a PDF that is "
+"not accessible yet, and in the email they receive when the accessible "
+"version is ready. Leave a field empty to use the built-in text in the site "
+"language."
+msgstr ""
+"这些文本会显示在访客点击尚未提供无障碍版本的 PDF "
+"文件时看到的对话框中，以及在无障碍版本准备就绪后收到的电子邮件中。若留空该字段，则使用网站语言的默认文本。"
 
 #: includes/admin/views/settings.php:198
 msgid "Dialog title"
@@ -1441,10 +1407,6 @@ msgstr "确认信息"
 msgid "Dialog accent color"
 msgstr "对话框的强调色"
 
-#: includes/admin/views/settings.php:234
-msgid "Used for the dialog buttons. Pick a dark enough color: the button label is white and needs at least 4.5:1 contrast."
-msgstr "用于对话框按钮。请选择颜色足够深的颜色：按钮标签为白色，需要至少4.5:1的对比度。"
-
 #: includes/admin/views/settings.php:238
 msgid "Ready-email subject"
 msgstr "预设邮件主题"
@@ -1461,15 +1423,18 @@ msgstr "现成邮件正文"
 
 #: includes/admin/views/settings.php:255
 msgid ""
-"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
-"visitor used."
-msgstr "占位符：{site_name}、{document_title}、{document_url}、{request_date}。为空时，显示访客所用语言的内置文本。"
+"Placeholders: {site_name}, {document_title}, {document_url}, "
+"{request_date}. Empty = built-in text in the language each visitor used."
+msgstr ""
+"占位符：{site_name}、{document_title}、{document_url}、{request_date}"
+"。为空时，显示访客所用语言的内置文本。"
 
 #: includes/class-a11yfy-visitor-notify.php:120
 msgid ""
 "Hello,\n"
 "\n"
-"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
+"Good news: the accessible version of \"{document_title}\" that you "
+"requested on {site_name} is ready.\n"
 "\n"
 "You can download it here:\n"
 "{document_url}\n"
@@ -1489,27 +1454,10 @@ msgstr ""
 "\n"
 "{site_name}"
 
-#: includes/class-a11yfy-visitor-notify.php:184
-#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated credits needed.
-msgid ""
-"Visitors of your site requested accessible PDF versions, but your a11yfy credit balance does not cover the work.\n"
-"\n"
-"Waiting requests: %1$d (%2$d documents)\n"
-"Estimated credits needed: up to %3$d\n"
-"\n"
-"The requests are parked and will start automatically once enough credits are available."
-msgstr ""
-"您的网站访客请求了无障碍PDF版本，但您的a11yfy积分余额不足以支付相关费用。\n"
-"\n"
-"待处理请求：%1$d（%2$d份文档）\n"
-"预计所需积分：最多 %3$d\n"
-"\n"
-"这些请求已被暂存，一旦积分充足，系统将自动开始处理。"
-
 #: includes/class-a11yfy-visitor-notify.php:197
 #. translators: %s: parent organization name.
-msgid "Your credits are provided by %s — ask them to raise your limit."
-msgstr "您的信用额度由 %s 提供——请联系他们提高您的信用额度。"
+msgid "Your pages are provided by %s — ask them to raise your limit."
+msgstr "您的页面由 %s 提供——请联系他们提高您的配额。"
 
 #: includes/class-a11yfy-visitor-notify.php:203
 #. translators: %s: top-up URL.
@@ -1517,8 +1465,8 @@ msgid "Top up at: %s"
 msgstr "充值地址：%s"
 
 #: includes/class-a11yfy-visitor-notify.php:210
-msgid "[a11yfy] Visitor requests are waiting for credits"
-msgstr "[a11yfy] 访客请求正在等待积分"
+msgid "[a11yfy] Visitor requests are waiting for more pages"
+msgstr "[a11yfy] 访客请求正在等待更多页面"
 
 #: includes/class-a11yfy-visitor.php:92
 msgid "An accessible version of this document is already being prepared."
@@ -1550,8 +1498,8 @@ msgstr "该文档目前尚不可用"
 
 #: includes/class-a11yfy-visitor.php:110
 msgid ""
-"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
-"an accessible version."
+"The PDF you are about to open does not currently meet accessibility "
+"requirements. You can open it as it is, or request an accessible version."
 msgstr "您即将打开的 PDF 文件目前不符合无障碍要求。您可以直接打开该文件，或申请获取无障碍版本。"
 
 #: includes/class-a11yfy-visitor.php:111
@@ -1613,14 +1561,16 @@ msgstr "从主题继承按钮样式（推荐）"
 
 #: includes/admin/views/settings.php:237
 msgid ""
-"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
-"style fall back to the accent color below."
+"Block themes style the dialog buttons exactly like the theme buttons. "
+"Classic themes without a machine-readable button style fall back to the "
+"accent color below."
 msgstr "块主题会将对话框按钮的样式设置得与主题按钮完全一致。对于没有机器可读按钮样式的经典主题，将回退到下方的强调色。"
 
 #: includes/admin/views/settings.php:245
 msgid ""
-"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
-"is white and needs at least 4.5:1 contrast."
+"Used for the dialog buttons when theme inheritance is off (and as "
+"fallback). Pick a dark enough color: the button label is white and needs at "
+"least 4.5:1 contrast."
 msgstr "当主题继承功能关闭时（以及作为备用方案），用于对话框按钮。请选择颜色足够深的颜色：按钮标签为白色，需要至少 4.5:1 的对比度。"
 
 #: includes/admin/class-a11yfy-admin.php:114
@@ -1689,16 +1639,20 @@ msgstr "分析完成：未发现机器可检测的问题。"
 #: includes/admin/class-a11yfy-admin.php:482
 #. translators: %d: number of queued PDFs.
 #, php-format
-msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
-msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
-msgstr[0] "a11yfy：%d 个 PDF 已加入修复队列。请在 a11yfy 仪表盘上查看进度。"
+msgid ""
+"a11yfy: %d PDF queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgid_plural ""
+"a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy "
+"Dashboard."
+msgstr[0] "a11yfy：%d 个 PDF 文件已加入修复队列。请在 a11yfy 仪表盘上查看进度。"
 
 #: includes/admin/class-a11yfy-admin.php:645
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d PDF on this site is not accessible"
 msgid_plural "%d PDFs on this site are not accessible"
-msgstr[0] "%d 本网站上的 PDF 文件无法访问"
+msgstr[0] "%d 个 PDF 文件在本站无法访问"
 
 #: includes/admin/class-a11yfy-admin.php:758
 #. translators: %d: number of issues fixed.
@@ -1726,8 +1680,9 @@ msgstr "标签结构为空"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
-"in a meaningful order — the document is effectively untagged."
+"The PDF claims to be tagged, but its structure tree contains no elements at "
+"all. A screen reader finds nothing to read in a meaningful order — the "
+"document is effectively untagged."
 msgstr "该 PDF 声称已添加标签，但其结构树中完全不包含任何元素。屏幕阅读器无法按有意义的顺序读取任何内容——该文档实际上未添加标签。"
 
 #: includes/admin/class-a11yfy-scan-report.php:72
@@ -1740,12 +1695,15 @@ msgstr "文本已被标记，但未与标签结构关联"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
-"tag structure, so this text is skipped as if it were missing."
+"Parts of the text carry content markers, but no element of the tag "
+"structure points to them. Screen readers follow the tag structure, so this "
+"text is skipped as if it were missing."
 msgstr "文本的某些部分带有内容标记，但标签结构中没有任何元素指向它们。屏幕阅读器会遵循标签结构，因此会跳过这段文本，就好像它不存在一样。"
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
+msgid ""
+"Remediation rebuilds the tag structure so every piece of content belongs to "
+"an element."
 msgstr "修复操作会重建标签结构，确保每段内容都归属于某个元素。"
 
 #: includes/admin/views/dashboard.php:223
@@ -1753,14 +1711,14 @@ msgstr "修复操作会重建标签结构，确保每段内容都归属于某个
 #, php-format
 msgid "Waiting visitor requests: %1$d (%2$d document)."
 msgid_plural "Waiting visitor requests: %1$d (%2$d documents)."
-msgstr[0] "待处理的访客请求：%1$d（%2$d 份文档）。"
+msgstr[0] "待处理的访客请求：%1$d（%2$d份文件）。"
 
 #: includes/admin/views/dashboard.php:290
 #. translators: %d: number of non-compliant PDFs.
 #, php-format
 msgid "%d document does not meet the accessibility requirements (EAA/ADA risk)."
 msgid_plural "%d documents do not meet the accessibility requirements (EAA/ADA risk)."
-msgstr[0] "%d 份文档不符合无障碍要求（存在 EAA/ADA 风险）。"
+msgstr[0] "有 %d 份文档不符合无障碍要求（存在 EAA/ADA 风险）。"
 
 #: includes/admin/views/document.php:210
 msgid "Page preview — use the left and right arrow keys to change pages"
@@ -1770,31 +1728,160 @@ msgstr "页面预览——使用左右方向键切换页面"
 msgid "The remediated version was overwritten — it can be restored for free."
 msgstr "修复后的版本已被覆盖——可以免费恢复。"
 
-#: includes/class-a11yfy-guardrails.php:165
-#. translators: 1: estimated credits for this PDF, 2: credits still available under the monthly cap
-#, php-format
-msgid "Remediating this PDF may use up to %1$d credits, but only %2$d remain under the monthly credit cap set for this site."
-msgstr "修复此 PDF 文件最多可能消耗 %1$d 个积分，但根据本网站设定的月度积分上限，目前仅剩 %2$d 个积分。"
-
-#: includes/admin/class-a11yfy-admin.php:789
-msgid "Needs manual review"
-msgstr "需要人工审核"
-
-#: includes/admin/class-a11yfy-admin.php:790
-msgid ""
-"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no credits were "
-"used. The pre-check still reports problems — see Details."
-msgstr "a11yfy 服务未发现其验证工具可检测到的任何 PDF/UA 错误，因此该文件保持原样，且未消耗任何积分。预检查仍报告存在问题——请参阅“详细信息”。"
-
 #: includes/admin/class-a11yfy-admin.php:808
 msgid "Could not be scanned"
 msgstr "无法扫描"
 
 #: includes/admin/class-a11yfy-admin.php:809
 msgid ""
-"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
-"repaired by remediation."
+"The browser check could not read this file. Make sure it opens in a PDF "
+"reader; damaged files can sometimes still be repaired by remediation."
 msgstr "浏览器检查无法读取此文件。请确保在PDF阅读器中打开该文件；受损文件有时仍可通过修复处理恢复。"
+
+#: includes/class-a11yfy-visitor.php
+msgid ""
+"Not enough on its own for the ADA Title II web rule. US state and local "
+"governments, public schools and public universities must make covered PDFs "
+"accessible as posted, not only on request. Choose Automatic mode for new "
+"uploads, and fix the forms and other existing PDFs that people still use "
+"for your services."
+msgstr ""
+"仅靠这一点还不足以满足《美国残疾人法案》（ADA）第二章关于网页无障碍的规定。美国各州和地方政府、公立学校及公立大学必须确保所发布的受规管PDF文件在发"
+"布时即具备无障碍访问功能，而不仅仅是在收到请求时才提供。对于新上传的文件，请选择“自动”模式；同时，请修复用户仍在使用以获取您服务的表单及其他现有PDF"
+"文件。"
+
+#: includes/admin/class-a11yfy-admin.php:225
+msgid "Estimated use: ~1 page"
+msgstr "预计用量：约 1 页"
+
+#: includes/admin/class-a11yfy-admin.php:538
+#, php-format
+msgid ""
+"Your page allowance is low (%1$d page left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgid_plural ""
+"Your page allowance is low (%1$d pages left). It is provided by %2$s — ask "
+"them to raise your limit."
+msgstr[0] "您的页面配额较低（剩余 %1$d 页）。该配额由 %2$s 提供——请联系他们提高您的配额。"
+
+#: includes/admin/class-a11yfy-admin.php:549
+#, php-format
+msgid "You are running low on pages (%d page left). Remediation will stop at zero."
+msgid_plural "You are running low on pages (%d pages left). Remediation will stop at zero."
+msgstr[0] "您的可用页面即将用尽（剩余 %d 页）。当剩余页面数为零时，修复操作将停止。"
+
+#: includes/admin/class-a11yfy-admin.php:722
+#. translators: %d: estimated number of pages.
+#, php-format
+msgid "Estimated use: ~%d page"
+msgid_plural "Estimated use: ~%d pages"
+msgstr[0] "预计使用量：约 %d 页"
+
+#: includes/admin/class-a11yfy-admin.php:794
+msgid "No errors found"
+msgstr "未发现错误"
+
+#: includes/admin/class-a11yfy-admin.php:795
+msgid ""
+"The a11yfy service found no PDF/UA errors its validator can detect, so the "
+"file was left unchanged and no pages were deducted."
+msgstr "a11yfy 服务未发现其验证器可检测到的任何 PDF/UA 错误，因此文件保持原样，且未扣除任何页面。"
+
+#: includes/admin/views/dashboard.php:63
+#. translators: 1: pages spent this month, 2: monthly cap.
+#, php-format
+msgid "This month: %1$d of %2$d page used"
+msgid_plural "This month: %1$d of %2$d pages used"
+msgstr[0] "本月：已使用 %1$d 页，共计 %2$d 页"
+
+#: includes/admin/views/dashboard.php:316
+#. translators: 1: estimated pages, 2: current balance.
+#, php-format
+msgid "estimated: up to ~%1$d page — you have %2$d left"
+msgid_plural "estimated: up to ~%1$d pages — you have %2$d left"
+msgstr[0] "预估：最多 ~%1$d 页 — 您还剩 %2$d 页"
+
+#: includes/admin/views/settings.php:148
+#. translators: 1: parent organization name, 2: delegated page limit.
+#, php-format
+msgid ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d page "
+"per period. Whichever limit is reached first stops remediation."
+msgid_plural ""
+"Note: your pages are provided by %1$s with a separate limit of %2$d pages "
+"per period. Whichever limit is reached first stops remediation."
+msgstr[0] "注意：您的页面由 %1$s 提供，且每个周期有 %2$d 页的单独限制。无论哪项限制先达到，修复操作都会停止。"
+
+#: includes/class-a11yfy-guardrails.php:165
+#. translators: 1: estimated pages for this PDF, 2: pages still available under the monthly cap
+#, php-format
+msgid ""
+"Remediating this PDF may use up to %1$d page, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgid_plural ""
+"Remediating this PDF may use up to %1$d pages, but only %2$d remain under "
+"the monthly page limit set for this site."
+msgstr[0] "修复此 PDF 文件最多可能消耗 %1$d 页，但本网站设定的月度页数限额中仅剩 %2$d 页。"
+
+#: includes/class-a11yfy-queue.php:216
+#. translators: 1: remaining delegated pages, 2: parent organization name.
+#, php-format
+msgid ""
+"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgid_plural ""
+"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop "
+"when it reaches zero.\n"
+"\n"
+"Your pages are provided by %2$s — ask them to raise your limit, or switch "
+"to your own page balance in your a11yfy organization settings."
+msgstr[0] ""
+"您的 a11yfy 页面配额已降至 %1$d 页。当配额归零时，PDF 修复功能将停止。\n"
+"\n"
+"您的页面配额由 %2$s 提供——请联系他们提高配额上限，或在 a11yfy 组织设置中切换至您自己的页面配额。"
+
+#: includes/class-a11yfy-queue.php:223
+#. translators: 1: page balance, 2: top-up URL.
+#, php-format
+msgid ""
+"You have %1$d a11yfy page left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgid_plural ""
+"You have %1$d a11yfy pages left. PDF remediation will stop when you reach "
+"zero.\n"
+"\n"
+"Buy more pages at: %2$s"
+msgstr[0] ""
+"您还剩 %1$d 个 a11yfy 页面。当数量为零时，PDF 修复功能将停止。\n"
+"\n"
+"请前往 %2$s 购买更多页面。"
+
+#: includes/class-a11yfy-visitor-notify.php:190
+#. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated pages needed.
+#, php-format
+msgid ""
+"Visitors of your site requested accessible PDF versions, but you don't have "
+"enough a11yfy pages left for the work.\n"
+"\n"
+"Waiting requests: %1$d\n"
+"Documents: %2$d\n"
+"Estimated pages needed: up to %3$d\n"
+"\n"
+"The requests are parked and will start automatically once enough pages are "
+"available."
+msgstr ""
+"您的网站访客请求了无障碍 PDF 版本，但您剩余的 a11yfy 页面不足以完成此项工作。\n"
+"\n"
+"待处理请求：%1$d\n"
+"文档：%2$d\n"
+"预计所需页面数：最多 %3$d\n"
+"\n"
+"这些请求已被暂存，一旦有足够的页面可用，系统将自动开始处理。"
 
 #: includes/admin/class-a11yfy-admin.php:128
 msgctxt "remediation job status"

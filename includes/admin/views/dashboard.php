@@ -37,20 +37,20 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 						// parent organization — the site owner cannot top it up here.
 						$a11yfy_billing_org = isset( $a11yfy_balance['billing_org_name'] ) ? (string) $a11yfy_balance['billing_org_name'] : '';
 						if ( isset( $a11yfy_balance['limit'] ) && null !== $a11yfy_balance['limit'] && '' !== $a11yfy_billing_org ) {
-							/* translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name. */
-							echo esc_html( sprintf( __( 'Delegated credits: %1$d of %2$d left (provided by %3$s)', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $a11yfy_balance['credits'], (int) $a11yfy_balance['limit'], $a11yfy_billing_org ) );
+							/* translators: 1: remaining delegated pages, 2: page limit, 3: parent organization name. */
+							echo esc_html( sprintf( __( 'Available pages: %1$d of %2$d (provided by %3$s)', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $a11yfy_balance['credits'], (int) $a11yfy_balance['limit'], $a11yfy_billing_org ) );
 						} elseif ( '' !== $a11yfy_billing_org ) {
-							/* translators: 1: remaining delegated credits, 2: parent organization name. */
-							echo esc_html( sprintf( __( 'Delegated credits: %1$d (provided by %2$s)', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $a11yfy_balance['credits'], $a11yfy_billing_org ) );
+							/* translators: 1: remaining delegated pages, 2: parent organization name. */
+							echo esc_html( sprintf( __( 'Available pages: %1$d (provided by %2$s)', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $a11yfy_balance['credits'], $a11yfy_billing_org ) );
 						} else {
-							/* translators: %d: remaining delegated credits. */
-							echo esc_html( sprintf( __( 'Delegated credits: %d', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $a11yfy_balance['credits'] ) );
+							/* translators: %d: remaining delegated pages. */
+							echo esc_html( sprintf( __( 'Available pages (shared allowance): %d', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $a11yfy_balance['credits'] ) );
 						}
 						?>
 					<?php else : ?>
 						<?php
-						/* translators: %d: credit balance. */
-						echo esc_html( sprintf( __( 'Credits: %d', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $a11yfy_balance['credits'] ) );
+						/* translators: %d: page balance. */
+						echo esc_html( sprintf( __( 'Available pages: %d', 'a11yfy-pdf-accessibility-checker-fixer' ), (int) $a11yfy_balance['credits'] ) );
 						?>
 						<a href="https://a11yfy.com" target="_blank" rel="noopener" class="button button-small"><?php esc_html_e( 'Top up', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></a>
 					<?php endif; ?>
@@ -59,8 +59,8 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 			<?php if ( $a11yfy_cap > 0 ) : ?>
 				<span class="a11yfy-cap">
 					<?php
-					/* translators: 1: credits spent this month, 2: monthly cap. */
-					echo esc_html( sprintf( __( 'This month: %1$d / %2$d credits', 'a11yfy-pdf-accessibility-checker-fixer' ), $a11yfy_spend, $a11yfy_cap ) );
+					/* translators: 1: pages spent this month, 2: monthly cap. */
+					echo esc_html( sprintf( _n( 'This month: %1$d of %2$d page used', 'This month: %1$d of %2$d pages used', $a11yfy_cap, 'a11yfy-pdf-accessibility-checker-fixer' ), $a11yfy_spend, $a11yfy_cap ) );
 					?>
 				</span>
 			<?php endif; ?>
@@ -82,7 +82,7 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 		<div class="a11yfy-card a11yfy-optimizer-warning">
 			<h2>⚠️ <?php esc_html_e( 'PDF optimization conflict detected', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></h2>
 			<p>
-				<?php esc_html_e( 'The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, language, PDF/UA metadata) — it can also destroy PDFs already remediated with your a11yfy credits.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
+				<?php esc_html_e( 'The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, language, PDF/UA metadata) — it can also destroy PDFs you already paid to remediate.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
 			</p>
 			<ul>
 				<?php foreach ( $a11yfy_optimizers as $a11yfy_opt ) : ?>
@@ -150,22 +150,26 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 								</span>
 							</label>
 							<span class="a11yfy-wizard__cap">
-								<label for="a11yfy-wizard-cap"><?php esc_html_e( 'Monthly credit cap', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></label>
+								<label for="a11yfy-wizard-cap"><?php esc_html_e( 'Monthly page limit', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></label>
 								<input type="number" min="0" step="1" id="a11yfy-wizard-cap" name="a11yfy_monthly_cap" value="<?php echo esc_attr( $a11yfy_cap ); ?>" class="small-text" aria-describedby="a11yfy-wizard-cap-desc" />
 								<span class="description" id="a11yfy-wizard-cap-desc"><?php esc_html_e( '0 = no monthly limit.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></span>
 							</span>
 						</span>
 					</div>
 
-					<label class="a11yfy-wizard__option">
-						<input type="radio" name="a11yfy_mode" value="on_demand" />
+					<?php // The note sits OUTSIDE the <label>: it is the radio's description, not part of its name. ?>
+					<div class="a11yfy-wizard__option">
+						<input type="radio" name="a11yfy_mode" value="on_demand" id="a11yfy-wizard-mode-on-demand" aria-describedby="a11yfy-wizard-on-demand-note" />
 						<span class="a11yfy-wizard__body">
-							<strong><?php esc_html_e( 'On demand', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></strong>
-							<span class="a11yfy-wizard__desc">
-								<?php esc_html_e( 'Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually need.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
-							</span>
+							<label for="a11yfy-wizard-mode-on-demand">
+								<strong><?php esc_html_e( 'On demand', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></strong>
+								<span class="a11yfy-wizard__desc">
+									<?php esc_html_e( 'Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually need.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?>
+								</span>
+							</label>
+							<span class="description a11yfy-mode-note" id="a11yfy-wizard-on-demand-note"><?php echo esc_html( A11yfy_Visitor::on_demand_notice() ); ?></span>
 						</span>
-					</label>
+					</div>
 
 					<label class="a11yfy-wizard__option">
 						<input type="radio" name="a11yfy_mode" value="manual" />
@@ -308,8 +312,8 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 					if ( $a11yfy_estimate['min'] === $a11yfy_estimate['max'] ) {
 						echo esc_html(
 							sprintf(
-								/* translators: 1: estimated credits, 2: current balance. */
-								__( 'estimated: up to ~%1$d credits — your balance: %2$d', 'a11yfy-pdf-accessibility-checker-fixer' ),
+								/* translators: 1: estimated pages, 2: current balance. */
+								_n( 'estimated: up to ~%1$d page — you have %2$d left', 'estimated: up to ~%1$d pages — you have %2$d left', $a11yfy_estimate['max'], 'a11yfy-pdf-accessibility-checker-fixer' ),
 								$a11yfy_estimate['max'],
 								$a11yfy_balance_credits
 							)
@@ -317,8 +321,8 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 					} else {
 						echo esc_html(
 							sprintf(
-								/* translators: 1: minimum credits, 2: maximum credits, 3: current balance. */
-								__( 'estimated: %1$d–%2$d credits — your balance: %3$d', 'a11yfy-pdf-accessibility-checker-fixer' ),
+								/* translators: 1: minimum pages, 2: maximum pages, 3: current balance. */
+								__( 'estimated: %1$d–%2$d pages — you have %3$d left', 'a11yfy-pdf-accessibility-checker-fixer' ),
 								$a11yfy_estimate['min'],
 								$a11yfy_estimate['max'],
 								$a11yfy_balance_credits
@@ -340,7 +344,7 @@ $a11yfy_wizard   = $a11yfy_connected && $a11yfy_can_pay && ! A11yfy_Settings::ge
 						<th><?php esc_html_e( 'File', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></th>
 						<th><?php esc_html_e( 'Status', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></th>
 						<th><?php esc_html_e( 'Result', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></th>
-						<th><?php esc_html_e( 'Credits', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></th>
+						<th><?php esc_html_e( 'Pages used', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></th>
 					</tr>
 				</thead>
 				<tbody></tbody>

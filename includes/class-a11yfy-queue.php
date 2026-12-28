@@ -177,6 +177,7 @@ class A11yfy_Queue {
 		}
 
 		set_transient( 'a11yfy_balance', $balance, 15 * MINUTE_IN_SECONDS );
+		A11yfy_Guardrails::store_credit_rates( $balance );
 
 		if ( $has_pending ) {
 			self::resume_pending( $balance );
@@ -211,22 +212,22 @@ class A11yfy_Queue {
 				$org  = isset( $balance['billing_org_name'] ) ? (string) $balance['billing_org_name'] : '';
 				$org  = '' !== $org ? $org : __( 'your partner organization', 'a11yfy-pdf-accessibility-checker-fixer' );
 				$body = sprintf(
-					/* translators: 1: remaining delegated credits, 2: parent organization name. */
-					__( "Your a11yfy delegated credit allowance is down to %1\$d credits. PDF remediation will stop when it reaches zero.\n\nYour credits are provided by %2\$s — ask them to raise your limit, or switch to your own credits in your a11yfy organization settings.", 'a11yfy-pdf-accessibility-checker-fixer' ),
+					/* translators: 1: remaining delegated pages, 2: parent organization name. */
+					_n( "Your a11yfy page allowance is down to %1\$d page. PDF remediation will stop when it reaches zero.\n\nYour pages are provided by %2\$s — ask them to raise your limit, or switch to your own page balance in your a11yfy organization settings.", "Your a11yfy page allowance is down to %1\$d pages. PDF remediation will stop when it reaches zero.\n\nYour pages are provided by %2\$s — ask them to raise your limit, or switch to your own page balance in your a11yfy organization settings.", (int) $balance['credits'], 'a11yfy-pdf-accessibility-checker-fixer' ),
 					(int) $balance['credits'],
 					$org
 				);
 			} else {
 				$body = sprintf(
-					/* translators: 1: credit balance, 2: top-up URL. */
-					__( "Your a11yfy credit balance is down to %1\$d credits. PDF remediation will stop when it reaches zero.\n\nTop up at: %2\$s", 'a11yfy-pdf-accessibility-checker-fixer' ),
+					/* translators: 1: page balance, 2: top-up URL. */
+					_n( "You have %1\$d a11yfy page left. PDF remediation will stop when you reach zero.\n\nBuy more pages at: %2\$s", "You have %1\$d a11yfy pages left. PDF remediation will stop when you reach zero.\n\nBuy more pages at: %2\$s", (int) $balance['credits'], 'a11yfy-pdf-accessibility-checker-fixer' ),
 					(int) $balance['credits'],
 					'https://a11yfy.com'
 				);
 			}
 			wp_mail(
 				A11yfy_Settings::notify_email(),
-				__( '[a11yfy] Low credit balance', 'a11yfy-pdf-accessibility-checker-fixer' ),
+				__( '[a11yfy] You are running low on pages', 'a11yfy-pdf-accessibility-checker-fixer' ),
 				$body
 			);
 			update_option( self::LOW_CREDIT_NOTIFIED_OPTION, time(), false );
@@ -285,6 +286,7 @@ class A11yfy_Queue {
 			return is_array( $cached ) ? $cached : null;
 		}
 		set_transient( 'a11yfy_balance', $balance, 15 * MINUTE_IN_SECONDS );
+		A11yfy_Guardrails::store_credit_rates( $balance );
 		return $balance;
 	}
 }

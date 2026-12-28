@@ -510,6 +510,24 @@ class Test_A11yfy_Visitor extends WP_UnitTestCase {
 		$this->assertCount( 0, $this->request_rows( $doc['id'] ) );
 	}
 
+	/**
+	 * The legal note must be tied to the on-demand radio on both screens
+	 * where the mode is chosen.
+	 */
+	public function test_on_demand_notice_is_linked_to_the_mode_radio() {
+		$this->assertStringContainsString( 'ADA Title II', A11yfy_Visitor::on_demand_notice() );
+		$views = array(
+			'settings.php'  => 'a11yfy_mode_on_demand_note',
+			'dashboard.php' => 'a11yfy-wizard-on-demand-note',
+		);
+		foreach ( $views as $file => $id ) {
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$html = file_get_contents( dirname( __DIR__, 2 ) . '/includes/admin/views/' . $file );
+			$this->assertMatchesRegularExpression( '/value="on_demand"[^>]*aria-describedby="' . $id . '"/', $html );
+			$this->assertStringContainsString( 'id="' . $id . '"><?php echo esc_html( A11yfy_Visitor::on_demand_notice() ); ?>', $html );
+		}
+	}
+
 	public function test_mode_whitelist_accepts_on_demand() {
 		A11yfy_Settings::update( array( 'mode' => 'on_demand' ) );
 		$this->assertSame( 'on_demand', A11yfy_Settings::get( 'mode' ) );

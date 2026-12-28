@@ -31,6 +31,11 @@ class Test_A11yfy_Guardrails_Blockers extends WP_UnitTestCase {
 
 		$this->assertFalse( A11yfy_Guardrails::is_signed_pdf( $plain, filesize( $plain ) ) );
 		$this->assertTrue( A11yfy_Guardrails::is_signed_pdf( $signed, filesize( $signed ) ) );
+
+		// Adobe usage rights (Reader-extended form): same dictionary, no signer.
+		$ur3 = wp_tempnam( 'ur3.pdf' );
+		file_put_contents( $ur3, "%PDF-1.7\n/Type /Sig /ByteRange [0 100 200 100] /Contents <00> /Reference [<</TransformMethod /UR3>>]\n%%EOF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		$this->assertFalse( A11yfy_Guardrails::is_signed_pdf( $ur3, filesize( $ur3 ) ) );
 	}
 
 	public function test_check_skips_on_stored_blocker_code() {

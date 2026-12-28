@@ -112,7 +112,7 @@ test( 'requesting an accessible version with enough credits queues the job', asy
 } );
 
 test( 'without enough credits the request is parked as pending_credit', async ( { page } ) => {
-	cli( 'balance 1' );
+	cli( 'balance 0' );
 	const link = await openVisitorPage( page, 'not_accessible', fx.bad_b.url );
 	await link.click();
 
@@ -199,6 +199,7 @@ test( 'admin: settings page shows the on_demand mode radio and the visitor text 
 
 	await page.goto( '/wp-admin/admin.php?page=a11yfy-settings' );
 	await expect( page.locator( 'input[name="a11yfy_mode"][value="on_demand"]' ) ).toBeChecked();
+	await expect( page.locator( 'input[name="a11yfy_mode"][value="on_demand"]' ) ).toHaveAccessibleDescription( /ADA Title II/ );
 	await expect( page.locator( '#a11yfy_visitor_modal_title' ) ).toBeVisible();
 	await expect( page.locator( '#a11yfy_visitor_email_body' ) ).toBeVisible();
 	// The placeholder carries the localized default text.

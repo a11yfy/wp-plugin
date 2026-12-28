@@ -92,7 +92,7 @@ class A11yfy_CLI {
 			WP_CLI::error( 'No attachment IDs given (pass IDs or --all-failing).' );
 		}
 		$estimate = A11yfy_Guardrails::estimate( $ids );
-		WP_CLI::log( sprintf( '%d PDF(s), estimated %d–%d credits.', count( $ids ), $estimate['min'], $estimate['max'] ) );
+		WP_CLI::log( sprintf( '%d PDF(s), estimated %d–%d pages.', count( $ids ), $estimate['min'], $estimate['max'] ) );
 		if ( \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false ) ) {
 			return;
 		}

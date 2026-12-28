@@ -109,6 +109,10 @@ div.a11yfy-wizard__option { cursor: default; }
 /* A wizard havi-plafon magyarázata külön sorba (ne folyjon egybe az inputtal). */
 .a11yfy-wizard__cap .description { display: block; margin-top: 4px; }
 
+/* Legal note under the on-demand mode option (settings + wizard). */
+.a11yfy-mode-note { display: block; max-width: 640px; margin: 4px 0 12px; }
+.form-table .a11yfy-mode-note { margin-inline-start: 24px; }
+
 .a11yfy-progress { margin-left: 12px; font-style: italic; }
 .a11yfy-estimate { margin-left: 12px; color: #3c434a; }
 

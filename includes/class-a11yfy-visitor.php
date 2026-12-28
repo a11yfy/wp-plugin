@@ -136,6 +136,18 @@ class A11yfy_Visitor {
 		);
 	}
 
+	/**
+	 * Admin-facing legal note shown next to the on-demand mode option
+	 * (Settings and the onboarding wizard). 28 CFR 35.200/35.202: covered
+	 * PDFs have to be accessible as posted; a copy on request only fits the
+	 * documents exempt under 35.201.
+	 *
+	 * @return string
+	 */
+	public static function on_demand_notice() {
+		return __( 'Not enough on its own for the ADA Title II web rule. US state and local governments, public schools and public universities must make covered PDFs accessible as posted, not only on request. Choose Automatic mode for new uploads, and fix the forms and other existing PDFs that people still use for your services.', 'a11yfy-pdf-accessibility-checker-fixer' );
+	}
+
 	// ── REST endpoints ─────────────────────────────────────────────────────
 
 	public static function register_routes() {
