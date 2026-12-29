@@ -99,6 +99,10 @@ $a11yfy_file          = get_attached_file( $a11yfy_doc_id );
 				<?php $a11yfy_estimate = A11yfy_Admin::credit_estimate_label( $a11yfy_doc_id ); ?>
 				<span id="a11yfy-doc-estimate" class="a11yfy-credit-est" <?php echo $a11yfy_estimate ? '' : 'hidden'; ?>><?php echo esc_html( $a11yfy_estimate ); ?></span>
 			<?php endif; ?>
+			<?php $a11yfy_last_job = $a11yfy_active ? null : A11yfy_Jobs::latest_for_attachment( $a11yfy_doc_id ); ?>
+			<?php if ( $a11yfy_last_job && A11yfy_Ajax::can_recheck( $a11yfy_last_job ) ) : ?>
+				<button type="button" class="button" id="a11yfy-doc-recheck"><?php esc_html_e( 'Check status again', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></button>
+			<?php endif; ?>
 			<button type="button" class="button" id="a11yfy-doc-rescan"><?php esc_html_e( 'Re-run the check', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></button>
 			<button type="button" class="button" id="a11yfy-doc-print"><?php esc_html_e( 'Print report', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></button>
 			<?php if ( $a11yfy_active && $a11yfy_map_row && ! empty( $a11yfy_map_row['backup_path'] ) && file_exists( $a11yfy_map_row['backup_path'] ) ) : ?>
@@ -125,6 +129,9 @@ $a11yfy_file          = get_attached_file( $a11yfy_doc_id );
 				</a>
 			<?php endif; ?>
 		</p>
+		<?php if ( $a11yfy_last_job && in_array( $a11yfy_last_job['status'], array( 'failed', 'stalled' ), true ) && A11yfy_Jobs::support_note( $a11yfy_last_job ) ) : ?>
+			<p><?php echo esc_html( A11yfy_Jobs::support_note( $a11yfy_last_job ) ); ?></p>
+		<?php endif; ?>
 		<p id="a11yfy-doc-blocked" class="a11yfy-doc__blocked" <?php echo $a11yfy_blocked ? '' : 'hidden'; ?>>
 			<?php echo $a11yfy_blocked ? esc_html( '⚠ ' . $a11yfy_blocked_msg ) : ''; ?>
 		</p>

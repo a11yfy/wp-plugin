@@ -786,6 +786,39 @@
 			window.print();
 		} );
 
+		var recheckBtn = document.getElementById( 'a11yfy-doc-recheck' );
+		if ( recheckBtn ) {
+			recheckBtn.addEventListener( 'click', function () {
+				if ( isInert( recheckBtn ) ) {
+					return;
+				}
+				var label = recheckBtn.textContent;
+				recheckBtn.setAttribute( 'aria-disabled', 'true' );
+				recheckBtn.setAttribute( 'aria-busy', 'true' );
+				recheckBtn.textContent = a11yfyDoc.i18n.working;
+				var show = function ( message ) {
+					recheckBtn.textContent = label;
+					recheckBtn.removeAttribute( 'aria-disabled' );
+					recheckBtn.removeAttribute( 'aria-busy' );
+					var notice = document.getElementById( 'a11yfy-doc-blocked' );
+					if ( notice ) {
+						notice.textContent = message;
+						notice.hidden = false;
+					}
+					announce( message );
+				};
+				post( 'a11yfy_recheck', { id: a11yfyDoc.attachment.id } ).then( function ( response ) {
+					show( ( response && response.data && response.data.message ) || a11yfyDoc.i18n.error );
+					if ( response && response.success && 'done' === response.data.state ) {
+						// The stored file was replaced: show the new one.
+						window.setTimeout( function () { window.location.reload(); }, 1500 );
+					}
+				} ).catch( function () {
+					show( a11yfyDoc.i18n.error );
+				} );
+			} );
+		}
+
 		var fixBtn = document.getElementById( 'a11yfy-doc-fix' );
 		if ( fixBtn ) {
 			var showFixError = function ( message ) {

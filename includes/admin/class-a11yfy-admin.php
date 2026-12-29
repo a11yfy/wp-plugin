@@ -25,6 +25,7 @@ class A11yfy_Admin {
 		add_action( 'admin_post_a11yfy_save_settings', array( __CLASS__, 'save_settings' ) );
 		add_action( 'admin_post_a11yfy_save_onboarding', array( __CLASS__, 'save_onboarding' ) );
 		add_action( 'admin_post_a11yfy_dismiss_connect_notice', array( __CLASS__, 'dismiss_connect_notice' ) );
+		add_action( 'admin_post_a11yfy_send_diagnostics', array( __CLASS__, 'send_diagnostics' ) );
 		add_action( 'admin_post_a11yfy_download_certificate', array( __CLASS__, 'download_certificate' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'notices' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( A11YFY_PLUGIN_FILE ), array( __CLASS__, 'plugin_action_links' ) );
@@ -124,6 +125,9 @@ class A11yfy_Admin {
 					// Row-action results, announced to screen readers.
 					'remediateDone'      => __( 'Remediation requested. The status of the file is updated in the list.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					'restoreDone'        => __( 'The original file was restored.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					'recheck'            => __( 'Check status again', 'a11yfy-pdf-accessibility-checker-fixer' ),
+					/* translators: %s: file name. */
+					'recheckFor'         => __( 'Check status again: %s', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					'reapplyDone'        => __( 'The fix was re-applied.', 'a11yfy-pdf-accessibility-checker-fixer' ),
 					// Remediation job status codes → user-facing labels.
 					'jobStatus'          => array(
@@ -414,6 +418,25 @@ class A11yfy_Admin {
 	}
 
 	/**
+	 * Settings → "Send diagnostics" (admin_post): one report per click.
+	 */
+	public static function send_diagnostics() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do that.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+		}
+		check_admin_referer( 'a11yfy_send_diagnostics' );
+		$sent = A11yfy_Diagnostics::send();
+		$args = is_wp_error( $sent )
+			? array( 'a11yfy_notice' => 'diagnostics_failed' )
+			: array(
+				'a11yfy_notice' => 'diagnostics_sent',
+				'a11yfy_ref'    => $sent,
+			);
+		wp_safe_redirect( add_query_arg( $args, admin_url( 'admin.php?page=a11yfy-settings' ) ) );
+		exit;
+	}
+
+	/**
 	 * Onboarding wizard save (§13.5) — one decision: mode + monthly cap.
 	 */
 	public static function save_onboarding() {
@@ -458,7 +481,7 @@ class A11yfy_Admin {
 		// Settings/dashboard feedback (own pages only).
 		$own_pages = array( 'a11yfy_page_a11yfy-settings', 'toplevel_page_a11yfy' );
 		if ( in_array( $screen->id, $own_pages, true ) && isset( $_GET['a11yfy_notice'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$map  = array(
+			$map = array(
 				'saved'                  => array( 'success', __( 'Settings saved.', 'a11yfy-pdf-accessibility-checker-fixer' ) ),
 				'connected'              => array( 'success', __( 'Connected to a11yfy — the API key works.', 'a11yfy-pdf-accessibility-checker-fixer' ) ),
 				'connected_webhook'      => array( 'success', __( 'Connected to a11yfy — instant (webhook) status updates are enabled.', 'a11yfy-pdf-accessibility-checker-fixer' ) ),
@@ -471,7 +494,11 @@ class A11yfy_Admin {
 				'connect_state_mismatch' => array( 'error', __( 'The connect response could not be verified (expired or tampered request). Please try again.', 'a11yfy-pdf-accessibility-checker-fixer' ) ),
 				'onboarded'              => array( 'success', __( 'All set — a11yfy is ready to work.', 'a11yfy-pdf-accessibility-checker-fixer' ) ),
 			);
-			$code = sanitize_key( wp_unslash( $_GET['a11yfy_notice'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$ref = isset( $_GET['a11yfy_ref'] ) ? substr( preg_replace( '/[^A-Za-z0-9]/', '', sanitize_text_field( wp_unslash( $_GET['a11yfy_ref'] ) ) ), 0, 16 ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			/* translators: 1: reference number, 2: support email address. */
+			$map['diagnostics_sent']   = array( 'success', sprintf( __( 'Diagnostics sent. Your reference number is %1$s. Include it when you write to %2$s.', 'a11yfy-pdf-accessibility-checker-fixer' ), $ref, 'support@a11yfy.com' ) );
+			$map['diagnostics_failed'] = array( 'error', __( 'The diagnostics could not be sent. Please try again later.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+			$code                      = sanitize_key( wp_unslash( $_GET['a11yfy_notice'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			if ( isset( $map[ $code ] ) ) {
 				printf( '<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>', esc_attr( $map[ $code ][0] ), esc_html( $map[ $code ][1] ) );
 			}
@@ -775,8 +802,8 @@ class A11yfy_Admin {
 			return '<span class="a11yfy-badge a11yfy-badge--busy">⏳ ' . esc_html__( 'Remediation in progress…', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span>';
 		}
 		if ( $job && in_array( $job['status'], array( 'failed', 'stalled' ), true ) ) {
-			return '<span class="a11yfy-badge a11yfy-badge--err" title="' . esc_attr( (string) $job['error_message'] ) . '">✗ '
-				. esc_html__( 'Remediation failed', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span>';
+			return '<span class="a11yfy-badge a11yfy-badge--err">✗ '
+				. esc_html__( 'Remediation failed', 'a11yfy-pdf-accessibility-checker-fixer' ) . '</span> <span class="a11yfy-badge__reason">' . esc_html( A11yfy_Jobs::failure_message( $job ) ) . '</span>';
 		}
 
 		// A user-initiated Fix the guardrail skipped (no job row was created —

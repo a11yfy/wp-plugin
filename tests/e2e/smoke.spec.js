@@ -17,6 +17,9 @@ test.beforeAll( () => {
 
 async function login( page ) {
 	await page.goto( '/wp-login.php' );
+	// The login page moves the focus to the user name 200 ms after loading;
+	// filling before that puts the password into the wrong field.
+	await expect( page.locator( '#user_login' ) ).toBeFocused();
 	await page.fill( '#user_login', process.env.WP_ADMIN_USER || 'admin' );
 	await page.fill( '#user_pass', process.env.WP_ADMIN_PASS || 'password' );
 	await page.click( '#wp-submit' );

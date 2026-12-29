@@ -4,7 +4,7 @@ Tags: accessibility, pdf, ada, eaa, wcag
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,6 +57,7 @@ What is sent and when:
 
 * **When you remediate a PDF** (manually, via bulk action, through the automatic mode you enabled, or when a visitor requests an accessible version in the on-demand mode you enabled): the PDF file itself, its file name, and your API key are sent to `https://a11yfy.com/v1/jobs`. Processing happens in the EU. A requester's email address is stored only on your site and is never sent to the a11yfy API.
 * **Balance / job status checks**: your API key is sent with each request; no document content.
+* **When you press "Send diagnostics"** on the settings page: your WordPress, PHP and plugin versions, the plugin settings, the state of the background queue, and the job IDs and error codes of recent failed fixes. No file names, documents or email addresses. The page shows the full report before you send it.
 
 The plugin never sends analytics, usage statistics, or any data about your site visitors. Data processing terms: https://a11yfy.com/privacy — Terms of service: https://a11yfy.com/terms
 
@@ -127,6 +128,12 @@ The bundled analysis engine is built from human-readable source with esbuild. Un
 5. One-question onboarding: automatic or manual remediation, with an optional monthly page limit (0 = no limit).
 
 == Changelog ==
+
+= 1.4.0 =
+* A failed fix now says what went wrong and what to do next, and shows a reference number for support.
+* New "Check status again" button: asks the a11yfy service about a file right away, without waiting for the background queue.
+* Files that finish later, for example after a11yfy support repaired them, are now downloaded and saved automatically within about an hour.
+* New "Send diagnostics" button on the settings page. Nothing is sent until you press it, and you can read the report first.
 
 = 1.3.0 =
 * Estimates, balances and limits are now shown in pages instead of credits: one page of a PDF is one page of your balance.

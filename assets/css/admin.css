@@ -363,3 +363,6 @@ div.a11yfy-wizard__option { cursor: default; }
 	color: #50575e;
 	font-size: 12px;
 }
+
+/* Support report preview on the settings page. */
+.a11yfy-diagnostics { max-height: 320px; overflow: auto; padding: 12px; background: #fff; border: 1px solid #c3c4c7; }

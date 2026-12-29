@@ -452,8 +452,6 @@
 			status.className = 'a11yfy-status a11yfy-status--' + ( bestEffort ? 'besteffort' : job.status );
 			if ( bestEffort ) {
 				status.title = a11yfyAdmin.i18n.bestEffortNote;
-			} else if ( job.error_message ) {
-				status.title = job.error_message;
 			}
 			tr.appendChild( status );
 
@@ -471,8 +469,21 @@
 				}
 			} else if ( job.error_message ) {
 				result.textContent = job.error_message;
+				if ( job.support_note ) {
+					var support = document.createElement( 'span' );
+					support.className = 'a11yfy-cell-note';
+					support.textContent = job.support_note;
+					result.appendChild( document.createElement( 'br' ) );
+					result.appendChild( support );
+				}
 			} else {
 				result.textContent = '—';
+			}
+			if ( job.can_recheck ) {
+				var recheck = actionButton( 'a11yfy-recheck', job.attachment_id, a11yfyAdmin.i18n.recheck );
+				recheck.setAttribute( 'aria-label', sprintf( a11yfyAdmin.i18n.recheckFor, job.file_name ) );
+				result.appendChild( document.createElement( 'br' ) );
+				result.appendChild( recheck );
 			}
 			tr.appendChild( result );
 
@@ -877,10 +888,11 @@
 		a11yfy_remediate: 'remediateDone',
 		a11yfy_restore: 'restoreDone',
 		a11yfy_reapply: 'reapplyDone',
+		a11yfy_recheck: '', // The server says what it found.
 	};
 
 	document.addEventListener( 'click', function ( event ) {
-		var link = event.target.closest ? event.target.closest( '.a11yfy-remediate, .a11yfy-restore, .a11yfy-reapply' ) : null;
+		var link = event.target.closest ? event.target.closest( '.a11yfy-remediate, .a11yfy-restore, .a11yfy-reapply, .a11yfy-recheck' ) : null;
 		if ( ! link ) {
 			return;
 		}
@@ -893,6 +905,8 @@
 			action = 'a11yfy_restore';
 		} else if ( link.classList.contains( 'a11yfy-reapply' ) ) {
 			action = 'a11yfy_reapply';
+		} else if ( link.classList.contains( 'a11yfy-recheck' ) ) {
+			action = 'a11yfy_recheck';
 		}
 		// Digitally signed PDF: explicit confirmation before the signature is
 		// invalidated by remediation.
@@ -920,7 +934,7 @@
 					fail( response && response.data && response.data.message );
 					return;
 				}
-				var doneText = a11yfyAdmin.i18n[ ACTION_DONE[ action ] ];
+				var doneText = a11yfyAdmin.i18n[ ACTION_DONE[ action ] ] || response.data.message;
 				if ( document.getElementById( 'a11yfy-pdfs-table' ) ) {
 					// Dashboard: refresh in place — renderPdfRows keeps the
 					// keyboard focus in the row, the live region reports.

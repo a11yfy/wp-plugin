@@ -281,6 +281,67 @@ class A11yfy_RemediateService {
 	}
 
 	/**
+	 * Ask the service about one job right now and act on the answer. Also picks
+	 * up a job this site recorded as failed or stalled that has finished since
+	 * (repaired by a11yfy support, or simply late).
+	 *
+	 * @param int $row_id Jobs table row ID.
+	 * @return string|WP_Error Resulting state: done|failed|processing.
+	 */
+	public static function recheck( $row_id ) {
+		$row = A11yfy_Jobs::get( $row_id );
+		if ( ! $row || ! $row['job_id'] ) {
+			return new WP_Error( 'a11yfy_no_job', __( 'This file has no job at the a11yfy service. Start the fix again.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+		}
+		if ( 'done' === $row['status'] ) {
+			return 'done';
+		}
+
+		$client = new A11yfy_ApiClient();
+		$status = $client->job_status( $row['job_id'] );
+		if ( is_wp_error( $status ) ) {
+			return $status;
+		}
+		$state    = isset( $status['status'] ) ? $status['status'] : 'processing';
+		$terminal = in_array( $state, array( 'done', 'failed', 'partial' ), true );
+		$closed   = in_array( $row['status'], array( 'failed', 'stalled' ), true );
+
+		if ( $closed && 'failed' === $state ) {
+			if ( ! empty( $status['error']['code'] ) ) {
+				A11yfy_Jobs::update(
+					$row_id,
+					array(
+						'status'        => 'failed',
+						'error_code'    => substr( (string) $status['error']['code'], 0, 64 ),
+						'error_message' => isset( $status['error']['message'] ) ? sanitize_text_field( (string) $status['error']['message'] ) : null,
+					)
+				);
+			}
+			return 'failed';
+		}
+		if ( $closed ) {
+			// The result belongs to the submitted bytes: never put it over a
+			// file that was replaced, or fixed by a newer job, in the meantime.
+			$latest = A11yfy_Jobs::latest_for_attachment( (int) $row['attachment_id'] );
+			$file   = get_attached_file( (int) $row['attachment_id'] );
+			if ( ! $latest || (int) $latest['id'] !== (int) $row['id'] || ! $file || ! file_exists( $file ) || hash_file( 'sha256', $file ) !== $row['file_hash'] ) {
+				return new WP_Error( 'a11yfy_file_changed', __( 'The file changed after the fix was requested. Start the fix again.', 'a11yfy-pdf-accessibility-checker-fixer' ) );
+			}
+			if ( ! A11yfy_Jobs::reopen( $row_id ) ) {
+				return 'processing';
+			}
+			if ( ! $terminal ) {
+				A11yfy_Queue::schedule_poll( $row_id, 15 );
+			}
+		}
+		if ( $terminal ) {
+			self::finalize( $row_id );
+		}
+		$row = A11yfy_Jobs::get( $row_id );
+		return in_array( $row['status'], array( 'done', 'failed' ), true ) ? $row['status'] : 'processing';
+	}
+
+	/**
 	 * Backoff: 15s → 30s → 60s → 120s → capped at 300s.
 	 */
 	private static function poll_delay( $attempts ) {
@@ -328,8 +389,9 @@ class A11yfy_RemediateService {
 		);
 
 		if ( isset( $result['status'] ) && 'failed' === $result['status'] ) {
-			$fields['status']     = 'failed';
-			$fields['error_code'] = 'remediation_failed';
+			$fields['status']        = 'failed';
+			$fields['error_code']    = ! empty( $result['error']['code'] ) ? substr( (string) $result['error']['code'], 0, 64 ) : 'remediation_failed';
+			$fields['error_message'] = ! empty( $result['error']['message'] ) ? sanitize_text_field( (string) $result['error']['message'] ) : null;
 			A11yfy_Jobs::update( $row_id, $fields );
 			self::fire_finished( $row_id, 'failed' );
 			return;

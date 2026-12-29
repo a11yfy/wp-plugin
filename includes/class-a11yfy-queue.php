@@ -22,6 +22,7 @@ class A11yfy_Queue {
 		add_action( 'a11yfy_submit_job', array( 'A11yfy_RemediateService', 'submit' ), 10, 2 );
 		add_action( 'a11yfy_retry_submit', array( 'A11yfy_RemediateService', 'do_submit' ) );
 		add_action( 'a11yfy_poll_job', array( 'A11yfy_RemediateService', 'poll' ) );
+		add_action( 'a11yfy_recheck_job', array( 'A11yfy_RemediateService', 'recheck' ) );
 		add_action( 'a11yfy_triage', array( 'A11yfy_Triage', 'run' ) );
 		add_action( 'a11yfy_reconcile', array( __CLASS__, 'reconcile' ) );
 		add_action( 'a11yfy_credit_check', array( __CLASS__, 'credit_check' ) );
@@ -117,6 +118,44 @@ class A11yfy_Queue {
 		}
 	}
 
+	public static function schedule_recheck( $row_id, $delay_seconds ) {
+		if ( self::available() ) {
+			as_schedule_single_action( time() + $delay_seconds, 'a11yfy_recheck_job', array( (int) $row_id ), self::GROUP );
+		} else {
+			wp_schedule_single_event( time() + $delay_seconds, 'a11yfy_recheck_job', array( (int) $row_id ) );
+		}
+	}
+
+	/**
+	 * Fetch files that were finished after this site recorded them as failed:
+	 * the balance answer lists the jobs a11yfy support repaired, and a stalled
+	 * job may simply have finished late (a long queue at the service). A failed
+	 * row is tried at most once a day, so a file that cannot be saved does not
+	 * loop; a stalled one is asked about on every hourly run.
+	 *
+	 * @param array $balance Fresh /v1/balance payload.
+	 * @param array $rows    A11yfy_Jobs::recoverable_rows().
+	 */
+	private static function pick_up_late_results( array $balance, array $rows ) {
+		$finished = array();
+		foreach ( isset( $balance['job_updates'] ) ? (array) $balance['job_updates'] : array() as $update ) {
+			if ( isset( $update['job_id'], $update['status'] ) && 'done' === $update['status'] ) {
+				$finished[] = (string) $update['job_id'];
+			}
+		}
+		foreach ( $rows as $row ) {
+			if ( 'stalled' !== $row['status'] && ! in_array( $row['job_id'], $finished, true ) ) {
+				continue;
+			}
+			$key = 'a11yfy_recheck_' . (int) $row['id'];
+			if ( get_transient( $key ) ) {
+				continue;
+			}
+			set_transient( $key, 1, 'stalled' === $row['status'] ? 50 * MINUTE_IN_SECONDS : DAY_IN_SECONDS );
+			self::schedule_recheck( (int) $row['id'], wp_rand( 5, 60 ) );
+		}
+	}
+
 	public static function schedule_submit_retry( $row_id, $delay_seconds ) {
 		if ( self::available() ) {
 			as_schedule_single_action( time() + $delay_seconds, 'a11yfy_retry_submit', array( (int) $row_id ), self::GROUP );
@@ -167,7 +206,8 @@ class A11yfy_Queue {
 		// warning switched off (threshold 0) — only skip the API call when
 		// there is nothing to do at all.
 		$has_pending = A11yfy_Requests::has_pending();
-		if ( $threshold <= 0 && ! $has_pending ) {
+		$recoverable = A11yfy_Jobs::recoverable_rows();
+		if ( $threshold <= 0 && ! $has_pending && ! $recoverable ) {
 			return;
 		}
 		$client  = new A11yfy_ApiClient();
@@ -179,6 +219,9 @@ class A11yfy_Queue {
 		set_transient( 'a11yfy_balance', $balance, 15 * MINUTE_IN_SECONDS );
 		A11yfy_Guardrails::store_credit_rates( $balance );
 
+		if ( $recoverable ) {
+			self::pick_up_late_results( $balance, $recoverable );
+		}
 		if ( $has_pending ) {
 			self::resume_pending( $balance );
 		}

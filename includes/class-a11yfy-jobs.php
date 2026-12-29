@@ -92,6 +92,97 @@ class A11yfy_Jobs {
 	}
 
 	/**
+	 * Failed or stalled rows the service knows about — the ones that can still
+	 * turn into a finished file (repaired by support, or finished late).
+	 *
+	 * @param int $limit Max rows.
+	 * @return array[] Rows, newest first.
+	 */
+	public static function recoverable_rows( $limit = 50 ) {
+		global $wpdb;
+		return $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom plugin table.
+			$wpdb->prepare(
+				"SELECT * FROM %i WHERE status IN ('failed','stalled') AND job_id IS NOT NULL AND created_at > %s ORDER BY id DESC LIMIT %d",
+				self::table(),
+				gmdate( 'Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS ),
+				$limit
+			),
+			ARRAY_A
+		);
+	}
+
+	/**
+	 * @param int $limit Max rows.
+	 * @return array[] Failed and stalled rows, newest first.
+	 */
+	public static function recent_failures( $limit ) {
+		global $wpdb;
+		return $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- custom plugin table.
+			$wpdb->prepare(
+				"SELECT * FROM %i WHERE status IN ('failed','stalled') ORDER BY id DESC LIMIT %d",
+				self::table(),
+				$limit
+			),
+			ARRAY_A
+		);
+	}
+
+	/**
+	 * Put a failed or stalled row back in flight. Conditional, so parallel
+	 * callers get one winner. A zero spend is cleared: finalize() reads any
+	 * stored value as "already settled".
+	 *
+	 * @param int $row_id Jobs table row ID.
+	 * @return bool Whether this caller reopened the row.
+	 */
+	public static function reopen( $row_id ) {
+		global $wpdb;
+		$now = current_time( 'mysql', true );
+		return (bool) $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the conditional UPDATE is the claim.
+			$wpdb->prepare(
+				"UPDATE %i SET status = 'submitted', error_code = NULL, error_message = NULL, poll_attempts = 0, credits_used = NULLIF(credits_used, 0), submitted_at = %s, updated_at = %s WHERE id = %d AND status IN ('failed','stalled')",
+				self::table(),
+				$now,
+				$now,
+				(int) $row_id
+			)
+		);
+	}
+
+	/**
+	 * What went wrong and what to do, for a failed or stalled row. Temporary
+	 * faults get a translated text; everything else shows the stored message.
+	 *
+	 * @param array $row Jobs table row.
+	 * @return string
+	 */
+	public static function failure_message( array $row ) {
+		$temporary = array( 'busy', 'provider_unavailable', 'service_unavailable', 'container_error', 'workflow_error', 'workflow_start_failed', 'convert_timeout', 'download_failed', 'diagnostic_failed' );
+		if ( in_array( (string) $row['error_code'], $temporary, true ) ) {
+			return __( 'The a11yfy service could not finish this file because of a temporary problem. No pages were deducted. Start the fix again.', 'a11yfy-pdf-accessibility-checker-fixer' );
+		}
+		if ( ! empty( $row['error_message'] ) ) {
+			return (string) $row['error_message'];
+		}
+		if ( 'a11yfy_file_changed' === $row['error_code'] ) {
+			return __( 'The file changed after the fix was requested. Start the fix again.', 'a11yfy-pdf-accessibility-checker-fixer' );
+		}
+		return __( 'The fix failed. No pages were deducted. Start the fix again.', 'a11yfy-pdf-accessibility-checker-fixer' );
+	}
+
+	/**
+	 * @param array $row Jobs table row.
+	 * @return string Support line with the reference number, '' without a job ID.
+	 */
+	public static function support_note( array $row ) {
+		if ( empty( $row['job_id'] ) ) {
+			return '';
+		}
+		/* translators: 1: support email address, 2: reference number of the job. */
+		return sprintf( __( 'If it fails again, write to %1$s and include this reference number: %2$s', 'a11yfy-pdf-accessibility-checker-fixer' ), 'support@a11yfy.com', $row['job_id'] );
+	}
+
+	/**
 	 * Row lookup by the SaaS-side job id (webhook trigger path).
 	 */
 	public static function find_by_job_id( $job_id ) {

@@ -82,6 +82,9 @@ class A11yfy_Webhook {
 		$row = A11yfy_Jobs::find_by_job_id( $job_id );
 		if ( $row && in_array( $row['status'], array( 'submitted', 'processing' ), true ) ) {
 			A11yfy_Queue::schedule_poll( (int) $row['id'], 1 );
+		} elseif ( $row && in_array( $row['status'], array( 'failed', 'stalled' ), true ) ) {
+			// Finished after this site had given up on it.
+			A11yfy_Queue::schedule_recheck( (int) $row['id'], 1 );
 		}
 
 		return new WP_REST_Response( null, 204 );

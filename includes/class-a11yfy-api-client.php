@@ -55,6 +55,23 @@ class A11yfy_ApiClient {
 	}
 
 	/**
+	 * POST /v1/diagnostics — support report, sent only on the user's click.
+	 *
+	 * @param array $report A11yfy_Diagnostics::report().
+	 * @return array|WP_Error { reference }
+	 */
+	public function send_diagnostics( array $report ) {
+		return $this->request(
+			'POST',
+			'/diagnostics',
+			array(
+				'headers' => array( 'Content-Type' => 'application/json' ),
+				'body'    => wp_json_encode( $report ),
+			)
+		);
+	}
+
+	/**
 	 * GET /v1/certificates/:id/download — raw certificate PDF bytes.
 	 * Separate from request(): the response body is a PDF, not JSON.
 	 *

@@ -32,6 +32,7 @@ tests_add_filter(
 		require_once $a11yfy_root . '/includes/admin/class-a11yfy-ajax.php';
 		require_once $a11yfy_root . '/includes/admin/class-a11yfy-scan-report.php';
 		require_once $a11yfy_root . '/includes/class-a11yfy-connect.php';
+		require_once $a11yfy_root . '/includes/class-a11yfy-diagnostics.php';
 	}
 );
 

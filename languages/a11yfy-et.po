@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-07T07:17:03+00:00\n"
-"PO-Revision-Date: 2026-12-28 22:54+0000\n"
+"PO-Revision-Date: 2026-12-29 19:27+0000\n"
 "X-Generator: a11yfy translate-po.mjs (DeepL)\n"
 "X-Domain: a11yfy\n"
 "Language: et\n"
@@ -26,12 +26,11 @@ msgstr "https://a11yfy.com/wordpress"
 
 #. Description of the plugin
 msgid ""
-"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) "
-"and one-click PDF/UA-1 remediation via the a11yfy service."
+"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the "
+"a11yfy service."
 msgstr ""
-"Tasuta PDF-failide juurdepääsetavuse kontroll brauseris (Matterhorn "
-"Protocol’i automaatsed kontrollid) ja PDF/UA-1-standardile vastavaks "
-"muutmine ühe klõpsuga a11yfy teenuse kaudu."
+"Tasuta PDF-failide juurdepääsetavuse kontroll brauseris (Matterhorn Protocol’i automaatsed kontrollid) ja "
+"PDF/UA-1-standardile vastavaks muutmine ühe klõpsuga a11yfy teenuse kaudu."
 
 #. Author of the plugin
 msgid "a11yfy"
@@ -100,20 +99,12 @@ msgid "Disconnected. The stored API key was removed."
 msgstr "Ühendus katkestatud. Salvestatud API-võti on eemaldatud."
 
 #: includes/admin/class-a11yfy-admin.php:182
-msgid ""
-"That does not look like an a11yfy API key (expected ak_live_… or "
-"ak_test_…). Other settings were saved."
-msgstr ""
-"See ei näe välja nagu a11yfy API-võti (ootati ak_live_… või ak_test_…). "
-"Muud seaded salvestati."
+msgid "That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved."
+msgstr "See ei näe välja nagu a11yfy API-võti (ootati ak_live_… või ak_test_…). Muud seaded salvestati."
 
 #: includes/admin/class-a11yfy-admin.php:183
-msgid ""
-"a11yfy rejected the API key. Check it on a11yfy.com under Account → API "
-"keys. Other settings were saved."
-msgstr ""
-"a11yfy lükkas API-võtme tagasi. Kontrolli seda a11yfy.com-is menüüs „Konto“ "
-"→ „API-võtmed“. Muud seaded salvestati."
+msgid "a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved."
+msgstr "a11yfy lükkas API-võtme tagasi. Kontrolli seda a11yfy.com-is menüüs „Konto“ → „API-võtmed“. Muud seaded salvestati."
 
 #: includes/admin/class-a11yfy-admin.php:184
 msgid "Connection cancelled on a11yfy.com."
@@ -124,12 +115,8 @@ msgid "Connecting to a11yfy failed — please try again."
 msgstr "Ühenduse loomine a11yfy-ga ebaõnnestus — palun proovi uuesti."
 
 #: includes/admin/class-a11yfy-admin.php:186
-msgid ""
-"The connect response could not be verified (expired or tampered request). "
-"Please try again."
-msgstr ""
-"Ühendusvastust ei õnnestunud kontrollida (päring on aegunud või seda on "
-"võltsitud). Palun proovi uuesti."
+msgid "The connect response could not be verified (expired or tampered request). Please try again."
+msgstr "Ühendusvastust ei õnnestunud kontrollida (päring on aegunud või seda on võltsitud). Palun proovi uuesti."
 
 #: includes/admin/class-a11yfy-admin.php:187
 msgid "All set — a11yfy is ready to work."
@@ -165,25 +152,18 @@ msgid "a11yfy background processing is unavailable"
 msgstr "a11yfy taustatöötlus ei ole kättesaadav"
 
 #: includes/admin/class-a11yfy-admin.php:254
-msgid ""
-"Action Scheduler could not be loaded — remediation status updates will be "
-"slow (visit-triggered WP-cron fallback)."
+msgid "Action Scheduler could not be loaded — remediation status updates will be slow (visit-triggered WP-cron fallback)."
 msgstr ""
-"Action Schedulerit ei õnnestunud laadida — parandusmeetmete staatuse "
-"uuendamine toimub aeglaselt (külastuse poolt käivitatud WP-croni "
-"varuvariant)."
+"Action Schedulerit ei õnnestunud laadida — parandusmeetmete staatuse uuendamine toimub aeglaselt (külastuse poolt "
+"käivitatud WP-croni varuvariant)."
 
 #: includes/admin/class-a11yfy-admin.php:260
 msgid "a11yfy is not connected"
 msgstr "a11yfy pole ühendatud"
 
 #: includes/admin/class-a11yfy-admin.php:261
-msgid ""
-"The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → "
-"Settings)."
-msgstr ""
-"Tasuta skaneerimine toimib, kuid PDF-failide parandamiseks on vaja a11yfy "
-"API-võtit (a11yfy → Seaded)."
+msgid "The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → Settings)."
+msgstr "Tasuta skaneerimine toimib, kuid PDF-failide parandamiseks on vaja a11yfy API-võtit (a11yfy → Seaded)."
 
 #: includes/admin/class-a11yfy-admin.php:270
 msgid "Open the a11yfy Dashboard to review and fix them."
@@ -293,12 +273,8 @@ msgid "Automatic (recommended)"
 msgstr "Automaatne (soovitatav)"
 
 #: includes/admin/views/dashboard.php:90
-msgid ""
-"Nothing for you to do: whenever a PDF is uploaded, it is made accessible "
-"automatically."
-msgstr ""
-"Te ei pea midagi tegema: iga kord, kui PDF-fail üles laaditakse, tehakse "
-"see automaatselt kättesaadavaks."
+msgid "Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically."
+msgstr "Te ei pea midagi tegema: iga kord, kui PDF-fail üles laaditakse, tehakse see automaatselt kättesaadavaks."
 
 #: includes/admin/views/dashboard.php:100
 #: includes/admin/views/settings.php:98
@@ -311,21 +287,14 @@ msgid "Manual"
 msgstr "Kasutusjuhend"
 
 #: includes/admin/views/dashboard.php:112
-msgid ""
-"You start remediation yourself — in the Media Library or on this Dashboard. "
-"Nothing runs without your action."
-msgstr ""
-"Saad parandusmeetmeid ise käivitada – meediakogus või siin juhtpaneelis. "
-"Ilma sinu tegevuseta ei juhtu midagi."
+msgid "You start remediation yourself — in the Media Library or on this Dashboard. Nothing runs without your action."
+msgstr "Saad parandusmeetmeid ise käivitada – meediakogus või siin juhtpaneelis. Ilma sinu tegevuseta ei juhtu midagi."
 
 #: includes/admin/views/dashboard.php:120
-msgid ""
-"Tip: run the free scan below first to see where this site stands — your "
-"choice above works either way."
+msgid "Tip: run the free scan below first to see where this site stands — your choice above works either way."
 msgstr ""
-"Nõuanne: käivita kõigepealt allpool olev tasuta skannimine, et näha, "
-"milline on selle veebisaidi seisund – sinu eespool tehtud valik kehtib "
-"niikuinii."
+"Nõuanne: käivita kõigepealt allpool olev tasuta skannimine, et näha, milline on selle veebisaidi seisund – sinu eespool "
+"tehtud valik kehtib niikuinii."
 
 #: includes/admin/views/dashboard.php:126
 msgid "Start working"
@@ -337,12 +306,11 @@ msgstr "PDF-faili staatus"
 
 #: includes/admin/views/dashboard.php:136
 msgid ""
-"Free technical pre-check against the machine-verifiable PDF/UA-1 "
-"checkpoints — runs in your browser, no file leaves your site."
+"Free technical pre-check against the machine-verifiable PDF/UA-1 checkpoints — runs in your browser, no file leaves "
+"your site."
 msgstr ""
-"Tasuta tehniline eelkontroll, mis põhineb masinloetavatel PDF/UA-1 "
-"kontrollpunktidel – toimub teie brauseris, ükski fail ei lahku teie "
-"veebisaidilt."
+"Tasuta tehniline eelkontroll, mis põhineb masinloetavatel PDF/UA-1 kontrollpunktidel – toimub teie brauseris, ükski "
+"fail ei lahku teie veebisaidilt."
 
 #: includes/admin/views/dashboard.php:142
 msgid "Partially accessible"
@@ -397,12 +365,10 @@ msgid "Connect to a11yfy"
 msgstr "Ühendu a11yfy-ga"
 
 #: includes/admin/views/settings.php:32
-msgid ""
-"One click: log in or register on a11yfy.com, approve the access, done. "
-"Alternatively, paste an API key below."
+msgid "One click: log in or register on a11yfy.com, approve the access, done. Alternatively, paste an API key below."
 msgstr ""
-"Üks klõps: logi sisse või registreeru veebisaidil a11yfy.com, kinnita "
-"juurdepääs – ja valmis. Teise võimalusena kleebi allpool olev API-võti."
+"Üks klõps: logi sisse või registreeru veebisaidil a11yfy.com, kinnita juurdepääs – ja valmis. Teise võimalusena kleebi "
+"allpool olev API-võti."
 
 #: includes/admin/views/settings.php:38
 msgid "API key"
@@ -422,34 +388,24 @@ msgstr "Võtme asendamiseks kleebi uus võti allpool olevasse lahtrisse."
 
 #: includes/admin/views/settings.php:57
 #. translators: %s: link to the a11yfy account page.
-msgid ""
-"Create a key on %s under Account → API keys. The key is stored encrypted "
-"and is never sent to the browser."
-msgstr ""
-"Loo võti %s all menüüs „Konto“ → „API-võtmed“. Võti salvestatakse "
-"krüpteeritult ja seda ei saadeta kunagi brauserisse."
+msgid "Create a key on %s under Account → API keys. The key is stored encrypted and is never sent to the browser."
+msgstr "Loo võti %s all menüüs „Konto“ → „API-võtmed“. Võti salvestatakse krüpteeritult ja seda ei saadeta kunagi brauserisse."
 
 #: includes/admin/views/settings.php:66
 msgid "Status updates"
 msgstr "Staatuse uuendused"
 
 #: includes/admin/views/settings.php:69
-msgid ""
-"Instant (webhook) — a11yfy notifies this site the moment a job finishes; "
-"polling remains as a safety net."
-msgstr ""
-"Kohene (webhook) — a11yfy teavitab seda veebisaiti kohe, kui ülesanne "
-"lõpeb; päringud jäävad alles turvameetmena."
+msgid "Instant (webhook) — a11yfy notifies this site the moment a job finishes; polling remains as a safety net."
+msgstr "Kohene (webhook) — a11yfy teavitab seda veebisaiti kohe, kui ülesanne lõpeb; päringud jäävad alles turvameetmena."
 
 #: includes/admin/views/settings.php:71
 msgid ""
-"Polling — the site checks job status in the background. Reconnecting via "
-"the button flow enables instant webhook updates when your site is publicly "
-"reachable."
+"Polling — the site checks job status in the background. Reconnecting via the button flow enables instant webhook "
+"updates when your site is publicly reachable."
 msgstr ""
-"Polling – veebisait kontrollib töö staatust taustal. Uuesti ühendamine "
-"nupuvajutuste abil võimaldab webhooki koheseid uuendusi, kui teie veebisait "
-"on avalikult kättesaadav."
+"Polling – veebisait kontrollib töö staatust taustal. Uuesti ühendamine nupuvajutuste abil võimaldab webhooki koheseid "
+"uuendusi, kui teie veebisait on avalikult kättesaadav."
 
 #: includes/admin/views/settings.php:81
 msgid "Mode"
@@ -464,12 +420,8 @@ msgid "you pick what to fix in the Media Library or on the Dashboard."
 msgstr "Võid ise valida, mida meediakogus või juhtpaneelil parandada."
 
 #: includes/admin/views/settings.php:102
-msgid ""
-"Remediation pauses when this many PDF pages have been fixed in a calendar "
-"month. 0 = no limit."
-msgstr ""
-"Parandamine peatatakse, kui kalendrikuu jooksul on parandatud nii palju "
-"PDF-lehti. 0 = piirangut pole."
+msgid "Remediation pauses when this many PDF pages have been fixed in a calendar month. 0 = no limit."
+msgstr "Parandamine peatatakse, kui kalendrikuu jooksul on parandatud nii palju PDF-lehti. 0 = piirangut pole."
 
 #: includes/admin/views/settings.php:106
 msgid "Warn when fewer pages are left than"
@@ -477,9 +429,7 @@ msgstr "Hoiata, kui lehti on jäänud vähem kui"
 
 #: includes/admin/views/settings.php:110
 msgid "Admin notice + email when the balance drops below this. 0 = off."
-msgstr ""
-"Haldaja teade + e-kiri, kui saldo langeb alla selle taseme. 0 = välja "
-"lülitatud."
+msgstr "Haldaja teade + e-kiri, kui saldo langeb alla selle taseme. 0 = välja lülitatud."
 
 #: includes/admin/views/settings.php:114
 msgid "Saving strategy"
@@ -491,9 +441,7 @@ msgstr "Asenda kohapeal (soovitatav)"
 
 #: includes/admin/views/settings.php:120
 msgid "same URL, original kept as a backup with one-click restore."
-msgstr ""
-"sama URL-aadress, originaal säilitatakse varukoopiana, mida saab ühe "
-"klõpsuga taastada."
+msgstr "sama URL-aadress, originaal säilitatakse varukoopiana, mida saab ühe klõpsuga taastada."
 
 #: includes/admin/views/settings.php:124
 msgid "Conservative"
@@ -501,21 +449,15 @@ msgstr "Konservatiivne"
 
 #: includes/admin/views/settings.php:125
 msgid "the original file is never touched; links are swapped when pages render."
-msgstr ""
-"originaalfaili ei muudeta kunagi; lingid vahetatakse välja lehekülgede "
-"kuvamisel."
+msgstr "originaalfaili ei muudeta kunagi; lingid vahetatakse välja lehekülgede kuvamisel."
 
 #: includes/admin/views/settings.php:131
 msgid "Notification email"
 msgstr "Teavituse e-kiri"
 
 #: includes/admin/views/settings.php:136
-msgid ""
-"Notifications about failures and running low on pages. Empty = site admin "
-"email."
-msgstr ""
-"Teated vigade ja lehekülgede lõppemise kohta. Tühi = veebisaidi "
-"administraatori e-posti aadress."
+msgid "Notifications about failures and running low on pages. Empty = site admin email."
+msgstr "Teated vigade ja lehekülgede lõppemise kohta. Tühi = veebisaidi administraatori e-posti aadress."
 
 #: includes/admin/views/settings.php:140
 msgid "On plugin deletion"
@@ -557,29 +499,23 @@ msgstr "Manustatud faili ei ole kohalikus failisüsteemis olemas."
 
 #: includes/class-a11yfy-guardrails.php:33
 msgid "This PDF is larger than 50 MB — above the current processing limit."
-msgstr ""
-"Selle PDF-faili suurus ületab 50 MB – see on suurem kui kehtiv "
-"töötlemispiirang."
+msgstr "Selle PDF-faili suurus ületab 50 MB – see on suurem kui kehtiv töötlemispiirang."
 
 #: includes/class-a11yfy-guardrails.php:40
-msgid ""
-"Not enough PHP memory to upload this PDF safely. Raise memory_limit or "
-"process a smaller file."
+msgid "Not enough PHP memory to upload this PDF safely. Raise memory_limit or process a smaller file."
 msgstr ""
-"Selle PDF-faili turvaliseks üleslaadimiseks ei ole piisavalt PHP-mälu. "
-"Suurendage memory_limit väärtust või kasutage väiksemat faili."
+"Selle PDF-faili turvaliseks üleslaadimiseks ei ole piisavalt PHP-mälu. Suurendage memory_limit väärtust või kasutage "
+"väiksemat faili."
 
 #: includes/class-a11yfy-guardrails.php:46
 msgid "The monthly page limit set for this site has been reached."
 msgstr "Selle saidi jaoks kehtestatud igakuine lehekülgede piirang on täis."
 
 #: includes/class-a11yfy-guardrails.php:53
-msgid ""
-"This PDF already passed the accessibility pre-check — skipped so that no "
-"pages are used up needlessly."
+msgid "This PDF already passed the accessibility pre-check — skipped so that no pages are used up needlessly."
 msgstr ""
-"See PDF on juba läbinud juurdepääsetavuse eelkontrolli – see vaheletõmmati, "
-"et ühtegi lehekülge asjatult ära ei kulutaks."
+"See PDF on juba läbinud juurdepääsetavuse eelkontrolli – see vaheletõmmati, et ühtegi lehekülge asjatult ära ei "
+"kulutaks."
 
 #: includes/class-a11yfy-guardrails.php:59
 msgid "This exact file was already remediated."
@@ -595,21 +531,15 @@ msgstr "[a11yfy] Lehekülgede arv hakkab otsa saama"
 
 #: includes/class-a11yfy-remediate-service.php:151
 msgid "The job did not finish within 2 hours. Please contact a11yfy support."
-msgstr ""
-"Töö ei lõppenud 2 tunni jooksul. Palun võtke ühendust a11yfy "
-"tugiteenistusega."
+msgstr "Töö ei lõppenud 2 tunni jooksul. Palun võtke ühendust a11yfy tugiteenistusega."
 
 #: includes/class-a11yfy-remediate-service.php:252
 msgid "The job finished but no output file was provided."
 msgstr "Töö lõppes, kuid väljundfaili ei loodud."
 
 #: includes/class-a11yfy-replacer.php:41
-msgid ""
-"The original file is not stored locally (offload plugin?) — not supported "
-"yet."
-msgstr ""
-"Algne fail ei ole salvestatud kohalikult (offload-pistikprogramm?) — seda "
-"funktsiooni veel ei toetata."
+msgid "The original file is not stored locally (offload plugin?) — not supported yet."
+msgstr "Algne fail ei ole salvestatud kohalikult (offload-pistikprogramm?) — seda funktsiooni veel ei toetata."
 
 #: includes/class-a11yfy-replacer.php:99
 msgid "Could not download the remediated PDF from a11yfy."
@@ -702,12 +632,8 @@ msgid "ShortPixel PDF optimization is now off."
 msgstr "ShortPixeli PDF-optimeerimine on nüüd välja lülitatud."
 
 #: includes/admin/class-a11yfy-ajax.php:262
-msgid ""
-"Could not change the ShortPixel settings — disable PDF optimization in "
-"Settings → ShortPixel."
-msgstr ""
-"ShortPixeli seadeid ei õnnestunud muuta — lülita PDF-optimeerimine välja "
-"menüüs „Seaded“ → „ShortPixel“."
+msgid "Could not change the ShortPixel settings — disable PDF optimization in Settings → ShortPixel."
+msgstr "ShortPixeli seadeid ei õnnestunud muuta — lülita PDF-optimeerimine välja menüüs „Seaded“ → „ShortPixel“."
 
 #: includes/admin/class-a11yfy-scan-report.php:57
 msgid "The PDF has no tag structure at all"
@@ -715,13 +641,11 @@ msgstr "PDF-failil puudub täielikult sildistruktuur"
 
 #: includes/admin/class-a11yfy-scan-report.php:58
 msgid ""
-"The document contains no structure tree (tags). Screen readers get no "
-"headings, paragraphs, lists or tables — the content is read as an "
-"unstructured stream, or not at all."
+"The document contains no structure tree (tags). Screen readers get no headings, paragraphs, lists or tables — the "
+"content is read as an unstructured stream, or not at all."
 msgstr ""
-"Dokument ei sisalda struktuuripuud (sildid). Ekraanilugejad ei saa "
-"pealkirju, lõike, loendeid ega tabeleid – sisu loetakse ette "
-"struktureerimata voona või üldse mitte."
+"Dokument ei sisalda struktuuripuud (sildid). Ekraanilugejad ei saa pealkirju, lõike, loendeid ega tabeleid – sisu "
+"loetakse ette struktureerimata voona või üldse mitte."
 
 #: includes/admin/class-a11yfy-scan-report.php:60
 msgid "Remediation rebuilds the full tag structure automatically."
@@ -733,12 +657,11 @@ msgstr "PDF-fail ei ole märgitud sildistatud failina"
 
 #: includes/admin/class-a11yfy-scan-report.php:64
 msgid ""
-"The MarkInfo entry is missing or not set to Marked. Assistive technology "
-"cannot trust the tag structure even if parts of it exist."
+"The MarkInfo entry is missing or not set to Marked. Assistive technology cannot trust the tag structure even if parts "
+"of it exist."
 msgstr ""
-"MarkInfo-kanne puudub või selle väärtuseks ei ole määratud „Marked”. "
-"Abitehnoloogia ei saa sildistruktuurile tugineda, isegi kui osa sellest on "
-"olemas."
+"MarkInfo-kanne puudub või selle väärtuseks ei ole määratud „Marked”. Abitehnoloogia ei saa sildistruktuurile tugineda, "
+"isegi kui osa sellest on olemas."
 
 #: includes/admin/class-a11yfy-scan-report.php:66
 msgid "Remediation sets the tagged-PDF flag together with a valid structure tree."
@@ -762,30 +685,22 @@ msgstr "Tuvastati PDF-faili optimeerimisega seotud konflikt"
 
 #: includes/admin/views/dashboard.php:63
 msgid ""
-"The plugins below compress PDF files. Compression rewrites the PDF and "
-"strips its accessibility structure (tags, language, PDF/UA metadata) — it "
-"can also destroy PDFs you already paid to remediate."
+"The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, "
+"language, PDF/UA metadata) — it can also destroy PDFs you already paid to remediate."
 msgstr ""
-"Allpool loetletud pistikprogrammid pakuvad PDF-faile. Pakkimine kirjutab "
-"PDF-faili ümber ja eemaldab selle juurdepääsetavuse struktuuri (sildid, "
-"keel, PDF/UA metaandmed) – see võib ka hävitada PDF-faile, mille "
-"parandamise eest olete juba maksnud."
+"Allpool loetletud pistikprogrammid pakuvad PDF-faile. Pakkimine kirjutab PDF-faili ümber ja eemaldab selle "
+"juurdepääsetavuse struktuuri (sildid, keel, PDF/UA metaandmed) – see võib ka hävitada PDF-faile, mille parandamise eest "
+"olete juba maksnud."
 
 #: includes/admin/views/dashboard.php:72
-msgid ""
-"files remediated by a11yfy are excluded automatically, but every other PDF "
-"is still at risk."
-msgstr ""
-"a11yfy poolt parandatud failid jäetakse automaatselt välja, kuid kõik "
-"ülejäänud PDF-failid on endiselt ohustatud."
+msgid "files remediated by a11yfy are excluded automatically, but every other PDF is still at risk."
+msgstr "a11yfy poolt parandatud failid jäetakse automaatselt välja, kuid kõik ülejäänud PDF-failid on endiselt ohustatud."
 
 #: includes/admin/views/dashboard.php:74
-msgid ""
-"this plugin offers no reliable per-file exclusion — a11yfy cannot protect "
-"individual PDFs from it."
+msgid "this plugin offers no reliable per-file exclusion — a11yfy cannot protect individual PDFs from it."
 msgstr ""
-"See pistikprogramm ei paku usaldusväärset failipõhist välistamist – a11yfy "
-"ei suuda selle eest üksikuid PDF-faile kaitsta."
+"See pistikprogramm ei paku usaldusväärset failipõhist välistamist – a11yfy ei suuda selle eest üksikuid PDF-faile "
+"kaitsta."
 
 #: includes/admin/views/dashboard.php:80
 msgid "Turn off ShortPixel PDF optimization"
@@ -801,32 +716,26 @@ msgstr "Ükski pildioptimeerija ei muuda PDF-faile ümber"
 
 #: includes/class-a11yfy-optimizer-guard.php:223
 msgid ""
-"No active plugin was found that compresses PDF files. PDF compression "
-"rewrites the file and strips its accessibility tags."
+"No active plugin was found that compresses PDF files. PDF compression rewrites the file and strips its accessibility "
+"tags."
 msgstr ""
-"Ei leitud ühtegi aktiivset pistikprogrammi, mis PDF-faile pakuks. "
-"PDF-failide pakkimine kirjutab faili ümber ja eemaldab sellest "
-"juurdepääsutagid."
+"Ei leitud ühtegi aktiivset pistikprogrammi, mis PDF-faile pakuks. PDF-failide pakkimine kirjutab faili ümber ja "
+"eemaldab sellest juurdepääsutagid."
 
 #: includes/class-a11yfy-optimizer-guard.php:238
 #. translators: %s: comma-separated plugin names.
 msgid "PDF optimization is enabled in %s — it strips PDF accessibility tags"
-msgstr ""
-"PDF-faili optimeerimine on %s-is sisse lülitatud — see eemaldab PDF-faili "
-"juurdepääsetavuse sildid"
+msgstr "PDF-faili optimeerimine on %s-is sisse lülitatud — see eemaldab PDF-faili juurdepääsetavuse sildid"
 
 #: includes/class-a11yfy-optimizer-guard.php:241
 msgid ""
-"Compressing a PDF rewrites the file and removes its accessibility structure "
-"(tags, language, PDF/UA metadata) — including PDFs already remediated by "
-"a11yfy. Disable PDF optimization in the plugin settings; a11yfy also "
-"protects remediated files individually where the optimizer supports it."
+"Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — "
+"including PDFs already remediated by a11yfy. Disable PDF optimization in the plugin settings; a11yfy also protects "
+"remediated files individually where the optimizer supports it."
 msgstr ""
-"PDF-faili pakkimine kirjutab faili ümber ja eemaldab selle "
-"juurdepääsetavuse struktuuri (sildid, keel, PDF/UA metaandmed) – sealhulgas "
-"ka a11yfy poolt juba parandatud PDF-failid. Lülita PDF-optimeerimine "
-"pistikprogrammi seadetest välja; a11yfy kaitseb parandatud faile ka eraldi, "
-"kui optimeerija seda toetab."
+"PDF-faili pakkimine kirjutab faili ümber ja eemaldab selle juurdepääsetavuse struktuuri (sildid, keel, PDF/UA "
+"metaandmed) – sealhulgas ka a11yfy poolt juba parandatud PDF-failid. Lülita PDF-optimeerimine pistikprogrammi seadetest "
+"välja; a11yfy kaitseb parandatud faile ka eraldi, kui optimeerija seda toetab."
 
 #: includes/class-a11yfy-optimizer-guard.php:245
 msgid "Review on the a11yfy Dashboard"
@@ -834,9 +743,7 @@ msgstr "Ülevaade a11yfy juhtpaneelist"
 
 #: includes/class-a11yfy-replacer.php:196
 msgid "No saved copy of the remediated PDF exists — run remediation again."
-msgstr ""
-"Parandatud PDF-faili salvestatud koopiat ei ole – käivita parandamine "
-"uuesti."
+msgstr "Parandatud PDF-faili salvestatud koopiat ei ole – käivita parandamine uuesti."
 
 #: includes/class-a11yfy-replacer.php:199
 msgid "Could not write the remediated PDF back over the file."
@@ -873,21 +780,19 @@ msgstr "Ühenda konto"
 
 #: includes/admin/class-a11yfy-admin.php:249
 msgid ""
-"The API key could not be stored securely on this server (encryption "
-"unavailable). The key was NOT saved — ask your host about the PHP sodium "
-"extension. Other settings were saved."
+"The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host "
+"about the PHP sodium extension. Other settings were saved."
 msgstr ""
-"API-võtit ei saanud selles serveris turvaliselt salvestada (krüpteerimine "
-"pole saadaval). Võtit EI salvestatud – küsige oma hostingu pakkujalt PHP "
-"sodium-laienduse kohta. Muud seaded salvestati."
+"API-võtit ei saanud selles serveris turvaliselt salvestada (krüpteerimine pole saadaval). Võtit EI salvestatud – küsige "
+"oma hostingu pakkujalt PHP sodium-laienduse kohta. Muud seaded salvestati."
 
 #: includes/admin/class-a11yfy-admin.php:283
 msgid ""
-"PDF remediation is currently unavailable. Connect your a11yfy account to "
-"enable it — the free scan keeps working either way."
+"PDF remediation is currently unavailable. Connect your a11yfy account to enable it — the free scan keeps working either "
+"way."
 msgstr ""
-"PDF-i parandamine pole hetkel saadaval. Ühendage oma a11yfy konto, et see "
-"lubada – tasuta skannimine töötab sellegipoolest edasi."
+"PDF-i parandamine pole hetkel saadaval. Ühendage oma a11yfy konto, et see lubada – tasuta skannimine töötab "
+"sellegipoolest edasi."
 
 #: includes/admin/class-a11yfy-admin.php:287
 msgid "Hide this notice"
@@ -898,12 +803,8 @@ msgid "0 = no monthly limit."
 msgstr "0 = igakuine limiit puudub."
 
 #: includes/class-a11yfy-guardrails.php:41
-msgid ""
-"This PDF is password-protected or encrypted. Remove the protection, then "
-"run remediation again."
-msgstr ""
-"See PDF on parooliga kaitstud või krüpteeritud. Eemaldage kaitse ja "
-"käivitage parandamine uuesti."
+msgid "This PDF is password-protected or encrypted. Remove the protection, then run remediation again."
+msgstr "See PDF on parooliga kaitstud või krüpteeritud. Eemaldage kaitse ja käivitage parandamine uuesti."
 
 #: includes/class-a11yfy-replacer.php:112
 msgid "The remediated PDF URL is not a valid public https URL."
@@ -993,12 +894,8 @@ msgstr "Eelvaadet ei õnnestunud kuvada (analüüs toimib siiski)."
 
 #: includes/admin/class-a11yfy-admin.php:179
 #. translators: %d: percentage of untagged text.
-msgid ""
-"~%d%% of the text is untagged — screen readers skip it or read it out of "
-"order."
-msgstr ""
-"~%d%% tekstist on märgendamata — ekraanilugejad jätavad selle vahele või "
-"loevad seda vales järjekorras ette."
+msgid "~%d%% of the text is untagged — screen readers skip it or read it out of order."
+msgstr "~%d%% tekstist on märgendamata — ekraanilugejad jätavad selle vahele või loevad seda vales järjekorras ette."
 
 #: includes/admin/class-a11yfy-admin.php:180
 msgid "Showing the original file (before remediation) — this analysis is not saved."
@@ -1010,21 +907,15 @@ msgstr "Pilt on ekraanilugejatele nähtamatu"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The image is neither tagged as a Figure nor marked as decorative "
-"(artifact). A screen reader user never learns it exists — even a text "
-"description cannot be attached."
+"The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it "
+"exists — even a text description cannot be attached."
 msgstr ""
-"Pilt ei ole märgitud ei joonise ega kaunistuselemendina (artefakt). "
-"Ekraanilugeja kasutaja ei saa kunagi teada, et see üldse olemas on – isegi "
-"tekstilist kirjeldust ei ole võimalik lisada."
+"Pilt ei ole märgitud ei joonise ega kaunistuselemendina (artefakt). Ekraanilugeja kasutaja ei saa kunagi teada, et see "
+"üldse olemas on – isegi tekstilist kirjeldust ei ole võimalik lisada."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid ""
-"Remediation tags real images as Figures with a description and marks "
-"decorative ones as artifacts."
-msgstr ""
-"Remediation märgistab tõelised pildid kirjeldusega joonistena ja "
-"dekoratiivsed pildid artefaktidena."
+msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
+msgstr "Remediation märgistab tõelised pildid kirjeldusega joonistena ja dekoratiivsed pildid artefaktidena."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The declared document language does not match the text"
@@ -1032,21 +923,15 @@ msgstr "Dokumendi keel ei vasta tekstile"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The PDF declares one language, but the page text appears to be written in "
-"another. Screen readers pick their voice and pronunciation from the "
-"declared language, so the content would be read with the wrong voice."
+"The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and "
+"pronunciation from the declared language, so the content would be read with the wrong voice."
 msgstr ""
-"PDF-failis on määratud üks keel, kuid lehekülje tekst näib olevat "
-"kirjutatud teises keeles. Ekraanilugejad valivad hääle ja häälduse määratud "
-"keele järgi, mistõttu loetakse sisu vales hääles ette."
+"PDF-failis on määratud üks keel, kuid lehekülje tekst näib olevat kirjutatud teises keeles. Ekraanilugejad valivad "
+"hääle ja häälduse määratud keele järgi, mistõttu loetakse sisu vales hääles ette."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid ""
-"Remediation sets the document language to the language the text is actually "
-"written in."
-msgstr ""
-"Parandusfunktsioon määrab dokumendi keeleks selle keele, milles tekst "
-"tegelikult on kirjutatud."
+msgid "Remediation sets the document language to the language the text is actually written in."
+msgstr "Parandusfunktsioon määrab dokumendi keeleks selle keele, milles tekst tegelikult on kirjutatud."
 
 #: includes/admin/class-a11yfy-scan-report.php:81
 msgid "The document has no headings at all"
@@ -1054,21 +939,15 @@ msgstr "Dokumendis puuduvad pealkirjad täielikult"
 
 #: includes/admin/class-a11yfy-scan-report.php:82
 msgid ""
-"The document contains substantial text but not a single heading element. "
-"Screen reader users navigate primarily by headings — without them the "
-"document must be read linearly from start to finish."
+"The document contains substantial text but not a single heading element. Screen reader users navigate primarily by "
+"headings — without them the document must be read linearly from start to finish."
 msgstr ""
-"Dokument sisaldab palju teksti, kuid selles puuduvad pealkirjad. "
-"Ekraanilugeja kasutajad navigeerivad peamiselt pealkirjade abil – ilma "
-"nendeta tuleb dokumenti lugeda lineaarselt algusest lõpuni."
+"Dokument sisaldab palju teksti, kuid selles puuduvad pealkirjad. Ekraanilugeja kasutajad navigeerivad peamiselt "
+"pealkirjade abil – ilma nendeta tuleb dokumenti lugeda lineaarselt algusest lõpuni."
 
 #: includes/admin/class-a11yfy-scan-report.php:84
-msgid ""
-"Tag the section titles as headings (H1–H6) so the document structure "
-"becomes navigable."
-msgstr ""
-"Märgi jaotiste pealkirjad pealkirjadena (H1–H6), et dokumendi struktuur "
-"oleks kergesti navigeeritav."
+msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
+msgstr "Märgi jaotiste pealkirjad pealkirjadena (H1–H6), et dokumendi struktuur oleks kergesti navigeeritav."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "A long document has no bookmarks"
@@ -1076,13 +955,11 @@ msgstr "Pikas dokumendis pole järjehoidjaid"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document is ten pages or longer but has no bookmark outline. Bookmarks "
-"let every reader — not just assistive technology users — jump straight to a "
-"section."
+"The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive "
+"technology users — jump straight to a section."
 msgstr ""
-"Dokument on kümne lehekülje pikkune või pikem, kuid sellel puudub "
-"järjehoidjate struktuur. Järjehoidjad võimaldavad igal lugejal – mitte "
-"ainult abitehnoloogia kasutajatel – minna otse teatud jaotisesse."
+"Dokument on kümne lehekülje pikkune või pikem, kuid sellel puudub järjehoidjate struktuur. Järjehoidjad võimaldavad "
+"igal lugejal – mitte ainult abitehnoloogia kasutajatel – minna otse teatud jaotisesse."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid "Add a bookmark outline that mirrors the document’s section structure."
@@ -1094,21 +971,15 @@ msgstr "Tabelis puuduvad pealkirja lahtrid"
 
 #: includes/admin/class-a11yfy-scan-report.php:94
 msgid ""
-"A data table contains no TH header cells. Screen readers announce the "
-"matching header before each cell — without headers the user hears bare "
-"numbers with no context."
+"A data table contains no TH header cells. Screen readers announce the matching header before each cell — without "
+"headers the user hears bare numbers with no context."
 msgstr ""
-"Andmetabelis puuduvad TH-pealkirja lahtrid. Ekraanilugejad loevad enne iga "
-"lahtrit ette vastava pealkirja – pealkirjade puudumisel kuuleb kasutaja "
-"vaid numbreid ilma kontekstita."
+"Andmetabelis puuduvad TH-pealkirja lahtrid. Ekraanilugejad loevad enne iga lahtrit ette vastava pealkirja – pealkirjade "
+"puudumisel kuuleb kasutaja vaid numbreid ilma kontekstita."
 
 #: includes/admin/class-a11yfy-scan-report.php:96
-msgid ""
-"Tag the first row and/or column as TH header cells with an appropriate "
-"Scope."
-msgstr ""
-"Märgi esimene rida ja/või veerg TH-pealkirja lahtritena, valides sobiva "
-"ulatuse."
+msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
+msgstr "Märgi esimene rida ja/või veerg TH-pealkirja lahtritena, valides sobiva ulatuse."
 
 #: includes/admin/class-a11yfy-scan-report.php:99
 msgid "An image description looks like a placeholder"
@@ -1116,18 +987,14 @@ msgstr "Pildi kirjeldus näeb välja nagu paigutusmärk"
 
 #: includes/admin/class-a11yfy-scan-report.php:100
 msgid ""
-"An image has an alternative text, but it looks like a file name or a "
-"generic placeholder (e.g. “image3.png”). A screen reader user learns "
-"nothing about what the image actually shows."
+"An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen "
+"reader user learns nothing about what the image actually shows."
 msgstr ""
-"Pildil on alternatiivtekst, kuid see näeb välja nagu failinimi või üldine "
-"asendusmärge (nt „image3.png”). Ekraanilugeja kasutaja ei saa teada, mida "
-"pilt tegelikult kujutab."
+"Pildil on alternatiivtekst, kuid see näeb välja nagu failinimi või üldine asendusmärge (nt „image3.png”). Ekraanilugeja "
+"kasutaja ei saa teada, mida pilt tegelikult kujutab."
 
 #: includes/admin/class-a11yfy-scan-report.php:102
-msgid ""
-"Replace the placeholder with a description that conveys the meaning of the "
-"image."
+msgid "Replace the placeholder with a description that conveys the meaning of the image."
 msgstr "Asenda paigutusmärk kirjeldusega, mis väljendab pildi sisu."
 
 #: includes/admin/class-a11yfy-scan-report.php:126
@@ -1176,9 +1043,7 @@ msgstr "Kas lugemisjärjekord on loogiline, kui sisu loetakse algusest lõpuni?"
 
 #: includes/admin/class-a11yfy-scan-report.php:189
 msgid "Do image descriptions (alt texts) convey the meaning — not just a file name?"
-msgstr ""
-"Kas piltide kirjeldused (alt-tekstid) edastavad sisu – mitte ainult "
-"failinime?"
+msgstr "Kas piltide kirjeldused (alt-tekstid) edastavad sisu – mitte ainult failinime?"
 
 #: includes/admin/class-a11yfy-scan-report.php:190
 msgid "Is the text contrast sufficient (at least 4.5:1 against the background)?"
@@ -1190,15 +1055,11 @@ msgstr "Kas linkide tekstid on iseenesest mõtestatud („kliki siia“ ei ole)?
 
 #: includes/admin/class-a11yfy-scan-report.php:192
 msgid "Do tables have real header cells and a simple, regular structure?"
-msgstr ""
-"Kas tabelitel on tõelised pealkirja lahtrid ja lihtne, korrapärane "
-"struktuur?"
+msgstr "Kas tabelitel on tõelised pealkirja lahtrid ja lihtne, korrapärane struktuur?"
 
 #: includes/admin/class-a11yfy-scan-report.php:193
 msgid "Is the document title informative when shown in a reader’s title bar?"
-msgstr ""
-"Kas dokumendi pealkiri on informatiivne, kui see kuvatakse lugeja "
-"tiitliribal?"
+msgstr "Kas dokumendi pealkiri on informatiivne, kui see kuvatakse lugeja tiitliribal?"
 
 #: includes/admin/views/document.php:22
 #: includes/admin/views/document.php:49
@@ -1252,20 +1113,12 @@ msgid "Manual review checklist"
 msgstr "Käsitsi läbivaatamise kontrollnimekiri"
 
 #: includes/admin/views/document.php:128
-msgid ""
-"These aspects cannot be decided by a machine — a quick human review "
-"completes the picture."
-msgstr ""
-"Neid aspekte ei saa masin otsustada – pildi täiendab inimese poolt tehtav "
-"kiire ülevaatus."
+msgid "These aspects cannot be decided by a machine — a quick human review completes the picture."
+msgstr "Neid aspekte ei saa masin otsustada – pildi täiendab inimese poolt tehtav kiire ülevaatus."
 
 #: includes/admin/views/document.php:161
-msgid ""
-"The preview is a visual aid — the findings list on the left is the "
-"authoritative, screen-reader-friendly report."
-msgstr ""
-"Eelvaade on visuaalne abivahend – vasakul asuv tulemuste loetelu on ametlik "
-"ja ekraanilugejale sobiv aruanne."
+msgid "The preview is a visual aid — the findings list on the left is the authoritative, screen-reader-friendly report."
+msgstr "Eelvaade on visuaalne abivahend – vasakul asuv tulemuste loetelu on ametlik ja ekraanilugejale sobiv aruanne."
 
 #: includes/admin/class-a11yfy-admin.php:167
 msgid "1 finding on this page"
@@ -1276,20 +1129,14 @@ msgid "Not sent"
 msgstr "Ei ole saadetud"
 
 #: includes/class-a11yfy-guardrails.php:31
-msgid ""
-"This PDF contains an XFA form, which cannot be preserved during "
-"remediation. Convert it to a regular PDF form first."
+msgid "This PDF contains an XFA form, which cannot be preserved during remediation. Convert it to a regular PDF form first."
 msgstr ""
-"See PDF-fail sisaldab XFA-vormi, mida parandamise käigus ei ole võimalik "
-"säilitada. Muundage see esmalt tavaliseks PDF-vormiks."
+"See PDF-fail sisaldab XFA-vormi, mida parandamise käigus ei ole võimalik säilitada. Muundage see esmalt tavaliseks "
+"PDF-vormiks."
 
 #: includes/class-a11yfy-guardrails.php:32
-msgid ""
-"This PDF is a portfolio (a container of embedded files). Remediate the "
-"individual documents instead."
-msgstr ""
-"See PDF-fail on portfell (sisaldab sisseehitatud faile). Parandage selle "
-"asemel üksikuid dokumente."
+msgid "This PDF is a portfolio (a container of embedded files). Remediate the individual documents instead."
+msgstr "See PDF-fail on portfell (sisaldab sisseehitatud faile). Parandage selle asemel üksikuid dokumente."
 
 #: includes/admin/class-a11yfy-admin.php:226
 msgid "a11yfy pages"
@@ -1322,20 +1169,19 @@ msgstr "Sertifikaadi allalaadimine ebaõnnestus — palun proovi uuesti."
 #: includes/admin/class-a11yfy-admin.php:97
 #: includes/admin/class-a11yfy-admin.php:152
 msgid ""
-"This document is digitally signed. Remediation modifies the file, so the "
-"signature will no longer be valid. Do you want to continue?"
+"This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want "
+"to continue?"
 msgstr ""
-"Käesolev dokument on digitaalselt allkirjastatud. Parandamine muudab faili, "
-"mistõttu allkiri kaotab kehtivuse. Kas soovite jätkata?"
+"Käesolev dokument on digitaalselt allkirjastatud. Parandamine muudab faili, mistõttu allkiri kaotab kehtivuse. Kas "
+"soovite jätkata?"
 
 #: includes/class-a11yfy-guardrails.php:35
 msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, so the "
-"signature will no longer be valid — the fix only starts after you confirm."
+"This PDF is digitally signed. Remediation rewrites the file, so the signature will no longer be valid — the fix only "
+"starts after you confirm."
 msgstr ""
-"See PDF-fail on digitaalselt allkirjastatud. Parandus kirjutab faili ümber, "
-"mistõttu allkiri kaotab kehtivuse – parandus algab alles pärast teie "
-"kinnitust."
+"See PDF-fail on digitaalselt allkirjastatud. Parandus kirjutab faili ümber, mistõttu allkiri kaotab kehtivuse – "
+"parandus algab alles pärast teie kinnitust."
 
 #: includes/admin/class-a11yfy-admin.php:190
 #: includes/admin/class-a11yfy-admin.php:593
@@ -1356,11 +1202,11 @@ msgstr "parim võimalik tulemus"
 #: includes/admin/class-a11yfy-admin.php:110
 #: includes/admin/views/document.php:141
 msgid ""
-"The document received the best possible repair but did not fully meet the "
-"PDF/UA-1 standard. The output is available for free download."
+"The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available "
+"for free download."
 msgstr ""
-"Dokument on parimal võimalikul viisil parandatud, kuid ei vasta täielikult "
-"PDF/UA-1 standardile. Tulemus on saadaval tasuta allalaadimiseks."
+"Dokument on parimal võimalikul viisil parandatud, kuid ei vasta täielikult PDF/UA-1 standardile. Tulemus on saadaval "
+"tasuta allalaadimiseks."
 
 #: includes/admin/class-a11yfy-admin.php:447
 #: includes/admin/views/settings.php:121
@@ -1371,9 +1217,7 @@ msgstr "teie partnerorganisatsioon"
 #: includes/admin/class-a11yfy-admin.php:455
 #. translators: %s: parent organization name.
 msgid "Your last remediation was blocked: the page limit set by %s is used up."
-msgstr ""
-"Teie viimane parandus blokeeriti: %s poolt kehtestatud lehekülgede piirang "
-"on ammendunud."
+msgstr "Teie viimane parandus blokeeriti: %s poolt kehtestatud lehekülgede piirang on ammendunud."
 
 #: includes/admin/class-a11yfy-scan-report.php:69
 msgid "The encrypted file is missing its permissions entry"
@@ -1381,19 +1225,15 @@ msgstr "Krüpteeritud failil puudub õiguste kirje"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The file is encrypted but its encryption settings have no permissions "
-"entry, so there is no guarantee that screen readers may access the content."
+"The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen "
+"readers may access the content."
 msgstr ""
-"Fail on krüpteeritud, kuid selle krüpteerimisseadetes puudub õiguste kirje, "
-"mistõttu ei ole tagatud, et ekraanilugejad saaksid selle sisu kätte."
+"Fail on krüpteeritud, kuid selle krüpteerimisseadetes puudub õiguste kirje, mistõttu ei ole tagatud, et ekraanilugejad "
+"saaksid selle sisu kätte."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid ""
-"Re-save the file with encryption settings that explicitly allow "
-"assistive-technology access."
-msgstr ""
-"Salvestage fail uuesti, kasutades krüpteerimisseadeid, mis lubavad "
-"selgesõnaliselt abitehnoloogiatele juurdepääsu."
+msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
+msgstr "Salvestage fail uuesti, kasutades krüpteerimisseadeid, mis lubavad selgesõnaliselt abitehnoloogiatele juurdepääsu."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The encryption blocks screen reader access"
@@ -1401,19 +1241,15 @@ msgstr "Krüpteerimine takistab ekraanilugeja juurdepääsu"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The file's encryption settings do not allow content extraction by assistive "
-"technology, so a screen reader cannot read the document at all."
+"The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read "
+"the document at all."
 msgstr ""
-"Faili krüpteerimisseaded ei luba abitehnoloogial sisu välja lugeda, "
-"mistõttu ekraanilugeja ei suuda dokumenti üldse ette lugeda."
+"Faili krüpteerimisseaded ei luba abitehnoloogial sisu välja lugeda, mistõttu ekraanilugeja ei suuda dokumenti üldse "
+"ette lugeda."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid ""
-"Re-save the file with encryption settings that allow assistive-technology "
-"access."
-msgstr ""
-"Salvestage fail uuesti selliste krüpteerimisseadetega, mis võimaldavad "
-"abitehnoloogiatel sellele juurde pääseda."
+msgid "Re-save the file with encryption settings that allow assistive-technology access."
+msgstr "Salvestage fail uuesti selliste krüpteerimisseadetega, mis võimaldavad abitehnoloogiatel sellele juurde pääseda."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
 msgid "Unmarked graphic elements in the document"
@@ -1421,21 +1257,19 @@ msgstr "Dokumendis olevad märgistamata graafilised elemendid"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document contains lines, filled shapes or gradients that are neither "
-"tagged as content nor marked as decorative. PDF/UA validators flag these as "
-"untagged content."
+"The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. "
+"PDF/UA validators flag these as untagged content."
 msgstr ""
-"Dokument sisaldab jooni, täidetud kujundeid või värviüleminekuid, mida ei "
-"ole märgistatud ei sisuna ega kaunistusena. PDF/UA-validaatorid märgivad "
-"need märgistamata sisuna."
+"Dokument sisaldab jooni, täidetud kujundeid või värviüleminekuid, mida ei ole märgistatud ei sisuna ega kaunistusena. "
+"PDF/UA-validaatorid märgivad need märgistamata sisuna."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid ""
-"Remediation marks decorative graphics (borders, separators, backgrounds) as "
-"artifacts and tags the ones that carry content."
+"Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry "
+"content."
 msgstr ""
-"Puhastamine märgistab dekoratiivsed graafikaelemendid (piirid, eraldajad, "
-"taustad) artefaktidena ja märgistab need, mis sisaldavad sisu."
+"Puhastamine märgistab dekoratiivsed graafikaelemendid (piirid, eraldajad, taustad) artefaktidena ja märgistab need, mis "
+"sisaldavad sisu."
 
 #: includes/admin/views/dashboard.php:41
 #. translators: 1: remaining delegated credits, 2: credit limit, 3: parent organization name.
@@ -1454,18 +1288,14 @@ msgstr "Saadaval olevad leheküljed (jagatud kvoot): %d"
 
 #: includes/admin/views/dashboard.php:122
 #. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid ""
-"The free scan found %d PDF on this site that does not meet the "
-"accessibility requirements (EAA/ADA risk)."
-msgid_plural ""
-"The free scan found %d PDFs on this site that do not meet the accessibility "
-"requirements (EAA/ADA risk)."
+msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA/ADA risk)."
+msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA/ADA risk)."
 msgstr[0] ""
-"Tasuta skannimise käigus leiti sellelt veebisaidilt %d PDF-faili, mis ei "
-"vasta juurdepääsetavuse nõuetele (EAA/ADA risk)."
+"Tasuta skannimise käigus leiti sellelt veebisaidilt %d PDF-faili, mis ei vasta juurdepääsetavuse nõuetele (EAA/ADA "
+"risk)."
 msgstr[1] ""
-"Tasuta skannimise käigus leiti sellelt veebisaidilt %d PDF-faili, mis ei "
-"vasta juurdepääsetavuse nõuetele (EAA/ADA risk)."
+"Tasuta skannimise käigus leiti sellelt veebisaidilt %d PDF-faili, mis ei vasta juurdepääsetavuse nõuetele (EAA/ADA "
+"risk)."
 
 #: includes/admin/views/dashboard.php:270
 #. translators: 1: minimum credits, 2: maximum credits, 3: current balance.
@@ -1483,12 +1313,10 @@ msgstr "Ühendatud: %s"
 
 #: includes/admin/views/settings.php:128
 #. translators: %s: parent organization name.
-msgid ""
-"Note: your pages are provided by %s with its own separate limit. Whichever "
-"limit is reached first stops remediation."
+msgid "Note: your pages are provided by %s with its own separate limit. Whichever limit is reached first stops remediation."
 msgstr ""
-"Märkus: teie leheküljed pakub %s, millel on oma eraldi piirang. Kui ükskõik "
-"kumb piirang esimesena täitub, peatatakse parandamine."
+"Märkus: teie leheküljed pakub %s, millel on oma eraldi piirang. Kui ükskõik kumb piirang esimesena täitub, peatatakse "
+"parandamine."
 
 #: includes/admin/views/dashboard.php:168
 msgid "On demand"
@@ -1496,12 +1324,11 @@ msgstr "Tellimisel"
 
 #: includes/admin/views/dashboard.php:170
 msgid ""
-"Visitors who open a non-accessible PDF can request an accessible version — "
-"you only pay for documents people actually need."
+"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
+"need."
 msgstr ""
-"Külastajad, kes avavad ligipääsmatu PDF-faili, võivad taotleda "
-"ligipääsetavat versiooni – maksate ainult nende dokumentide eest, mida "
-"inimesed tegelikult vajavad."
+"Külastajad, kes avavad ligipääsmatu PDF-faili, võivad taotleda ligipääsetavat versiooni – maksate ainult nende "
+"dokumentide eest, mida inimesed tegelikult vajavad."
 
 #: includes/admin/views/settings.php:104
 msgid "On demand (visitor requests)"
@@ -1509,12 +1336,11 @@ msgstr "Nõudmise korral (külastajate soovid)"
 
 #: includes/admin/views/settings.php:105
 msgid ""
-"when a visitor clicks a non-accessible PDF, they can request an accessible "
-"version — remediation runs only on real demand."
+"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
+"demand."
 msgstr ""
-"kui külastaja klõpsab juurdepääsmatule PDF-failile, saab ta taotleda "
-"juurdepääsetavat versiooni – parandamine toimub ainult tegeliku nõudluse "
-"korral."
+"kui külastaja klõpsab juurdepääsmatule PDF-failile, saab ta taotleda juurdepääsetavat versiooni – parandamine toimub "
+"ainult tegeliku nõudluse korral."
 
 #: includes/admin/views/settings.php:191
 msgid "Visitor requests (on-demand mode)"
@@ -1522,15 +1348,12 @@ msgstr "Külastajate päringud (tellimusrežiim)"
 
 #: includes/admin/views/settings.php:193
 msgid ""
-"These texts appear in the dialog visitors see when they click a PDF that is "
-"not accessible yet, and in the email they receive when the accessible "
-"version is ready. Leave a field empty to use the built-in text in the site "
-"language."
+"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
+"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
 msgstr ""
-"Need tekstid kuvatakse dialoogaknas, mida külastajad näevad, kui nad "
-"klõpsavad veel kättesaamatut PDF-faili, ning e-kirjas, mille nad saavad, "
-"kui kättesaadav versioon on valmis. Jäta väli tühjaks, et kasutada "
-"veebisaidi keeles sisseehitatud teksti."
+"Need tekstid kuvatakse dialoogaknas, mida külastajad näevad, kui nad klõpsavad veel kättesaamatut PDF-faili, ning "
+"e-kirjas, mille nad saavad, kui kättesaadav versioon on valmis. Jäta väli tühjaks, et kasutada veebisaidi keeles "
+"sisseehitatud teksti."
 
 #: includes/admin/views/settings.php:198
 msgid "Dialog title"
@@ -1584,18 +1407,17 @@ msgstr "Valmis e-kirja sisu"
 
 #: includes/admin/views/settings.php:255
 msgid ""
-"Placeholders: {site_name}, {document_title}, {document_url}, "
-"{request_date}. Empty = built-in text in the language each visitor used."
+"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
+"visitor used."
 msgstr ""
-"Asendusmärgid: {site_name}, {document_title}, {document_url}, "
-"{request_date}. Tühi = sisseehitatud tekst külastaja kasutatavas keeles."
+"Asendusmärgid: {site_name}, {document_title}, {document_url}, {request_date}. Tühi = sisseehitatud tekst külastaja "
+"kasutatavas keeles."
 
 #: includes/class-a11yfy-visitor-notify.php:120
 msgid ""
 "Hello,\n"
 "\n"
-"Good news: the accessible version of \"{document_title}\" that you "
-"requested on {site_name} is ready.\n"
+"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
 "\n"
 "You can download it here:\n"
 "{document_url}\n"
@@ -1606,8 +1428,7 @@ msgid ""
 msgstr ""
 "Tere,\n"
 "\n"
-"Hea uudis: „{document_title}“ juurdepääsetav versioon, mida sa "
-"{site_name}-s palusid, on valmis.\n"
+"Hea uudis: „{document_title}“ juurdepääsetav versioon, mida sa {site_name}-s palusid, on valmis.\n"
 "\n"
 "Saad selle siit alla laadida:\n"
 "{document_url}\n"
@@ -1660,12 +1481,11 @@ msgstr "See dokument ei ole veel kättesaadav"
 
 #: includes/class-a11yfy-visitor.php:110
 msgid ""
-"The PDF you are about to open does not currently meet accessibility "
-"requirements. You can open it as it is, or request an accessible version."
+"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
+"an accessible version."
 msgstr ""
-"PDF-fail, mida te kohe avate, ei vasta hetkel juurdepääsetavuse nõuetele. "
-"Võite selle avada sellisena, nagu see on, või taotleda juurdepääsetavat "
-"versiooni."
+"PDF-fail, mida te kohe avate, ei vasta hetkel juurdepääsetavuse nõuetele. Võite selle avada sellisena, nagu see on, või "
+"taotleda juurdepääsetavat versiooni."
 
 #: includes/class-a11yfy-visitor.php:111
 msgid "Open document"
@@ -1726,23 +1546,19 @@ msgstr "Kasuta teema nupustiili (soovitatav)"
 
 #: includes/admin/views/settings.php:237
 msgid ""
-"Block themes style the dialog buttons exactly like the theme buttons. "
-"Classic themes without a machine-readable button style fall back to the "
-"accent color below."
+"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
+"style fall back to the accent color below."
 msgstr ""
-"Blokiteemad kujundavad dialoogikastide nupud täpselt samamoodi kui teema "
-"nupud. Klassikalised teemad, millel puudub masinloetav nupukujundus, "
-"kasutavad tagavarana allpool toodud aktsentvärvi."
+"Blokiteemad kujundavad dialoogikastide nupud täpselt samamoodi kui teema nupud. Klassikalised teemad, millel puudub "
+"masinloetav nupukujundus, kasutavad tagavarana allpool toodud aktsentvärvi."
 
 #: includes/admin/views/settings.php:245
 msgid ""
-"Used for the dialog buttons when theme inheritance is off (and as "
-"fallback). Pick a dark enough color: the button label is white and needs at "
-"least 4.5:1 contrast."
+"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
+"is white and needs at least 4.5:1 contrast."
 msgstr ""
-"Kasutatakse dialoogiknappidel, kui teema pärimine on välja lülitatud (ja "
-"varuvariandina). Vali piisavalt tume värv: nupu tekst on valge ja vajab "
-"vähemalt 4,5:1 kontrasti."
+"Kasutatakse dialoogiknappidel, kui teema pärimine on välja lülitatud (ja varuvariandina). Vali piisavalt tume värv: "
+"nupu tekst on valge ja vajab vähemalt 4,5:1 kontrasti."
 
 #: includes/admin/class-a11yfy-admin.php:114
 msgid "Scan finished: 1 PDF checked."
@@ -1810,12 +1626,8 @@ msgstr "Analüüs lõpetatud: masinaga tuvastatavaid probleeme ei leitud."
 #: includes/admin/class-a11yfy-admin.php:482
 #. translators: %d: number of queued PDFs.
 #, php-format
-msgid ""
-"a11yfy: %d PDF queued for remediation. Track progress on the a11yfy "
-"Dashboard."
-msgid_plural ""
-"a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy "
-"Dashboard."
+msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
+msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
 msgstr[0] "a11yfy: %d PDF-faili ootab parandamist. Jälgi edusamme a11yfy-dashboardil."
 msgstr[1] "a11yfy: %d PDF-faili ootab parandamist. Jälgi edusamme a11yfy-dashboardil."
 
@@ -1854,13 +1666,11 @@ msgstr "Sildistruktuur on tühi"
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The PDF claims to be tagged, but its structure tree contains no elements at "
-"all. A screen reader finds nothing to read in a meaningful order — the "
-"document is effectively untagged."
+"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
+"in a meaningful order — the document is effectively untagged."
 msgstr ""
-"PDF-fail väidab, et see on märgistatud, kuid selle struktuuripuu ei sisalda "
-"ühtegi elementi. Ekraanilugeja ei leia midagi, mida mõistlikus järjekorras "
-"ette lugeda – dokument on tegelikult märgistamata."
+"PDF-fail väidab, et see on märgistatud, kuid selle struktuuripuu ei sisalda ühtegi elementi. Ekraanilugeja ei leia "
+"midagi, mida mõistlikus järjekorras ette lugeda – dokument on tegelikult märgistamata."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
 msgid "Remediation builds a complete structure tree for the whole document."
@@ -1872,21 +1682,15 @@ msgstr "Tekst on märgistatud, kuid ei ole seotud sildistruktuuriga"
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"Parts of the text carry content markers, but no element of the tag "
-"structure points to them. Screen readers follow the tag structure, so this "
-"text is skipped as if it were missing."
+"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
+"tag structure, so this text is skipped as if it were missing."
 msgstr ""
-"Osad tekstist sisaldavad sisu märgiseid, kuid ükski sildistruktuuri element "
-"ei viita neile. Ekraanilugejad järgivad sildistruktuuri, mistõttu see tekst "
-"jäetakse vahele, justkui see puuduks."
+"Osad tekstist sisaldavad sisu märgiseid, kuid ükski sildistruktuuri element ei viita neile. Ekraanilugejad järgivad "
+"sildistruktuuri, mistõttu see tekst jäetakse vahele, justkui see puuduks."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid ""
-"Remediation rebuilds the tag structure so every piece of content belongs to "
-"an element."
-msgstr ""
-"Parandamine ehitab sildistruktuuri ümber nii, et iga sisuosa kuuluks ühe "
-"elemendi alla."
+msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
+msgstr "Parandamine ehitab sildistruktuuri ümber nii, et iga sisuosa kuuluks ühe elemendi alla."
 
 #: includes/admin/views/dashboard.php:223
 #. translators: 1: number of open visitor requests, 2: number of documents.
@@ -1906,9 +1710,7 @@ msgstr[1] "%d dokumenti ei vasta juurdepääsetavuse nõuetele (EAA/ADA risk)."
 
 #: includes/admin/views/document.php:210
 msgid "Page preview — use the left and right arrow keys to change pages"
-msgstr ""
-"Lehe eelvaade — lehekülgede vahetamiseks kasuta vasakut ja paremat "
-"nooleklahvi"
+msgstr "Lehe eelvaade — lehekülgede vahetamiseks kasuta vasakut ja paremat nooleklahvi"
 
 #: includes/class-a11yfy-guardrails.php:148
 msgid "The remediated version was overwritten — it can be restored for free."
@@ -1920,25 +1722,21 @@ msgstr "Skaneerimine ei õnnestunud"
 
 #: includes/admin/class-a11yfy-admin.php:809
 msgid ""
-"The browser check could not read this file. Make sure it opens in a PDF "
-"reader; damaged files can sometimes still be repaired by remediation."
+"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
+"repaired by remediation."
 msgstr ""
-"Veebibrauser ei suutnud seda faili avada. Veenduge, et see avaneb "
-"PDF-vaatajas; kahjustatud faile on mõnikord võimalik taastada."
+"Veebibrauser ei suutnud seda faili avada. Veenduge, et see avaneb PDF-vaatajas; kahjustatud faile on mõnikord võimalik "
+"taastada."
 
 #: includes/class-a11yfy-visitor.php
 msgid ""
-"Not enough on its own for the ADA Title II web rule. US state and local "
-"governments, public schools and public universities must make covered PDFs "
-"accessible as posted, not only on request. Choose Automatic mode for new "
-"uploads, and fix the forms and other existing PDFs that people still use "
-"for your services."
+"Not enough on its own for the ADA Title II web rule. US state and local governments, public schools and public "
+"universities must make covered PDFs accessible as posted, not only on request. Choose Automatic mode for new uploads, "
+"and fix the forms and other existing PDFs that people still use for your services."
 msgstr ""
-"Sellest üksi ei piisa ADA II jaotise veebieeskirja täitmiseks. USA "
-"osariikide ja kohalikud omavalitsused, riigikoolid ja riiklikud ülikoolid "
-"peavad tagama, et hõlmatud PDF-failid oleksid kättesaadavad kohe pärast "
-"avaldamist, mitte ainult taotluse korral. Valige uute failide "
-"üleslaadimisel automaatrežiim ning parandage vormid ja muud olemasolevad "
+"Sellest üksi ei piisa ADA II jaotise veebieeskirja täitmiseks. USA osariikide ja kohalikud omavalitsused, riigikoolid "
+"ja riiklikud ülikoolid peavad tagama, et hõlmatud PDF-failid oleksid kättesaadavad kohe pärast avaldamist, mitte ainult "
+"taotluse korral. Valige uute failide üleslaadimisel automaatrežiim ning parandage vormid ja muud olemasolevad "
 "PDF-failid, mida inimesed teie teenuste kasutamisel endiselt kasutavad."
 
 #: includes/admin/class-a11yfy-admin.php:225
@@ -1947,29 +1745,17 @@ msgstr "Eeldatav kasutus: ~1 lehekülg"
 
 #: includes/admin/class-a11yfy-admin.php:538
 #, php-format
-msgid ""
-"Your page allowance is low (%1$d page left). It is provided by %2$s — ask "
-"them to raise your limit."
-msgid_plural ""
-"Your page allowance is low (%1$d pages left). It is provided by %2$s — ask "
-"them to raise your limit."
-msgstr[0] ""
-"Teie lehekülgede kvoot on madal (jäänud %1$d lehekülge). Seda pakub %2$s – "
-"paluge neil teie kvooti suurendada."
-msgstr[1] ""
-"Teie lehekülgede kvoot on madal (jäänud %1$d lehekülge). Seda pakub %2$s – "
-"paluge neil teie kvooti suurendada."
+msgid "Your page allowance is low (%1$d page left). It is provided by %2$s — ask them to raise your limit."
+msgid_plural "Your page allowance is low (%1$d pages left). It is provided by %2$s — ask them to raise your limit."
+msgstr[0] "Teie lehekülgede kvoot on madal (jäänud %1$d lehekülge). Seda pakub %2$s – paluge neil teie kvooti suurendada."
+msgstr[1] "Teie lehekülgede kvoot on madal (jäänud %1$d lehekülge). Seda pakub %2$s – paluge neil teie kvooti suurendada."
 
 #: includes/admin/class-a11yfy-admin.php:549
 #, php-format
 msgid "You are running low on pages (%d page left). Remediation will stop at zero."
 msgid_plural "You are running low on pages (%d pages left). Remediation will stop at zero."
-msgstr[0] ""
-"Leheküljed hakkavad otsa saama (jäänud %d lehekülge). Parandamine peatub, "
-"kui lehekülgede arv jõuab nullini."
-msgstr[1] ""
-"Leheküljed hakkavad otsa saama (jäänud %d lehekülge). Parandamine peatub, "
-"kui lehekülgede arv jõuab nullini."
+msgstr[0] "Leheküljed hakkavad otsa saama (jäänud %d lehekülge). Parandamine peatub, kui lehekülgede arv jõuab nullini."
+msgstr[1] "Leheküljed hakkavad otsa saama (jäänud %d lehekülge). Parandamine peatub, kui lehekülgede arv jõuab nullini."
 
 #: includes/admin/class-a11yfy-admin.php:722
 #. translators: %d: estimated number of pages.
@@ -1985,11 +1771,11 @@ msgstr "Vigu ei leitud"
 
 #: includes/admin/class-a11yfy-admin.php:795
 msgid ""
-"The a11yfy service found no PDF/UA errors its validator can detect, so the "
-"file was left unchanged and no pages were deducted."
+"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no pages were "
+"deducted."
 msgstr ""
-"Teenus a11yfy ei leidnud ühtegi PDF/UA-viga, mida selle validaator suudaks "
-"tuvastada, seega jäeti fail muutmata ja ühtegi lehekülge ei arvatud maha."
+"Teenus a11yfy ei leidnud ühtegi PDF/UA-viga, mida selle validaator suudaks tuvastada, seega jäeti fail muutmata ja "
+"ühtegi lehekülge ei arvatud maha."
 
 #: includes/admin/views/dashboard.php:63
 #. translators: 1: pages spent this month, 2: monthly cap.
@@ -2011,85 +1797,73 @@ msgstr[1] "hinnanguliselt: kuni ~%1$d lehekülge — sul on jäänud %2$d"
 #. translators: 1: parent organization name, 2: delegated page limit.
 #, php-format
 msgid ""
-"Note: your pages are provided by %1$s with a separate limit of %2$d page "
-"per period. Whichever limit is reached first stops remediation."
+"Note: your pages are provided by %1$s with a separate limit of %2$d page per period. Whichever limit is reached first "
+"stops remediation."
 msgid_plural ""
-"Note: your pages are provided by %1$s with a separate limit of %2$d pages "
-"per period. Whichever limit is reached first stops remediation."
+"Note: your pages are provided by %1$s with a separate limit of %2$d pages per period. Whichever limit is reached first "
+"stops remediation."
 msgstr[0] ""
-"Märkus: teie lehekülgi pakub %1$s eraldi piiranguga %2$d lehekülge perioodi "
-"kohta. Kui ükskõik kumb piirang esimesena täitub, peatatakse parandamine."
+"Märkus: teie lehekülgi pakub %1$s eraldi piiranguga %2$d lehekülge perioodi kohta. Kui ükskõik kumb piirang esimesena "
+"täitub, peatatakse parandamine."
 msgstr[1] ""
-"Märkus: teie lehekülgi pakub %1$s eraldi piiranguga %2$d lehekülge perioodi "
-"kohta. Kui ükskõik kumb piirang esimesena täitub, peatatakse parandamine."
+"Märkus: teie lehekülgi pakub %1$s eraldi piiranguga %2$d lehekülge perioodi kohta. Kui ükskõik kumb piirang esimesena "
+"täitub, peatatakse parandamine."
 
 #: includes/class-a11yfy-guardrails.php:165
 #. translators: 1: estimated pages for this PDF, 2: pages still available under the monthly cap
 #, php-format
-msgid ""
-"Remediating this PDF may use up to %1$d page, but only %2$d remain under "
-"the monthly page limit set for this site."
-msgid_plural ""
-"Remediating this PDF may use up to %1$d pages, but only %2$d remain under "
-"the monthly page limit set for this site."
+msgid "Remediating this PDF may use up to %1$d page, but only %2$d remain under the monthly page limit set for this site."
+msgid_plural "Remediating this PDF may use up to %1$d pages, but only %2$d remain under the monthly page limit set for this site."
 msgstr[0] ""
-"Selle PDF-faili parandamine võib kulutada kuni %1$d lehekülge, kuid selle "
-"saidi jaoks kehtestatud igakuise lehekülgede piirmäära raames jääb alles "
-"vaid %2$d lehekülge."
+"Selle PDF-faili parandamine võib kulutada kuni %1$d lehekülge, kuid selle saidi jaoks kehtestatud igakuise lehekülgede "
+"piirmäära raames jääb alles vaid %2$d lehekülge."
 msgstr[1] ""
-"Selle PDF-faili parandamine võib kulutada kuni %1$d lehekülge, kuid selle "
-"saidi jaoks kehtestatud igakuise lehekülgede piirmäära raames jääb alles "
-"vaid %2$d lehekülge."
+"Selle PDF-faili parandamine võib kulutada kuni %1$d lehekülge, kuid selle saidi jaoks kehtestatud igakuise lehekülgede "
+"piirmäära raames jääb alles vaid %2$d lehekülge."
 
 #: includes/class-a11yfy-queue.php:216
 #. translators: 1: remaining delegated pages, 2: parent organization name.
 #, php-format
 msgid ""
-"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop "
-"when it reaches zero.\n"
+"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop when it reaches zero.\n"
 "\n"
-"Your pages are provided by %2$s — ask them to raise your limit, or switch "
-"to your own page balance in your a11yfy organization settings."
+"Your pages are provided by %2$s — ask them to raise your limit, or switch to your own page balance in your a11yfy "
+"organization settings."
 msgid_plural ""
-"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop "
-"when it reaches zero.\n"
+"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop when it reaches zero.\n"
 "\n"
-"Your pages are provided by %2$s — ask them to raise your limit, or switch "
-"to your own page balance in your a11yfy organization settings."
+"Your pages are provided by %2$s — ask them to raise your limit, or switch to your own page balance in your a11yfy "
+"organization settings."
 msgstr[0] ""
-"Teie a11yfy lehekülgede limiit on langenud %1$d leheküljeni. "
-"PDF-dokumentide parandamine peatub, kui limiit jõuab nullini.\n"
+"Teie a11yfy lehekülgede limiit on langenud %1$d leheküljeni. PDF-dokumentide parandamine peatub, kui limiit jõuab "
+"nullini.\n"
 "\n"
-"Teie lehekülgi pakub %2$s – paluge neil teie limiiti suurendada või "
-"vahetage oma a11yfy organisatsiooni seadetest üle oma lehekülgede saldole."
+"Teie lehekülgi pakub %2$s – paluge neil teie limiiti suurendada või vahetage oma a11yfy organisatsiooni seadetest üle "
+"oma lehekülgede saldole."
 msgstr[1] ""
-"Teie a11yfy lehekülgede limiit on langenud %1$d leheküljeni. "
-"PDF-dokumentide parandamine peatub, kui limiit jõuab nullini.\n"
+"Teie a11yfy lehekülgede limiit on langenud %1$d leheküljeni. PDF-dokumentide parandamine peatub, kui limiit jõuab "
+"nullini.\n"
 "\n"
-"Teie lehekülgi pakub %2$s – paluge neil teie limiiti suurendada või "
-"vahetage oma a11yfy organisatsiooni seadetest üle oma lehekülgede saldole."
+"Teie lehekülgi pakub %2$s – paluge neil teie limiiti suurendada või vahetage oma a11yfy organisatsiooni seadetest üle "
+"oma lehekülgede saldole."
 
 #: includes/class-a11yfy-queue.php:223
 #. translators: 1: page balance, 2: top-up URL.
 #, php-format
 msgid ""
-"You have %1$d a11yfy page left. PDF remediation will stop when you reach "
-"zero.\n"
+"You have %1$d a11yfy page left. PDF remediation will stop when you reach zero.\n"
 "\n"
 "Buy more pages at: %2$s"
 msgid_plural ""
-"You have %1$d a11yfy pages left. PDF remediation will stop when you reach "
-"zero.\n"
+"You have %1$d a11yfy pages left. PDF remediation will stop when you reach zero.\n"
 "\n"
 "Buy more pages at: %2$s"
 msgstr[0] ""
-"Teil on jäänud %1$d a11yfy lehekülge. PDF-dokumendi parandamine peatub, kui "
-"lehekülgede arv jõuab nullini.\n"
+"Teil on jäänud %1$d a11yfy lehekülge. PDF-dokumendi parandamine peatub, kui lehekülgede arv jõuab nullini.\n"
 "\n"
 "Ostke lisalehekülgi aadressilt: %2$s"
 msgstr[1] ""
-"Teil on jäänud %1$d a11yfy lehekülge. PDF-dokumendi parandamine peatub, kui "
-"lehekülgede arv jõuab nullini.\n"
+"Teil on jäänud %1$d a11yfy lehekülge. PDF-dokumendi parandamine peatub, kui lehekülgede arv jõuab nullini.\n"
 "\n"
 "Ostke lisalehekülgi aadressilt: %2$s"
 
@@ -2097,25 +1871,104 @@ msgstr[1] ""
 #. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated pages needed.
 #, php-format
 msgid ""
-"Visitors of your site requested accessible PDF versions, but you don't have "
-"enough a11yfy pages left for the work.\n"
+"Visitors of your site requested accessible PDF versions, but you don't have enough a11yfy pages left for the work.\n"
 "\n"
 "Waiting requests: %1$d\n"
 "Documents: %2$d\n"
 "Estimated pages needed: up to %3$d\n"
 "\n"
-"The requests are parked and will start automatically once enough pages are "
-"available."
+"The requests are parked and will start automatically once enough pages are available."
 msgstr ""
-"Teie veebisaidi külastajad on taotlenud juurdepääsetavaid PDF-versioone, "
-"kuid teil ei ole selleks piisavalt a11yfy-lehti jäänud.\n"
+"Teie veebisaidi külastajad on taotlenud juurdepääsetavaid PDF-versioone, kuid teil ei ole selleks piisavalt "
+"a11yfy-lehti jäänud.\n"
 "\n"
 "Ootel olevad taotlused: %1$d\n"
 "Dokumendid: %2$d\n"
 "Hinnanguliselt vajalikud leheküljed: kuni %3$d\n"
 "\n"
-"Taotlused on ootele pandud ja töötlemine algab automaatselt, kui piisavalt "
-"lehekülgi on saadaval."
+"Taotlused on ootele pandud ja töötlemine algab automaatselt, kui piisavalt lehekülgi on saadaval."
+
+#: includes/admin/class-a11yfy-admin.php:128
+#: includes/admin/views/document.php:104
+msgid "Check status again"
+msgstr "Kontrolli staatust uuesti"
+
+#: includes/admin/class-a11yfy-admin.php:130
+#. translators: %s: file name.
+#, php-format
+msgid "Check status again: %s"
+msgstr "Kontrolli staatust uuesti: %s"
+
+#: includes/admin/class-a11yfy-admin.php:499
+#. translators: 1: reference number, 2: support email address.
+#, php-format
+msgid "Diagnostics sent. Your reference number is %1$s. Include it when you write to %2$s."
+msgstr "Diagnostika on saadetud. Teie viitenumber on %1$s. Lisage see, kui kirjutate aadressile %2$s."
+
+#: includes/admin/class-a11yfy-admin.php:500
+msgid "The diagnostics could not be sent. Please try again later."
+msgstr "Diagnostikat ei õnnestunud saata. Palun proovige hiljem uuesti."
+
+#: includes/admin/class-a11yfy-ajax.php:520
+msgid "The fixed file is ready and has been saved."
+msgstr "Parandatud fail on valmis ja salvestatud."
+
+#: includes/admin/class-a11yfy-ajax.php:521
+msgid "The file is still being processed."
+msgstr "Faili töötlemine on veel pooleli."
+
+#: includes/admin/class-a11yfy-ajax.php:522
+msgid "Nothing has changed: the fix failed."
+msgstr "Midagi ei ole muutunud: parandamine ebaõnnestus."
+
+#: includes/admin/views/settings.php:295
+msgid "Support"
+msgstr "Tugi"
+
+#: includes/admin/views/settings.php:296
+msgid ""
+"If something does not work, send a technical report to a11yfy support. It contains your WordPress, PHP and plugin "
+"versions, the plugin settings, the state of the background queue and the error codes of the last failed fixes. It "
+"contains no file names, documents or email addresses."
+msgstr ""
+"Kui midagi ei tööta, saatke tehniline aruanne a11yfy tugiteenistusele. See sisaldab teie WordPressi, PHP ja "
+"pistikprogrammi versioone, pistikprogrammi seadeid, taustajärjekorra seisundit ning viimaste ebaõnnestunud paranduste "
+"veakoode. See ei sisalda failinimesid, dokumente ega e-posti aadresse."
+
+#: includes/admin/views/settings.php:298
+msgid "Show what will be sent"
+msgstr "Näita, mis saadetakse"
+
+#: includes/admin/views/settings.php:304
+msgid "Send diagnostics"
+msgstr "Saada diagnostika"
+
+#: includes/class-a11yfy-jobs.php:162
+msgid ""
+"The a11yfy service could not finish this file because of a temporary problem. No pages were deducted. Start the fix "
+"again."
+msgstr ""
+"Teenus a11yfy ei suutnud seda faili ajutise probleemi tõttu lõpule viia. Ühtegi lehekülge ei arvatud maha. Alusta "
+"parandamist uuesti."
+
+#: includes/class-a11yfy-jobs.php:168
+#: includes/class-a11yfy-remediate-service.php:328
+msgid "The file changed after the fix was requested. Start the fix again."
+msgstr "Pärast parandamise taotlemist muudeti faili sisu. Alustage parandamist uuesti."
+
+#: includes/class-a11yfy-jobs.php:170
+msgid "The fix failed. No pages were deducted. Start the fix again."
+msgstr "Parandamine ebaõnnestus. Ühtegi lehekülge ei arvatud maha. Alusta parandamist uuesti."
+
+#: includes/class-a11yfy-jobs.php:182
+#. translators: 1: support email address, 2: reference number of the job.
+#, php-format
+msgid "If it fails again, write to %1$s and include this reference number: %2$s"
+msgstr "Kui see ebaõnnestub uuesti, kirjutage aadressile %1$s ja lisage sellele viitenumber: %2$s"
+
+#: includes/class-a11yfy-remediate-service.php:294
+msgid "This file has no job at the a11yfy service. Start the fix again."
+msgstr "Sellel failil puudub ülesanne a11yfy teenuses. Alusta parandamist uuesti."
 
 #: includes/admin/class-a11yfy-admin.php:128
 msgctxt "remediation job status"

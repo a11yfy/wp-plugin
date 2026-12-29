@@ -37,6 +37,7 @@ class A11yfy_Ajax {
 		add_action( 'wp_ajax_a11yfy_scan_failed', array( __CLASS__, 'scan_failed' ) );
 		add_action( 'wp_ajax_a11yfy_fetch_pdf', array( __CLASS__, 'fetch_pdf' ) );
 		add_action( 'wp_ajax_a11yfy_remediate', array( __CLASS__, 'remediate' ) );
+		add_action( 'wp_ajax_a11yfy_recheck', array( __CLASS__, 'recheck' ) );
 		add_action( 'wp_ajax_a11yfy_fix_all', array( __CLASS__, 'fix_all' ) );
 		add_action( 'wp_ajax_a11yfy_restore', array( __CLASS__, 'restore' ) );
 		add_action( 'wp_ajax_a11yfy_status', array( __CLASS__, 'status' ) );
@@ -503,6 +504,32 @@ class A11yfy_Ajax {
 	}
 
 	/**
+	 * "Check status again" — ask the service about the file's latest job now,
+	 * without waiting for the background queue.
+	 */
+	public static function recheck() {
+		self::guard( 'manage_options' );
+
+		$attachment_id = isset( $_POST['id'] ) ? (int) $_POST['id'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() runs check_ajax_referer().
+		$row           = $attachment_id ? A11yfy_Jobs::latest_for_attachment( $attachment_id ) : null;
+		$state         = A11yfy_RemediateService::recheck( $row ? (int) $row['id'] : 0 );
+		if ( is_wp_error( $state ) ) {
+			wp_send_json_error( array( 'message' => $state->get_error_message() ), 400 );
+		}
+		$messages = array(
+			'done'       => __( 'The fixed file is ready and has been saved.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+			'processing' => __( 'The file is still being processed.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+			'failed'     => __( 'Nothing has changed: the fix failed.', 'a11yfy-pdf-accessibility-checker-fixer' ),
+		);
+		wp_send_json_success(
+			array(
+				'state'   => $state,
+				'message' => $messages[ $state ],
+			)
+		);
+	}
+
+	/**
 	 * Dashboard "Fix all non-compliant" — server-side target list, queued in bulk.
 	 * No confirm dialog by design; the button itself shows estimate + balance.
 	 */
@@ -535,6 +562,18 @@ class A11yfy_Ajax {
 	}
 
 	/**
+	 * @param array $row Jobs table row.
+	 * @return bool Whether "Check status again" can do anything for this row.
+	 */
+	public static function can_recheck( array $row ) {
+		if ( empty( $row['job_id'] ) || 'done' === $row['status'] || ! current_user_can( 'manage_options' ) || ! A11yfy_Settings::is_connected() ) {
+			return false;
+		}
+		$latest = A11yfy_Jobs::latest_for_attachment( (int) $row['attachment_id'] );
+		return $latest && (int) $latest['id'] === (int) $row['id'];
+	}
+
+	/**
 	 * Dashboard heartbeat: active job list snapshot (drives the progress panel;
 	 * also serves as admin-AJAX polling while the page is open, §4).
 	 */
@@ -549,6 +588,7 @@ class A11yfy_Ajax {
 			if ( get_post( (int) $row['attachment_id'] ) && ! current_user_can( 'edit_post', (int) $row['attachment_id'] ) ) {
 				continue;
 			}
+			$failed = in_array( $row['status'], array( 'failed', 'stalled' ), true );
 			$jobs[] = array(
 				'id'            => (int) $row['id'],
 				'attachment_id' => (int) $row['attachment_id'],
@@ -560,7 +600,9 @@ class A11yfy_Ajax {
 				// ismeretlen (régi sor / régi szerver-válasz).
 				'compliant'     => isset( $row['compliant'] ) && null !== $row['compliant'] ? (int) $row['compliant'] : null,
 				'before_issues' => null !== $row['before_issues'] ? (int) $row['before_issues'] : null,
-				'error_message' => $row['error_message'],
+				'error_message' => $failed ? A11yfy_Jobs::failure_message( $row ) : $row['error_message'],
+				'support_note'  => $failed ? A11yfy_Jobs::support_note( $row ) : '',
+				'can_recheck'   => self::can_recheck( $row ),
 			);
 		}
 		wp_send_json_success(

@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-07-07T07:17:03+00:00\n"
-"PO-Revision-Date: 2026-12-28 22:55+0000\n"
+"PO-Revision-Date: 2026-12-29 19:27+0000\n"
 "X-Generator: a11yfy translate-po.mjs (DeepL)\n"
 "X-Domain: a11yfy\n"
 "Language: ko_KR\n"
@@ -26,11 +26,9 @@ msgstr "https://a11yfy.com/wordpress"
 
 #. Description of the plugin
 msgid ""
-"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) "
-"and one-click PDF/UA-1 remediation via the a11yfy service."
-msgstr ""
-"a11yfy 서비스를 통해 브라우저 내에서 무료로 PDF 접근성 검사(Matterhorn Protocol 자동 검사)를 수행하고, "
-"원클릭으로 PDF/UA-1 준수 문제를 해결할 수 있습니다."
+"Free in-browser PDF accessibility scan (Matterhorn Protocol machine checks) and one-click PDF/UA-1 remediation via the "
+"a11yfy service."
+msgstr "a11yfy 서비스를 통해 브라우저 내에서 무료로 PDF 접근성 검사(Matterhorn Protocol 자동 검사)를 수행하고, 원클릭으로 PDF/UA-1 준수 문제를 해결할 수 있습니다."
 
 #. Author of the plugin
 msgid "a11yfy"
@@ -99,17 +97,11 @@ msgid "Disconnected. The stored API key was removed."
 msgstr "연결이 끊어졌습니다. 저장된 API 키가 삭제되었습니다."
 
 #: includes/admin/class-a11yfy-admin.php:182
-msgid ""
-"That does not look like an a11yfy API key (expected ak_live_… or "
-"ak_test_…). Other settings were saved."
-msgstr ""
-"이는 a11yfy API 키로 보이지 않습니다(ak_live_… 또는 ak_test_… 형식이어야 합니다). 다른 설정들은 "
-"저장되었습니다."
+msgid "That does not look like an a11yfy API key (expected ak_live_… or ak_test_…). Other settings were saved."
+msgstr "이는 a11yfy API 키로 보이지 않습니다(ak_live_… 또는 ak_test_… 형식이어야 합니다). 다른 설정들은 저장되었습니다."
 
 #: includes/admin/class-a11yfy-admin.php:183
-msgid ""
-"a11yfy rejected the API key. Check it on a11yfy.com under Account → API "
-"keys. Other settings were saved."
+msgid "a11yfy rejected the API key. Check it on a11yfy.com under Account → API keys. Other settings were saved."
 msgstr "a11yfy에서 API 키를 거부했습니다. a11yfy.com의 ‘계정 → API 키’에서 확인해 주세요. 다른 설정은 저장되었습니다."
 
 #: includes/admin/class-a11yfy-admin.php:184
@@ -121,9 +113,7 @@ msgid "Connecting to a11yfy failed — please try again."
 msgstr "a11yfy에 연결하는 데 실패했습니다. 다시 시도해 주세요."
 
 #: includes/admin/class-a11yfy-admin.php:186
-msgid ""
-"The connect response could not be verified (expired or tampered request). "
-"Please try again."
+msgid "The connect response could not be verified (expired or tampered request). Please try again."
 msgstr "연결 응답을 확인할 수 없습니다(요청이 만료되었거나 변조된 경우). 다시 시도해 주십시오."
 
 #: includes/admin/class-a11yfy-admin.php:187
@@ -160,21 +150,15 @@ msgid "a11yfy background processing is unavailable"
 msgstr "a11yfy 백그라운드 처리를 사용할 수 없습니다"
 
 #: includes/admin/class-a11yfy-admin.php:254
-msgid ""
-"Action Scheduler could not be loaded — remediation status updates will be "
-"slow (visit-triggered WP-cron fallback)."
-msgstr ""
-"Action Scheduler를 불러올 수 없습니다. 이로 인해 문제 해결 상태 업데이트가 느려질 수 있습니다(방문 시 트리거되는 "
-"WP-cron 대체 방식)."
+msgid "Action Scheduler could not be loaded — remediation status updates will be slow (visit-triggered WP-cron fallback)."
+msgstr "Action Scheduler를 불러올 수 없습니다. 이로 인해 문제 해결 상태 업데이트가 느려질 수 있습니다(방문 시 트리거되는 WP-cron 대체 방식)."
 
 #: includes/admin/class-a11yfy-admin.php:260
 msgid "a11yfy is not connected"
 msgstr "a11yfy가 연결되어 있지 않습니다"
 
 #: includes/admin/class-a11yfy-admin.php:261
-msgid ""
-"The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → "
-"Settings)."
+msgid "The free scan works, but PDF remediation needs an a11yfy API key (a11yfy → Settings)."
 msgstr "무료 스캔 기능은 정상적으로 작동하지만, PDF 수정 기능을 사용하려면 a11yfy API 키가 필요합니다(a11yfy → 설정)."
 
 #: includes/admin/class-a11yfy-admin.php:270
@@ -285,9 +269,7 @@ msgid "Automatic (recommended)"
 msgstr "자동 (권장)"
 
 #: includes/admin/views/dashboard.php:90
-msgid ""
-"Nothing for you to do: whenever a PDF is uploaded, it is made accessible "
-"automatically."
+msgid "Nothing for you to do: whenever a PDF is uploaded, it is made accessible automatically."
 msgstr "별도로 할 일은 없습니다. PDF 파일이 업로드될 때마다 자동으로 열람 가능 상태가 됩니다."
 
 #: includes/admin/views/dashboard.php:100
@@ -301,15 +283,11 @@ msgid "Manual"
 msgstr "사용 설명서"
 
 #: includes/admin/views/dashboard.php:112
-msgid ""
-"You start remediation yourself — in the Media Library or on this Dashboard. "
-"Nothing runs without your action."
+msgid "You start remediation yourself — in the Media Library or on this Dashboard. Nothing runs without your action."
 msgstr "미디어 라이브러리나 이 대시보드에서 직접 수정 작업을 시작하세요. 사용자의 조치가 없으면 어떤 작업도 진행되지 않습니다."
 
 #: includes/admin/views/dashboard.php:120
-msgid ""
-"Tip: run the free scan below first to see where this site stands — your "
-"choice above works either way."
+msgid "Tip: run the free scan below first to see where this site stands — your choice above works either way."
 msgstr "팁: 먼저 아래의 무료 스캔을 실행하여 이 사이트의 상태를 확인해 보세요. 위에서 선택한 옵션은 어느 쪽이든 상관없이 작동합니다."
 
 #: includes/admin/views/dashboard.php:126
@@ -322,11 +300,9 @@ msgstr "PDF 상태"
 
 #: includes/admin/views/dashboard.php:136
 msgid ""
-"Free technical pre-check against the machine-verifiable PDF/UA-1 "
-"checkpoints — runs in your browser, no file leaves your site."
-msgstr ""
-"기계로 검증 가능한 PDF/UA-1 점검 항목에 대한 무료 기술 사전 점검 — 브라우저에서 바로 실행되며, 파일이 사이트를 벗어나지 "
-"않습니다."
+"Free technical pre-check against the machine-verifiable PDF/UA-1 checkpoints — runs in your browser, no file leaves "
+"your site."
+msgstr "기계로 검증 가능한 PDF/UA-1 점검 항목에 대한 무료 기술 사전 점검 — 브라우저에서 바로 실행되며, 파일이 사이트를 벗어나지 않습니다."
 
 #: includes/admin/views/dashboard.php:142
 msgid "Partially accessible"
@@ -381,12 +357,8 @@ msgid "Connect to a11yfy"
 msgstr "a11yfy에 접속하기"
 
 #: includes/admin/views/settings.php:32
-msgid ""
-"One click: log in or register on a11yfy.com, approve the access, done. "
-"Alternatively, paste an API key below."
-msgstr ""
-"한 번의 클릭: a11yfy.com에 로그인하거나 회원가입을 한 뒤, 액세스 권한을 승인하면 끝입니다. 또는 아래에 API 키를 "
-"붙여넣으세요."
+msgid "One click: log in or register on a11yfy.com, approve the access, done. Alternatively, paste an API key below."
+msgstr "한 번의 클릭: a11yfy.com에 로그인하거나 회원가입을 한 뒤, 액세스 권한을 승인하면 끝입니다. 또는 아래에 API 키를 붙여넣으세요."
 
 #: includes/admin/views/settings.php:38
 msgid "API key"
@@ -406,9 +378,7 @@ msgstr "키를 교체하려면 아래에 새로운 키를 붙여넣으세요."
 
 #: includes/admin/views/settings.php:57
 #. translators: %s: link to the a11yfy account page.
-msgid ""
-"Create a key on %s under Account → API keys. The key is stored encrypted "
-"and is never sent to the browser."
+msgid "Create a key on %s under Account → API keys. The key is stored encrypted and is never sent to the browser."
 msgstr "‘계정’ → ‘API 키’에서 %s에 대한 키를 생성하세요. 이 키는 암호화된 형태로 저장되며, 브라우저로 전송되지 않습니다."
 
 #: includes/admin/views/settings.php:66
@@ -416,19 +386,14 @@ msgid "Status updates"
 msgstr "상태 업데이트"
 
 #: includes/admin/views/settings.php:69
-msgid ""
-"Instant (webhook) — a11yfy notifies this site the moment a job finishes; "
-"polling remains as a safety net."
+msgid "Instant (webhook) — a11yfy notifies this site the moment a job finishes; polling remains as a safety net."
 msgstr "즉시 (웹훅) — 작업이 완료되는 즉시 a11yfy가 이 사이트에 알림을 보냅니다. 폴링 기능은 안전 장치로 유지됩니다."
 
 #: includes/admin/views/settings.php:71
 msgid ""
-"Polling — the site checks job status in the background. Reconnecting via "
-"the button flow enables instant webhook updates when your site is publicly "
-"reachable."
-msgstr ""
-"폴링 — 사이트가 백그라운드에서 작업 상태를 확인합니다. 버튼 흐름을 통해 다시 연결하면 사이트에 공개적으로 접속할 수 있게 되었을 때 "
-"웹훅이 즉시 업데이트됩니다."
+"Polling — the site checks job status in the background. Reconnecting via the button flow enables instant webhook "
+"updates when your site is publicly reachable."
+msgstr "폴링 — 사이트가 백그라운드에서 작업 상태를 확인합니다. 버튼 흐름을 통해 다시 연결하면 사이트에 공개적으로 접속할 수 있게 되었을 때 웹훅이 즉시 업데이트됩니다."
 
 #: includes/admin/views/settings.php:81
 msgid "Mode"
@@ -443,9 +408,7 @@ msgid "you pick what to fix in the Media Library or on the Dashboard."
 msgstr "미디어 라이브러리나 대시보드에서 수정할 항목을 직접 선택하면 됩니다."
 
 #: includes/admin/views/settings.php:102
-msgid ""
-"Remediation pauses when this many PDF pages have been fixed in a calendar "
-"month. 0 = no limit."
+msgid "Remediation pauses when this many PDF pages have been fixed in a calendar month. 0 = no limit."
 msgstr "한 달 동안 이만큼의 PDF 페이지가 수정되면 수정 작업이 일시 중지됩니다. 0 = 제한 없음."
 
 #: includes/admin/views/settings.php:106
@@ -481,9 +444,7 @@ msgid "Notification email"
 msgstr "알림 이메일"
 
 #: includes/admin/views/settings.php:136
-msgid ""
-"Notifications about failures and running low on pages. Empty = site admin "
-"email."
+msgid "Notifications about failures and running low on pages. Empty = site admin email."
 msgstr "오류 및 페이지 잔여량 부족에 대한 알림. 비어 있음 = 사이트 관리자 이메일."
 
 #: includes/admin/views/settings.php:140
@@ -529,9 +490,7 @@ msgid "This PDF is larger than 50 MB — above the current processing limit."
 msgstr "이 PDF 파일의 크기가 50MB를 초과하여 현재 처리 한도를 넘었습니다."
 
 #: includes/class-a11yfy-guardrails.php:40
-msgid ""
-"Not enough PHP memory to upload this PDF safely. Raise memory_limit or "
-"process a smaller file."
+msgid "Not enough PHP memory to upload this PDF safely. Raise memory_limit or process a smaller file."
 msgstr "이 PDF를 안전하게 업로드하기에는 PHP 메모리가 부족합니다. memory_limit 값을 높이거나 더 작은 파일을 처리하십시오."
 
 #: includes/class-a11yfy-guardrails.php:46
@@ -539,9 +498,7 @@ msgid "The monthly page limit set for this site has been reached."
 msgstr "이 사이트에 설정된 월간 페이지 한도에 도달했습니다."
 
 #: includes/class-a11yfy-guardrails.php:53
-msgid ""
-"This PDF already passed the accessibility pre-check — skipped so that no "
-"pages are used up needlessly."
+msgid "This PDF already passed the accessibility pre-check — skipped so that no pages are used up needlessly."
 msgstr "이 PDF는 이미 접근성 사전 검사를 통과했습니다. 불필요하게 페이지가 소모되지 않도록 이 단계는 건너뛰었습니다."
 
 #: includes/class-a11yfy-guardrails.php:59
@@ -565,9 +522,7 @@ msgid "The job finished but no output file was provided."
 msgstr "작업이 완료되었지만 출력 파일이 제공되지 않았습니다."
 
 #: includes/class-a11yfy-replacer.php:41
-msgid ""
-"The original file is not stored locally (offload plugin?) — not supported "
-"yet."
+msgid "The original file is not stored locally (offload plugin?) — not supported yet."
 msgstr "원본 파일은 로컬에 저장되지 않습니다(오프로드 플러그인?). — 아직 지원되지 않습니다."
 
 #: includes/class-a11yfy-replacer.php:99
@@ -661,9 +616,7 @@ msgid "ShortPixel PDF optimization is now off."
 msgstr "ShortPixel PDF 최적화 기능이 현재 비활성화되어 있습니다."
 
 #: includes/admin/class-a11yfy-ajax.php:262
-msgid ""
-"Could not change the ShortPixel settings — disable PDF optimization in "
-"Settings → ShortPixel."
+msgid "Could not change the ShortPixel settings — disable PDF optimization in Settings → ShortPixel."
 msgstr "ShortPixel 설정을 변경할 수 없습니다. ‘설정 → ShortPixel’에서 PDF 최적화 기능을 비활성화하세요."
 
 #: includes/admin/class-a11yfy-scan-report.php:57
@@ -672,12 +625,9 @@ msgstr "이 PDF 파일에는 태그 구조가 전혀 없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:58
 msgid ""
-"The document contains no structure tree (tags). Screen readers get no "
-"headings, paragraphs, lists or tables — the content is read as an "
-"unstructured stream, or not at all."
-msgstr ""
-"이 문서에는 구조 트리(태그)가 포함되어 있지 않습니다. 스크린 리더는 제목, 단락, 목록 또는 표 정보를 인식하지 못하며, 콘텐츠는 "
-"구조가 없는 데이터 흐름으로 읽히거나 아예 읽히지 않습니다."
+"The document contains no structure tree (tags). Screen readers get no headings, paragraphs, lists or tables — the "
+"content is read as an unstructured stream, or not at all."
+msgstr "이 문서에는 구조 트리(태그)가 포함되어 있지 않습니다. 스크린 리더는 제목, 단락, 목록 또는 표 정보를 인식하지 못하며, 콘텐츠는 구조가 없는 데이터 흐름으로 읽히거나 아예 읽히지 않습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:60
 msgid "Remediation rebuilds the full tag structure automatically."
@@ -689,11 +639,9 @@ msgstr "이 PDF 파일은 태그가 지정된 파일로 선언되어 있지 않�
 
 #: includes/admin/class-a11yfy-scan-report.php:64
 msgid ""
-"The MarkInfo entry is missing or not set to Marked. Assistive technology "
-"cannot trust the tag structure even if parts of it exist."
-msgstr ""
-"MarkInfo 항목이 없거나 ‘Marked’로 설정되어 있지 않습니다. 보조 기술은 태그 구조의 일부가 존재하더라도 해당 구조를 "
-"신뢰할 수 없습니다."
+"The MarkInfo entry is missing or not set to Marked. Assistive technology cannot trust the tag structure even if parts "
+"of it exist."
+msgstr "MarkInfo 항목이 없거나 ‘Marked’로 설정되어 있지 않습니다. 보조 기술은 태그 구조의 일부가 존재하더라도 해당 구조를 신뢰할 수 없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:66
 msgid "Remediation sets the tagged-PDF flag together with a valid structure tree."
@@ -717,26 +665,17 @@ msgstr "PDF 최적화 충돌이 감지되었습니다"
 
 #: includes/admin/views/dashboard.php:63
 msgid ""
-"The plugins below compress PDF files. Compression rewrites the PDF and "
-"strips its accessibility structure (tags, language, PDF/UA metadata) — it "
-"can also destroy PDFs you already paid to remediate."
-msgstr ""
-"아래 플러그인들은 PDF 파일을 압축합니다. 압축 과정은 PDF 파일을 재작성하여 접근성 구조(태그, 언어, PDF/UA 메타데이터)를 "
-"제거하며, 이미 수정 비용을 지불한 PDF 파일을 손상시킬 수도 있습니다."
+"The plugins below compress PDF files. Compression rewrites the PDF and strips its accessibility structure (tags, "
+"language, PDF/UA metadata) — it can also destroy PDFs you already paid to remediate."
+msgstr "아래 플러그인들은 PDF 파일을 압축합니다. 압축 과정은 PDF 파일을 재작성하여 접근성 구조(태그, 언어, PDF/UA 메타데이터)를 제거하며, 이미 수정 비용을 지불한 PDF 파일을 손상시킬 수도 있습니다."
 
 #: includes/admin/views/dashboard.php:72
-msgid ""
-"files remediated by a11yfy are excluded automatically, but every other PDF "
-"is still at risk."
+msgid "files remediated by a11yfy are excluded automatically, but every other PDF is still at risk."
 msgstr "a11yfy를 통해 수정된 파일은 자동으로 제외되지만, 그 외의 모든 PDF 파일은 여전히 위험에 노출되어 있습니다."
 
 #: includes/admin/views/dashboard.php:74
-msgid ""
-"this plugin offers no reliable per-file exclusion — a11yfy cannot protect "
-"individual PDFs from it."
-msgstr ""
-"이 플러그인은 파일 단위의 신뢰할 수 있는 제외 기능을 제공하지 않으므로, a11yfy는 개별 PDF 파일을 이 플러그인의 적용으로부터 "
-"보호할 수 없습니다."
+msgid "this plugin offers no reliable per-file exclusion — a11yfy cannot protect individual PDFs from it."
+msgstr "이 플러그인은 파일 단위의 신뢰할 수 있는 제외 기능을 제공하지 않으므로, a11yfy는 개별 PDF 파일을 이 플러그인의 적용으로부터 보호할 수 없습니다."
 
 #: includes/admin/views/dashboard.php:80
 msgid "Turn off ShortPixel PDF optimization"
@@ -752,8 +691,8 @@ msgstr "어떤 이미지 최적화 도구도 PDF 파일을 재작성하지 않�
 
 #: includes/class-a11yfy-optimizer-guard.php:223
 msgid ""
-"No active plugin was found that compresses PDF files. PDF compression "
-"rewrites the file and strips its accessibility tags."
+"No active plugin was found that compresses PDF files. PDF compression rewrites the file and strips its accessibility "
+"tags."
 msgstr "PDF 파일을 압축하는 활성 플러그인이 발견되지 않았습니다. PDF 압축은 파일을 다시 작성하며, 이 과정에서 접근성 태그가 제거됩니다."
 
 #: includes/class-a11yfy-optimizer-guard.php:238
@@ -763,14 +702,12 @@ msgstr "%s에서 PDF 최적화 기능이 활성화되어 있습니다. 이 기�
 
 #: includes/class-a11yfy-optimizer-guard.php:241
 msgid ""
-"Compressing a PDF rewrites the file and removes its accessibility structure "
-"(tags, language, PDF/UA metadata) — including PDFs already remediated by "
-"a11yfy. Disable PDF optimization in the plugin settings; a11yfy also "
-"protects remediated files individually where the optimizer supports it."
+"Compressing a PDF rewrites the file and removes its accessibility structure (tags, language, PDF/UA metadata) — "
+"including PDFs already remediated by a11yfy. Disable PDF optimization in the plugin settings; a11yfy also protects "
+"remediated files individually where the optimizer supports it."
 msgstr ""
-"PDF를 압축하면 파일이 재작성되어 접근성 구조(태그, 언어, PDF/UA 메타데이터)가 제거됩니다. 이는 a11yfy를 통해 이미 "
-"접근성 개선이 완료된 PDF 파일도 예외가 아닙니다. 플러그인 설정에서 PDF 최적화 기능을 비활성화하십시오. 또한 a11yfy는 "
-"최적화 도구가 지원하는 경우, 개선된 파일을 개별적으로 보호합니다."
+"PDF를 압축하면 파일이 재작성되어 접근성 구조(태그, 언어, PDF/UA 메타데이터)가 제거됩니다. 이는 a11yfy를 통해 이미 접근성 개선이 완료된 PDF 파일도 예외가 아닙니다. 플러그인 설정에서 PDF "
+"최적화 기능을 비활성화하십시오. 또한 a11yfy는 최적화 도구가 지원하는 경우, 개선된 파일을 개별적으로 보호합니다."
 
 #: includes/class-a11yfy-optimizer-guard.php:245
 msgid "Review on the a11yfy Dashboard"
@@ -815,17 +752,14 @@ msgstr "계정 연결"
 
 #: includes/admin/class-a11yfy-admin.php:249
 msgid ""
-"The API key could not be stored securely on this server (encryption "
-"unavailable). The key was NOT saved — ask your host about the PHP sodium "
-"extension. Other settings were saved."
-msgstr ""
-"이 서버에서는 암호화 기능을 사용할 수 없어 API 키를 안전하게 저장할 수 없습니다. 키는 저장되지 않았습니다. 호스팅 업체에 PHP "
-"sodium 확장에 대해 문의하세요. 다른 설정은 저장되었습니다."
+"The API key could not be stored securely on this server (encryption unavailable). The key was NOT saved — ask your host "
+"about the PHP sodium extension. Other settings were saved."
+msgstr "이 서버에서는 암호화 기능을 사용할 수 없어 API 키를 안전하게 저장할 수 없습니다. 키는 저장되지 않았습니다. 호스팅 업체에 PHP sodium 확장에 대해 문의하세요. 다른 설정은 저장되었습니다."
 
 #: includes/admin/class-a11yfy-admin.php:283
 msgid ""
-"PDF remediation is currently unavailable. Connect your a11yfy account to "
-"enable it — the free scan keeps working either way."
+"PDF remediation is currently unavailable. Connect your a11yfy account to enable it — the free scan keeps working either "
+"way."
 msgstr "현재 PDF 수정 기능을 사용할 수 없습니다. 기능을 활성화하려면 a11yfy 계정을 연결하세요. 무료 스캔 기능은 계속 작동합니다."
 
 #: includes/admin/class-a11yfy-admin.php:287
@@ -837,9 +771,7 @@ msgid "0 = no monthly limit."
 msgstr "0 = 월간 제한 없음."
 
 #: includes/class-a11yfy-guardrails.php:41
-msgid ""
-"This PDF is password-protected or encrypted. Remove the protection, then "
-"run remediation again."
+msgid "This PDF is password-protected or encrypted. Remove the protection, then run remediation again."
 msgstr "이 PDF는 암호로 보호되어 있거나 암호화되어 있습니다. 보호를 해제한 후 다시 수정하세요."
 
 #: includes/class-a11yfy-replacer.php:112
@@ -930,9 +862,7 @@ msgstr "미리보기를 표시할 수 없습니다(분석 기능은 정상적으
 
 #: includes/admin/class-a11yfy-admin.php:179
 #. translators: %d: percentage of untagged text.
-msgid ""
-"~%d%% of the text is untagged — screen readers skip it or read it out of "
-"order."
+msgid "~%d%% of the text is untagged — screen readers skip it or read it out of order."
 msgstr "~텍스트의 %d%%에 태그가 지정되지 않았습니다. 스크린 리더는 이 부분을 건너뛰거나 순서대로 읽지 않습니다."
 
 #: includes/admin/class-a11yfy-admin.php:180
@@ -945,20 +875,13 @@ msgstr "이 이미지는 스크린 리더에서 인식되지 않습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The image is neither tagged as a Figure nor marked as decorative "
-"(artifact). A screen reader user never learns it exists — even a text "
-"description cannot be attached."
-msgstr ""
-"이 이미지는 ‘그림’으로 태그 처리되지도 않았고, 장식용(아티팩트)으로 표시되지도 않았습니다. 스크린 리더 사용자는 이 이미지가 "
-"존재한다는 사실을 전혀 알 수 없으며, 텍스트 설명조차 첨부할 수 없습니다."
+"The image is neither tagged as a Figure nor marked as decorative (artifact). A screen reader user never learns it "
+"exists — even a text description cannot be attached."
+msgstr "이 이미지는 ‘그림’으로 태그 처리되지도 않았고, 장식용(아티팩트)으로 표시되지도 않았습니다. 스크린 리더 사용자는 이 이미지가 존재한다는 사실을 전혀 알 수 없으며, 텍스트 설명조차 첨부할 수 없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid ""
-"Remediation tags real images as Figures with a description and marks "
-"decorative ones as artifacts."
-msgstr ""
-"정제 과정에서는 실제 이미지를 ‘그림(Figures)’으로 분류하고 설명을 추가하며, 장식용 이미지는 ‘유물(artifacts)’로 "
-"분류합니다."
+msgid "Remediation tags real images as Figures with a description and marks decorative ones as artifacts."
+msgstr "정제 과정에서는 실제 이미지를 ‘그림(Figures)’으로 분류하고 설명을 추가하며, 장식용 이미지는 ‘유물(artifacts)’로 분류합니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
 msgid "The declared document language does not match the text"
@@ -966,17 +889,14 @@ msgstr "지정된 문서 언어와 텍스트가 일치하지 않습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The PDF declares one language, but the page text appears to be written in "
-"another. Screen readers pick their voice and pronunciation from the "
-"declared language, so the content would be read with the wrong voice."
+"The PDF declares one language, but the page text appears to be written in another. Screen readers pick their voice and "
+"pronunciation from the declared language, so the content would be read with the wrong voice."
 msgstr ""
-"PDF 파일에는 한 가지 언어가 지정되어 있지만, 페이지의 텍스트는 다른 언어로 작성된 것으로 보입니다. 화면 낭독기는 지정된 언어를 "
-"기준으로 음성과 발음을 선택하기 때문에, 콘텐츠가 잘못된 음성으로 읽힐 수 있습니다."
+"PDF 파일에는 한 가지 언어가 지정되어 있지만, 페이지의 텍스트는 다른 언어로 작성된 것으로 보입니다. 화면 낭독기는 지정된 언어를 기준으로 음성과 발음을 선택하기 때문에, 콘텐츠가 잘못된 음성으로 읽힐 수 "
+"있습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid ""
-"Remediation sets the document language to the language the text is actually "
-"written in."
+msgid "Remediation sets the document language to the language the text is actually written in."
 msgstr "수정 기능을 사용하면 문서 언어를 텍스트가 실제로 작성된 언어로 설정할 수 있습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:81
@@ -985,17 +905,12 @@ msgstr "이 문서에는 제목이 하나도 없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:82
 msgid ""
-"The document contains substantial text but not a single heading element. "
-"Screen reader users navigate primarily by headings — without them the "
-"document must be read linearly from start to finish."
-msgstr ""
-"이 문서에는 상당한 분량의 본문이 포함되어 있지만, 제목 요소는 하나도 없습니다. 스크린 리더 사용자는 주로 제목을 통해 내용을 "
-"탐색하므로, 제목이 없으면 문서를 처음부터 끝까지 순차적으로 읽어야 합니다."
+"The document contains substantial text but not a single heading element. Screen reader users navigate primarily by "
+"headings — without them the document must be read linearly from start to finish."
+msgstr "이 문서에는 상당한 분량의 본문이 포함되어 있지만, 제목 요소는 하나도 없습니다. 스크린 리더 사용자는 주로 제목을 통해 내용을 탐색하므로, 제목이 없으면 문서를 처음부터 끝까지 순차적으로 읽어야 합니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:84
-msgid ""
-"Tag the section titles as headings (H1–H6) so the document structure "
-"becomes navigable."
+msgid "Tag the section titles as headings (H1–H6) so the document structure becomes navigable."
 msgstr "문서 구조를 쉽게 탐색할 수 있도록 섹션 제목에 제목 태그(H1–H6)를 지정하십시오."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
@@ -1004,12 +919,9 @@ msgstr "긴 문서에는 북마크가 없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document is ten pages or longer but has no bookmark outline. Bookmarks "
-"let every reader — not just assistive technology users — jump straight to a "
-"section."
-msgstr ""
-"이 문서는 10페이지 이상이지만 북마크 개요가 없습니다. 북마크가 있으면 보조 기술 사용자뿐만 아니라 모든 독자가 원하는 섹션으로 바로 "
-"이동할 수 있습니다."
+"The document is ten pages or longer but has no bookmark outline. Bookmarks let every reader — not just assistive "
+"technology users — jump straight to a section."
+msgstr "이 문서는 10페이지 이상이지만 북마크 개요가 없습니다. 북마크가 있으면 보조 기술 사용자뿐만 아니라 모든 독자가 원하는 섹션으로 바로 이동할 수 있습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid "Add a bookmark outline that mirrors the document’s section structure."
@@ -1021,17 +933,12 @@ msgstr "표에 머리글 셀이 없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:94
 msgid ""
-"A data table contains no TH header cells. Screen readers announce the "
-"matching header before each cell — without headers the user hears bare "
-"numbers with no context."
-msgstr ""
-"데이터 표에는 TH 헤더 셀이 포함되어 있지 않습니다. 화면 낭독기는 각 셀 앞에 해당 헤더를 읽어주는데, 헤더가 없으면 사용자는 맥락 "
-"없이 숫자만 듣게 됩니다."
+"A data table contains no TH header cells. Screen readers announce the matching header before each cell — without "
+"headers the user hears bare numbers with no context."
+msgstr "데이터 표에는 TH 헤더 셀이 포함되어 있지 않습니다. 화면 낭독기는 각 셀 앞에 해당 헤더를 읽어주는데, 헤더가 없으면 사용자는 맥락 없이 숫자만 듣게 됩니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:96
-msgid ""
-"Tag the first row and/or column as TH header cells with an appropriate "
-"Scope."
+msgid "Tag the first row and/or column as TH header cells with an appropriate Scope."
 msgstr "첫 번째 행 및/또는 열을 적절한 범위를 지정하여 TH 헤더 셀로 지정하십시오."
 
 #: includes/admin/class-a11yfy-scan-report.php:99
@@ -1040,17 +947,12 @@ msgstr "이미지 설명이 자리 표시자처럼 보입니다"
 
 #: includes/admin/class-a11yfy-scan-report.php:100
 msgid ""
-"An image has an alternative text, but it looks like a file name or a "
-"generic placeholder (e.g. “image3.png”). A screen reader user learns "
-"nothing about what the image actually shows."
-msgstr ""
-"이미지에 대체 텍스트가 있지만, 파일 이름이나 일반적인 자리 표시자(예: “image3.png”)처럼 보입니다. 스크린 리더 사용자는 "
-"해당 이미지에 실제로 무엇이 표시되어 있는지 전혀 알 수 없습니다."
+"An image has an alternative text, but it looks like a file name or a generic placeholder (e.g. “image3.png”). A screen "
+"reader user learns nothing about what the image actually shows."
+msgstr "이미지에 대체 텍스트가 있지만, 파일 이름이나 일반적인 자리 표시자(예: “image3.png”)처럼 보입니다. 스크린 리더 사용자는 해당 이미지에 실제로 무엇이 표시되어 있는지 전혀 알 수 없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:102
-msgid ""
-"Replace the placeholder with a description that conveys the meaning of the "
-"image."
+msgid "Replace the placeholder with a description that conveys the meaning of the image."
 msgstr "이 자리 표시자를 이미지의 의미를 잘 전달하는 설명으로 바꾸세요."
 
 #: includes/admin/class-a11yfy-scan-report.php:126
@@ -1169,15 +1071,11 @@ msgid "Manual review checklist"
 msgstr "수동 검토 체크리스트"
 
 #: includes/admin/views/document.php:128
-msgid ""
-"These aspects cannot be decided by a machine — a quick human review "
-"completes the picture."
+msgid "These aspects cannot be decided by a machine — a quick human review completes the picture."
 msgstr "이러한 측면들은 기계만으로는 결정할 수 없으며, 사람이 간단히 검토해 주어야 전체적인 그림이 완성됩니다."
 
 #: includes/admin/views/document.php:161
-msgid ""
-"The preview is a visual aid — the findings list on the left is the "
-"authoritative, screen-reader-friendly report."
+msgid "The preview is a visual aid — the findings list on the left is the authoritative, screen-reader-friendly report."
 msgstr "미리보기는 시각적 참고 자료일 뿐이며, 왼쪽에 있는 결과 목록이 공식적이고 스크린 리더에 최적화된 보고서입니다."
 
 #: includes/admin/class-a11yfy-admin.php:167
@@ -1189,17 +1087,11 @@ msgid "Not sent"
 msgstr "보내지 않음"
 
 #: includes/class-a11yfy-guardrails.php:31
-msgid ""
-"This PDF contains an XFA form, which cannot be preserved during "
-"remediation. Convert it to a regular PDF form first."
-msgstr ""
-"이 PDF 파일에는 XFA 양식이 포함되어 있으며, 이 양식은 수정 과정에서 유지될 수 없습니다. 먼저 일반 PDF 양식으로 "
-"변환하십시오."
+msgid "This PDF contains an XFA form, which cannot be preserved during remediation. Convert it to a regular PDF form first."
+msgstr "이 PDF 파일에는 XFA 양식이 포함되어 있으며, 이 양식은 수정 과정에서 유지될 수 없습니다. 먼저 일반 PDF 양식으로 변환하십시오."
 
 #: includes/class-a11yfy-guardrails.php:32
-msgid ""
-"This PDF is a portfolio (a container of embedded files). Remediate the "
-"individual documents instead."
+msgid "This PDF is a portfolio (a container of embedded files). Remediate the individual documents instead."
 msgstr "이 PDF는 포트폴리오(파일이 포함된 컨테이너)입니다. 대신 개별 문서를 수정하십시오."
 
 #: includes/admin/class-a11yfy-admin.php:226
@@ -1233,17 +1125,15 @@ msgstr "인증서 다운로드에 실패했습니다. 다시 시도해 주세요
 #: includes/admin/class-a11yfy-admin.php:97
 #: includes/admin/class-a11yfy-admin.php:152
 msgid ""
-"This document is digitally signed. Remediation modifies the file, so the "
-"signature will no longer be valid. Do you want to continue?"
+"This document is digitally signed. Remediation modifies the file, so the signature will no longer be valid. Do you want "
+"to continue?"
 msgstr "이 문서는 디지털 서명이 되어 있습니다. 수정 작업을 수행하면 파일이 변경되므로 서명이 더 이상 유효하지 않게 됩니다. 계속하시겠습니까?"
 
 #: includes/class-a11yfy-guardrails.php:35
 msgid ""
-"This PDF is digitally signed. Remediation rewrites the file, so the "
-"signature will no longer be valid — the fix only starts after you confirm."
-msgstr ""
-"이 PDF 파일에는 디지털 서명이 되어 있습니다. 수정 작업이 진행되면 파일이 다시 작성되므로 서명이 더 이상 유효하지 않게 됩니다. "
-"확인을 누른 후에야 수정 작업이 시작됩니다."
+"This PDF is digitally signed. Remediation rewrites the file, so the signature will no longer be valid — the fix only "
+"starts after you confirm."
+msgstr "이 PDF 파일에는 디지털 서명이 되어 있습니다. 수정 작업이 진행되면 파일이 다시 작성되므로 서명이 더 이상 유효하지 않게 됩니다. 확인을 누른 후에야 수정 작업이 시작됩니다."
 
 #: includes/admin/class-a11yfy-admin.php:190
 #: includes/admin/class-a11yfy-admin.php:593
@@ -1264,8 +1154,8 @@ msgstr "최선의 노력"
 #: includes/admin/class-a11yfy-admin.php:110
 #: includes/admin/views/document.php:141
 msgid ""
-"The document received the best possible repair but did not fully meet the "
-"PDF/UA-1 standard. The output is available for free download."
+"The document received the best possible repair but did not fully meet the PDF/UA-1 standard. The output is available "
+"for free download."
 msgstr "이 문서는 최상의 복원 처리를 거쳤으나, PDF/UA-1 표준을 완전히 충족하지는 못했습니다. 결과물은 무료로 다운로드할 수 있습니다."
 
 #: includes/admin/class-a11yfy-admin.php:447
@@ -1285,16 +1175,12 @@ msgstr "암호화된 파일에 권한 항목이 없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The file is encrypted but its encryption settings have no permissions "
-"entry, so there is no guarantee that screen readers may access the content."
-msgstr ""
-"파일은 암호화되어 있지만, 암호화 설정에 권한 항목이 포함되어 있지 않아 스크린 리더가 해당 콘텐츠에 접근할 수 있을지는 보장할 수 "
-"없습니다."
+"The file is encrypted but its encryption settings have no permissions entry, so there is no guarantee that screen "
+"readers may access the content."
+msgstr "파일은 암호화되어 있지만, 암호화 설정에 권한 항목이 포함되어 있지 않아 스크린 리더가 해당 콘텐츠에 접근할 수 있을지는 보장할 수 없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
-msgid ""
-"Re-save the file with encryption settings that explicitly allow "
-"assistive-technology access."
+msgid "Re-save the file with encryption settings that explicitly allow assistive-technology access."
 msgstr "보조 기술 접근을 명시적으로 허용하는 암호화 설정으로 파일을 다시 저장하십시오."
 
 #: includes/admin/class-a11yfy-scan-report.php:75
@@ -1303,14 +1189,12 @@ msgstr "암호화로 인해 스크린 리더가 화면에 접근할 수 없습�
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"The file's encryption settings do not allow content extraction by assistive "
-"technology, so a screen reader cannot read the document at all."
+"The file's encryption settings do not allow content extraction by assistive technology, so a screen reader cannot read "
+"the document at all."
 msgstr "이 파일의 암호화 설정으로 인해 보조 기술로 콘텐츠를 추출할 수 없으므로, 스크린 리더가 해당 문서를 전혀 읽어줄 수 없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid ""
-"Re-save the file with encryption settings that allow assistive-technology "
-"access."
+msgid "Re-save the file with encryption settings that allow assistive-technology access."
 msgstr "보조 기술 접근이 가능하도록 암호화 설정을 지정하여 파일을 다시 저장하십시오."
 
 #: includes/admin/class-a11yfy-scan-report.php:87
@@ -1319,17 +1203,14 @@ msgstr "문서 내 표시되지 않은 그래픽 요소"
 
 #: includes/admin/class-a11yfy-scan-report.php:88
 msgid ""
-"The document contains lines, filled shapes or gradients that are neither "
-"tagged as content nor marked as decorative. PDF/UA validators flag these as "
-"untagged content."
-msgstr ""
-"이 문서에는 콘텐츠로 태그가 지정되지도 않았고 장식 요소로 표시되지도 않은 선, 채워진 도형 또는 그라데이션이 포함되어 있습니다. "
-"PDF/UA 유효성 검사기는 이를 태그가 지정되지 않은 콘텐츠로 표시합니다."
+"The document contains lines, filled shapes or gradients that are neither tagged as content nor marked as decorative. "
+"PDF/UA validators flag these as untagged content."
+msgstr "이 문서에는 콘텐츠로 태그가 지정되지도 않았고 장식 요소로 표시되지도 않은 선, 채워진 도형 또는 그라데이션이 포함되어 있습니다. PDF/UA 유효성 검사기는 이를 태그가 지정되지 않은 콘텐츠로 표시합니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:90
 msgid ""
-"Remediation marks decorative graphics (borders, separators, backgrounds) as "
-"artifacts and tags the ones that carry content."
+"Remediation marks decorative graphics (borders, separators, backgrounds) as artifacts and tags the ones that carry "
+"content."
 msgstr "정제 과정에서는 장식용 그래픽(테두리, 구분선, 배경)을 아티팩트로 분류하고, 콘텐츠를 포함하는 요소에는 태그를 지정합니다."
 
 #: includes/admin/views/dashboard.php:41
@@ -1349,12 +1230,8 @@ msgstr "사용 가능한 페이지(공유 할당량): %d"
 
 #: includes/admin/views/dashboard.php:122
 #. translators: %d: number of non-compliant PDFs found by the free scan.
-msgid ""
-"The free scan found %d PDF on this site that does not meet the "
-"accessibility requirements (EAA/ADA risk)."
-msgid_plural ""
-"The free scan found %d PDFs on this site that do not meet the accessibility "
-"requirements (EAA/ADA risk)."
+msgid "The free scan found %d PDF on this site that does not meet the accessibility requirements (EAA/ADA risk)."
+msgid_plural "The free scan found %d PDFs on this site that do not meet the accessibility requirements (EAA/ADA risk)."
 msgstr[0] "무료 검사 결과, 이 사이트에서 접근성 요구 사항을 충족하지 않는 %d개의 PDF 파일이 발견되었습니다(EAA/ADA 위험)."
 
 #: includes/admin/views/dashboard.php:270
@@ -1373,9 +1250,7 @@ msgstr "연결됨: %s"
 
 #: includes/admin/views/settings.php:128
 #. translators: %s: parent organization name.
-msgid ""
-"Note: your pages are provided by %s with its own separate limit. Whichever "
-"limit is reached first stops remediation."
+msgid "Note: your pages are provided by %s with its own separate limit. Whichever limit is reached first stops remediation."
 msgstr "참고: 귀하의 페이지는 %s에서 제공되며, 별도의 한도가 적용됩니다. 두 한도 중 먼저 도달하는 쪽에 따라 수정 작업이 중단됩니다."
 
 #: includes/admin/views/dashboard.php:168
@@ -1384,11 +1259,9 @@ msgstr "주문형"
 
 #: includes/admin/views/dashboard.php:170
 msgid ""
-"Visitors who open a non-accessible PDF can request an accessible version — "
-"you only pay for documents people actually need."
-msgstr ""
-"접근성이 보장되지 않은 PDF 파일을 연 방문자는 접근성이 보장된 버전을 요청할 수 있습니다. 사용자는 실제로 필요한 문서에 대해서만 "
-"비용을 지불하면 됩니다."
+"Visitors who open a non-accessible PDF can request an accessible version — you only pay for documents people actually "
+"need."
+msgstr "접근성이 보장되지 않은 PDF 파일을 연 방문자는 접근성이 보장된 버전을 요청할 수 있습니다. 사용자는 실제로 필요한 문서에 대해서만 비용을 지불하면 됩니다."
 
 #: includes/admin/views/settings.php:104
 msgid "On demand (visitor requests)"
@@ -1396,11 +1269,9 @@ msgstr "요청 시 (방문객 요청에 따라)"
 
 #: includes/admin/views/settings.php:105
 msgid ""
-"when a visitor clicks a non-accessible PDF, they can request an accessible "
-"version — remediation runs only on real demand."
-msgstr ""
-"방문자가 접근성이 보장되지 않은 PDF를 클릭하면, 접근성이 보장된 버전을 요청할 수 있으며, 수정 작업은 실제 요청이 있을 때만 "
-"수행됩니다."
+"when a visitor clicks a non-accessible PDF, they can request an accessible version — remediation runs only on real "
+"demand."
+msgstr "방문자가 접근성이 보장되지 않은 PDF를 클릭하면, 접근성이 보장된 버전을 요청할 수 있으며, 수정 작업은 실제 요청이 있을 때만 수행됩니다."
 
 #: includes/admin/views/settings.php:191
 msgid "Visitor requests (on-demand mode)"
@@ -1408,13 +1279,11 @@ msgstr "방문자 요청 (주문형 모드)"
 
 #: includes/admin/views/settings.php:193
 msgid ""
-"These texts appear in the dialog visitors see when they click a PDF that is "
-"not accessible yet, and in the email they receive when the accessible "
-"version is ready. Leave a field empty to use the built-in text in the site "
-"language."
+"These texts appear in the dialog visitors see when they click a PDF that is not accessible yet, and in the email they "
+"receive when the accessible version is ready. Leave a field empty to use the built-in text in the site language."
 msgstr ""
-"이 텍스트는 방문자가 아직 접근 가능한 상태가 아닌 PDF를 클릭했을 때 표시되는 대화 상자와, 접근 가능한 버전이 준비되었을 때 "
-"방문자가 받는 이메일에 표시됩니다. 해당 필드를 비워두면 사이트 언어에 맞춰 기본 텍스트가 사용됩니다."
+"이 텍스트는 방문자가 아직 접근 가능한 상태가 아닌 PDF를 클릭했을 때 표시되는 대화 상자와, 접근 가능한 버전이 준비되었을 때 방문자가 받는 이메일에 표시됩니다. 해당 필드를 비워두면 사이트 언어에 맞춰 기본 "
+"텍스트가 사용됩니다."
 
 #: includes/admin/views/settings.php:198
 msgid "Dialog title"
@@ -1468,18 +1337,15 @@ msgstr "이메일 본문 예시"
 
 #: includes/admin/views/settings.php:255
 msgid ""
-"Placeholders: {site_name}, {document_title}, {document_url}, "
-"{request_date}. Empty = built-in text in the language each visitor used."
-msgstr ""
-"자리 표시자: {site_name}, {document_title}, {document_url}, {request_date}. 비어 "
-"있는 경우 = 각 방문자가 사용한 언어의 기본 텍스트가 표시됩니다."
+"Placeholders: {site_name}, {document_title}, {document_url}, {request_date}. Empty = built-in text in the language each "
+"visitor used."
+msgstr "자리 표시자: {site_name}, {document_title}, {document_url}, {request_date}. 비어 있는 경우 = 각 방문자가 사용한 언어의 기본 텍스트가 표시됩니다."
 
 #: includes/class-a11yfy-visitor-notify.php:120
 msgid ""
 "Hello,\n"
 "\n"
-"Good news: the accessible version of \"{document_title}\" that you "
-"requested on {site_name} is ready.\n"
+"Good news: the accessible version of \"{document_title}\" that you requested on {site_name} is ready.\n"
 "\n"
 "You can download it here:\n"
 "{document_url}\n"
@@ -1543,11 +1409,9 @@ msgstr "이 문서는 아직 열람할 수 없습니다."
 
 #: includes/class-a11yfy-visitor.php:110
 msgid ""
-"The PDF you are about to open does not currently meet accessibility "
-"requirements. You can open it as it is, or request an accessible version."
-msgstr ""
-"지금 열려고 하는 PDF 파일은 현재 접근성 요건을 충족하지 않습니다. 이 파일을 있는 그대로 열거나, 접근성이 보장된 버전을 요청할 "
-"수 있습니다."
+"The PDF you are about to open does not currently meet accessibility requirements. You can open it as it is, or request "
+"an accessible version."
+msgstr "지금 열려고 하는 PDF 파일은 현재 접근성 요건을 충족하지 않습니다. 이 파일을 있는 그대로 열거나, 접근성이 보장된 버전을 요청할 수 있습니다."
 
 #: includes/class-a11yfy-visitor.php:111
 msgid "Open document"
@@ -1608,21 +1472,15 @@ msgstr "테마에서 버튼 스타일을 상속받습니다(권장)."
 
 #: includes/admin/views/settings.php:237
 msgid ""
-"Block themes style the dialog buttons exactly like the theme buttons. "
-"Classic themes without a machine-readable button style fall back to the "
-"accent color below."
-msgstr ""
-"블록 테마는 대화 상자 버튼의 스타일을 테마 버튼과 정확히 동일하게 적용합니다. 기계가 인식할 수 있는 버튼 스타일이 없는 클래식 "
-"테마의 경우, 아래에 명시된 강조색으로 대체됩니다."
+"Block themes style the dialog buttons exactly like the theme buttons. Classic themes without a machine-readable button "
+"style fall back to the accent color below."
+msgstr "블록 테마는 대화 상자 버튼의 스타일을 테마 버튼과 정확히 동일하게 적용합니다. 기계가 인식할 수 있는 버튼 스타일이 없는 클래식 테마의 경우, 아래에 명시된 강조색으로 대체됩니다."
 
 #: includes/admin/views/settings.php:245
 msgid ""
-"Used for the dialog buttons when theme inheritance is off (and as "
-"fallback). Pick a dark enough color: the button label is white and needs at "
-"least 4.5:1 contrast."
-msgstr ""
-"테마 상속이 비활성화된 경우(및 대체 용도로) 대화 상자 버튼에 사용됩니다. 충분히 어두운 색상을 선택하세요. 버튼 레이블은 흰색이므로 "
-"최소 4.5:1의 명암비가 필요합니다."
+"Used for the dialog buttons when theme inheritance is off (and as fallback). Pick a dark enough color: the button label "
+"is white and needs at least 4.5:1 contrast."
+msgstr "테마 상속이 비활성화된 경우(및 대체 용도로) 대화 상자 버튼에 사용됩니다. 충분히 어두운 색상을 선택하세요. 버튼 레이블은 흰색이므로 최소 4.5:1의 명암비가 필요합니다."
 
 #: includes/admin/class-a11yfy-admin.php:114
 msgid "Scan finished: 1 PDF checked."
@@ -1690,12 +1548,8 @@ msgstr "분석 완료: 기계적으로 감지 가능한 문제는 발견되지 �
 #: includes/admin/class-a11yfy-admin.php:482
 #. translators: %d: number of queued PDFs.
 #, php-format
-msgid ""
-"a11yfy: %d PDF queued for remediation. Track progress on the a11yfy "
-"Dashboard."
-msgid_plural ""
-"a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy "
-"Dashboard."
+msgid "a11yfy: %d PDF queued for remediation. Track progress on the a11yfy Dashboard."
+msgid_plural "a11yfy: %d PDFs queued for remediation. Track progress on the a11yfy Dashboard."
 msgstr[0] "a11yfy: 수정 대기 중인 PDF %d개. a11yfy 대시보드에서 진행 상황을 확인하세요."
 
 #: includes/admin/class-a11yfy-admin.php:645
@@ -1731,12 +1585,11 @@ msgstr "태그 구조가 비어 있습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:70
 msgid ""
-"The PDF claims to be tagged, but its structure tree contains no elements at "
-"all. A screen reader finds nothing to read in a meaningful order — the "
-"document is effectively untagged."
+"The PDF claims to be tagged, but its structure tree contains no elements at all. A screen reader finds nothing to read "
+"in a meaningful order — the document is effectively untagged."
 msgstr ""
-"이 PDF 파일은 태그가 지정되어 있다고 표시되지만, 구조 트리에는 요소가 전혀 포함되어 있지 않습니다. 스크린 리더는 의미 있는 "
-"순서로 읽을 수 있는 내용을 전혀 찾지 못합니다. 즉, 이 문서는 사실상 태그가 지정되지 않은 것과 다름없습니다."
+"이 PDF 파일은 태그가 지정되어 있다고 표시되지만, 구조 트리에는 요소가 전혀 포함되어 있지 않습니다. 스크린 리더는 의미 있는 순서로 읽을 수 있는 내용을 전혀 찾지 못합니다. 즉, 이 문서는 사실상 태그가 "
+"지정되지 않은 것과 다름없습니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:72
 msgid "Remediation builds a complete structure tree for the whole document."
@@ -1748,17 +1601,12 @@ msgstr "텍스트는 표시되어 있지만 태그 구조와 연결되어 있지
 
 #: includes/admin/class-a11yfy-scan-report.php:76
 msgid ""
-"Parts of the text carry content markers, but no element of the tag "
-"structure points to them. Screen readers follow the tag structure, so this "
-"text is skipped as if it were missing."
-msgstr ""
-"텍스트의 일부에는 콘텐츠 마커가 포함되어 있지만, 태그 구조 내에는 이를 가리키는 요소가 없습니다. 스크린 리더는 태그 구조를 따르기 "
-"때문에, 이 텍스트는 마치 없는 것처럼 건너뜁니다."
+"Parts of the text carry content markers, but no element of the tag structure points to them. Screen readers follow the "
+"tag structure, so this text is skipped as if it were missing."
+msgstr "텍스트의 일부에는 콘텐츠 마커가 포함되어 있지만, 태그 구조 내에는 이를 가리키는 요소가 없습니다. 스크린 리더는 태그 구조를 따르기 때문에, 이 텍스트는 마치 없는 것처럼 건너뜁니다."
 
 #: includes/admin/class-a11yfy-scan-report.php:78
-msgid ""
-"Remediation rebuilds the tag structure so every piece of content belongs to "
-"an element."
+msgid "Remediation rebuilds the tag structure so every piece of content belongs to an element."
 msgstr "정비 과정에서는 태그 구조를 재구성하여 모든 콘텐츠가 특정 요소에 속하도록 합니다."
 
 #: includes/admin/views/dashboard.php:223
@@ -1789,23 +1637,18 @@ msgstr "스캔할 수 없습니다"
 
 #: includes/admin/class-a11yfy-admin.php:809
 msgid ""
-"The browser check could not read this file. Make sure it opens in a PDF "
-"reader; damaged files can sometimes still be repaired by remediation."
-msgstr ""
-"브라우저 검사에서 이 파일을 읽을 수 없습니다. PDF 리더에서 파일이 열리는지 확인해 주십시오. 손상된 파일도 복구 과정을 통해 "
-"복원될 수 있는 경우가 있습니다."
+"The browser check could not read this file. Make sure it opens in a PDF reader; damaged files can sometimes still be "
+"repaired by remediation."
+msgstr "브라우저 검사에서 이 파일을 읽을 수 없습니다. PDF 리더에서 파일이 열리는지 확인해 주십시오. 손상된 파일도 복구 과정을 통해 복원될 수 있는 경우가 있습니다."
 
 #: includes/class-a11yfy-visitor.php
 msgid ""
-"Not enough on its own for the ADA Title II web rule. US state and local "
-"governments, public schools and public universities must make covered PDFs "
-"accessible as posted, not only on request. Choose Automatic mode for new "
-"uploads, and fix the forms and other existing PDFs that people still use "
-"for your services."
+"Not enough on its own for the ADA Title II web rule. US state and local governments, public schools and public "
+"universities must make covered PDFs accessible as posted, not only on request. Choose Automatic mode for new uploads, "
+"and fix the forms and other existing PDFs that people still use for your services."
 msgstr ""
-"이것만으로는 ADA 제2편 웹 규정 요건을 충족하기에 충분하지 않습니다. 미국 주 및 지방 정부, 공립학교, 공립대학은 요청이 있을 "
-"때뿐만 아니라 게시되는 즉시 해당 규정의 적용을 받는 PDF 파일의 접근성을 보장해야 합니다. 새로 업로드하는 파일에는 ‘자동’ 모드를 "
-"선택하고, 서비스 이용자들이 여전히 사용하고 있는 양식 및 기타 기존 PDF 파일의 접근성 문제를 수정하십시오."
+"이것만으로는 ADA 제2편 웹 규정 요건을 충족하기에 충분하지 않습니다. 미국 주 및 지방 정부, 공립학교, 공립대학은 요청이 있을 때뿐만 아니라 게시되는 즉시 해당 규정의 적용을 받는 PDF 파일의 접근성을 "
+"보장해야 합니다. 새로 업로드하는 파일에는 ‘자동’ 모드를 선택하고, 서비스 이용자들이 여전히 사용하고 있는 양식 및 기타 기존 PDF 파일의 접근성 문제를 수정하십시오."
 
 #: includes/admin/class-a11yfy-admin.php:225
 msgid "Estimated use: ~1 page"
@@ -1813,12 +1656,8 @@ msgstr "예상 사용량: 약 1페이지"
 
 #: includes/admin/class-a11yfy-admin.php:538
 #, php-format
-msgid ""
-"Your page allowance is low (%1$d page left). It is provided by %2$s — ask "
-"them to raise your limit."
-msgid_plural ""
-"Your page allowance is low (%1$d pages left). It is provided by %2$s — ask "
-"them to raise your limit."
+msgid "Your page allowance is low (%1$d page left). It is provided by %2$s — ask them to raise your limit."
+msgid_plural "Your page allowance is low (%1$d pages left). It is provided by %2$s — ask them to raise your limit."
 msgstr[0] "페이지 할당량이 부족합니다 (%1$d 페이지 남음). 이 서비스는 %2$s에서 제공되므로, 해당 업체에 한도 증액을 요청하십시오."
 
 #: includes/admin/class-a11yfy-admin.php:549
@@ -1840,11 +1679,9 @@ msgstr "오류가 발견되지 않았습니다."
 
 #: includes/admin/class-a11yfy-admin.php:795
 msgid ""
-"The a11yfy service found no PDF/UA errors its validator can detect, so the "
-"file was left unchanged and no pages were deducted."
-msgstr ""
-"a11yfy 서비스는 자체 유효성 검사기로 감지할 수 있는 PDF/UA 오류를 발견하지 못했기 때문에, 파일은 변경되지 않았으며 "
-"페이지도 차감되지 않았습니다."
+"The a11yfy service found no PDF/UA errors its validator can detect, so the file was left unchanged and no pages were "
+"deducted."
+msgstr "a11yfy 서비스는 자체 유효성 검사기로 감지할 수 있는 PDF/UA 오류를 발견하지 못했기 때문에, 파일은 변경되지 않았으며 페이지도 차감되지 않았습니다."
 
 #: includes/admin/views/dashboard.php:63
 #. translators: 1: pages spent this month, 2: monthly cap.
@@ -1864,43 +1701,33 @@ msgstr[0] "예상: 최대 ~%1$d 페이지 — 남은 페이지 수: %2$d"
 #. translators: 1: parent organization name, 2: delegated page limit.
 #, php-format
 msgid ""
-"Note: your pages are provided by %1$s with a separate limit of %2$d page "
-"per period. Whichever limit is reached first stops remediation."
+"Note: your pages are provided by %1$s with a separate limit of %2$d page per period. Whichever limit is reached first "
+"stops remediation."
 msgid_plural ""
-"Note: your pages are provided by %1$s with a separate limit of %2$d pages "
-"per period. Whichever limit is reached first stops remediation."
-msgstr[0] ""
-"참고: 귀하의 페이지는 %1$s에서 제공되며, 기간당 %2$d 페이지라는 별도의 제한이 적용됩니다. 두 제한 중 먼저 도달하는 쪽에 "
-"따라 수정 작업이 중단됩니다."
+"Note: your pages are provided by %1$s with a separate limit of %2$d pages per period. Whichever limit is reached first "
+"stops remediation."
+msgstr[0] "참고: 귀하의 페이지는 %1$s에서 제공되며, 기간당 %2$d 페이지라는 별도의 제한이 적용됩니다. 두 제한 중 먼저 도달하는 쪽에 따라 수정 작업이 중단됩니다."
 
 #: includes/class-a11yfy-guardrails.php:165
 #. translators: 1: estimated pages for this PDF, 2: pages still available under the monthly cap
 #, php-format
-msgid ""
-"Remediating this PDF may use up to %1$d page, but only %2$d remain under "
-"the monthly page limit set for this site."
-msgid_plural ""
-"Remediating this PDF may use up to %1$d pages, but only %2$d remain under "
-"the monthly page limit set for this site."
-msgstr[0] ""
-"이 PDF를 수정하는 데 최대 %1$d 페이지가 소모될 수 있지만, 이 사이트에 설정된 월간 페이지 한도 내에서 남은 페이지는 "
-"%2$d개뿐입니다."
+msgid "Remediating this PDF may use up to %1$d page, but only %2$d remain under the monthly page limit set for this site."
+msgid_plural "Remediating this PDF may use up to %1$d pages, but only %2$d remain under the monthly page limit set for this site."
+msgstr[0] "이 PDF를 수정하는 데 최대 %1$d 페이지가 소모될 수 있지만, 이 사이트에 설정된 월간 페이지 한도 내에서 남은 페이지는 %2$d개뿐입니다."
 
 #: includes/class-a11yfy-queue.php:216
 #. translators: 1: remaining delegated pages, 2: parent organization name.
 #, php-format
 msgid ""
-"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop "
-"when it reaches zero.\n"
+"Your a11yfy page allowance is down to %1$d page. PDF remediation will stop when it reaches zero.\n"
 "\n"
-"Your pages are provided by %2$s — ask them to raise your limit, or switch "
-"to your own page balance in your a11yfy organization settings."
+"Your pages are provided by %2$s — ask them to raise your limit, or switch to your own page balance in your a11yfy "
+"organization settings."
 msgid_plural ""
-"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop "
-"when it reaches zero.\n"
+"Your a11yfy page allowance is down to %1$d pages. PDF remediation will stop when it reaches zero.\n"
 "\n"
-"Your pages are provided by %2$s — ask them to raise your limit, or switch "
-"to your own page balance in your a11yfy organization settings."
+"Your pages are provided by %2$s — ask them to raise your limit, or switch to your own page balance in your a11yfy "
+"organization settings."
 msgstr[0] ""
 "a11yfy 페이지 허용량이 %1$d 페이지로 줄었습니다. 허용량이 0이 되면 PDF 수정 작업이 중단됩니다.\n"
 "\n"
@@ -1910,13 +1737,11 @@ msgstr[0] ""
 #. translators: 1: page balance, 2: top-up URL.
 #, php-format
 msgid ""
-"You have %1$d a11yfy page left. PDF remediation will stop when you reach "
-"zero.\n"
+"You have %1$d a11yfy page left. PDF remediation will stop when you reach zero.\n"
 "\n"
 "Buy more pages at: %2$s"
 msgid_plural ""
-"You have %1$d a11yfy pages left. PDF remediation will stop when you reach "
-"zero.\n"
+"You have %1$d a11yfy pages left. PDF remediation will stop when you reach zero.\n"
 "\n"
 "Buy more pages at: %2$s"
 msgstr[0] ""
@@ -1928,15 +1753,13 @@ msgstr[0] ""
 #. translators: 1: number of waiting visitor requests, 2: number of documents, 3: estimated pages needed.
 #, php-format
 msgid ""
-"Visitors of your site requested accessible PDF versions, but you don't have "
-"enough a11yfy pages left for the work.\n"
+"Visitors of your site requested accessible PDF versions, but you don't have enough a11yfy pages left for the work.\n"
 "\n"
 "Waiting requests: %1$d\n"
 "Documents: %2$d\n"
 "Estimated pages needed: up to %3$d\n"
 "\n"
-"The requests are parked and will start automatically once enough pages are "
-"available."
+"The requests are parked and will start automatically once enough pages are available."
 msgstr ""
 "사이트 방문자들이 접근성이 보장된 PDF 버전을 요청했으나, 해당 작업을 수행할 수 있는 a11yfy 페이지가 충분하지 않습니다.\n"
 "\n"
@@ -1945,6 +1768,85 @@ msgstr ""
 "예상 필요 페이지 수: 최대 %3$d\n"
 "\n"
 "요청 사항은 보류 중이며, 충분한 페이지가 확보되는 대로 자동으로 처리될 예정입니다."
+
+#: includes/admin/class-a11yfy-admin.php:128
+#: includes/admin/views/document.php:104
+msgid "Check status again"
+msgstr "상태를 다시 확인하세요"
+
+#: includes/admin/class-a11yfy-admin.php:130
+#. translators: %s: file name.
+#, php-format
+msgid "Check status again: %s"
+msgstr "상태를 다시 확인하세요: %s"
+
+#: includes/admin/class-a11yfy-admin.php:499
+#. translators: 1: reference number, 2: support email address.
+#, php-format
+msgid "Diagnostics sent. Your reference number is %1$s. Include it when you write to %2$s."
+msgstr "진단 정보가 전송되었습니다. 귀하의 참조 번호는 %1$s입니다. %2$s로 문의하실 때 이 번호를 기재해 주십시오."
+
+#: includes/admin/class-a11yfy-admin.php:500
+msgid "The diagnostics could not be sent. Please try again later."
+msgstr "진단 정보를 전송할 수 없습니다. 잠시 후 다시 시도해 주십시오."
+
+#: includes/admin/class-a11yfy-ajax.php:520
+msgid "The fixed file is ready and has been saved."
+msgstr "수정된 파일이 준비되었으며 저장되었습니다."
+
+#: includes/admin/class-a11yfy-ajax.php:521
+msgid "The file is still being processed."
+msgstr "파일이 아직 처리 중입니다."
+
+#: includes/admin/class-a11yfy-ajax.php:522
+msgid "Nothing has changed: the fix failed."
+msgstr "변화된 점은 없습니다. 수정 작업이 실패했습니다."
+
+#: includes/admin/views/settings.php:295
+msgid "Support"
+msgstr "지원"
+
+#: includes/admin/views/settings.php:296
+msgid ""
+"If something does not work, send a technical report to a11yfy support. It contains your WordPress, PHP and plugin "
+"versions, the plugin settings, the state of the background queue and the error codes of the last failed fixes. It "
+"contains no file names, documents or email addresses."
+msgstr ""
+"문제가 발생하면 a11yfy 지원팀에 기술 보고서를 보내주십시오. 이 보고서에는 사용자의 워드프레스, PHP 및 플러그인 버전, 플러그인 설정, 백그라운드 큐 상태, 그리고 마지막으로 실패한 수정 작업의 오류 "
+"코드가 포함됩니다. 파일 이름, 문서 내용 또는 이메일 주소는 포함되지 않습니다."
+
+#: includes/admin/views/settings.php:298
+msgid "Show what will be sent"
+msgstr "전송될 내용을 표시합니다"
+
+#: includes/admin/views/settings.php:304
+msgid "Send diagnostics"
+msgstr "진단 정보 보내기"
+
+#: includes/class-a11yfy-jobs.php:162
+msgid ""
+"The a11yfy service could not finish this file because of a temporary problem. No pages were deducted. Start the fix "
+"again."
+msgstr "a11yfy 서비스에서 일시적인 문제로 인해 이 파일 처리를 완료할 수 없었습니다. 페이지 수는 차감되지 않았습니다. 수정 작업을 다시 시작하십시오."
+
+#: includes/class-a11yfy-jobs.php:168
+#: includes/class-a11yfy-remediate-service.php:328
+msgid "The file changed after the fix was requested. Start the fix again."
+msgstr "수정 요청 후 파일이 변경되었습니다. 수정을 다시 시작해 주세요."
+
+#: includes/class-a11yfy-jobs.php:170
+msgid "The fix failed. No pages were deducted. Start the fix again."
+msgstr "수정 작업이 실패했습니다. 페이지 수가 차감되지 않았습니다. 수정 작업을 다시 시작하십시오."
+
+#: includes/class-a11yfy-jobs.php:182
+#. translators: 1: support email address, 2: reference number of the job.
+#, php-format
+msgid "If it fails again, write to %1$s and include this reference number: %2$s"
+msgstr "다시 오류가 발생하면 %1$s로 이메일을 보내시고, 다음 참조 번호를 기재해 주십시오: %2$s"
+
+#: includes/class-a11yfy-remediate-service.php:294
+msgid "This file has no job at the a11yfy service. Start the fix again."
+msgstr "이 파일은 a11yfy 서비스에서 처리할 작업이 없습니다. 수정 작업을 다시 시작하십시오."
 
 #: includes/admin/class-a11yfy-admin.php:128
 msgctxt "remediation job status"

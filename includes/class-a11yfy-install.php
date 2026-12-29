@@ -33,7 +33,7 @@ class A11yfy_Install {
 		}
 		// WP-cron fallback events (scheduled when Action Scheduler is
 		// unavailable) — clear regardless of args.
-		foreach ( array( 'a11yfy_submit_job', 'a11yfy_retry_submit', 'a11yfy_poll_job', 'a11yfy_triage', 'a11yfy_purge_requests' ) as $hook ) {
+		foreach ( array( 'a11yfy_submit_job', 'a11yfy_retry_submit', 'a11yfy_poll_job', 'a11yfy_recheck_job', 'a11yfy_triage', 'a11yfy_purge_requests' ) as $hook ) {
 			wp_unschedule_hook( $hook );
 		}
 	}

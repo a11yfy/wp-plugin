@@ -290,4 +290,18 @@ $a11yfy_key_error   = isset( $a11yfy_key_errors[ $a11yfy_notice_code ] ) ? $a11y
 
 		<?php submit_button( __( 'Save settings', 'a11yfy-pdf-accessibility-checker-fixer' ) ); ?>
 	</form>
+
+	<?php if ( $a11yfy_connected ) : ?>
+		<h2><?php esc_html_e( 'Support', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></h2>
+		<p><?php esc_html_e( 'If something does not work, send a technical report to a11yfy support. It contains your WordPress, PHP and plugin versions, the plugin settings, the state of the background queue and the error codes of the last failed fixes. It contains no file names, documents or email addresses.', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></p>
+		<details>
+			<summary><?php esc_html_e( 'Show what will be sent', 'a11yfy-pdf-accessibility-checker-fixer' ); ?></summary>
+			<pre class="a11yfy-diagnostics" tabindex="0"><?php echo esc_html( wp_json_encode( A11yfy_Diagnostics::report(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) ); ?></pre>
+		</details>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<?php wp_nonce_field( 'a11yfy_send_diagnostics' ); ?>
+			<input type="hidden" name="action" value="a11yfy_send_diagnostics" />
+			<?php submit_button( __( 'Send diagnostics', 'a11yfy-pdf-accessibility-checker-fixer' ), 'secondary', 'a11yfy-send-diagnostics' ); ?>
+		</form>
+	<?php endif; ?>
 </div>
