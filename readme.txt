@@ -55,7 +55,7 @@ This plugin connects to the **a11yfy API** (https://a11yfy.com) — but *only* w
 
 What is sent and when:
 
-* **When you remediate a PDF** (manually, via bulk action, through the automatic mode you enabled, or when a visitor requests an accessible version in the on-demand mode you enabled): the PDF file itself, its file name, and your API key are sent to `https://a11yfy.com/v1/jobs`. Processing happens in the EU. A requester's email address is stored only on your site and is never sent to the a11yfy API.
+* **When you remediate a PDF** (manually, via bulk action, through the automatic mode you enabled, or when a visitor requests an accessible version in the on-demand mode you enabled): the PDF file itself, its file name, and your API key are sent to `https://a11yfy.com/v1/jobs`. The PDF is stored and processed in the EU or in the US, depending on the data region of your a11yfy organization. A requester's email address is stored only on your site and is never sent to the a11yfy API.
 * **Balance / job status checks**: your API key is sent with each request; no document content.
 * **When you press "Send diagnostics"** on the settings page: your WordPress, PHP and plugin versions, the plugin settings, the state of the background queue, and the job IDs and error codes of recent failed fixes. No file names, documents or email addresses. The page shows the full report before you send it.
 
@@ -82,6 +82,10 @@ Under ADA Title II, usually not. Files posted before your compliance date are of
 = Is the scan really free? =
 
 Yes. It runs in your browser using open-source libraries. It does not use the a11yfy API and works without an account.
+
+= Where are my PDFs processed? =
+
+The free scan runs in your browser and doesn't upload your files. If you send a PDF to the a11yfy service, it is stored and processed in the data region of your a11yfy organization, the EU or the US. You choose the region when you create the organization and can change it later for new documents. Uploaded files are deleted after 7 days and fixed files after 30.
 
 = How much does remediation cost? =
 
